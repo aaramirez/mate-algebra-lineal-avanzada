@@ -1,0 +1,1382 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Polinomio minimal · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="polinomio-minimal">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 04 DE 14</span><h1>Cayley-Hamilton, polinomio minimal y subespacios invariantes</h1><p class="lede">Todo operador es raíz de su propio polinomio característico, y de todos los polinomios que lo anulan hay uno, el minimal, que guarda lo esencial: sus raíces son los autovalores y su forma dice si el operador se puede diagonalizar. Este capítulo convierte los polinomios en operadores, demuestra el teorema de Cayley-Hamilton, estudia los subespacios que un operador deja en su sitio y usa todo eso para triangular cualquier operador cuyo polinomio característico se factorice.</p><p class="descargas"><a href="04-polinomio-minimal.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Polinomios evaluados en un operador</h2><div class="prose"><p>Dado un polinomio <span class="math">p(x)=a_0+a_1x+\cdots+a_dx^d</span> y una matriz cuadrada <span class="math">A</span>, tiene sentido sustituir <span class="math">x</span> por <span class="math">A</span>: <span class="math">p(A)=a_0I+a_1A+\cdots+a_dA^d</span>, con <span class="math">A^0=I</span> (el término constante se multiplica por la identidad, no por un número suelto). Lo mismo con un operador, <span class="math">p(T)=a_0I+a_1T+\cdots+a_dT^d</span>, donde <span class="math">T^k</span> es <span class="math">T</span> compuesto <span class="math">k</span> veces. Con <span class="math">A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span> y <span class="math">p(x)=x^2-4x+3</span> sale (el cálculo ya está en <a href="https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html" target="_blank" rel="noopener">Álgebra lineal, capítulo 12</a>, como recordatorio)</p><div class="math-display">p(A_1)=\begin{pmatrix}5&amp;4\\4&amp;5\end{pmatrix}-\begin{pmatrix}8&amp;4\\4&amp;8\end{pmatrix}+\begin{pmatrix}3&amp;0\\0&amp;3\end{pmatrix}=O.</div></div><div class="enunciado enunciado-proposicion" id="c04-evaluar"><p class="enunciado-t"><b>Proposición 4.1</b> <span class="nombre">(evaluar un polinomio en una matriz)</span></p><p>La función <span class="math">p\mapsto p(A)</span> de <span class="math">\mathbb K[x]</span> en <span class="math">M_n(\mathbb K)</span> es un <b>homomorfismo de anillos</b> (<i>ring homomorphism</i>): <span class="math">(p+q)(A)=p(A)+q(A)</span>, <span class="math">(cp)(A)=c\,p(A)</span> y <span class="math">(pq)(A)=p(A)\,q(A)</span>, con <span class="math">1\mapsto I</span>. En particular <span class="math">p(A)q(A)=q(A)p(A)</span>: los polinomios en una misma matriz conmutan. Además, si <span class="math">A\mathbf v=\lambda\mathbf v</span> entonces <span class="math">p(A)\mathbf v=p(\lambda)\mathbf v</span>, y si <span class="math">B=P^{-1}AP</span> entonces <span class="math">p(B)=P^{-1}p(A)P</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-evaluar">Proposición 4.1</a></summary><p>La suma y el producto por escalares son inmediatos. Para el producto, basta con las potencias, porque ambos lados son bilineales en <span class="math">(p,q)</span>: <span class="math">x^j\cdot x^k=x^{j+k}</span> se corresponde con <span class="math">A^jA^k=A^{j+k}</span>. Como <span class="math">pq=qp</span> en <span class="math">\mathbb K[x]</span>, resulta <span class="math">p(A)q(A)=q(A)p(A)</span>. Si <span class="math">A\mathbf v=\lambda\mathbf v</span>, entonces <span class="math">A^k\mathbf v=\lambda^k\mathbf v</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html" target="_blank" rel="noopener">ejercicio 7 de Álgebra lineal</a>), y sumando con los coeficientes <span class="math">a_k</span> queda <span class="math">p(A)\mathbf v=p(\lambda)\mathbf v</span>. Finalmente <span class="math">(P^{-1}AP)^k=P^{-1}A^kP</span> y se suma. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay una sorpresa que el producto permite: <span class="math">p(x)=(x-1)(x-3)</span> da <span class="math">(A_1-I)(A_1-3I)=O</span> con ninguno de los dos factores nulo. Las matrices no forman un dominio de integridad (<i>integral domain</i>, un anillo donde un producto nulo obliga a un factor nulo): un producto puede ser <span class="math">O</span> sin que lo sea ningún factor. Es lo que hace interesante todo el capítulo.</p></div><div class="lab" id="04-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Polinomios de un operador: escribe p(x) y mira p(A) aplicado a una figura del plano</h3></div><p class="hint">Escribe los coeficientes de <span class="math">p(x)=a_3x^3+a_2x^2+a_1x+a_0</span> y elige una matriz <span class="math">A</span> de <span class="math">2\times2</span>. La casita gris es el original; la azul es la imagen bajo <span class="math">p(A)</span>, y la matriz <span class="math">p(A)</span> se calcula con fracciones exactas. El botón «p = polinomio característico» pone en <span class="math">p</span> el polinomio <span class="math">x^2-(\operatorname{tr}A)x+\det A</span>: la casita se aplasta en el origen.</p><style>
+[id="04-lab-2"] .ala4b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="04-lab-2"] .ala4b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-2"] .ala4b-ed .ala4b-fijo{width:3.2em;text-align:center;font:600 .95rem var(--f-mono);color:var(--muted);align-self:center}
+[id="04-lab-2"] .ala4b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="04-lab-2"] .ala4b-m .ala4b-r{color:var(--good);font-weight:700}
+[id="04-lab-2"] .ala4b-m .ala4b-w{color:var(--warm);font-weight:700}
+[id="04-lab-2"] .ala4b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="04-lab-2"] .ala4b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="04-lab-2"] .ala4b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="04-lab-2"] .ala4b-par canvas{min-width:0}
+@media (max-width:640px){[id="04-lab-2"] .ala4b-par{grid-template-columns:minmax(0,1fr)}}
+[id="04-lab-2"] .readout .big{display:block}
+[id="04-lab-2"] .readout .mat{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+</style>
+
+<div class="opciones">
+  <label>Matriz
+    <select id="ala4b-pre">
+      <option value="2,1,1,2" selected>Simétrica A₁ = (2 1 ; 1 2)</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="0,-1,1,0">Rotación de 90°</option>
+      <option value="1,2,3,2">No simétrica (1 2 ; 3 2)</option>
+      <option value="0,1,0,0">Nilpotente (0 1 ; 0 0)</option>
+    </select></label>
+</div>
+<div class="ala4b-fila">
+  <div><b>A</b> <div class="ala4b-ed" id="ala4b-A" role="group" aria-label="Entradas de la matriz A"></div></div>
+  <div><b>p(x) =</b>
+    <input type="number" id="ala4b-a3" min="-40" max="40" step="1" value="0" style="width:3.8em" aria-label="coeficiente de x al cubo"> x³ +
+    <input type="number" id="ala4b-a2" min="-40" max="40" step="1" value="1" style="width:3.8em" aria-label="coeficiente de x al cuadrado"> x² +
+    <input type="number" id="ala4b-a1" min="-40" max="40" step="1" value="-2" style="width:3.8em" aria-label="coeficiente de x"> x +
+    <input type="number" id="ala4b-a0" min="-40" max="40" step="1" value="0" style="width:3.8em" aria-label="término constante"></div>
+</div>
+<div class="btns"><button type="button" id="ala4b-car" class="primary">p = polinomio característico</button><button type="button" id="ala4b-id">p(x) = 1</button><button type="button" id="ala4b-x">p(x) = x</button></div>
+<canvas id="ala4b-cv" role="img" aria-label="Plano con la casita original en gris y guiones y su imagen bajo la matriz p de A en azul. Si p de A es la matriz nula, la casita se aplasta en el origen."></canvas>
+<p class="hint">Cambia los coeficientes de p (enteros) o la matriz. Prueba el botón «p = polinomio característico»: p(A) es la matriz nula y la casita desaparece en el origen.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>casita original</span><span><i style="background:var(--accent)"></i>imagen bajo p(A)</span></div>
+<div class="readout texto" id="ala4b-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="04-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Esquema de la evaluación como homomorfismo de anillos. A la izquierda, polinomios en x; a la derecha, matrices. El polinomio x menos 1 se evalúa en la matriz A1 igual a dos, uno, uno, dos y da A1 menos la identidad, que es uno, uno, uno, uno. El polinomio x menos 3 da A1 menos 3 por la identidad, que es menos uno, uno, uno, menos uno. Su producto, x al cuadrado menos 4x más 3, se evalúa y da el producto de las dos matrices, que es la matriz nula. Evaluar respeta sumas y productos.">
+<defs><marker id="m04-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EVALUAR UN POLINOMIO EN UNA MATRIZ RESPETA LA SUMA Y EL PRODUCTO</text>
+<text x="190" y="62" class="t t-b k-red" text-anchor="middle">polinomios en 𝕂[x]</text>
+<text x="590" y="62" class="t t-b k-apl" text-anchor="middle">matrices en Mₙ(𝕂), con A₁ = (2 1 ; 1 2)</text>
+<rect x="40" y="84" width="300" height="58" rx="10" class="caja c-enl"/>
+<text x="190" y="120" class="t t-b t-mono" text-anchor="middle">p = x − 1</text>
+<rect x="410" y="84" width="330" height="58" rx="10" class="caja c-apl"/>
+<text x="575" y="120" class="t t-s t-b t-mono" text-anchor="middle">p(A₁) = A₁ − I = (1 1 ; 1 1)</text>
+<path d="M344 113 L406 113" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d1-accent)"/>
+<text x="375" y="104" class="t t-xs t-m" text-anchor="middle">p ↦ p(A)</text>
+<rect x="40" y="166" width="300" height="58" rx="10" class="caja c-enl"/>
+<text x="190" y="202" class="t t-b t-mono" text-anchor="middle">q = x − 3</text>
+<rect x="410" y="166" width="330" height="58" rx="10" class="caja c-apl"/>
+<text x="575" y="202" class="t t-s t-b t-mono" text-anchor="middle">q(A₁) = A₁ − 3I = (−1 1 ; 1 −1)</text>
+<path d="M344 195 L406 195" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d1-accent)"/>
+<text x="375" y="186" class="t t-xs t-m" text-anchor="middle">p ↦ p(A)</text>
+<rect x="40" y="248" width="300" height="58" rx="10" class="caja c-fis"/>
+<text x="190" y="284" class="t t-b t-mono" text-anchor="middle">p·q = x² − 4x + 3</text>
+<rect x="410" y="248" width="330" height="58" rx="10" class="caja c-fis"/>
+<text x="575" y="284" class="t t-s t-b t-mono" text-anchor="middle">(pq)(A₁) = p(A₁)·q(A₁) = O</text>
+<path d="M344 277 L406 277" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d1-accent)"/>
+<text x="375" y="268" class="t t-xs t-m" text-anchor="middle">p ↦ p(A)</text>
+<text x="380" y="346" class="t t-s t-m" text-anchor="middle">Consecuencia: p(A) y q(A) conmutan; y p(A)q(A) = O sin que ninguno de los dos factores sea O.</text>
+</svg></div><figcaption><b>Evaluar es un homomorfismo.</b> El producto de polinomios en <span class="math">\mathbb K[x]</span> se convierte en el producto de matrices; con <span class="math">p=(x-1)(x-3)</span> y <span class="math">A_1</span> se ve que <span class="math">p(A_1)=(A_1-I)(A_1-3I)=O</span>.</figcaption></figure></section>
+<section><h2>El teorema de Cayley-Hamilton, con demostración</h2><div class="prose"><p>Con <span class="math">A_1</span> el polinomio <span class="math">x^2-4x+3</span> resultó ser el característico (aquí con <span class="math">\det(xI-A)</span>, de signo <span class="math">+</span>). No es casualidad.</p></div><div class="enunciado enunciado-teorema" id="c04-cayley-hamilton"><p class="enunciado-t"><b>Teorema 4.2</b> <span class="nombre">(Cayley-Hamilton)</span></p><p>Toda matriz cuadrada anula su polinomio característico: <span class="math">p_A(A)=O</span>. Lo mismo vale para un operador <span class="math">T</span> en un espacio de dimensión finita: <span class="math">p_T(T)=0</span>.</p></div><div class="prose"><p>Una advertencia de entrada, porque la tentación es fuerte: la «demostración» <span class="math">p_A(A)=\det(A-AI)=\det O=0</span> es falsa. Sustituir <span class="math">\lambda</span> por una matriz dentro del determinante mezcla un producto de escalares con un producto de matrices; los dos lados ni siquiera son del mismo tipo, pues <span class="math">\det(A-\lambda I)</span> es un número para cada <span class="math">\lambda</span> y <span class="math">p_A(A)</span> es una matriz. La demostración correcta usa la adjunta (<a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">Álgebra lineal, capítulo 4</a>) y compara coeficientes.</p><p>La idea: la fórmula <span class="math">(A-\lambda I)\operatorname{adj}(A-\lambda I)=p_A(\lambda)I</span> es una igualdad entre polinomios con coeficientes matriciales, que vale porque <span class="math">M\operatorname{adj}M=(\det M)I</span> es una identidad polinomial en las entradas de <span class="math">M</span>; al comparar coeficientes y multiplicar la ecuación número <span class="math">k</span> por <span class="math">A^k</span>, todo se cancela por telescopía.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-cayley-hamilton">Teorema 4.2</a></summary><p>Sea <span class="math">p_A(\lambda)=c_0+c_1\lambda+\cdots+c_n\lambda^n</span>. Los cofactores de <span class="math">A-\lambda I</span> son determinantes de tamaño <span class="math">n-1</span> con entradas lineales en <span class="math">\lambda</span>, así que <span class="math">\operatorname{adj}(A-\lambda I)=B_0+B_1\lambda+\cdots+B_{n-1}\lambda^{n-1}</span> con <span class="math">B_k\in M_n(\mathbb K)</span>. La identidad de la adjunta <span class="math">M\operatorname{adj}M=(\det M)\,I</span> es una identidad polinomial en las entradas de <span class="math">M</span>: vale sobre cualquier anillo conmutativo, y <span class="math">\mathbb K[\lambda]</span> lo es. Por eso vale para <span class="math">M=A-\lambda I</span>, con entradas en <span class="math">\mathbb K[\lambda]</span> (aquí <span class="math">\lambda</span> es una variable que conmuta con todo, no una matriz), y da</p><div class="math-display">(A-\lambda I)(B_0+B_1\lambda+\cdots+B_{n-1}\lambda^{n-1})=(c_0+c_1\lambda+\cdots+c_n\lambda^n)\,I.</div><p>Los dos lados son polinomios en <span class="math">\lambda</span> con coeficientes matriciales; al igualar los de cada potencia (<span class="math">\lambda</span> conmuta con todo, <span class="math">A</span> no importa) queda</p><div class="math-display">AB_0=c_0I,\qquad AB_k-B_{k-1}=c_kI\ \ (1\le k\le n-1),\qquad -B_{n-1}=c_nI.</div><p>Se multiplica la ecuación de <span class="math">\lambda^k</span> por <span class="math">A^k</span> <b>por la izquierda</b> y se suman todas: <span class="math">AB_0+(A^2B_1-AB_0)+(A^3B_2-A^2B_1)+\cdots-A^nB_{n-1}=0</span> (la suma telescópica se cancela por completo), y el lado derecho es <span class="math">c_0I+c_1A+\cdots+c_nA^n=p_A(A)</span>. Así <span class="math">p_A(A)=O</span>. Para un operador se aplica el resultado a su matriz en una base. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="04-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Flujo de la demostración de Cayley-Hamilton en cuatro pasos. Uno: la identidad de la adjunta, A menos lambda por la identidad por la adjunta de A menos lambda por la identidad igual a p de lambda por la identidad, con la adjunta escrita como B0 más B1 lambda más hasta B n menos uno lambda a la n menos uno. Dos: comparar los coeficientes de cada potencia de lambda: A B0 igual a c0 I, A Bk menos B k menos uno igual a ck I, y menos B n menos uno igual a cn I. Tres: multiplicar la ecuación k por A a la k por la izquierda. Cuatro: sumar todas, la suma de la izquierda se cancela por telescopía y queda 0 igual a c0 I más c1 A más hasta cn A a la n, que es p de A.">
+<defs><marker id="m04-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CAYLEY-HAMILTON: LA DEMOSTRACIÓN EN CUATRO PASOS</text>
+<rect x="30" y="50" width="340" height="130" rx="10" class="caja c-red"/>
+<text x="200" y="78" class="t t-b" text-anchor="middle">1. Identidad de la adjunta</text>
+<text x="200" y="106" class="t t-s t-mono" text-anchor="middle">(A − λI)·adj(A − λI) = p_A(λ)·I</text>
+<text x="200" y="128" class="t t-s t-mono" text-anchor="middle">adj = B₀ + B₁λ + … + B_{n−1}λ^{n−1}</text>
+<rect x="390" y="50" width="340" height="130" rx="10" class="caja c-enl"/>
+<text x="560" y="78" class="t t-b" text-anchor="middle">2. Comparar coeficientes</text>
+<text x="560" y="106" class="t t-s t-mono" text-anchor="middle">λ⁰:  AB₀ = c₀I</text>
+<text x="560" y="128" class="t t-s t-mono" text-anchor="middle">λᵏ:  ABₖ − Bₖ₋₁ = cₖI</text>
+<text x="560" y="150" class="t t-s t-mono" text-anchor="middle">λⁿ:  −B_{n−1} = cₙI</text>
+<rect x="30" y="215" width="340" height="130" rx="10" class="caja c-apl"/>
+<text x="200" y="243" class="t t-b" text-anchor="middle">3. Multiplicar por Aᵏ</text>
+<text x="200" y="271" class="t t-s t-mono" text-anchor="middle">la ecuación de λᵏ,</text>
+<text x="200" y="293" class="t t-s t-mono" text-anchor="middle">por la izquierda,</text>
+<text x="200" y="315" class="t t-s t-mono" text-anchor="middle">por Aᵏ</text>
+<rect x="390" y="215" width="340" height="130" rx="10" class="caja c-fis"/>
+<text x="560" y="243" class="t t-b" text-anchor="middle">4. Sumar todo</text>
+<text x="560" y="271" class="t t-s t-mono" text-anchor="middle">a la izquierda: telescopía,</text>
+<text x="560" y="293" class="t t-s t-mono" text-anchor="middle">todo se cancela;</text>
+<text x="560" y="315" class="t t-s t-mono" text-anchor="middle">a la derecha: p_A(A)</text>
+<path d="M372 115 L388 115" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d2-accent)"/>
+<path d="M558 182 Q380 198 200 213" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d2-accent)"/>
+<path d="M372 280 L388 280" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d2-accent)"/>
+<text x="380" y="372" class="t t-s t-mono t-b" text-anchor="middle">AB₀ + (A²B₁ − AB₀) + (A³B₂ − A²B₁) + … − AⁿB_{n−1} = 0   y   c₀I + c₁A + … + cₙAⁿ = p_A(A)</text>
+<text x="380" y="392" class="t t-s t-m" text-anchor="middle">no se sustituye λ por A dentro del determinante: se comparan coeficientes</text>
+</svg></div><figcaption><b>La demostración en cuatro pasos.</b> Adjunta con coeficientes matriciales, comparar coeficientes de cada potencia de <span class="math">\lambda</span>, multiplicar por <span class="math">A^k</span> y sumar: la suma telescópica deja <span class="math">0=p_A(A)</span>.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c04-ej-ch"><p class="enunciado-t"><b>Ejemplo 4.3</b> <span class="nombre">(comprobación en 2×2 con letras)</span></p><p>Con <span class="math">A=\begin{pmatrix}a&amp;b\\c&amp;d\end{pmatrix}</span> y <span class="math">p_A=\lambda^2-(a+d)\lambda+(ad-bc)</span>: <span class="math">A^2-(a+d)A=\begin{pmatrix}bc-ad&amp;0\\0&amp;bc-ad\end{pmatrix}</span>, y sumando <span class="math">(ad-bc)I</span> queda <span class="math">O</span>. En 3×3 con <span class="math">A_2</span>: <span class="math">-(A_2-2I)^2(A_2-3I)=O</span> (se comprueba en el laboratorio de abajo).</p></div><div class="lab" id="04-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cayley-Hamilton a la vista: evalúa p(A) término a término y mira la matriz nula aparecer</h3></div><p class="hint">Elige una matriz <span class="math">A</span> de <span class="math">3\times3</span> con entradas enteras. El polinomio es <span class="math">p_A(\lambda)=-\lambda^3+(\operatorname{tr}A)\lambda^2-c\lambda+\det A</span>, con <span class="math">c</span> la suma de los menores principales de <span class="math">2\times2</span>. Cada botón suma un término (<span class="math">-A^3</span>, luego <span class="math">(\operatorname{tr}A)A^2</span>, <span class="math">-cA</span> y <span class="math">(\det A)I</span>); el mapa de calor muestra la suma parcial y, al final, queda toda en cero.</p><style>
+[id="04-lab-1"] .ala4a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="04-lab-1"] .ala4a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-1"] .ala4a-ed .ala4a-fijo{width:3.2em;text-align:center;font:600 .95rem var(--f-mono);color:var(--muted);align-self:center}
+[id="04-lab-1"] .ala4a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="04-lab-1"] .ala4a-m .ala4a-r{color:var(--good);font-weight:700}
+[id="04-lab-1"] .ala4a-m .ala4a-w{color:var(--warm);font-weight:700}
+[id="04-lab-1"] .ala4a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="04-lab-1"] .ala4a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="04-lab-1"] .ala4a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="04-lab-1"] .ala4a-par canvas{min-width:0}
+@media (max-width:640px){[id="04-lab-1"] .ala4a-par{grid-template-columns:minmax(0,1fr)}}
+[id="04-lab-1"] .readout .big{display:block}
+[id="04-lab-1"] .readout .mat{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+</style>
+
+<div class="opciones">
+  <label>Matriz 3×3
+    <select id="ala4a-pre">
+      <option value="2,1,0,0,2,0,0,0,3" selected>A₂ (2 1 0 ; 0 2 0 ; 0 0 3)</option>
+      <option value="2,0,0,0,2,0,0,0,3">D₂ (diagonal 2, 2, 3)</option>
+      <option value="1,1,1,2,-1,1,1,2,-1">A₀ del sistema de referencia</option>
+      <option value="2,1,1,1,2,1,1,1,2">Simétrica (2 1 1 ; 1 2 1 ; 1 1 2)</option>
+      <option value="0,1,0,0,0,1,0,0,0">Nilpotente (0 1 0 ; 0 0 1 ; 0 0 0)</option>
+    </select></label>
+</div>
+<div class="ala4a-fila">
+  <div><b>A</b> <div class="ala4a-ed" id="ala4a-A" role="group" aria-label="Entradas de la matriz A"></div></div>
+</div>
+<div class="btns"><button type="button" id="ala4a-sig" class="primary">Sumar el siguiente término</button><button type="button" id="ala4a-todo">Todo de una vez</button><button type="button" id="ala4a-rei">Reiniciar</button></div>
+<canvas id="ala4a-cv" role="img" aria-label="Mapa de calor de tres por tres con la suma parcial de los términos de p de A. Las celdas azules son positivas, las naranjas negativas y las verdes con un cero son nulas. Después del cuarto término todas las celdas son cero: p de A es la matriz nula."></canvas>
+<p class="hint">Cada pulsación suma un término del polinomio característico evaluado en A. Las celdas verdes con un 0 ya valen cero; al final lo son las nueve.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>entrada positiva</span><span><i style="background:var(--warm)"></i>entrada negativa</span><span><i style="background:var(--good)"></i>entrada nula</span></div>
+<div class="readout texto" id="ala4a-out" aria-live="polite"></div></div><div class="prose"><p>Un corolario muy útil: <span class="math">p_A(A)=O</span> es una relación entre las potencias de <span class="math">A</span>, y se puede despejar. Con <span class="math">A=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span>, de traza <span class="math">3</span> y determinante <span class="math">1</span>, <span class="math">A^2-3A+I=O</span>, es decir <span class="math">A^2=3A-I</span>: toda potencia de <span class="math">A</span> es combinación de <span class="math">A</span> y <span class="math">I</span> (así <span class="math">A^3=3A^2-A=8A-3I</span>), y si <span class="math">\det A\ne0</span> la inversa también: <span class="math">A\,(3I-A)=I</span>, luego <span class="math">A^{-1}=3I-A</span>.</p></div><div class="enunciado enunciado-corolario" id="c04-inversa-polinomio"><p class="enunciado-t"><b>Corolario 4.4</b> <span class="nombre">(la inversa es un polinomio en A)</span></p><p>Si <span class="math">A\in M_n(\mathbb K)</span> es invertible, <span class="math">A^{-1}</span> es un polinomio en <span class="math">A</span> de grado <span class="math">\le n-1</span>: con <span class="math">p_A(\lambda)=c_0+c_1\lambda+\cdots+c_n\lambda^n</span> y <span class="math">c_0=\det A\neq0</span>, de <span class="math">p_A(A)=O</span> se obtiene <span class="math">A^{-1}=-\dfrac1{c_0}\,(c_1I+c_2A+\cdots+c_nA^{n-1})</span>. En general, <span class="math">A^k</span> para todo <span class="math">k\ge n</span> es combinación de <span class="math">I,A,\dots,A^{n-1}</span>.</p></div><figure class="fig fig-esquema" id="04-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 390" role="img" aria-label="Esquema de lo que se obtiene de Cayley-Hamilton con la matriz A igual a dos, uno, uno, uno: traza tres y determinante uno, así que A al cuadrado es tres A menos la identidad. De ahí sale la inversa, tres veces la identidad menos A, que es uno, menos uno, menos uno, dos. Y toda potencia es una combinación de A y de la identidad: A al cubo es 8 A menos 3 I, A a la cuarta es 21 A menos 8 I, A a la quinta es 55 A menos 21 I. Los coeficientes son números de Fibonacci, uno, tres, ocho, veintiuno, cincuenta y cinco.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">PARA QUÉ SIRVE: A² = 3A − I  CON  A = (2 1 ; 1 1)</text>
+<rect x="20" y="44" width="340" height="90" rx="10" class="caja c-red"/>
+<text x="190" y="70" class="t t-b t-mono" text-anchor="middle">p_A(λ) = λ² − 3λ + 1</text>
+<text x="190" y="96" class="t t-s t-mono" text-anchor="middle">p_A(A) = O  ⇒  A² = 3A − I</text>
+<text x="190" y="116" class="t t-s t-mono" text-anchor="middle">(traza 3, determinante 1)</text>
+<rect x="400" y="44" width="340" height="90" rx="10" class="caja c-apl"/>
+<text x="570" y="70" class="t t-b" text-anchor="middle">La inversa es un polinomio en A</text>
+<text x="570" y="96" class="t t-s t-mono" text-anchor="middle">A·(3I − A) = I  ⇒  A⁻¹ = 3I − A</text>
+<text x="570" y="116" class="t t-s t-mono" text-anchor="middle">= (1 −1 ; −1 2)</text>
+<text x="380" y="166" class="t t-s t-b" text-anchor="middle">Toda potencia es una combinación uA + vI (se reduce el grado con A² = 3A − I)</text>
+<text x="110" y="204" class="t t-s t-b t-m" text-anchor="middle">k</text>
+<text x="300" y="204" class="t t-s t-b t-m" text-anchor="middle">Aᵏ = uₖA + vₖI</text>
+<text x="570" y="204" class="t t-s t-b t-m" text-anchor="middle">Aᵏ (matriz)</text>
+<rect x="20" y="214" width="720" height="28" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="110" y="233" class="t t-s t-b t-mono" text-anchor="middle">1</text>
+<text x="300" y="233" class="t t-s t-mono" text-anchor="middle">1·A + 0·I</text>
+<text x="570" y="233" class="t t-s t-mono" text-anchor="middle">(2 1 ; 1 1)</text>
+<rect x="20" y="246" width="720" height="28" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="110" y="265" class="t t-s t-b t-mono" text-anchor="middle">2</text>
+<text x="300" y="265" class="t t-s t-mono" text-anchor="middle">3·A − 1·I</text>
+<text x="570" y="265" class="t t-s t-mono" text-anchor="middle">(5 3 ; 3 2)</text>
+<rect x="20" y="278" width="720" height="28" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="110" y="297" class="t t-s t-b t-mono" text-anchor="middle">3</text>
+<text x="300" y="297" class="t t-s t-mono" text-anchor="middle">8·A − 3·I</text>
+<text x="570" y="297" class="t t-s t-mono" text-anchor="middle">(13 8 ; 8 5)</text>
+<rect x="20" y="310" width="720" height="28" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="110" y="329" class="t t-s t-b t-mono" text-anchor="middle">4</text>
+<text x="300" y="329" class="t t-s t-mono" text-anchor="middle">21·A − 8·I</text>
+<text x="570" y="329" class="t t-s t-mono" text-anchor="middle">(34 21 ; 21 13)</text>
+<rect x="20" y="342" width="720" height="28" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+<text x="110" y="361" class="t t-s t-b t-mono" text-anchor="middle">5</text>
+<text x="300" y="361" class="t t-s t-mono" text-anchor="middle">55·A − 21·I</text>
+<text x="570" y="361" class="t t-s t-mono" text-anchor="middle">(89 55 ; 55 34)</text>
+<text x="380" y="384" class="t t-s t-m" text-anchor="middle">uₖ = 1, 3, 8, 21, 55: los números de Fibonacci de índice par</text>
+</svg></div><figcaption><b>Para qué sirve.</b> Con <span class="math">A=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span>, <span class="math">A^2=3A-I</span> da la inversa <span class="math">3I-A</span> y reduce cualquier potencia a una combinación <span class="math">uA+vI</span>; los coeficientes de <span class="math">A^k</span> son los números de Fibonacci.</figcaption></figure></section>
+<section><h2>El polinomio minimal y sus raíces</h2><div class="prose"><p>Cayley-Hamilton da un polinomio que anula a <span class="math">A</span> y tiene grado <span class="math">n</span>. Puede haber uno más pequeño: a <span class="math">D_2=\operatorname{diag}(2,2,3)</span> lo anula <span class="math">(x-2)(x-3)</span>, de grado 2, y el característico tiene grado 3.</p></div><div class="enunciado enunciado-definicion" id="c04-minimal"><p class="enunciado-t"><b>Definición 4.5</b> <span class="nombre">(polinomio minimal)</span></p><p>El <b>polinomio minimal</b> (<i>minimal polynomial</i>) de <span class="math">A\in M_n(\mathbb K)</span> es el polinomio <b>mónico</b> (<i>monic</i>, de coeficiente principal <span class="math">1</span>) <span class="math">m_A</span> de menor grado con <span class="math">m_A(A)=O</span>. Para un operador <span class="math">T</span>, <span class="math">m_T</span> es el mónico de menor grado con <span class="math">m_T(T)=0</span>.</p></div><div class="prose"><p>Existe: por Cayley-Hamilton hay un polinomio de grado <span class="math">n</span> que anula a <span class="math">A</span>, y hay un mónico de menor grado entre los que la anulan. Que sea único y que divida a todos los demás es lo siguiente.</p></div><div class="enunciado enunciado-teorema" id="c04-minimal-divide"><p class="enunciado-t"><b>Teorema 4.6</b> <span class="nombre">(el minimal divide a todo anulador)</span></p><p>Si <span class="math">p(A)=O</span>, entonces <span class="math">m_A</span> divide a <span class="math">p</span>. En consecuencia <span class="math">m_A</span> es único y divide a <span class="math">p_A</span> (por <a class="ref" href="#c04-cayley-hamilton">Teorema 4.2</a>); su grado es a lo sumo <span class="math">n</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-minimal-divide">Teorema 4.6</a></summary><p>Por el algoritmo de la división, <span class="math">p=q\,m_A+r</span> con <span class="math">r=0</span> o <span class="math">\deg r&lt;\deg m_A</span>. Evaluando en <span class="math">A</span> con <a class="ref" href="#c04-evaluar">Proposición 4.1</a>, <span class="math">r(A)=p(A)-q(A)m_A(A)=O</span>. Si <span class="math">r\ne0</span> se podría dividir por su coeficiente principal y tener un mónico anulador de grado menor que el de <span class="math">m_A</span>, contra su definición. Luego <span class="math">r=0</span>. La unicidad: dos minimales mónicos se dividen mutuamente y por tanto son iguales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c04-minimal-raices"><p class="enunciado-t"><b>Teorema 4.7</b> <span class="nombre">(el minimal y el característico tienen las mismas raíces)</span></p><p>Un escalar <span class="math">\lambda\in\mathbb K</span> es raíz de <span class="math">m_A</span> si y solo si es raíz de <span class="math">p_A</span>, es decir, si y solo si es autovalor de <span class="math">A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-minimal-raices">Teorema 4.7</a></summary><p>Si <span class="math">m_A(\lambda)=0</span>, como <span class="math">m_A\mid p_A</span> también <span class="math">p_A(\lambda)=0</span>. Recíprocamente, sea <span class="math">\lambda</span> autovalor con <span class="math">A\mathbf v=\lambda\mathbf v</span>, <span class="math">\mathbf v\ne\mathbf 0</span>. Por <a class="ref" href="#c04-evaluar">Proposición 4.1</a>, <span class="math">\mathbf 0=m_A(A)\mathbf v=m_A(\lambda)\mathbf v</span>, y como <span class="math">\mathbf v\neq\mathbf 0</span>, <span class="math">m_A(\lambda)=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Lo que no iguala el teorema son las multiplicidades: <span class="math">A_2</span> y <span class="math">D_2</span> tienen los mismos autovalores con las mismas multiplicidades en <span class="math">p</span>, y minimales distintos. Esa diferencia es la que decide la diagonalización, y se ve calculándolos.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-minimal"><p class="enunciado-t"><b>Ejemplo 4.8</b> <span class="nombre">(calcular el minimal de A₂)</span></p><p>El minimal es un divisor mónico de <span class="math">p=-(x-2)^2(x-3)</span> que contiene todas las raíces: los candidatos son <span class="math">(x-2)(x-3)</span>, de grado 2, y <span class="math">(x-2)^2(x-3)</span>, de grado 3. Con <span class="math">A_2-2I=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;1\end{pmatrix}</span> y <span class="math">A_2-3I=\begin{pmatrix}-1&amp;1&amp;0\\0&amp;-1&amp;0\\0&amp;0&amp;0\end{pmatrix}</span>: el producto <span class="math">(A_2-2I)(A_2-3I)</span> tiene entrada <span class="math">(1,2)</span> igual a <span class="math">-1\ne0</span>, luego no anula; y <span class="math">(A_2-2I)^2(A_2-3I)=O</span> (el cuadrado es <span class="math">\operatorname{diag}(0,0,1)</span> y la tercera fila de <span class="math">A_2-3I</span> es nula). Así <span class="math">m_{A_2}=(x-2)^2(x-3)</span>, igual al característico (salvo el signo). Para <span class="math">D_2</span>, <span class="math">(D_2-2I)(D_2-3I)=O</span> y <span class="math">m_{D_2}=(x-2)(x-3)</span>.</p></div><div class="prose"><p>Hay una regla para armar minimales por bloques, que el <a href="05-descomposicion-prima.html">capítulo 5</a> usará sin pausa: si el espacio es suma directa de subespacios invariantes <span class="math">W_1\oplus W_2</span>, el minimal de <span class="math">T</span> es el mínimo común múltiplo de los minimales de <span class="math">T|_{W_1}</span> y <span class="math">T|_{W_2}</span>. La razón es que un polinomio anula a <span class="math">T</span> si y solo si anula a cada restricción. Con <span class="math">A_J=J_2(2)\oplus J_1(2)\oplus J_1(3)</span>, los minimales de los bloques son <span class="math">(x-2)^2</span>, <span class="math">x-2</span> y <span class="math">x-3</span>, y su mínimo común múltiplo es <span class="math">(x-2)^2(x-3)</span>, el minimal que dio la práctica.</p><p>Más ejemplos de lectura rápida: una matriz <span class="math">kI</span> tiene minimal <span class="math">x-k</span>; una proyección (<span class="math">A^2=A</span>) tiene minimal <span class="math">x</span>, <span class="math">x-1</span> o <span class="math">x^2-x</span>; una matriz <b>nilpotente</b> (<i>nilpotent</i>) de índice <span class="math">q</span> (<span class="math">A^q=O</span>, <span class="math">A^{q-1}\neq O</span>) tiene minimal <span class="math">x^q</span>.</p></div><div class="lab" id="04-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Minimal frente a característico: elige matrices 3×3 con un autovalor repetido y compara el grado del minimal según la matriz sea diagonal o no</h3></div><p class="hint">Elige una matriz <span class="math">3\times3</span> con autovalores enteros. El laboratorio escribe el característico, prueba sus divisores mónicos de menor a mayor grado con aritmética exacta y marca el primero que anula a <span class="math">A</span>. Compara el grado del minimal con el del característico en <span class="math">D_2</span> y en <span class="math">A_2</span>.</p><style>
+[id="04-lab-3"] .ala4c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="04-lab-3"] .ala4c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-3"] .ala4c-ed .ala4c-fijo{width:3.2em;text-align:center;font:600 .95rem var(--f-mono);color:var(--muted);align-self:center}
+[id="04-lab-3"] .ala4c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="04-lab-3"] .ala4c-m .ala4c-r{color:var(--good);font-weight:700}
+[id="04-lab-3"] .ala4c-m .ala4c-w{color:var(--warm);font-weight:700}
+[id="04-lab-3"] .ala4c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="04-lab-3"] .ala4c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="04-lab-3"] .ala4c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="04-lab-3"] .ala4c-par canvas{min-width:0}
+@media (max-width:640px){[id="04-lab-3"] .ala4c-par{grid-template-columns:minmax(0,1fr)}}
+[id="04-lab-3"] .readout .big{display:block}
+[id="04-lab-3"] .readout .mat{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+</style>
+
+<div class="opciones">
+  <label>Matriz 3×3
+    <select id="ala4c-pre">
+      <option value="2,1,0,0,2,0,0,0,3" selected>A₂ (2 1 0 ; 0 2 0 ; 0 0 3)</option>
+      <option value="2,0,0,0,2,0,0,0,3">D₂ (diagonal 2, 2, 3)</option>
+      <option value="2,1,0,0,2,1,0,0,2">Un solo bloque (2 1 0 ; 0 2 1 ; 0 0 2)</option>
+      <option value="2,0,1,0,2,0,0,0,2">(2 0 1 ; 0 2 0 ; 0 0 2)</option>
+      <option value="2,0,0,0,2,0,0,0,2">2·I</option>
+      <option value="2,1,1,1,2,1,1,1,2">Simétrica (2 1 1 ; 1 2 1 ; 1 1 2)</option>
+    </select></label>
+</div>
+<div class="ala4c-fila">
+  <div><b>A</b> <div class="ala4c-ed" id="ala4c-A" role="group" aria-label="Entradas de la matriz A"></div></div>
+</div>
+<canvas id="ala4c-cv" role="img" aria-label="Gráfica de cuadros: para cada autovalor de la matriz, una fila de cuadros vacíos con su multiplicidad en el polinomio característico y una fila de cuadros llenos con su exponente en el polinomio minimal. Si el minimal tiene exponentes uno en todos los autovalores, la matriz es diagonalizable."></canvas>
+<p class="hint">Elige una de las matrices o cambia las entradas (el laboratorio solo trabaja con autovalores enteros). Compara el grado del minimal con el del característico.</p>
+<div class="legend"><span><i style="background:none;border:2px solid var(--accent)"></i>exponente en el característico</span><span><i style="background:var(--good)"></i>exponente en el minimal</span></div>
+<div class="readout texto" id="ala4c-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="04-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Flujo para hallar el polinomio minimal. Primero factorizar el polinomio característico. Segundo, listar los divisores mónicos que conservan todas las raíces, con exponentes entre uno y la multiplicidad. Tercero, ordenarlos por grado. Cuarto, evaluar cada uno en A hasta que dé la matriz nula: el primero que la anula es el minimal. Ejemplo con A2: el candidato x menos 2 por x menos 3 no anula a A2, el producto tiene un menos uno en la entrada uno dos; el candidato x menos 2 al cuadrado por x menos 3 sí la anula, y es el minimal.">
+<defs><marker id="m04-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">HALLAR EL MINIMAL PROBANDO DIVISORES (EJEMPLO: A₂)</text>
+<rect x="20" y="50" width="160" height="110" rx="10" class="caja c-red"/>
+<text x="100" y="76" class="t t-b" text-anchor="middle">1. Factorizar</text>
+<text x="100" y="106" class="t t-s t-mono" text-anchor="middle">p = −(x−2)²(x−3)</text>
+<path d="M182 105 L203 105" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d4-accent)"/>
+<rect x="205" y="50" width="160" height="110" rx="10" class="caja c-enl"/>
+<text x="285" y="76" class="t t-b" text-anchor="middle">2. Candidatos</text>
+<text x="285" y="106" class="t t-s t-mono" text-anchor="middle">(x−2)(x−3)</text>
+<text x="285" y="126" class="t t-s t-mono" text-anchor="middle">(x−2)²(x−3)</text>
+<path d="M367 105 L388 105" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d4-accent)"/>
+<rect x="390" y="50" width="160" height="110" rx="10" class="caja c-apl"/>
+<text x="470" y="76" class="t t-b" text-anchor="middle">3. Ordenar</text>
+<text x="470" y="106" class="t t-s t-mono" text-anchor="middle">por grado:</text>
+<text x="470" y="126" class="t t-s t-mono" text-anchor="middle">2 y luego 3</text>
+<path d="M552 105 L573 105" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d4-accent)"/>
+<rect x="575" y="50" width="160" height="110" rx="10" class="caja c-fis"/>
+<text x="655" y="76" class="t t-b" text-anchor="middle">4. Evaluar</text>
+<text x="655" y="106" class="t t-s t-mono" text-anchor="middle">q(A₂) = O ?</text>
+<text x="655" y="126" class="t t-s t-mono" text-anchor="middle">el primero que sí</text>
+<rect x="40" y="200" width="330" height="78" rx="10" class="caja c-apl"/>
+<text x="205" y="226" class="t t-b t-mono" text-anchor="middle">q = (x−2)(x−3):  q(A₂) ≠ O</text>
+<text x="205" y="250" class="t t-s t-m" text-anchor="middle">(A₂−2I)(A₂−3I) tiene un −1</text>
+<text x="205" y="268" class="t t-s t-m" text-anchor="middle">en la entrada (1,2)</text>
+<rect x="390" y="200" width="330" height="78" rx="10" class="caja c-fis"/>
+<text x="555" y="226" class="t t-b t-mono" text-anchor="middle">q = (x−2)²(x−3):  q(A₂) = O</text>
+<text x="555" y="250" class="t t-s t-m" text-anchor="middle">(A₂−2I)² = diag(0,0,1) y la fila 3</text>
+<text x="555" y="268" class="t t-s t-m" text-anchor="middle">de A₂−3I es cero</text>
+<path d="M205 160 L205 198" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round" marker-end="url(#m04-d4-accent)"/>
+<path d="M555 160 L555 198" style="fill:none;stroke:var(--good);stroke-width:2;stroke-linejoin:round" marker-end="url(#m04-d4-good)"/>
+<text x="380" y="316" class="t t-b t-mono" text-anchor="middle" style="fill:var(--good)">m_{A₂} = (x − 2)²(x − 3)   (grado 3 de 3)</text>
+<text x="380" y="346" class="t t-s t-m" text-anchor="middle">El minimal divide a p y tiene sus mismas raíces; solo varía el exponente de cada una (entre 1 y su multiplicidad).</text>
+</svg></div><figcaption><b>Cómo se halla el minimal.</b> Factorizar <span class="math">p_A</span>, listar sus divisores mónicos que conservan todas las raíces, ordenarlos por grado y quedarse con el primero que anula a <span class="math">A</span>. El ejemplo es <span class="math">A_2</span>.</figcaption></figure><figure class="fig fig-mapa" id="04-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Mapa de los posibles polinomios minimales de una matriz de 4 por 4 con polinomio característico x menos 2 al cubo por x menos 3. Hay tres posibilidades, ordenadas por grado: x menos 2 por x menos 3, de grado 2, que corresponde a la diagonal 2, 2, 2, 3 y es diagonalizable; x menos 2 al cuadrado por x menos 3, de grado 3, que corresponde a A sub J con un bloque de Jordan de tamaño 2 y no es diagonalizable; y x menos 2 al cubo por x menos 3, de grado 4, que es igual al característico, con un solo bloque de tamaño 3, y tampoco es diagonalizable. Cada uno divide al siguiente.">
+<defs><marker id="m04-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">p = (x−2)³(x−3): TRES MINIMALES POSIBLES, DE MENOR A MAYOR</text>
+<rect x="150" y="310" width="460" height="78" rx="10" class="caja c-fis"/>
+<text x="380" y="336" class="t t-b t-mono" text-anchor="middle">m = (x−2)(x−3)</text>
+<text x="380" y="356" class="t t-s t-mono" text-anchor="middle">diag(2, 2, 2, 3)</text>
+<text x="380" y="376" class="t t-s t-b" text-anchor="middle">diagonalizable</text>
+<text x="130" y="354" class="t t-s t-m" text-anchor="end">grado 2</text>
+<rect x="150" y="200" width="460" height="78" rx="10" class="caja c-enl"/>
+<text x="380" y="226" class="t t-b t-mono" text-anchor="middle">m = (x−2)²(x−3)</text>
+<text x="380" y="246" class="t t-s t-mono" text-anchor="middle">A_J  (un bloque J₂(2))</text>
+<text x="380" y="266" class="t t-s t-b" text-anchor="middle">no diagonalizable</text>
+<text x="130" y="244" class="t t-s t-m" text-anchor="end">grado 3</text>
+<rect x="150" y="90" width="460" height="78" rx="10" class="caja c-apl"/>
+<text x="380" y="116" class="t t-b t-mono" text-anchor="middle">m = (x−2)³(x−3) = ±p</text>
+<text x="380" y="136" class="t t-s t-mono" text-anchor="middle">un bloque J₃(2) y el 3</text>
+<text x="380" y="156" class="t t-s t-b" text-anchor="middle">no diagonalizable</text>
+<text x="130" y="134" class="t t-s t-m" text-anchor="end">grado 4</text>
+<path d="M380 308 L380 270" style="fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round" marker-end="url(#m04-d5-accent)"/>
+<text x="396" y="295" class="t t-s t-m" text-anchor="start">divide a</text>
+<path d="M380 198 L380 170" style="fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round" marker-end="url(#m04-d5-accent)"/>
+<text x="396" y="189" class="t t-s t-m" text-anchor="start">divide a</text>
+<text x="380" y="62" class="t t-s t-m" text-anchor="middle">El minimal divide al característico y conserva sus raíces; aquí solo cambia el exponente de (x−2).</text>
+</svg></div><figcaption><b>Los posibles minimales de una matriz con <span class="math">p=(x-2)^3(x-3)</span>.</b> Hay tres divisores posibles, desde <span class="math">(x-2)(x-3)</span> hasta <span class="math">(x-2)^3(x-3)</span>, cada uno el minimal de una matriz <span class="math">4\times4</span> distinta (una diagonal, la <span class="math">A_J</span> de los capítulos 5 y 6 y un bloque grande).</figcaption></figure></section>
+<section><h2>Subespacios invariantes</h2><div class="prose"><p>Para entender un operador a veces basta con entender lo que hace sobre piezas pequeñas del espacio.</p></div><div class="enunciado enunciado-definicion" id="c04-invariante"><p class="enunciado-t"><b>Definición 4.9</b> <span class="nombre">(subespacio invariante)</span></p><p>Un subespacio <span class="math">W\subseteq V</span> es <b>invariante</b> (<i>invariant subspace</i>) por <span class="math">T</span>, o <span class="math">T</span>-invariante, si <span class="math">T(W)\subseteq W</span>: <span class="math">T</span> no saca ningún vector de <span class="math">W</span>. Entonces la restricción <span class="math">T|_W\colon W\to W</span> es un operador de <span class="math">W</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c04-ej-invariantes"><p class="enunciado-t"><b>Ejemplo 4.10</b> <span class="nombre">(una lista de invariantes)</span></p><p>Siempre son invariantes <span class="math">\{\mathbf 0\}</span> y <span class="math">V</span>. También <span class="math">\ker T</span>, <span class="math">\operatorname{Im}T</span> y cada <span class="math">E_\lambda</span>. Más en general, para cualquier polinomio <span class="math">p</span>, <span class="math">\ker p(T)</span> e <span class="math">\operatorname{Im}p(T)</span> son invariantes, porque <span class="math">T</span> conmuta con <span class="math">p(T)</span> (<a class="ref" href="#c04-evaluar">Proposición 4.1</a>): si <span class="math">p(T)\mathbf w=\mathbf 0</span> entonces <span class="math">p(T)(T\mathbf w)=T\,p(T)\mathbf w=\mathbf 0</span>. Una recta <span class="math">\operatorname{gen}\{\mathbf v\}</span> es invariante si y solo si <span class="math">\mathbf v</span> es autovector. Y el subespacio <span class="math">\operatorname{gen}\{\mathbf v,T\mathbf v,T^2\mathbf v,\dots\}</span> es el menor invariante que contiene a <span class="math">\mathbf v</span>. En el plano, la rotación de <span class="math">90^\circ</span> no tiene rectas invariantes, pero sí los dos invariantes triviales; en <span class="math">\mathbb R^3</span> la rotación en torno de un eje deja invariantes el eje y su plano perpendicular.</p></div><div class="prose"><p>Si <span class="math">W</span> es invariante y se completa una base de <span class="math">W</span> a una base de <span class="math">V</span>, la matriz queda triangular por bloques: la primera parte describe a <span class="math">T|_W</span> y la esquina inferior izquierda es cero.</p></div><div class="enunciado enunciado-proposicion" id="c04-bloques"><p class="enunciado-t"><b>Proposición 4.11</b> <span class="nombre">(invariante y matriz por bloques)</span></p><p>Sea <span class="math">W</span> un subespacio <span class="math">T</span>-invariante con base <span class="math">\mathbf w_1,\dots,\mathbf w_k</span>, completada a una base <span class="math">\mathcal B</span> de <span class="math">V</span>. Entonces <span class="math">[T]_{\mathcal B}=\begin{pmatrix}[T|_W]&amp;*\\O&amp;C\end{pmatrix}</span> y <span class="math">p_T=p_{T|_W}\cdot p_C</span>. En particular, <span class="math">p_{T|_W}</span> divide a <span class="math">p_T</span> y <span class="math">m_{T|_W}</span> divide a <span class="math">m_T</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-bloques">Proposición 4.11</a></summary><p>Como <span class="math">T\mathbf w_j\in W</span>, las primeras <span class="math">k</span> columnas de <span class="math">[T]_{\mathcal B}</span> tienen ceros debajo de las <span class="math">k</span> primeras filas, y su bloque superior es la matriz de <span class="math">T|_W</span>. El determinante de una matriz triangular por bloques es el producto de los de los bloques diagonales, y lo mismo vale restando <span class="math">\lambda I</span>. Para el minimal: <span class="math">m_T(T|_W)=m_T(T)|_W=0</span>, así que <span class="math">m_{T|_W}</span> divide a <span class="math">m_T</span> por <a class="ref" href="#c04-minimal-divide">Teorema 4.6</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un caso especial lleva el tema a la geometría y al <a href="01-espacio-dual.html">capítulo 1</a>. Un plano de <span class="math">\mathbb R^3</span> es el núcleo de un funcional <span class="math">\varphi</span> (<a class="ref" href="01-espacio-dual.html#c01-hiperplano">Definición 1.20</a>); cuándo es invariante depende de la transpuesta.</p></div><div class="enunciado enunciado-proposicion" id="c04-plano-invariante"><p class="enunciado-t"><b>Proposición 4.12</b> <span class="nombre">(plano invariante y autovector del dual)</span></p><p>Sea <span class="math">W=\ker\varphi</span> un hiperplano de <span class="math">V</span>, con <span class="math">\varphi\neq0</span>. Entonces <span class="math">W</span> es <span class="math">T</span>-invariante si y solo si <span class="math">\varphi</span> es un autovector de la transpuesta: <span class="math">T^{\mathsf T}\varphi=\varphi\circ T=c\,\varphi</span> para algún <span class="math">c</span>. En coordenadas de <span class="math">\mathbb R^3</span>: el plano <span class="math">\mathbf n\cdot\mathbf x=0</span> es invariante por <span class="math">A</span> si y solo si <span class="math">\mathbf n</span> es un autovector de <span class="math">A^{\mathsf T}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-plano-invariante">Proposición 4.12</a></summary><p><span class="math">W</span> es invariante <span class="math">\iff</span> <span class="math">T(W)\subseteq W=\ker\varphi</span> <span class="math">\iff</span> <span class="math">\varphi\circ T</span> se anula en <span class="math">\ker\varphi</span> <span class="math">\iff</span> <span class="math">\varphi\circ T\in W^0</span>. Pero <span class="math">W^0=\operatorname{gen}\{\varphi\}</span> tiene dimensión 1 (<a class="ref" href="01-espacio-dual.html#c01-anulador-dim">Teorema 1.11</a>), así que esto equivale a <span class="math">\varphi\circ T=c\varphi</span>. En <span class="math">\mathbb R^3</span>, <span class="math">\varphi(\mathbf x)=\mathbf n\cdot\mathbf x</span> y <span class="math">\varphi\circ A</span> tiene coordenadas <span class="math">A^{\mathsf T}\mathbf n</span> (<a class="ref" href="01-espacio-dual.html#c01-transpuesta">Definición 1.16</a>). <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Como toda matriz real de <span class="math">3\times3</span> tiene un autovalor real, toda <span class="math">3\times3</span> real tiene al menos un plano invariante. Con <span class="math">D_2=\operatorname{diag}(2,2,3)</span> hay muchos: el plano <span class="math">xy</span> y todos los planos que contienen al eje <span class="math">z</span>. Con la matriz <span class="math">\begin{pmatrix}1&amp;-1&amp;0\\1&amp;1&amp;0\\0&amp;0&amp;3\end{pmatrix}</span>, que gira y estira en el plano <span class="math">xy</span>, hay uno solo, y dentro de él no hay un solo autovector real.</p></div><div class="lab" id="04-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Planos invariantes: gira un plano en R³ y mira cuándo A lo deja en sí mismo, también cuando dentro no hay autovectores reales</h3></div><p class="hint">Mueve la normal del plano con los dos deslizadores. El plano (azul) y su imagen bajo <span class="math">A</span> (guiones) coinciden solo cuando <span class="math">\mathbf n</span> es autovector de <span class="math">A^{\mathsf T}</span>; entonces la lectura da la matriz de <span class="math">A</span> restringida al plano y dice si dentro hay autovectores reales. Los botones llevan al plano a las posiciones invariantes.</p><style>
+[id="04-lab-4"] .ala4d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="04-lab-4"] .ala4d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-4"] .ala4d-ed .ala4d-fijo{width:3.2em;text-align:center;font:600 .95rem var(--f-mono);color:var(--muted);align-self:center}
+[id="04-lab-4"] .ala4d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="04-lab-4"] .ala4d-m .ala4d-r{color:var(--good);font-weight:700}
+[id="04-lab-4"] .ala4d-m .ala4d-w{color:var(--warm);font-weight:700}
+[id="04-lab-4"] .ala4d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="04-lab-4"] .ala4d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="04-lab-4"] .ala4d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="04-lab-4"] .ala4d-par canvas{min-width:0}
+@media (max-width:640px){[id="04-lab-4"] .ala4d-par{grid-template-columns:minmax(0,1fr)}}
+[id="04-lab-4"] .readout .big{display:block}
+[id="04-lab-4"] .readout .mat{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+</style>
+
+<div class="opciones">
+  <label>Matriz 3×3
+    <select id="ala4d-pre">
+      <option value="2,0,0,0,2,0,0,0,3" selected>D₂ = diag(2, 2, 3)</option>
+      <option value="1,-1,0,1,1,0,0,0,3">Giro con estiramiento en xy y estiramiento en z</option>
+      <option value="2,1,0,0,2,0,0,0,3">A₂ (2 1 0 ; 0 2 0 ; 0 0 3)</option>
+      <option value="2,1,0,0,2,1,0,0,2">Un solo bloque (2 1 0 ; 0 2 1 ; 0 0 2)</option>
+    </select></label>
+</div>
+<div class="ala4d-fila">
+  <div><b>A</b> <div class="ala4d-ed" id="ala4d-A" role="group" aria-label="Entradas de la matriz A"></div></div>
+</div>
+<div class="ctls">
+  <label>Giro de n alrededor de z <input type="range" id="ala4d-ph" min="0" max="360" step="0.1" value="30"> <output id="ala4d-ph-o"></output></label>
+  <label>Elevación de n <input type="range" id="ala4d-ps" min="-90" max="90" step="0.1" value="35"> <output id="ala4d-ps-o"></output></label>
+  <label>Girar la vista <input type="range" id="ala4d-az" min="-3.14" max="3.14" step="0.01" value="0.6"></label>
+</div>
+<div class="btns" id="ala4d-bt"></div>
+<canvas id="ala4d-cv" role="img" aria-label="Espacio de tres dimensiones con los ejes, un plano azul que es el plano de normal n, la imagen de ese plano bajo A en guiones grises, las rectas de autovectores reales de A en verde y la normal en color. Cuando el plano es invariante su imagen queda dentro de él."></canvas>
+<p class="hint">Arrastra en un espacio vacío del dibujo (o usa «Girar la vista») para girar. Mueve la normal n con los dos deslizadores: cuando la imagen punteada del plano coincide con él, el plano es invariante (si la imagen es muy grande se dibuja reducida: la forma y el plano que ocupa no cambian).</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el plano W</span><span><i style="background:var(--muted)"></i>su imagen A(W)</span><span><i style="background:var(--good)"></i>rectas de autovectores de A</span><span><i style="background:var(--c-apl)"></i>la normal n</span><span><i style="background:var(--warm)"></i>extremo de n</span></div>
+<div class="readout texto" id="ala4d-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="04-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Esquema de subespacios invariantes y de la matriz por bloques. A la izquierda, cuatro ejemplos de subespacios T invariantes: el núcleo de T, la imagen de T, un subespacio propio E lambda y el núcleo de un polinomio p de T. A la derecha, la matriz de T en una base que empieza con una base de W: un bloque T restringido a W arriba a la izquierda, un bloque cualquiera arriba a la derecha, ceros abajo a la izquierda y un bloque C abajo a la derecha.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SUBESPACIOS INVARIANTES Y LA MATRIZ POR BLOQUES</text>
+<rect x="20" y="50" width="330" height="66" rx="10" class="caja c-enl"/>
+<text x="185" y="78" class="t t-b t-mono" text-anchor="middle">ker T</text>
+<text x="185" y="100" class="t t-s" text-anchor="middle">los vectores que T aplasta</text>
+<rect x="20" y="130" width="330" height="66" rx="10" class="caja c-apl"/>
+<text x="185" y="158" class="t t-b t-mono" text-anchor="middle">Im T</text>
+<text x="185" y="180" class="t t-s" text-anchor="middle">todo lo que T alcanza</text>
+<rect x="20" y="210" width="330" height="66" rx="10" class="caja c-enl"/>
+<text x="185" y="238" class="t t-b t-mono" text-anchor="middle">E_λ = ker(T − λI)</text>
+<text x="185" y="260" class="t t-s" text-anchor="middle">autovectores de λ</text>
+<rect x="20" y="290" width="330" height="66" rx="10" class="caja c-apl"/>
+<text x="185" y="318" class="t t-b t-mono" text-anchor="middle">ker p(T), Im p(T)</text>
+<text x="185" y="340" class="t t-s" text-anchor="middle">para cualquier polinomio p</text>
+<text x="185" y="384" class="t t-s t-b" text-anchor="middle">T(W) ⊆ W para cada uno de ellos</text>
+<text x="570" y="62" class="t t-s t-b" text-anchor="middle">Con una base que empieza por una de W:</text>
+<rect x="440" y="90" width="150" height="110" rx="6" style="fill:var(--c-enl-s);stroke:var(--c-enl);stroke-width:1.5"/>
+<rect x="590" y="90" width="110" height="110" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.5"/>
+<rect x="440" y="200" width="150" height="110" rx="6" style="fill:var(--c-fis-s);stroke:var(--c-fis);stroke-width:1.5"/>
+<rect x="590" y="200" width="110" height="110" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="515" y="148" class="t t-b t-mono" text-anchor="middle">[T|_W]</text>
+<text x="515" y="168" class="t t-s t-m" text-anchor="middle">k × k</text>
+<text x="645" y="148" class="t t-b" text-anchor="middle">∗</text>
+<text x="515" y="262" class="t t-b" text-anchor="middle" style="font-size:20px">O</text>
+<text x="645" y="256" class="t t-b t-mono" text-anchor="middle">C</text>
+<text x="645" y="276" class="t t-s t-m" text-anchor="middle">(n−k) × (n−k)</text>
+<path d="M434 86 Q422 200 434 314" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+<path d="M706 86 Q718 200 706 314" style="fill:none;stroke:var(--ink);stroke-width:2"/>
+<text x="570" y="338" class="t t-s t-mono t-b" text-anchor="middle">p_T = p_{T|W} · p_C   y   m_{T|W} divide a m_T</text>
+<text x="570" y="360" class="t t-s t-m" text-anchor="middle">los ceros de abajo dicen que T no saca nada de W</text>
+</svg></div><figcaption><b>Invariantes y bloques.</b> A la izquierda, ejemplos de subespacios invariantes (el núcleo, la imagen, un subespacio propio, <span class="math">\ker p(T)</span>). A la derecha, la forma de la matriz cuando se escoge una base que empieza por una base de <span class="math">W</span>: un bloque <span class="math">T|_W</span> arriba a la izquierda y ceros debajo.</figcaption></figure></section>
+<section><h2>Operadores triangulables y el lema de Schur</h2><div class="prose"><p>Si se encadenan invariantes cada vez más grandes, <span class="math">V_1\subset V_2\subset\cdots\subset V_n=V</span> con <span class="math">\dim V_k=k</span>, y se escoge una base que los recorre, la matriz queda triangular superior. Un operador es <b>triangulable</b> (<i>triangularizable</i>) si tiene una base en la que su matriz es triangular superior.</p></div><div class="enunciado enunciado-teorema" id="c04-schur"><p class="enunciado-t"><b>Teorema 4.13</b> <span class="nombre">(triangulación (lema de Schur))</span></p><p>Sea <span class="math">T\colon V\to V</span> un operador cuyo polinomio característico se factoriza en factores lineales sobre <span class="math">\mathbb K</span> (en particular, siempre que <span class="math">\mathbb K=\mathbb C</span>). Entonces <span class="math">T</span> es triangulable, y en la diagonal de la matriz aparecen sus autovalores, cada uno tantas veces como su multiplicidad algebraica. Matricialmente: existe <span class="math">P</span> invertible con <span class="math">P^{-1}AP</span> triangular superior.</p></div><div class="prose"><p>Una nota de nombres: aquí se llama lema de Schur a la triangulación por una base cualquiera; no tiene que ver con el complemento de Schur de Álgebra lineal, ni con el lema de Schur de la teoría de representaciones. La versión de Schur con una base <b>ortonormal</b> (más fuerte) llegará en el <a href="09-teorema-espectral.html">capítulo 9</a>.</p><p>La idea: un autovalor da una recta invariante; se completa la base, se mira lo que queda en el bloque de abajo y se repite.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-schur">Teorema 4.13</a></summary><p>Por inducción sobre <span class="math">n</span>. Con <span class="math">n=1</span> todo es triangular. Sea <span class="math">n&gt;1</span>. Como <span class="math">p_T</span> se factoriza, tiene una raíz <span class="math">\lambda_1\in\mathbb K</span>, y existe un autovector <span class="math">\mathbf v_1</span>. Se completa a una base <span class="math">\mathcal B</span> de <span class="math">V</span>; como <span class="math">\operatorname{gen}\{\mathbf v_1\}</span> es invariante, <a class="ref" href="#c04-bloques">Proposición 4.11</a> da <span class="math">[T]_{\mathcal B}=\begin{pmatrix}\lambda_1&amp;*\\\mathbf 0&amp;C\end{pmatrix}</span> con <span class="math">C\in M_{n-1}(\mathbb K)</span> y <span class="math">p_T=(\lambda_1-x)\,p_C</span>. Como <span class="math">p_T</span> es producto de factores lineales, <span class="math">p_C</span> también (por la factorización única de polinomios). La hipótesis de inducción da <span class="math">Q</span> invertible con <span class="math">Q^{-1}CQ</span> triangular superior. Con <span class="math">P_1</span> la matriz de cambio de base a <span class="math">\mathcal B</span> y <span class="math">P=P_1\begin{pmatrix}1&amp;0\\0&amp;Q\end{pmatrix}</span>, <span class="math">P^{-1}AP=\begin{pmatrix}\lambda_1&amp;*\\0&amp;Q^{-1}CQ\end{pmatrix}</span> es triangular superior. Los elementos de la diagonal son las raíces de <span class="math">p_T</span>, con multiplicidad. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c04-ej-schur"><p class="enunciado-t"><b>Ejemplo 4.14</b> <span class="nombre">(triangular una matriz que no lo es)</span></p><p>Sea <span class="math">M=\begin{pmatrix}1&amp;-1&amp;0\\1&amp;2&amp;-1\\0&amp;-1&amp;1\end{pmatrix}</span>, de característico <span class="math">-(\lambda-1)^2(\lambda-2)</span>. Un autovector de <span class="math">\lambda=1</span> es <span class="math">\mathbf v_1=(1,0,1)</span> (comprueba que <span class="math">M\mathbf v_1=\mathbf v_1</span>). En la base <span class="math">\{\mathbf v_1,\mathbf e_2,\mathbf e_3\}</span>, <span class="math">M</span> pasa a <span class="math">M_1=\begin{pmatrix}1&amp;-1&amp;0\\0&amp;2&amp;-1\\0&amp;0&amp;1\end{pmatrix}</span>: la primera columna ya es <span class="math">(1,0,0)</span>. Queda el bloque <span class="math">B=\begin{pmatrix}2&amp;-1\\0&amp;1\end{pmatrix}</span>, que ya es triangular, pero si se toma el autovector <span class="math">(1,1)</span> de <span class="math">\mu=1</span> y se completa con <span class="math">\mathbf e_2</span>, <span class="math">B</span> pasa a <span class="math">\begin{pmatrix}1&amp;-1\\0&amp;2\end{pmatrix}</span> (los autovalores en otro orden). Juntando las dos bases, con <span class="math">P=\begin{pmatrix}1&amp;0&amp;0\\0&amp;1&amp;0\\1&amp;1&amp;1\end{pmatrix}</span>, resulta <span class="math">P^{-1}MP=\begin{pmatrix}1&amp;-1&amp;0\\0&amp;1&amp;-1\\0&amp;0&amp;2\end{pmatrix}</span>: triangular, con <span class="math">1,1,2</span> en la diagonal. (No es diagonal ni puede serlo: <span class="math">m_g(1)=1&lt;2</span>.)</p></div><div class="lab" id="04-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Triangular con Schur: toma un autovector, completa la base y mira aparecer la primera columna triangular; repite en el bloque que queda</h3></div><p class="hint">Elige una matriz <span class="math">3\times3</span> con autovalores enteros y el autovalor con que empezar. Arriba, el dibujo en el espacio con la cadena de subespacios <span class="math">V_1\subset V_2\subset\mathbb R^3</span>; debajo, en cada paso, la base que se va armando y la matriz resultante, con los ceros nuevos en verde.</p><style>
+[id="04-lab-5"] .ala4e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="04-lab-5"] .ala4e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="04-lab-5"] .ala4e-ed .ala4e-fijo{width:3.2em;text-align:center;font:600 .95rem var(--f-mono);color:var(--muted);align-self:center}
+[id="04-lab-5"] .ala4e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="04-lab-5"] .ala4e-m .ala4e-r{color:var(--good);font-weight:700}
+[id="04-lab-5"] .ala4e-m .ala4e-w{color:var(--warm);font-weight:700}
+[id="04-lab-5"] .ala4e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="04-lab-5"] .ala4e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="04-lab-5"] .ala4e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="04-lab-5"] .ala4e-par canvas{min-width:0}
+@media (max-width:640px){[id="04-lab-5"] .ala4e-par{grid-template-columns:minmax(0,1fr)}}
+[id="04-lab-5"] .readout .big{display:block}
+[id="04-lab-5"] .readout .mat{display:inline-block;max-width:100%;overflow-x:auto;vertical-align:middle}
+</style>
+
+<div class="opciones">
+  <label>Matriz 3×3
+    <select id="ala4e-pre">
+      <option value="1,-1,0,1,2,-1,0,-1,1" selected>M = (1 −1 0 ; 1 2 −1 ; 0 −1 1)</option>
+      <option value="2,-1,-1,-1,2,-1,0,0,2">Autovalores 1, 2, 3 (2 −1 −1 ; −1 2 −1 ; 0 0 2)</option>
+      <option value="2,1,0,0,2,0,0,0,3">A₂ (2 1 0 ; 0 2 0 ; 0 0 3)</option>
+      <option value="1,0,-1,0,1,-1,-1,1,2">(1 0 −1 ; 0 1 −1 ; −1 1 2)</option>
+    </select></label>
+  <label>Empezar con el autovalor <select id="ala4e-lam"></select></label>
+</div>
+<div class="ala4e-fila">
+  <div><b>M</b> <div class="ala4e-ed" id="ala4e-A" role="group" aria-label="Entradas de la matriz M"></div></div>
+</div>
+<div class="ctls"><label>Girar la vista <input type="range" id="ala4e-az" min="-3.14" max="3.14" step="0.01" value="0.6"></label></div>
+<div class="btns"><button type="button" id="ala4e-ant">Paso anterior</button><button type="button" id="ala4e-sig" class="primary">Siguiente paso</button><button type="button" id="ala4e-rei">Volver al inicio</button></div>
+<canvas id="ala4e-cv" role="img" aria-label="Espacio de tres dimensiones con los ejes. En los pasos que avanzan aparece la recta V1 generada por un autovector, luego el plano V2 generado por los dos primeros vectores de la base de Schur, y al final los tres vectores de la base, que forman una cadena de subespacios invariantes V1 dentro de V2 dentro de R3."></canvas>
+<p class="hint">Avanza paso a paso. Arrastra en un espacio vacío del dibujo (o «Girar la vista») para girar. Los ceros que van apareciendo debajo de la diagonal se marcan en verde.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>V₁ (recta del primer vector)</span><span><i style="background:var(--c-apl)"></i>V₂ (plano de los dos primeros)</span><span><i style="background:var(--good)"></i>base de Schur completa</span></div>
+<div class="readout texto" id="ala4e-out" aria-live="polite"></div></div><figure class="fig fig-flujo" id="04-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Flujo de la triangulación de Schur en tres etapas para una matriz de 3 por 3. Primera, la matriz completa. Segunda, tras tomar un autovector y completar la base, la primera columna queda con el autovalor lambda 1 y ceros debajo, y queda un bloque B de 2 por 2. Tercera, tras repetir en B con un autovector de B, toda la parte debajo de la diagonal es cero y la matriz es triangular superior con los autovalores en la diagonal. Las matrices se dibujan como cuadrículas de 3 por 3 con los ceros nuevos en verde.">
+<defs><marker id="m04-d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TRIANGULAR UN OPERADOR: EL PROCESO DE SCHUR</text>
+<text x="118" y="70" class="t t-b t-mono" text-anchor="middle">M</text>
+<rect x="40" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="64.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="92" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="116.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="144" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="168.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="40" y="142" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="64.0" y="172" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="92" y="142" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="116.0" y="172" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="144" y="142" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="168.0" y="172" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="40" y="194" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="64.0" y="224" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="92" y="194" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="116.0" y="224" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="144" y="194" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="168.0" y="224" class="t t-b t-mono" text-anchor="middle">∗</text>
+<text x="118" y="270" class="t t-s" text-anchor="middle">una 3×3 cualquiera</text>
+<path d="M208 165 L278 165" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d7-accent)"/>
+<text x="368" y="70" class="t t-b t-mono" text-anchor="middle">P₁⁻¹MP₁</text>
+<rect x="290" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="314.0" y="120" class="t t-b t-mono" text-anchor="middle">λ₁</text>
+<rect x="342" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="366.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="394" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="418.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="290" y="142" width="48" height="48" rx="6" style="fill:var(--good);fill-opacity:.25;stroke:var(--good);stroke-width:1.8"/>
+<text x="314.0" y="172" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="342" y="142" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="366.0" y="172" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="394" y="142" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="418.0" y="172" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="290" y="194" width="48" height="48" rx="6" style="fill:var(--good);fill-opacity:.25;stroke:var(--good);stroke-width:1.8"/>
+<text x="314.0" y="224" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="342" y="194" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="366.0" y="224" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="394" y="194" width="48" height="48" rx="6" style="fill:var(--c-apl-s);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="418.0" y="224" class="t t-b t-mono" text-anchor="middle">∗</text>
+<text x="368" y="270" class="t t-s" text-anchor="middle">tras un autovector v₁</text>
+<path d="M458 165 L528 165" style="fill:none;stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round" marker-end="url(#m04-d7-accent)"/>
+<text x="618" y="70" class="t t-b t-mono" text-anchor="middle">P⁻¹MP</text>
+<rect x="540" y="90" width="48" height="48" rx="6" style="fill:var(--accent);fill-opacity:.15;stroke:var(--accent);stroke-width:1.5"/>
+<text x="564.0" y="120" class="t t-b t-mono" text-anchor="middle">λ₁</text>
+<rect x="592" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="616.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="644" y="90" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="668.0" y="120" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="540" y="142" width="48" height="48" rx="6" style="fill:var(--good);fill-opacity:.25;stroke:var(--good);stroke-width:1.8"/>
+<text x="564.0" y="172" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="592" y="142" width="48" height="48" rx="6" style="fill:var(--accent);fill-opacity:.15;stroke:var(--accent);stroke-width:1.5"/>
+<text x="616.0" y="172" class="t t-b t-mono" text-anchor="middle">λ₂</text>
+<rect x="644" y="142" width="48" height="48" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1.2"/>
+<text x="668.0" y="172" class="t t-b t-mono" text-anchor="middle">∗</text>
+<rect x="540" y="194" width="48" height="48" rx="6" style="fill:var(--good);fill-opacity:.25;stroke:var(--good);stroke-width:1.8"/>
+<text x="564.0" y="224" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="592" y="194" width="48" height="48" rx="6" style="fill:var(--good);fill-opacity:.25;stroke:var(--good);stroke-width:1.8"/>
+<text x="616.0" y="224" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="644" y="194" width="48" height="48" rx="6" style="fill:var(--accent);fill-opacity:.15;stroke:var(--accent);stroke-width:1.5"/>
+<text x="668.0" y="224" class="t t-b t-mono" text-anchor="middle">λ₃</text>
+<text x="618" y="270" class="t t-s" text-anchor="middle">tras repetir en el bloque B</text>
+<text x="243" y="140" class="t t-xs t-m" text-anchor="middle">elegir v₁</text>
+<text x="243" y="153" class="t t-xs t-m" text-anchor="middle">y completar</text>
+<text x="493" y="140" class="t t-xs t-m" text-anchor="middle">repetir</text>
+<text x="493" y="153" class="t t-xs t-m" text-anchor="middle">en el bloque B</text>
+<rect x="60" y="330" width="640" height="54" rx="8" class="caja c-tra"/>
+<text x="380" y="354" class="t t-s" text-anchor="middle">En cada etapa baja una dimensión: V₁ ⊂ V₂ ⊂ V₃ = V, subespacios invariantes de dimensión 1, 2 y 3.</text>
+<text x="380" y="374" class="t t-s t-b" text-anchor="middle">Hace falta que p_T se factorice en 𝕂 (siempre en ℂ).</text>
+</svg></div><figcaption><b>Triangular en <span class="math">\mathbb R^3</span>.</b> Un autovector da la recta <span class="math">V_1</span>; completada la base, queda un bloque <span class="math">2\times2</span>; un autovector de ese bloque da el plano <span class="math">V_2</span>; al final la matriz es triangular superior con los autovalores en la diagonal.</figcaption></figure><div class="prose"><p>Con la triangulación hay una segunda demostración de Cayley-Hamilton sobre <span class="math">\mathbb C</span>, más geométrica. En la base de Schur, con <span class="math">V_k=\operatorname{gen}\{\mathbf p_1,\dots,\mathbf p_k\}</span> y <span class="math">V_0=\{\mathbf 0\}</span>, el operador <span class="math">T-\lambda_kI</span> lleva <span class="math">V_k</span> en <span class="math">V_{k-1}</span>: su columna <span class="math">k</span> solo tiene entradas por encima de la diagonal. Entonces <span class="math">(T-\lambda_1I)(T-\lambda_2I)\cdots(T-\lambda_nI)</span> lleva <span class="math">V_n=V</span> a <span class="math">V_{n-1}</span>, luego a <span class="math">V_{n-2}</span>, y así hasta <span class="math">V_0=\{\mathbf 0\}</span>: es el operador nulo, y ese producto es <span class="math">p_T(T)</span> salvo el signo <span class="math">(-1)^n</span>.</p><p>Dos consecuencias rápidas. Como <span class="math">P^{-1}AP</span> es triangular, <span class="math">\operatorname{tr}A</span> es la suma y <span class="math">\det A</span> el producto de los autovalores con su multiplicidad (otra vez <a class="ref" href="03-valores-propios.html#c03-coeficientes">Teorema 3.4</a>). Y para cualquier polinomio <span class="math">p</span>, <span class="math">p(A)</span> es también triangular, con diagonal <span class="math">p(\lambda_1),\dots,p(\lambda_n)</span>: los autovalores de <span class="math">p(A)</span> son <span class="math">p(\lambda_i)</span>, contados con multiplicidad.</p></div></section>
+<section><h2>Diagonalizable si y solo si el minimal tiene raíces simples</h2><div class="prose"><p>El minimal convierte el criterio del <a href="03-valores-propios.html">capítulo 3</a> en una pregunta sobre un solo polinomio.</p></div><div class="enunciado enunciado-teorema" id="c04-diag-minimal"><p class="enunciado-t"><b>Teorema 4.15</b> <span class="nombre">(diagonalizable y minimal)</span></p><p>Sea <span class="math">T</span> un operador en un espacio de dimensión finita sobre <span class="math">\mathbb K</span>. <span class="math">T</span> es diagonalizable si y solo si <span class="math">m_T</span> se factoriza en <span class="math">\mathbb K</span> como un producto de factores lineales <b>distintos</b>: <span class="math">m_T=(x-\lambda_1)\cdots(x-\lambda_k)</span> con <span class="math">\lambda_i\neq\lambda_j</span>.</p></div><div class="prose"><p>La idea: si <span class="math">T</span> es diagonal, el producto de <span class="math">(x-\lambda_i)</span> sobre los autovalores distintos ya lo anula. Al revés, con raíces simples se puede escribir el vector <span class="math">\mathbf v</span> como suma de autovectores usando polinomios de interpolación de Lagrange.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c04-diag-minimal">Teorema 4.15</a></summary><p>(<span class="math">\Rightarrow</span>) Si hay una base de autovectores, sea <span class="math">q=\prod(x-\lambda_i)</span> sobre los autovalores <b>distintos</b> <span class="math">\lambda_1,\dots,\lambda_k</span>. Cada vector de la base cae en algún <span class="math">E_{\lambda_i}</span> y <span class="math">q(T)</span> lo anula (el factor <span class="math">T-\lambda_iI</span> lo hace); luego <span class="math">q(T)=0</span> y <span class="math">m_T</span> divide a <span class="math">q</span>. Pero por <a class="ref" href="#c04-minimal-raices">Teorema 4.7</a> cada <span class="math">\lambda_i</span> es raíz de <span class="math">m_T</span>: entonces <span class="math">m_T=q</span>, de raíces simples. (<span class="math">\Leftarrow</span>) Sea <span class="math">m_T=(x-\lambda_1)\cdots(x-\lambda_k)</span> con los <span class="math">\lambda_i</span> distintos. Los polinomios <span class="math">L_i(x)=\prod_{j\ne i}\dfrac{x-\lambda_j}{\lambda_i-\lambda_j}</span> cumplen <span class="math">\sum_iL_i(x)=1</span> (el polinomio <span class="math">\sum L_i-1</span> tiene grado <span class="math">&lt;k</span> y se anula en los <span class="math">k</span> puntos <span class="math">\lambda_i</span>, luego es cero). Evaluando en <span class="math">T</span> y aplicando a <span class="math">\mathbf v</span>, <span class="math">\mathbf v=\sum_iL_i(T)\mathbf v</span>. Y cada <span class="math">L_i(T)\mathbf v</span> está en <span class="math">E_{\lambda_i}</span>: <span class="math">(T-\lambda_iI)L_i(T)\mathbf v=\dfrac{m_T(T)}{\prod_{j\neq i}(\lambda_i-\lambda_j)}\mathbf v=\mathbf 0</span>. Así <span class="math">V=\sum E_{\lambda_i}</span>, la suma es directa por <a class="ref" href="03-valores-propios.html#c03-independientes">Proposición 3.8</a>, y por el criterio <a class="ref" href="03-valores-propios.html#c03-criterio">Teorema 3.9</a> <span class="math">T</span> es diagonalizable. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c04-ej-diag"><p class="enunciado-t"><b>Ejemplo 4.16</b> <span class="nombre">(lo que se lee del minimal)</span></p><p>Con los mismos autovalores, <span class="math">m_{D_2}=(x-2)(x-3)</span> tiene raíces simples (<span class="math">D_2</span> diagonalizable) y <span class="math">m_{A_2}=(x-2)^2(x-3)</span> tiene una raíz doble (<span class="math">A_2</span> no lo es). Una matriz con <span class="math">A^2=A</span> es diagonalizable (su minimal divide a <span class="math">x^2-x=x(x-1)</span>); una con <span class="math">A^2=I</span> también, en cuerpos donde <span class="math">1\neq-1</span> (divide a <span class="math">(x-1)(x+1)</span>); y una nilpotente no nula, con minimal <span class="math">x^q</span> y <span class="math">q\ge2</span>, nunca. Sobre <span class="math">\mathbb C</span>, toda <span class="math">A</span> con <span class="math">A^k=I</span> es diagonalizable, porque <span class="math">x^k-1</span> tiene <span class="math">k</span> raíces distintas. Y la restricción de un operador diagonalizable a un subespacio invariante es diagonalizable, porque su minimal divide al de <span class="math">T</span> (<a class="ref" href="#c04-bloques">Proposición 4.11</a>).</p></div><figure class="fig fig-mapa" id="04-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="Árbol de decisión para diagonalizar usando el polinomio minimal. Primera pregunta: el minimal se factoriza en factores lineales sobre el cuerpo. Si no, el operador no es diagonalizable sobre ese cuerpo. Si sí, segunda pregunta: todas las raíces del minimal son simples. Si hay una raíz doble o mayor, no es diagonalizable. Si todas son simples, sí es diagonalizable. Abajo, cuatro ejemplos: la matriz diagonal D2 tiene minimal x menos 2 por x menos 3, con raíces simples, y es diagonalizable; A2 tiene x menos 2 al cuadrado por x menos 3, con una doble, y no lo es; una proyección con A al cuadrado igual a A tiene minimal que divide a x por x menos uno, y es diagonalizable; una nilpotente no nula tiene minimal x a la q con q al menos 2, y no lo es.">
+<defs><marker id="m04-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m04-d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">¿DIAGONALIZABLE? LEER EL MINIMAL</text>
+<rect x="230" y="44" width="300" height="54" rx="10" class="caja c-red"/>
+<text x="380" y="68" class="t t-b" text-anchor="middle">¿m_T se factoriza en 𝕂?</text>
+<text x="380" y="88" class="t t-s t-m" text-anchor="middle">(todas sus raíces están en 𝕂)</text>
+<path d="M320 100 L170 144" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round" marker-end="url(#m04-d8-accent)"/>
+<text x="210" y="118" class="t t-b" text-anchor="end">no</text>
+<rect x="40" y="146" width="260" height="70" rx="10" class="caja c-apl"/>
+<text x="170" y="174" class="t t-b" text-anchor="middle">No diagonalizable en 𝕂</text>
+<text x="170" y="196" class="t t-s" text-anchor="middle">ej.: giro de 90° en ℝ²</text>
+<path d="M440 100 L560 144" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round" marker-end="url(#m04-d8-accent)"/>
+<text x="540" y="118" class="t t-b" text-anchor="start">sí</text>
+<rect x="400" y="146" width="320" height="54" rx="10" class="caja c-enl"/>
+<text x="560" y="170" class="t t-b" text-anchor="middle">¿todas las raíces son simples?</text>
+<text x="560" y="190" class="t t-s t-m" text-anchor="middle">m_T = (x−λ₁)⋯(x−λₖ), λ distintos</text>
+<path d="M480 202 L400 244" style="fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round" marker-end="url(#m04-d8-accent)"/>
+<text x="430" y="228" class="t t-b" text-anchor="end">no</text>
+<rect x="260" y="246" width="280" height="62" rx="10" class="caja c-apl"/>
+<text x="400" y="272" class="t t-b" text-anchor="middle">No diagonalizable</text>
+<text x="400" y="292" class="t t-s" text-anchor="middle">alguna raíz es múltiple</text>
+<path d="M640 202 L640 244" style="fill:none;stroke:var(--good);stroke-width:2;stroke-linejoin:round" marker-end="url(#m04-d8-good)"/>
+<text x="656" y="228" class="t t-b" text-anchor="start">sí</text>
+<rect x="560" y="246" width="180" height="62" rx="10" class="caja c-fis"/>
+<text x="650" y="272" class="t t-b" text-anchor="middle">Diagonalizable</text>
+<text x="650" y="292" class="t t-s t-mono" text-anchor="middle">V = ⊕ E_λ</text>
+<rect x="20" y="334" width="170" height="90" rx="10" class="caja c-fis"/>
+<text x="105" y="358" class="t t-b t-mono" text-anchor="middle">D₂</text>
+<text x="105" y="380" class="t t-s t-mono" text-anchor="middle">m = (x−2)(x−3)</text>
+<text x="105" y="406" class="t t-s t-b" text-anchor="middle">diagonalizable: sí</text>
+<rect x="202" y="334" width="170" height="90" rx="10" class="caja c-apl"/>
+<text x="287" y="358" class="t t-b t-mono" text-anchor="middle">A₂</text>
+<text x="287" y="380" class="t t-s t-mono" text-anchor="middle">m = (x−2)²(x−3)</text>
+<text x="287" y="406" class="t t-s t-b" text-anchor="middle">diagonalizable: no</text>
+<rect x="384" y="334" width="170" height="90" rx="10" class="caja c-fis"/>
+<text x="469" y="358" class="t t-b t-mono" text-anchor="middle">A² = A</text>
+<text x="469" y="380" class="t t-s t-mono" text-anchor="middle">m = divide a x(x−1)</text>
+<text x="469" y="406" class="t t-s t-b" text-anchor="middle">diagonalizable: sí</text>
+<rect x="566" y="334" width="170" height="90" rx="10" class="caja c-apl"/>
+<text x="651" y="358" class="t t-b t-mono" text-anchor="middle">N^q = O, q ≥ 2</text>
+<text x="651" y="380" class="t t-s t-mono" text-anchor="middle">m = x^q</text>
+<text x="651" y="406" class="t t-s t-b" text-anchor="middle">diagonalizable: no</text>
+</svg></div><figcaption><b>Árbol de decisión con el minimal.</b> ¿Se factoriza en <span class="math">\mathbb K</span>? Si no, no hay base propia. Si sí, ¿tiene raíces simples? Con raíces simples, diagonalizable; con alguna doble, no. Debajo, las matrices de este capítulo.</figcaption></figure><figure class="fig fig-esquema" id="04-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Línea de tiempo de los resultados del capítulo. Mil ochocientos cincuenta y tres: Hamilton demuestra el teorema para cuaterniones, el caso de ciertas matrices de 4 por 4 reales o 2 por 2 complejas. Mil ochocientos cincuenta y ocho: Cayley, en su memoria sobre la teoría de matrices, lo enuncia y lo comprueba para matrices de 2 por 2 y de 3 por 3. Mil ochocientos setenta y ocho: Frobenius da la primera demostración general e introduce el polinomio minimal. Mil novecientos nueve: Schur demuestra la triangulación con bases ortonormales.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE HAMILTON A SCHUR</text>
+<path d="M40 170 L720 170" style="fill:none;stroke:var(--muted);stroke-width:3"/>
+<path d="M40.0 164 L40.0 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="40.0" y="196" class="t t-xs t-m" text-anchor="middle">1850</text>
+<path d="M153.33333333333331 164 L153.33333333333331 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="153.33333333333331" y="196" class="t t-xs t-m" text-anchor="middle">1860</text>
+<path d="M266.66666666666663 164 L266.66666666666663 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="266.66666666666663" y="196" class="t t-xs t-m" text-anchor="middle">1870</text>
+<path d="M380.0 164 L380.0 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="380.0" y="196" class="t t-xs t-m" text-anchor="middle">1880</text>
+<path d="M493.3333333333333 164 L493.3333333333333 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="493.3333333333333" y="196" class="t t-xs t-m" text-anchor="middle">1890</text>
+<path d="M606.6666666666667 164 L606.6666666666667 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="606.6666666666667" y="196" class="t t-xs t-m" text-anchor="middle">1900</text>
+<path d="M720.0 164 L720.0 176" style="fill:none;stroke:var(--muted);stroke-width:1.6"/>
+<text x="720.0" y="196" class="t t-xs t-m" text-anchor="middle">1910</text>
+<circle cx="74.0" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="20" y="54" width="220" height="78" rx="10" class="caja c-red"/>
+<text x="130" y="78" class="t t-b" text-anchor="middle">1853 · Hamilton</text>
+<text x="130" y="100" class="t t-s" text-anchor="middle">el teorema para cuaterniones</text>
+<text x="130" y="117" class="t t-s" text-anchor="middle">(4×4 reales, 2×2 complejas)</text>
+<path d="M74.0 132 L74.0 163" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<circle cx="130.7" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="20.666666666666686" y="220" width="220" height="78" rx="10" class="caja c-enl"/>
+<text x="130.66666666666669" y="244" class="t t-b" text-anchor="middle">1858 · Cayley</text>
+<text x="130.66666666666669" y="266" class="t t-s" text-anchor="middle">lo enuncia y lo comprueba</text>
+<text x="130.66666666666669" y="283" class="t t-s" text-anchor="middle">en 2×2 y 3×3 (teoría de matrices)</text>
+<path d="M130.7 177 L130.7 219" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<circle cx="357.3" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="247.33333333333331" y="54" width="220" height="78" rx="10" class="caja c-apl"/>
+<text x="357.3333333333333" y="78" class="t t-b" text-anchor="middle">1878 · Frobenius</text>
+<text x="357.3333333333333" y="100" class="t t-s" text-anchor="middle">primera demostración general;</text>
+<text x="357.3333333333333" y="117" class="t t-s" text-anchor="middle">introduce el polinomio minimal</text>
+<path d="M357.3 132 L357.3 163" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+<circle cx="708.7" cy="170" r="7" style="fill:var(--accent);stroke:none"/>
+<rect x="520" y="220" width="220" height="78" rx="10" class="caja c-fis"/>
+<text x="630" y="244" class="t t-b" text-anchor="middle">1909 · Schur</text>
+<text x="630" y="266" class="t t-s" text-anchor="middle">triangulación con una</text>
+<text x="630" y="283" class="t t-s" text-anchor="middle">base ortonormal</text>
+<path d="M708.7 177 L708.7 219" style="fill:none;stroke:var(--muted);stroke-width:1.4"/>
+</svg></div><figcaption><b>Una línea de tiempo.</b> Hamilton (1853, cuaterniones) y Cayley (1858, matrices de 2×2 y 3×3) enuncian el teorema para casos particulares; Frobenius da la primera demostración general (1878) y con ella el minimal; Schur triangula con bases ortonormales (1909).</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Métodos de Krylov.</b> Cayley-Hamilton dice que <span class="math">A^{-1}</span>, y cualquier potencia de <span class="math">A</span>, es un polinomio en <span class="math">A</span> de grado menor que <span class="math">n</span>. Los métodos de Krylov aprovechan esa idea al revés: para resolver <span class="math">A\mathbf x=\mathbf b</span> con una matriz enorme y casi vacía buscan la solución dentro del subespacio <span class="math">\operatorname{gen}\{\mathbf b,A\mathbf b,A^2\mathbf b,\dots\}</span>, que es invariante en cuanto deja de crecer (a lo sumo en <span class="math">n</span> pasos), y se queda con una combinación de pocos términos. Es lo que hacen GMRES (<i>generalized minimal residual</i>, residuo mínimo generalizado) y el gradiente conjugado, disponibles en <code>scipy.sparse.linalg</code> (<code>gmres</code>, <code>cg</code>). El grado del minimal (más exactamente, el de <span class="math">\mathbf b</span> respecto de <span class="math">A</span>) es el número máximo de pasos que pueden hacer falta.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Cayley-Hamilton y el minimal con SymPy</h3></div><p>Vas a evaluar el polinomio característico en una matriz y a hallar su polinomio minimal probando divisores. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal-avanzada</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>minimal.py</code> dentro de la carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Cayley-Hamilton y polinomio minimal con SymPy (probando divisores del característico).</span>
+<span class="ln"></span>
+<span class="ln">Uso: python minimal.py</span>
+<span class="ln">"""</span>
+<span class="ln">from itertools import product</span>
+<span class="ln">from sympy import Matrix, symbols, factor, factor_list, eye, zeros, Poly</span>
+<span class="ln"></span>
+<span class="ln">x = symbols("x")</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def evaluar(p, A):</span>
+<span class="ln">    """p(A) por el método de Horner; p es una expresión en x."""</span>
+<span class="ln">    coefs = Poly(p, x).all_coeffs()</span>
+<span class="ln">    R = zeros(*A.shape)</span>
+<span class="ln">    for c in coefs:</span>
+<span class="ln">        R = R * A + c * eye(A.shape[0])</span>
+<span class="ln">    return R</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def minimal(A):</span>
+<span class="ln">    """El mónico de menor grado que anula a A, entre los divisores del característico con todas sus raíces."""</span>
+<span class="ln">    _, factores = factor_list(A.charpoly(x).as_expr())  # [(x - 2, 2), (x - 3, 1)]</span>
+<span class="ln">    candidatos = []</span>
+<span class="ln">    for exps in product(*[range(1, m + 1) for _, m in factores]):</span>
+<span class="ln">        q = 1</span>
+<span class="ln">        for (f, _), e in zip(factores, exps):</span>
+<span class="ln">            q *= f ** e</span>
+<span class="ln">        candidatos.append(q)</span>
+<span class="ln">    candidatos.sort(key=lambda q: Poly(q, x).degree())</span>
+<span class="ln">    for q in candidatos:</span>
+<span class="ln">        if evaluar(q, A) == zeros(*A.shape):</span>
+<span class="ln">            return q</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">matrices = {</span>
+<span class="ln">    "A2": Matrix([[2, 1, 0], [0, 2, 0], [0, 0, 3]]),</span>
+<span class="ln">    "D2": Matrix([[2, 0, 0], [0, 2, 0], [0, 0, 3]]),</span>
+<span class="ln">    "AJ": Matrix([[2, 1, -1, 1], [0, 2, 0, 0], [0, 0, 2, 1], [0, 0, 0, 3]]),</span>
+<span class="ln">}</span>
+<span class="ln"></span>
+<span class="ln">for nombre, A in matrices.items():</span>
+<span class="ln">    p = A.charpoly(x).as_expr()  # det(xI - A): igual al de este curso salvo el signo (-1)^n</span>
+<span class="ln">    m = minimal(A)</span>
+<span class="ln">    print(nombre)</span>
+<span class="ln">    print("  característico:", factor(p), "   p(A) = O ?", evaluar(p, A) == zeros(*A.shape))</span>
+<span class="ln">    print("  minimal:", factor(m), "  grado", Poly(m, x).degree(), "de", A.shape[0])</span>
+<span class="ln">    print("  divide al característico:", Poly(p, x).rem(Poly(m, x)).is_zero)</span>
+<span class="ln">    print("  diagonalizable:", A.is_diagonalizable())</span>
+<span class="ln">    print()</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 49 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python minimal.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 minimal.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">A2</span>
+<span class="ln">  característico: (x - 3)*(x - 2)**2    p(A) = O ? True</span>
+<span class="ln">  minimal: (x - 3)*(x - 2)**2   grado 3 de 3</span>
+<span class="ln">  divide al característico: True</span>
+<span class="ln">  diagonalizable: False</span>
+<span class="ln"></span>
+<span class="ln">D2</span>
+<span class="ln">  característico: (x - 3)*(x - 2)**2    p(A) = O ? True</span>
+<span class="ln">  minimal: (x - 3)*(x - 2)   grado 2 de 3</span>
+<span class="ln">  divide al característico: True</span>
+<span class="ln">  diagonalizable: True</span>
+<span class="ln"></span>
+<span class="ln">AJ</span>
+<span class="ln">  característico: (x - 3)*(x - 2)**3    p(A) = O ? True</span>
+<span class="ln">  minimal: (x - 3)*(x - 2)**2   grado 3 de 4</span>
+<span class="ln">  divide al característico: True</span>
+<span class="ln">  diagonalizable: False</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> en las tres matrices el polinomio característico anula a la matriz (Cayley-Hamilton). El minimal siempre divide al característico y tiene las mismas raíces, pero puede ser más pequeño: <code>D2</code> tiene grado 2 de 3 y sus raíces son simples, y es diagonalizable; <code>A2</code> y <code>AJ</code> tienen una raíz doble en el minimal y no lo son.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c04-ejr-1"><p class="enunciado-t"><b>Ejercicio 4.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba Cayley-Hamilton con <span class="math">A=\begin{pmatrix}1&amp;1\\0&amp;2\end{pmatrix}</span> calculando <span class="math">p_A(A)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">p_A(\lambda)=\lambda^2-(\operatorname{tr}A)\lambda+\det A</span>, con traza 3 y determinante 2.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A^2=\begin{pmatrix}1&amp;3\\0&amp;4\end{pmatrix}</span>; <span class="math">A^2-3A+2I=\begin{pmatrix}1-3+2&amp;3-3\\0&amp;4-6+2\end{pmatrix}=O</span>.</p></details><div class="ejercicio" id="c04-ejr-2"><p class="enunciado-t"><b>Ejercicio 4.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Si <span class="math">A^2-5A+6I=O</span>, ¿qué autovalores puede tener <span class="math">A</span>? ¿Es diagonalizable?</p></div><details class="pista"><summary>Pista</summary><p>El minimal divide a <span class="math">x^2-5x+6=(x-2)(x-3)</span> y tiene las mismas raíces que el característico.</p></details><details class="solucion"><summary>Solución</summary><p>Los autovalores son raíces del minimal, y este divide a <span class="math">(x-2)(x-3)</span>: solo pueden ser <span class="math">2</span> o <span class="math">3</span>. Además el minimal es <span class="math">x-2</span>, <span class="math">x-3</span> o <span class="math">(x-2)(x-3)</span>, todos con raíces simples: <span class="math">A</span> es diagonalizable por <a class="ref" href="#c04-diag-minimal">Teorema 4.15</a>.</p></details><div class="ejercicio" id="c04-ejr-3"><p class="enunciado-t"><b>Ejercicio 4.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con <span class="math">A=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span>, usa Cayley-Hamilton para hallar <span class="math">A^{-1}</span> y <span class="math">A^3</span> sin multiplicar tres veces.</p></div><details class="pista"><summary>Pista</summary><p>Traza 3, determinante 1: <span class="math">A^2=3A-I</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A^{-1}=3I-A=\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix}</span> (se verifica <span class="math">AA^{-1}=I</span>). <span class="math">A^3=3A^2-A=3(3A-I)-A=8A-3I=\begin{pmatrix}13&amp;8\\8&amp;5\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c04-ejr-4"><p class="enunciado-t"><b>Ejercicio 4.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla el minimal de <span class="math">J=\begin{pmatrix}1&amp;1&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}</span> y decide si es diagonalizable.</p></div><details class="pista"><summary>Pista</summary><p>El característico es <span class="math">-(x-1)^3</span>. Prueba <span class="math">x-1</span> y <span class="math">(x-1)^2</span> en <span class="math">J</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">J-I=\begin{pmatrix}0&amp;1&amp;0\\0&amp;0&amp;0\\0&amp;0&amp;0\end{pmatrix}\ne O</span>, así que <span class="math">x-1</span> no sirve; <span class="math">(J-I)^2=O</span>, luego <span class="math">m_J=(x-1)^2</span>, con una raíz doble: <span class="math">J</span> no es diagonalizable.</p></details><div class="ejercicio" id="c04-ejr-5"><p class="enunciado-t"><b>Ejercicio 4.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Una matriz de <span class="math">3\times3</span> tiene <span class="math">p=-(x-2)^2(x-5)</span>. ¿Qué polinomios pueden ser su minimal? Da una matriz de cada caso.</p></div><details class="pista"><summary>Pista</summary><p>Debe dividir a <span class="math">p</span> y tener las raíces <span class="math">2</span> y <span class="math">5</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Dos posibilidades: <span class="math">(x-2)(x-5)</span>, con <span class="math">\operatorname{diag}(2,2,5)</span>, y <span class="math">(x-2)^2(x-5)</span>, con <span class="math">\begin{pmatrix}2&amp;1&amp;0\\0&amp;2&amp;0\\0&amp;0&amp;5\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c04-ejr-6"><p class="enunciado-t"><b>Ejercicio 4.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que la restricción de un operador diagonalizable a un subespacio invariante es diagonalizable.</p></div><details class="pista"><summary>Pista</summary><p>Usa <a class="ref" href="#c04-bloques">Proposición 4.11</a> (el minimal de la restricción divide al de <span class="math">T</span>) y <a class="ref" href="#c04-diag-minimal">Teorema 4.15</a>.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">T</span> es diagonalizable, <span class="math">m_T=(x-\lambda_1)\cdots(x-\lambda_k)</span> con raíces distintas. Por <a class="ref" href="#c04-bloques">Proposición 4.11</a>, <span class="math">m_{T|_W}</span> divide a <span class="math">m_T</span>, así que es un producto de algunos de esos mismos factores lineales distintos, y por <a class="ref" href="#c04-diag-minimal">Teorema 4.15</a> <span class="math">T|_W</span> es diagonalizable.</p></details><div class="ejercicio" id="c04-ejr-7"><p class="enunciado-t"><b>Ejercicio 4.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que una matriz nilpotente (<i>nilpotent</i>: <span class="math">A^q=O</span> para algún <span class="math">q</span>) no nula no es diagonalizable.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">A^q=O</span> con <span class="math">q</span> mínimo, el minimal es <span class="math">x^q</span>. ¿Cuántas veces se repite la raíz <span class="math">0</span> si <span class="math">q\ge2</span>?</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">q\ge2</span> el menor entero con <span class="math">A^q=O</span> (existe <span class="math">q\ge2</span> porque <span class="math">A\neq O</span>). El minimal divide a <span class="math">x^q</span>, luego es <span class="math">x^s</span> con <span class="math">s\le q</span>, y <span class="math">s=q</span> por minimalidad de <span class="math">q</span>. Como <span class="math">q\ge2</span>, la raíz <span class="math">0</span> es doble, y por <a class="ref" href="#c04-diag-minimal">Teorema 4.15</a> <span class="math">A</span> no es diagonalizable. (Directamente: un diagonalizable nilpotente tendría todos sus autovalores iguales a <span class="math">0</span> y sería <span class="math">O</span>.)</p></details><div class="ejercicio" id="c04-ejr-8"><p class="enunciado-t"><b>Ejercicio 4.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>La matriz <span class="math">B=\begin{pmatrix}3&amp;1\\-1&amp;1\end{pmatrix}</span> tiene un solo autovalor. Calcula su minimal y triangularízala: halla <span class="math">P</span> con <span class="math">P^{-1}BP</span> triangular superior.</p></div><details class="pista"><summary>Pista</summary><p>El característico es <span class="math">(x-2)^2</span>. Un autovector es <span class="math">(1,-1)</span>; complétalo con <span class="math">\mathbf e_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">B-2I=\begin{pmatrix}1&amp;1\\-1&amp;-1\end{pmatrix}\neq O</span> y <span class="math">(B-2I)^2=O</span>, así que <span class="math">m_B=(x-2)^2</span> (y <span class="math">B</span> no es diagonalizable). Con <span class="math">\mathbf v_1=(1,-1)</span>, <span class="math">\mathbf v_2=(0,1)</span>, <span class="math">P=\begin{pmatrix}1&amp;0\\-1&amp;1\end{pmatrix}</span> sale <span class="math">P^{-1}BP=\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar una demostración de Cayley-Hamilton</h3></div><div class="code-copia"><pre><code>Te pego una demostración de Cayley-Hamilton que escribí. No me la reescribas: dime si en algún paso sustituyo una matriz donde solo cabía un escalar, si comparo bien los coeficientes de las potencias de $\lambda$, y si el orden del producto por $A^k$ importa. Marca la línea exacta donde falla, si falla.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Practicar con el minimal</h3></div><div class="code-copia"><pre><code>Dame diez matrices de $3\times3$ o $4\times4$ con autovalores enteros. Para cada una, pídeme primero el polinomio característico, luego los candidatos a minimal por grado y qué producto debo calcular; solo al final dime si es diagonalizable. Corrige mis pasos con la lógica del capítulo (divide al característico, mismas raíces, raíces simples).</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Todo operador es raíz de su polinomio característico (Cayley-Hamilton), y entre todos los polinomios que lo anulan hay uno mónico y mínimo que los divide a todos: el minimal. Sus raíces son los autovalores, su forma decide la diagonalización (raíces simples), y los subespacios invariantes que aparecen al hallar un autovalor permiten triangular cualquier operador cuyo característico se factorice.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué dice el teorema de Cayley-Hamilton?</summary><p>Que <span class="math">p_A(A)=O</span>: toda matriz cuadrada anula su polinomio característico.</p></details><details><summary>¿Por qué no sirve «sustituir <span class="math">\lambda</span> por <span class="math">A</span> en <span class="math">\det(A-\lambda I)</span>»?</summary><p>Porque <span class="math">\det(A-\lambda I)</span> es un número para cada <span class="math">\lambda</span>, y sustituir una matriz no respeta el determinante; hace falta comparar coeficientes en la identidad de la adjunta.</p></details><details><summary>¿Qué relación hay entre el minimal y el característico?</summary><p>El minimal divide al característico y tiene sus mismas raíces; puede tener menor grado.</p></details><details><summary>¿Qué significa que <span class="math">W</span> sea invariante por <span class="math">T</span>?</summary><p>Que <span class="math">T(W)\subseteq W</span>: la matriz, en una base que empiece por una de <span class="math">W</span>, es triangular por bloques.</p></details><details><summary>¿Qué se necesita para triangular un operador?</summary><p>Que su polinomio característico se factorice en factores lineales sobre el cuerpo (siempre es el caso en <span class="math">\mathbb C</span>).</p></details><details><summary>¿Cómo decide el minimal si <span class="math">T</span> es diagonalizable?</summary><p><span class="math">T</span> es diagonalizable si y solo si su minimal tiene todas las raíces simples en <span class="math">\mathbb K</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el polinomio minimal de un vector respecto de un operador y cómo se relaciona con los subespacios cíclicos?<small>Pista: busca «annihilator polynomial of a vector cyclic subspace».</small></li><li>¿Cómo prueba Cayley-Hamilton la demostración basada en densidad de las matrices diagonalizables?<small>Pista: busca «Cayley-Hamilton proof diagonalizable matrices dense».</small></li><li>¿Qué es la forma canónica racional (de Frobenius) y qué papel juegan en ella los factores invariantes del minimal?<small>Pista: busca «rational canonical form invariant factors».</small></li><li>¿Cuándo dos operadores diagonalizables se pueden diagonalizar con la misma base?<small>Pista: busca «simultaneous diagonalization commuting matrices».</small></li><li>¿Qué dice la descomposición de Jordan-Chevalley, que escribe un operador como una parte diagonalizable más una parte nilpotente que conmutan?<small>Pista: busca «Jordan-Chevalley decomposition semisimple nilpotent».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Cayley%E2%80%93Hamilton_theorem" target="_blank" rel="noopener">Cayley-Hamilton theorem <small>enunciado, demostraciones e historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Minimal_polynomial_%28linear_algebra%29" target="_blank" rel="noopener">Minimal polynomial (linear algebra) <small>definición y relación con la diagonalización, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Invariant_subspace" target="_blank" rel="noopener">Invariant subspace <small>ejemplos y matrices por bloques, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Schur_decomposition" target="_blank" rel="noopener">Schur decomposition <small>la triangulación y su versión unitaria, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Krylov_subspace" target="_blank" rel="noopener">Krylov subspace <small>de Cayley-Hamilton a los métodos iterativos, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.sparse.linalg.gmres.html" target="_blank" rel="noopener"><code>scipy.sparse.linalg.gmres</code> <small>GMRES en SciPy, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+
+const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+  add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+  div(o){return new Fr(this.n*o.d,this.d*o.n);}
+  z(){return this.n===0;}
+  v(){return this.n/this.d;}
+  s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+const madd=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.add(B[i][j])));
+const msub=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.sub(B[i][j])));
+const mesc=(k,A)=>A.map(r=>r.map(x=>x.mul(k)));
+const mzero=n=>A=>A.every(r=>r.every(x=>x.z()));
+const esO=A=>A.every(r=>r.every(x=>x.z()));
+const mpot=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+// forma escalonada reducida exacta; devuelve {R,piv}
+const rref=A0=>{const A=A0.map(r=>r.slice());const m=A.length,n=A[0].length,piv=[];let r=0;
+  for(let c=0;c<n&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];
+    const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<m;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}
+    piv.push(c);r++;}
+  return {R:A,piv};};
+const rango=A=>rref(A).piv.length;
+// base del núcleo (vectores de Fr)
+const nucleo=A=>{const {R,piv}=rref(A);const n=A[0].length,libres=[];for(let c=0;c<n;c++)if(!piv.includes(c))libres.push(c);
+  return libres.map(f=>{const v=Array.from({length:n},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+const inv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));const {R,piv}=rref(M);if(piv.slice(0,n).join()!==[...Array(n).keys()].join())return null;return R.map(r=>r.slice(n));};
+// polinomio det(xI-A), mónico, coeficientes [c0..cn] (Faddeev-LeVerrier exacto)
+const polcar=A=>{const n=A.length;let M=A.map(r=>r.map(()=>fr(0)));const c=Array(n+1).fill(null);c[n]=fr(1);
+  for(let k=1;k<=n;k++){M=madd(mmul(A,M),mesc(c[n-k+1],ident(n)));c[n-k]=tr(mmul(A,M)).mul(fr(-1,k));}return c;};
+// raíces enteras de un polinomio mónico con coeficientes Fr (c0..cn): [{l,m}] y grado restante
+const raicesEnteras=c0=>{let c=c0.map(x=>x.v()),res=[];
+  for(let l=-40;l<=40;l++){let m=0;while(c.length>1){let b=c[c.length-1];const q=Array(c.length-1);q[c.length-2]=b;for(let i=c.length-2;i>=1;i--){b=c[i]+l*b;q[i-1]=b;}const rem=c[0]+l*b;if(Math.abs(rem)<1e-9){c=q;m++;}else break;}
+    if(m)res.push({l,m});}
+  return {raices:res,resto:c.length-1};};
+const polStr=(c,v)=>{let s='';for(let k=c.length-1;k>=0;k--){const x=c[k];if(x.z())continue;const a=x.s().replace('−','');const neg=x.n<0;
+  const pot=k===0?'':(k===1?v:v+'^'+k);const co=(a==='1'&&k>0)?'':a;s+=(s===''?(neg?'−':''):(neg?' − ':' + '))+co+pot;}return s||'0';};
+const mhtml=(cls,A,rojo)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(rojo&&rojo(i,j)?' class="'+rojo(i,j)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// editor de matriz: crea inputs dentro de el; opts {min,max,step,mask(i,j)->true si editable}
+const matEd=(el,A,opts,cb)=>{const n=A.length,m=A[0].length;el.style.setProperty('--nc',m);el.innerHTML='';const ins=[];
+  for(let i=0;i<n;i++){ins.push([]);for(let j=0;j<m;j++){
+    if(opts.mask&&!opts.mask(i,j)){const s=document.createElement('span');s.className=opts.pre+'-fijo';s.textContent='0';el.appendChild(s);ins[i].push(null);continue;}
+    const inp=document.createElement('input');inp.type='number';inp.step=opts.step;inp.min=opts.min;inp.max=opts.max;inp.value=A[i][j];inp.setAttribute('aria-label','entrada fila '+(i+1)+' columna '+(j+1));
+    inp.addEventListener('input',()=>{const v0=parseFloat(inp.value),v=opts.step>=1?Math.round(v0):v0;if(Number.isFinite(v)){A[i][j]=Math.max(opts.min,Math.min(opts.max,v));cb();}});el.appendChild(inp);ins[i].push(inp);}}
+  return {sync:()=>{for(let i=0;i<n;i++)for(let j=0;j<m;j++){const inp=ins[i][j];if(inp&&document.activeElement!==inp)inp.value=A[i][j];}}};};
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const nubeGrande=(semilla)=>{const r=mulberry32(semilla||2026),P=[];for(let i=0;i<60;i++){const u=r()||1e-9,v=r(),R=Math.sqrt(-2*Math.log(u)),x=6+3*R*Math.cos(2*Math.PI*v);P.push([x,6.9+0.85*x+1.2*R*Math.sin(2*Math.PI*v)]);}return P;};
+const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+// autovalores y autovectores reales de una 2x2 (flotantes)
+const eigs2=(a,b,c,d)=>{const t=a+d,det=a*d-b*c,D=t*t-4*det;
+  if(D<-1e-9)return {cx:true,re:t/2,im:Math.sqrt(-D)/2,tr:t,det,D,list:[],escalar:false};
+  const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[t/2]:[(t+s)/2,(t-s)/2];
+  const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+  const list=ls.map(l=>{const r1=[a-l,b],r2=[c,d-l];let v;
+    if(Math.hypot(...r1)>=Math.hypot(...r2)&&Math.hypot(...r1)>1e-9)v=[b,l-a];else if(Math.hypot(...r2)>1e-9)v=[l-d,c];else v=[1,0];return {l,v:nm(v)};});
+  const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+  return {cx:false,tr:t,det,D,list,escalar};};
+
+const A=[[2,1],[1,2]];
+const ed=matEd($('#ala4b-A'),A,{min:-4,max:4,step:1,pre:'ala4b'},()=>leer());
+const coef=()=>[0,1,2,3].map(k=>parseInt($('#ala4b-a'+k).value,10)||0);
+const evalp=(c,M)=>{let R=M.map(r=>r.map(()=>fr(0)));let P=ident(2);c.forEach(a=>{R=madd(R,mesc(fr(a),P));P=mmul(P,M);});return R;};
+let PA=ident(2);
+const cx=(re,im)=>({re,im});
+const cmul=(a,b)=>cx(a.re*b.re-a.im*b.im,a.re*b.im+a.im*b.re);
+const evalC=(c,z)=>{let r=cx(0,0),p=cx(1,0);c.forEach(a=>{r=cx(r.re+a*p.re,r.im+a*p.im);p=cmul(p,z);});return r;};
+const cs=z=>Math.abs(z.im)<1e-9?num(z.re):num(z.re)+(z.im<0?' − ':' + ')+num(Math.abs(z.im))+' i';
+const dib=canvasWidget($('#ala4b-cv'),w=>w<520?1.0:0.7,(ctx,w,h)=>{
+  const T=([x,y])=>[PA[0][0].v()*x+PA[0][1].v()*y,PA[1][0].v()*x+PA[1][1].v()*y];
+  const img=CASA.map(T);let m=3.5;img.concat(CASA).forEach(p=>{m=Math.max(m,Math.abs(p[0]),Math.abs(p[1]));});m=Math.ceil(m*1.1);
+  const F=frame(ctx,w,h,{x0:-m,x1:m,equal:true,etiqueta:coma});
+  ctx.setLineDash([6,5]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;trazo(ctx,F,CASA,true);ctx.stroke();ctx.setLineDash([]);
+  F.clip();ctx.fillStyle=rgba('--accent',.18);trazo(ctx,F,img,true);ctx.fill();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;trazo(ctx,F,img,true);ctx.stroke();ctx.restore();
+  F.clip();ctx.strokeStyle=rgba('--accent',.8);ctx.lineWidth=1.6;trazo(ctx,F,VENT.map(T),true);ctx.stroke();ctx.restore();
+  ctx.setLineDash([3,4]);ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;trazo(ctx,F,VENT,true);ctx.stroke();ctx.setLineDash([]);
+  dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+});
+function leer(){
+  const c=coef(),M=fm(A);PA=evalp(c,M);const L=[];
+  const pol=polStr(c.map(a=>fr(a)),'x');
+  L.push('<span class="big">p(x) = '+pol+'&nbsp;&nbsp;&nbsp;&nbsp; p(A) = '+mhtml('ala4b-m',PA,(i,j)=>PA[i][j].z()?'ala4b-r':'')+'</span>');
+  const d=PA[0][0].mul(PA[1][1]).sub(PA[0][1].mul(PA[1][0]));
+  const e=eigs2(A[0][0],A[0][1],A[1][0],A[1][1]);
+  if(esO(PA))L.push('<span class="ok">p(A) = O: la casita se aplasta en el origen (todo vector va a 0). Aquí p es múltiplo del polinomio minimal de A.</span>');
+  else L.push('<span>det p(A) = '+d.s()+'; el área de la casita pasa de 5 a 5·|'+d.s()+'| = '+num(5*Math.abs(d.v()))+'.</span>');
+  const ev=e.cx?[cx(e.re,e.im),cx(e.re,-e.im)]:(e.list.length===1?[cx(e.list[0].l,0),cx(e.list[0].l,0)]:e.list.map(q=>cx(q.l,0)));
+  L.push('<span>Autovalores de A: '+ev.map(cs).join(' y ')+'. Los de p(A) son p(λ): '+ev.map(z=>cs(evalC(c,z))).join(' y ')+'.</span>');
+  if(e.cx||true){const tr=A[0][0]+A[1][1],dt=A[0][0]*A[1][1]-A[0][1]*A[1][0];const pc=[dt,-tr,1,0];
+    L.push('<span>Polinomio característico de A (mónico): x² '+(tr?(tr>0?'− ':'+ ')+Math.abs(tr)+'x ':'')+(dt?(dt>0?'+ ':'− ')+Math.abs(dt):'')+'.</span>');}
+  ed.sync();['0','1','2','3'].forEach(k=>{const el=$('#ala4b-a'+k);if(document.activeElement!==el)el.value=c[+k];});
+  dib();$('#ala4b-out').innerHTML=L.join('');
+}
+['a0','a1','a2','a3'].forEach(k=>$('#ala4b-'+k).addEventListener('input',leer));
+$('#ala4b-pre').addEventListener('change',()=>{const p=$('#ala4b-pre').value.split(',').map(Number);A[0][0]=p[0];A[0][1]=p[1];A[1][0]=p[2];A[1][1]=p[3];leer();});
+const poner=v=>{[0,1,2,3].forEach(k=>$('#ala4b-a'+k).value=v[k]);leer();};
+$('#ala4b-car').addEventListener('click',()=>{const tr=A[0][0]+A[1][1],dt=A[0][0]*A[1][1]-A[0][1]*A[1][0];poner([dt,-tr,1,0]);});
+$('#ala4b-id').addEventListener('click',()=>poner([1,0,0,0]));
+$('#ala4b-x').addEventListener('click',()=>poner([0,1,0,0]));
+leer();
+
+})();
+</script>
+<script>
+(function(){
+
+const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+  add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+  div(o){return new Fr(this.n*o.d,this.d*o.n);}
+  z(){return this.n===0;}
+  v(){return this.n/this.d;}
+  s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+const madd=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.add(B[i][j])));
+const msub=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.sub(B[i][j])));
+const mesc=(k,A)=>A.map(r=>r.map(x=>x.mul(k)));
+const mzero=n=>A=>A.every(r=>r.every(x=>x.z()));
+const esO=A=>A.every(r=>r.every(x=>x.z()));
+const mpot=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+// forma escalonada reducida exacta; devuelve {R,piv}
+const rref=A0=>{const A=A0.map(r=>r.slice());const m=A.length,n=A[0].length,piv=[];let r=0;
+  for(let c=0;c<n&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];
+    const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<m;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}
+    piv.push(c);r++;}
+  return {R:A,piv};};
+const rango=A=>rref(A).piv.length;
+// base del núcleo (vectores de Fr)
+const nucleo=A=>{const {R,piv}=rref(A);const n=A[0].length,libres=[];for(let c=0;c<n;c++)if(!piv.includes(c))libres.push(c);
+  return libres.map(f=>{const v=Array.from({length:n},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+const inv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));const {R,piv}=rref(M);if(piv.slice(0,n).join()!==[...Array(n).keys()].join())return null;return R.map(r=>r.slice(n));};
+// polinomio det(xI-A), mónico, coeficientes [c0..cn] (Faddeev-LeVerrier exacto)
+const polcar=A=>{const n=A.length;let M=A.map(r=>r.map(()=>fr(0)));const c=Array(n+1).fill(null);c[n]=fr(1);
+  for(let k=1;k<=n;k++){M=madd(mmul(A,M),mesc(c[n-k+1],ident(n)));c[n-k]=tr(mmul(A,M)).mul(fr(-1,k));}return c;};
+// raíces enteras de un polinomio mónico con coeficientes Fr (c0..cn): [{l,m}] y grado restante
+const raicesEnteras=c0=>{let c=c0.map(x=>x.v()),res=[];
+  for(let l=-40;l<=40;l++){let m=0;while(c.length>1){let b=c[c.length-1];const q=Array(c.length-1);q[c.length-2]=b;for(let i=c.length-2;i>=1;i--){b=c[i]+l*b;q[i-1]=b;}const rem=c[0]+l*b;if(Math.abs(rem)<1e-9){c=q;m++;}else break;}
+    if(m)res.push({l,m});}
+  return {raices:res,resto:c.length-1};};
+const polStr=(c,v)=>{let s='';for(let k=c.length-1;k>=0;k--){const x=c[k];if(x.z())continue;const a=x.s().replace('−','');const neg=x.n<0;
+  const pot=k===0?'':(k===1?v:v+'^'+k);const co=(a==='1'&&k>0)?'':a;s+=(s===''?(neg?'−':''):(neg?' − ':' + '))+co+pot;}return s||'0';};
+const mhtml=(cls,A,rojo)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(rojo&&rojo(i,j)?' class="'+rojo(i,j)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// editor de matriz: crea inputs dentro de el; opts {min,max,step,mask(i,j)->true si editable}
+const matEd=(el,A,opts,cb)=>{const n=A.length,m=A[0].length;el.style.setProperty('--nc',m);el.innerHTML='';const ins=[];
+  for(let i=0;i<n;i++){ins.push([]);for(let j=0;j<m;j++){
+    if(opts.mask&&!opts.mask(i,j)){const s=document.createElement('span');s.className=opts.pre+'-fijo';s.textContent='0';el.appendChild(s);ins[i].push(null);continue;}
+    const inp=document.createElement('input');inp.type='number';inp.step=opts.step;inp.min=opts.min;inp.max=opts.max;inp.value=A[i][j];inp.setAttribute('aria-label','entrada fila '+(i+1)+' columna '+(j+1));
+    inp.addEventListener('input',()=>{const v0=parseFloat(inp.value),v=opts.step>=1?Math.round(v0):v0;if(Number.isFinite(v)){A[i][j]=Math.max(opts.min,Math.min(opts.max,v));cb();}});el.appendChild(inp);ins[i].push(inp);}}
+  return {sync:()=>{for(let i=0;i<n;i++)for(let j=0;j<m;j++){const inp=ins[i][j];if(inp&&document.activeElement!==inp)inp.value=A[i][j];}}};};
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const nubeGrande=(semilla)=>{const r=mulberry32(semilla||2026),P=[];for(let i=0;i<60;i++){const u=r()||1e-9,v=r(),R=Math.sqrt(-2*Math.log(u)),x=6+3*R*Math.cos(2*Math.PI*v);P.push([x,6.9+0.85*x+1.2*R*Math.sin(2*Math.PI*v)]);}return P;};
+const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+// autovalores y autovectores reales de una 2x2 (flotantes)
+const eigs2=(a,b,c,d)=>{const t=a+d,det=a*d-b*c,D=t*t-4*det;
+  if(D<-1e-9)return {cx:true,re:t/2,im:Math.sqrt(-D)/2,tr:t,det,D,list:[],escalar:false};
+  const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[t/2]:[(t+s)/2,(t-s)/2];
+  const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+  const list=ls.map(l=>{const r1=[a-l,b],r2=[c,d-l];let v;
+    if(Math.hypot(...r1)>=Math.hypot(...r2)&&Math.hypot(...r1)>1e-9)v=[b,l-a];else if(Math.hypot(...r2)>1e-9)v=[l-d,c];else v=[1,0];return {l,v:nm(v)};});
+  const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+  return {cx:false,tr:t,det,D,list,escalar};};
+
+const A=[[2,1,0],[0,2,0],[0,0,3]];let k=0;
+const ed=matEd($('#ala4a-A'),A,{min:-4,max:4,step:1,pre:'ala4a'},()=>{k=0;leer();});
+let T=[],S=[];
+const calcular=()=>{const M=fm(A),A2=mmul(M,M),A3=mmul(A2,M);
+  const t=tr(M);const c=(M[0][0].mul(M[1][1]).sub(M[0][1].mul(M[1][0]))).add(M[0][0].mul(M[2][2]).sub(M[0][2].mul(M[2][0]))).add(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1])));
+  const pc=polcar(M);const d=pc[0].mul(fr(-1)); // det A
+  T=[{n:'−A³',m:mesc(fr(-1),A3),e:'−A³'},{n:'(tr A)·A²',m:mesc(t,A2),e:t.s()+'·A²'},{n:'−c·A',m:mesc(c.mul(fr(-1)),M),e:'−('+c.s()+')·A'},{n:'(det A)·I',m:mesc(d,ident(3)),e:d.s()+'·I'}];
+  S=[ident(3).map(r=>r.map(()=>fr(0)))];T.forEach((q,i)=>S.push(madd(S[i],q.m)));
+  return {t,c,d};};
+const dib=canvasWidget($('#ala4a-cv'),w=>w<520?0.75:0.34,(ctx,w,h)=>{
+  const M=S[k];if(!M)return;let mx=1;S.forEach(X=>X.forEach(r=>r.forEach(x=>{mx=Math.max(mx,Math.abs(x.v()));})));
+  const cw=Math.min(110,(w-20)/3),ch=Math.min(cw*.8,(h-10)/3),x0=(w-3*cw)/2,y0=(h-3*ch)/2;
+  ctx.clearRect(0,0,w,h);ctx.textAlign='center';ctx.textBaseline='middle';
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++){const v=M[i][j].v();const x=x0+j*cw,y=y0+i*ch;
+    ctx.fillStyle=v===0?rgba('--good',.25):rgba(v>0?'--accent':'--warm',.12+.7*Math.min(1,Math.abs(v)/mx));ctx.fillRect(x+2,y+2,cw-4,ch-4);
+    ctx.strokeStyle=v===0?tok('--good'):tok('--line');ctx.lineWidth=v===0?2:1;ctx.strokeRect(x+2,y+2,cw-4,ch-4);
+    ctx.fillStyle=tok('--ink');ctx.font='600 '+Math.round(Math.min(18,ch*.4))+'px '+tok('--f-mono');ctx.fillText(M[i][j].s(),x+cw/2,y+ch/2);}
+});
+function leer(){
+  const r=calcular();const L=[];
+  const cs=x=>x.s();
+  L.push('<span class="big">p_A(λ) = −λ³ + ('+cs(r.t)+')λ² − ('+cs(r.c)+')λ + ('+cs(r.d)+')   [traza '+cs(r.t)+', c = '+cs(r.c)+', det '+cs(r.d)+']</span>');
+  L.push('<span>Se evalúa en A: p_A(A) = −A³ + (tr A)A² − c·A + (det A)·I.</span>');
+  for(let i=0;i<k;i++)L.push('<span>Término '+(i+1)+' ('+T[i].e+') = '+mhtml('ala4a-m',T[i].m)+'</span>');
+  L.push('<span class="big">Suma de '+k+' término'+(k===1?'':'s')+' = '+mhtml('ala4a-m',S[k],(i,j)=>S[k][i][j].z()?'ala4a-r':'')+'</span>');
+  if(k===4)L.push(esO(S[4])?'<span class="ok">p_A(A) = O: Cayley-Hamilton. La matriz anula a su polinomio característico.</span>':'<span class="warn">No dio cero: revisa las entradas.</span>');
+  $('#ala4a-sig').disabled=k>=4;ed.sync();dib();$('#ala4a-out').innerHTML=L.join('');
+}
+$('#ala4a-sig').addEventListener('click',()=>{if(k<4){k++;leer();}});
+$('#ala4a-todo').addEventListener('click',()=>{k=4;leer();});
+$('#ala4a-rei').addEventListener('click',()=>{k=0;leer();});
+$('#ala4a-pre').addEventListener('change',()=>{const p=$('#ala4a-pre').value.split(',').map(Number);for(let i=0;i<9;i++)A[i/3|0][i%3]=p[i];k=0;leer();});
+leer();
+
+})();
+</script>
+<script>
+(function(){
+
+const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+  add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+  div(o){return new Fr(this.n*o.d,this.d*o.n);}
+  z(){return this.n===0;}
+  v(){return this.n/this.d;}
+  s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+const madd=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.add(B[i][j])));
+const msub=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.sub(B[i][j])));
+const mesc=(k,A)=>A.map(r=>r.map(x=>x.mul(k)));
+const mzero=n=>A=>A.every(r=>r.every(x=>x.z()));
+const esO=A=>A.every(r=>r.every(x=>x.z()));
+const mpot=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+// forma escalonada reducida exacta; devuelve {R,piv}
+const rref=A0=>{const A=A0.map(r=>r.slice());const m=A.length,n=A[0].length,piv=[];let r=0;
+  for(let c=0;c<n&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];
+    const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<m;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}
+    piv.push(c);r++;}
+  return {R:A,piv};};
+const rango=A=>rref(A).piv.length;
+// base del núcleo (vectores de Fr)
+const nucleo=A=>{const {R,piv}=rref(A);const n=A[0].length,libres=[];for(let c=0;c<n;c++)if(!piv.includes(c))libres.push(c);
+  return libres.map(f=>{const v=Array.from({length:n},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+const inv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));const {R,piv}=rref(M);if(piv.slice(0,n).join()!==[...Array(n).keys()].join())return null;return R.map(r=>r.slice(n));};
+// polinomio det(xI-A), mónico, coeficientes [c0..cn] (Faddeev-LeVerrier exacto)
+const polcar=A=>{const n=A.length;let M=A.map(r=>r.map(()=>fr(0)));const c=Array(n+1).fill(null);c[n]=fr(1);
+  for(let k=1;k<=n;k++){M=madd(mmul(A,M),mesc(c[n-k+1],ident(n)));c[n-k]=tr(mmul(A,M)).mul(fr(-1,k));}return c;};
+// raíces enteras de un polinomio mónico con coeficientes Fr (c0..cn): [{l,m}] y grado restante
+const raicesEnteras=c0=>{let c=c0.map(x=>x.v()),res=[];
+  for(let l=-40;l<=40;l++){let m=0;while(c.length>1){let b=c[c.length-1];const q=Array(c.length-1);q[c.length-2]=b;for(let i=c.length-2;i>=1;i--){b=c[i]+l*b;q[i-1]=b;}const rem=c[0]+l*b;if(Math.abs(rem)<1e-9){c=q;m++;}else break;}
+    if(m)res.push({l,m});}
+  return {raices:res,resto:c.length-1};};
+const polStr=(c,v)=>{let s='';for(let k=c.length-1;k>=0;k--){const x=c[k];if(x.z())continue;const a=x.s().replace('−','');const neg=x.n<0;
+  const pot=k===0?'':(k===1?v:v+'^'+k);const co=(a==='1'&&k>0)?'':a;s+=(s===''?(neg?'−':''):(neg?' − ':' + '))+co+pot;}return s||'0';};
+const mhtml=(cls,A,rojo)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(rojo&&rojo(i,j)?' class="'+rojo(i,j)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// editor de matriz: crea inputs dentro de el; opts {min,max,step,mask(i,j)->true si editable}
+const matEd=(el,A,opts,cb)=>{const n=A.length,m=A[0].length;el.style.setProperty('--nc',m);el.innerHTML='';const ins=[];
+  for(let i=0;i<n;i++){ins.push([]);for(let j=0;j<m;j++){
+    if(opts.mask&&!opts.mask(i,j)){const s=document.createElement('span');s.className=opts.pre+'-fijo';s.textContent='0';el.appendChild(s);ins[i].push(null);continue;}
+    const inp=document.createElement('input');inp.type='number';inp.step=opts.step;inp.min=opts.min;inp.max=opts.max;inp.value=A[i][j];inp.setAttribute('aria-label','entrada fila '+(i+1)+' columna '+(j+1));
+    inp.addEventListener('input',()=>{const v0=parseFloat(inp.value),v=opts.step>=1?Math.round(v0):v0;if(Number.isFinite(v)){A[i][j]=Math.max(opts.min,Math.min(opts.max,v));cb();}});el.appendChild(inp);ins[i].push(inp);}}
+  return {sync:()=>{for(let i=0;i<n;i++)for(let j=0;j<m;j++){const inp=ins[i][j];if(inp&&document.activeElement!==inp)inp.value=A[i][j];}}};};
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const nubeGrande=(semilla)=>{const r=mulberry32(semilla||2026),P=[];for(let i=0;i<60;i++){const u=r()||1e-9,v=r(),R=Math.sqrt(-2*Math.log(u)),x=6+3*R*Math.cos(2*Math.PI*v);P.push([x,6.9+0.85*x+1.2*R*Math.sin(2*Math.PI*v)]);}return P;};
+const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+// autovalores y autovectores reales de una 2x2 (flotantes)
+const eigs2=(a,b,c,d)=>{const t=a+d,det=a*d-b*c,D=t*t-4*det;
+  if(D<-1e-9)return {cx:true,re:t/2,im:Math.sqrt(-D)/2,tr:t,det,D,list:[],escalar:false};
+  const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[t/2]:[(t+s)/2,(t-s)/2];
+  const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+  const list=ls.map(l=>{const r1=[a-l,b],r2=[c,d-l];let v;
+    if(Math.hypot(...r1)>=Math.hypot(...r2)&&Math.hypot(...r1)>1e-9)v=[b,l-a];else if(Math.hypot(...r2)>1e-9)v=[l-d,c];else v=[1,0];return {l,v:nm(v)};});
+  const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+  return {cx:false,tr:t,det,D,list,escalar};};
+
+const A=[[2,1,0],[0,2,0],[0,0,3]];
+const ed=matEd($('#ala4c-A'),A,{min:-4,max:4,step:1,pre:'ala4c'},()=>leer());
+let R=null;
+const fac=(l,e)=>(l===0?'x':l>0?'(x − '+l+')':'(x + '+(-l)+')')+(e>1?'^'+e:'');
+const cand=(raices,exps)=>raices.map((q,i)=>exps[i]===0?'':fac(q.l,exps[i])).filter(Boolean).join('·');
+const combos=raices=>{let res=[[]];raices.forEach(q=>{const n=[];res.forEach(r=>{for(let e=1;e<=q.m;e++)n.push(r.concat([e]));});res=n;});return res;};
+const evalq=(M,raices,exps)=>{let P=ident(3);raices.forEach((q,i)=>{const N=msub(M,mesc(fr(q.l),ident(3)));for(let k=0;k<exps[i];k++)P=mmul(P,N);});return P;};
+const dib=canvasWidget($('#ala4c-cv'),w=>w<520?0.55:0.2,(ctx,w,h)=>{
+  ctx.clearRect(0,0,w,h);if(!R||!R.ok){ctx.fillStyle=tok('--muted');ctx.font='600 14px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText('Este laboratorio solo trabaja con autovalores enteros.',w/2,h/2);return;}
+  const n=R.raices.length,gw=w/n,s=Math.min(26,gw/(3.4));ctx.textAlign='center';ctx.textBaseline='middle';
+  R.raices.forEach((q,i)=>{const cx=gw*(i+.5),x0=cx-s*1.6;
+    ctx.font='600 14px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.fillText('λ = '+coma(q.l),cx,18);
+    ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='right';ctx.fillText('p',x0-8,h/2-14);ctx.fillText('m',x0-8,h/2+s*0.2+16);ctx.textAlign='center';
+    for(let k=0;k<q.m;k++){ctx.lineWidth=2.5;ctx.strokeStyle=tok('--accent');ctx.strokeRect(x0+k*(s+6),h/2-14-s/2,s,s);}
+    for(let k=0;k<R.min[i];k++){ctx.fillStyle=R.min[i]===1?tok('--good'):tok('--warm');ctx.fillRect(x0+k*(s+6),h/2+16,s,s);}
+  });
+});
+function leer(){
+  const M=fm(A);const pc=polcar(M);const r=raicesEnteras(pc);const L=[];
+  if(r.resto>0){R={ok:false};L.push('<span class="warn">El polinomio característico det(xI − A) = '+polStr(pc,'x')+' no tiene todas sus raíces enteras: cambia la matriz.</span>');}
+  else{
+    const raices=r.raices;const cs=combos(raices).map(e=>({e,g:e.reduce((a,b)=>a+b,0)})).sort((a,b)=>a.g-b.g);
+    let idx=-1;const filas=cs.map((c,i)=>{const ok=esO(evalq(M,raices,c.e));if(ok&&idx<0)idx=i;return {c,ok};});
+    const min=cs[idx].e;R={ok:true,raices,min};
+    L.push('<span class="big">característico det(xI − A) = '+raices.map(q=>fac(q.l,q.m)).join('·')+'   (grado 3)</span>');
+    L.push('<span>Candidatos (divisores mónicos con todas las raíces), de menor a mayor grado:</span>');
+    filas.forEach((f,i)=>{if(idx>=0&&i>idx)return;L.push('<span class="'+(i===idx?'ok':'')+'">'+(i===idx?'→ ':'   ')+'q = '+cand(raices,f.c.e)+'  (grado '+f.c.g+'):  '+(f.ok?'q(A) = O':'q(A) ≠ O')+'</span>');});
+    const d=cs[idx].g;
+    L.push('<span class="big">minimal m_A = '+cand(raices,min)+'   (grado '+d+' de 3)</span>');
+    const simple=min.every(e=>e===1);
+    L.push(simple?'<span class="ok">Todas las raíces del minimal son simples: A es diagonalizable.</span>':'<span class="warn">El minimal tiene una raíz de exponente mayor que 1: A no es diagonalizable.</span>');
+  }
+  ed.sync();dib();$('#ala4c-out').innerHTML=L.join('');
+}
+$('#ala4c-pre').addEventListener('change',()=>{const p=$('#ala4c-pre').value.split(',').map(Number);for(let i=0;i<9;i++)A[i/3|0][i%3]=p[i];leer();});
+leer();
+
+})();
+</script>
+<script>
+(function(){
+
+const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+  add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+  div(o){return new Fr(this.n*o.d,this.d*o.n);}
+  z(){return this.n===0;}
+  v(){return this.n/this.d;}
+  s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+const madd=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.add(B[i][j])));
+const msub=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.sub(B[i][j])));
+const mesc=(k,A)=>A.map(r=>r.map(x=>x.mul(k)));
+const mzero=n=>A=>A.every(r=>r.every(x=>x.z()));
+const esO=A=>A.every(r=>r.every(x=>x.z()));
+const mpot=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+// forma escalonada reducida exacta; devuelve {R,piv}
+const rref=A0=>{const A=A0.map(r=>r.slice());const m=A.length,n=A[0].length,piv=[];let r=0;
+  for(let c=0;c<n&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];
+    const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<m;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}
+    piv.push(c);r++;}
+  return {R:A,piv};};
+const rango=A=>rref(A).piv.length;
+// base del núcleo (vectores de Fr)
+const nucleo=A=>{const {R,piv}=rref(A);const n=A[0].length,libres=[];for(let c=0;c<n;c++)if(!piv.includes(c))libres.push(c);
+  return libres.map(f=>{const v=Array.from({length:n},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+const inv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));const {R,piv}=rref(M);if(piv.slice(0,n).join()!==[...Array(n).keys()].join())return null;return R.map(r=>r.slice(n));};
+// polinomio det(xI-A), mónico, coeficientes [c0..cn] (Faddeev-LeVerrier exacto)
+const polcar=A=>{const n=A.length;let M=A.map(r=>r.map(()=>fr(0)));const c=Array(n+1).fill(null);c[n]=fr(1);
+  for(let k=1;k<=n;k++){M=madd(mmul(A,M),mesc(c[n-k+1],ident(n)));c[n-k]=tr(mmul(A,M)).mul(fr(-1,k));}return c;};
+// raíces enteras de un polinomio mónico con coeficientes Fr (c0..cn): [{l,m}] y grado restante
+const raicesEnteras=c0=>{let c=c0.map(x=>x.v()),res=[];
+  for(let l=-40;l<=40;l++){let m=0;while(c.length>1){let b=c[c.length-1];const q=Array(c.length-1);q[c.length-2]=b;for(let i=c.length-2;i>=1;i--){b=c[i]+l*b;q[i-1]=b;}const rem=c[0]+l*b;if(Math.abs(rem)<1e-9){c=q;m++;}else break;}
+    if(m)res.push({l,m});}
+  return {raices:res,resto:c.length-1};};
+const polStr=(c,v)=>{let s='';for(let k=c.length-1;k>=0;k--){const x=c[k];if(x.z())continue;const a=x.s().replace('−','');const neg=x.n<0;
+  const pot=k===0?'':(k===1?v:v+'^'+k);const co=(a==='1'&&k>0)?'':a;s+=(s===''?(neg?'−':''):(neg?' − ':' + '))+co+pot;}return s||'0';};
+const mhtml=(cls,A,rojo)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(rojo&&rojo(i,j)?' class="'+rojo(i,j)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// editor de matriz: crea inputs dentro de el; opts {min,max,step,mask(i,j)->true si editable}
+const matEd=(el,A,opts,cb)=>{const n=A.length,m=A[0].length;el.style.setProperty('--nc',m);el.innerHTML='';const ins=[];
+  for(let i=0;i<n;i++){ins.push([]);for(let j=0;j<m;j++){
+    if(opts.mask&&!opts.mask(i,j)){const s=document.createElement('span');s.className=opts.pre+'-fijo';s.textContent='0';el.appendChild(s);ins[i].push(null);continue;}
+    const inp=document.createElement('input');inp.type='number';inp.step=opts.step;inp.min=opts.min;inp.max=opts.max;inp.value=A[i][j];inp.setAttribute('aria-label','entrada fila '+(i+1)+' columna '+(j+1));
+    inp.addEventListener('input',()=>{const v0=parseFloat(inp.value),v=opts.step>=1?Math.round(v0):v0;if(Number.isFinite(v)){A[i][j]=Math.max(opts.min,Math.min(opts.max,v));cb();}});el.appendChild(inp);ins[i].push(inp);}}
+  return {sync:()=>{for(let i=0;i<n;i++)for(let j=0;j<m;j++){const inp=ins[i][j];if(inp&&document.activeElement!==inp)inp.value=A[i][j];}}};};
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const nubeGrande=(semilla)=>{const r=mulberry32(semilla||2026),P=[];for(let i=0;i<60;i++){const u=r()||1e-9,v=r(),R=Math.sqrt(-2*Math.log(u)),x=6+3*R*Math.cos(2*Math.PI*v);P.push([x,6.9+0.85*x+1.2*R*Math.sin(2*Math.PI*v)]);}return P;};
+const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+// autovalores y autovectores reales de una 2x2 (flotantes)
+const eigs2=(a,b,c,d)=>{const t=a+d,det=a*d-b*c,D=t*t-4*det;
+  if(D<-1e-9)return {cx:true,re:t/2,im:Math.sqrt(-D)/2,tr:t,det,D,list:[],escalar:false};
+  const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[t/2]:[(t+s)/2,(t-s)/2];
+  const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+  const list=ls.map(l=>{const r1=[a-l,b],r2=[c,d-l];let v;
+    if(Math.hypot(...r1)>=Math.hypot(...r2)&&Math.hypot(...r1)>1e-9)v=[b,l-a];else if(Math.hypot(...r2)>1e-9)v=[l-d,c];else v=[1,0];return {l,v:nm(v)};});
+  const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+  return {cx:false,tr:t,det,D,list,escalar};};
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+const A=[[2,0,0],[0,2,0],[0,0,3]];let ph=30,ps=35;const cam={az:0.6,el:0.35};
+const ed=matEd($('#ala4d-A'),A,{min:-4,max:4,step:1,pre:'ala4d'},()=>cargar());
+const rd=Math.PI/180;
+const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+const nrm=a=>Math.hypot(a[0],a[1],a[2]);
+const unit=a=>{const h=nrm(a)||1;return [a[0]/h,a[1]/h,a[2]/h];};
+const mv=(M,v)=>[0,1,2].map(i=>M[i][0]*v[0]+M[i][1]*v[1]+M[i][2]*v[2]);
+const mT=M=>[0,1,2].map(i=>[0,1,2].map(j=>M[j][i]));
+const lin=(a,u,b,v)=>[a*u[0]+b*v[0],a*u[1]+b*v[1],a*u[2]+b*v[2]];
+let propios=[],plAv=[];
+const normal=()=>[Math.cos(ps*rd)*Math.cos(ph*rd),Math.cos(ps*rd)*Math.sin(ph*rd),Math.sin(ps*rd)];
+const base=n=>{let u1=cross(n,[0,0,1]);if(nrm(u1)<1e-6)u1=[1,0,0];u1=unit(u1);return [u1,cross(n,u1)];};
+const calcAuto=()=>{ // autovalores y autovectores enteros de A y de A^T
+  const M=fm(A),res=[];const r=raicesEnteras(polcar(M));
+  const f=X=>raicesEnteras(polcar(X)).raices.map(q=>({l:q.l,m:q.m,N:nucleo(msub(X,mesc(fr(q.l),ident(3))))}));
+  propios=f(M);plAv=f(fm(mT(A)));};
+let V=null;
+const dib=canvasWidget($('#ala4d-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+  const n=normal(),[u1,u2]=base(n),s=2.2;V=vista3d(w,h,cam,5);
+  ctx.clearRect(0,0,w,h);ejes3d(ctx,V,4,coma);
+  const cor=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>lin(s*a,u1,s*b,u2));
+  poli3d(ctx,V,cor,rgba('--accent',.2),tok('--accent'),2);
+  let img=cor.map(p=>mv(A,p));const mxl=Math.max(...img.map(nrm));if(mxl>4.6)img=img.map(p=>p.map(x=>x*4.6/mxl));
+  for(let i=0;i<4;i++)linea3d(ctx,V,img[i],img[(i+1)%4],tok('--muted'),1.8,[6,5]);
+  propios.forEach(q=>q.N.forEach(v=>{const u=unit(v.map(x=>x.v()));linea3d(ctx,V,u.map(x=>-3.6*x),u.map(x=>3.6*x),tok('--good'),2.6);}));
+  linea3d(ctx,V,[0,0,0],n.map(x=>2.2*x),tok('--c-apl'),3);const e=V.P(n.map(x=>2.2*x));dot(ctx,e[0],e[1],tok('--warm'),6.5);
+  const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+});
+function leer(){
+  const n=normal(),[u1,u2]=base(n);const L=[];
+  const atn=mv(mT(A),n);const cr=cross(n,atn);const nn=nrm(atn);
+  const dl=nn<1e-9?0:Math.asin(Math.min(1,nrm(cr)/nn))/rd;
+  L.push('<span class="big">n = ('+num(n[0])+', '+num(n[1])+', '+num(n[2])+'),   Aᵀn = ('+num(atn[0])+', '+num(atn[1])+', '+num(atn[2])+'),   ángulo entre n y Aᵀn: '+num(dl)+'°</span>');
+  if(dl<0.35){
+    const R=[[dot3(u1,mv(A,u1)),dot3(u1,mv(A,u2))],[dot3(u2,mv(A,u1)),dot3(u2,mv(A,u2))]];
+    const t=R[0][0]+R[1][1],d=R[0][0]*R[1][1]-R[0][1]*R[1][0],D=t*t-4*d;
+    L.push('<span class="ok">Aᵀn es paralelo a n: el plano W = n^⊥ es invariante, A(W) ⊆ W.</span>');
+    L.push('<span>Matriz de A|_W en una base ortonormal de W: ('+num(R[0][0])+' '+num(R[0][1])+' ; '+num(R[1][0])+' '+num(R[1][1])+'), traza '+num(t)+', determinante '+num(d)+'.</span>');
+    if(D<-1e-6)L.push('<span class="warn">Discriminante '+num(D)+' &lt; 0: dentro de W no hay autovectores reales; A actúa como un giro con estiramiento (autovalores '+num(t/2)+' ± '+num(Math.sqrt(-D)/2)+' i).</span>');
+    else if(Math.abs(D)<1e-6)L.push('<span>Dentro de W: un autovalor doble, '+num(t/2)+'.</span>');
+    else L.push('<span>Dentro de W hay autovectores reales: autovalores '+num((t+Math.sqrt(D))/2)+' y '+num((t-Math.sqrt(D))/2)+'.</span>');
+  }else L.push('<span class="warn">Aᵀn no es paralelo a n: A saca vectores de W (la imagen punteada se sale del plano). El plano no es invariante.</span>');
+  L.push('<span>Autovectores reales de A (rectas verdes): '+(propios.length?propios.map(q=>'λ = '+q.l+' → '+q.N.map(v=>'('+v.map(x=>x.s()).join(', ')+')').join(' y ')).join(';  '):'ninguno entero')+'.</span>');
+  $('#ala4d-ph').value=ph;$('#ala4d-ps').value=ps;$('#ala4d-ph-o').textContent=num(ph)+'°';$('#ala4d-ps-o').textContent=num(ps)+'°';$('#ala4d-az').value=cam.az;
+  ed.sync();dib();$('#ala4d-out').innerHTML=L.join('');
+}
+function botones(){
+  const cont=$('#ala4d-bt');cont.innerHTML='';
+  plAv.forEach(q=>q.N.forEach(v=>{const x=v.map(t=>t.v());const b=document.createElement('button');b.type='button';
+    b.textContent='Ir a n = ('+v.map(t=>t.s()).join(', ')+')';b.addEventListener('click',()=>{const u=unit(x);ps=Math.asin(u[2])/rd;ph=((Math.atan2(u[1],u[0])/rd)%360+360)%360;if(Math.abs(u[0])+Math.abs(u[1])<1e-9)ph=30;leer();});cont.appendChild(b);}));
+}
+const cv=$('#ala4d-cv');let sob=false;
+girar3d(cv,cam,()=>{$('#ala4d-az').value=cam.az;dib();},()=>false);
+$('#ala4d-ph').addEventListener('input',e=>{ph=+e.target.value;leer();});
+$('#ala4d-ps').addEventListener('input',e=>{ps=+e.target.value;leer();});
+$('#ala4d-az').addEventListener('input',e=>{cam.az=+e.target.value;dib();});
+const cargar=()=>{calcAuto();botones();leer();};
+$('#ala4d-pre').addEventListener('change',()=>{const p=$('#ala4d-pre').value.split(',').map(Number);for(let i=0;i<9;i++)A[i/3|0][i%3]=p[i];cargar();});
+ed.sync();
+cargar();
+
+})();
+</script>
+<script>
+(function(){
+
+const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+  add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+  sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+  mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+  div(o){return new Fr(this.n*o.d,this.d*o.n);}
+  z(){return this.n===0;}
+  v(){return this.n/this.d;}
+  s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+const madd=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.add(B[i][j])));
+const msub=(A,B)=>A.map((r,i)=>r.map((x,j)=>x.sub(B[i][j])));
+const mesc=(k,A)=>A.map(r=>r.map(x=>x.mul(k)));
+const mzero=n=>A=>A.every(r=>r.every(x=>x.z()));
+const esO=A=>A.every(r=>r.every(x=>x.z()));
+const mpot=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+// forma escalonada reducida exacta; devuelve {R,piv}
+const rref=A0=>{const A=A0.map(r=>r.slice());const m=A.length,n=A[0].length,piv=[];let r=0;
+  for(let c=0;c<n&&r<m;c++){let p=-1;for(let i=r;i<m;i++)if(!A[i][c].z()){p=i;break;}if(p<0)continue;[A[r],A[p]]=[A[p],A[r]];
+    const d=A[r][c];A[r]=A[r].map(x=>x.div(d));for(let i=0;i<m;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}
+    piv.push(c);r++;}
+  return {R:A,piv};};
+const rango=A=>rref(A).piv.length;
+// base del núcleo (vectores de Fr)
+const nucleo=A=>{const {R,piv}=rref(A);const n=A[0].length,libres=[];for(let c=0;c<n;c++)if(!piv.includes(c))libres.push(c);
+  return libres.map(f=>{const v=Array.from({length:n},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+const inv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));const {R,piv}=rref(M);if(piv.slice(0,n).join()!==[...Array(n).keys()].join())return null;return R.map(r=>r.slice(n));};
+// polinomio det(xI-A), mónico, coeficientes [c0..cn] (Faddeev-LeVerrier exacto)
+const polcar=A=>{const n=A.length;let M=A.map(r=>r.map(()=>fr(0)));const c=Array(n+1).fill(null);c[n]=fr(1);
+  for(let k=1;k<=n;k++){M=madd(mmul(A,M),mesc(c[n-k+1],ident(n)));c[n-k]=tr(mmul(A,M)).mul(fr(-1,k));}return c;};
+// raíces enteras de un polinomio mónico con coeficientes Fr (c0..cn): [{l,m}] y grado restante
+const raicesEnteras=c0=>{let c=c0.map(x=>x.v()),res=[];
+  for(let l=-40;l<=40;l++){let m=0;while(c.length>1){let b=c[c.length-1];const q=Array(c.length-1);q[c.length-2]=b;for(let i=c.length-2;i>=1;i--){b=c[i]+l*b;q[i-1]=b;}const rem=c[0]+l*b;if(Math.abs(rem)<1e-9){c=q;m++;}else break;}
+    if(m)res.push({l,m});}
+  return {raices:res,resto:c.length-1};};
+const polStr=(c,v)=>{let s='';for(let k=c.length-1;k>=0;k--){const x=c[k];if(x.z())continue;const a=x.s().replace('−','');const neg=x.n<0;
+  const pot=k===0?'':(k===1?v:v+'^'+k);const co=(a==='1'&&k>0)?'':a;s+=(s===''?(neg?'−':''):(neg?' − ':' + '))+co+pot;}return s||'0';};
+const mhtml=(cls,A,rojo)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(rojo&&rojo(i,j)?' class="'+rojo(i,j)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// editor de matriz: crea inputs dentro de el; opts {min,max,step,mask(i,j)->true si editable}
+const matEd=(el,A,opts,cb)=>{const n=A.length,m=A[0].length;el.style.setProperty('--nc',m);el.innerHTML='';const ins=[];
+  for(let i=0;i<n;i++){ins.push([]);for(let j=0;j<m;j++){
+    if(opts.mask&&!opts.mask(i,j)){const s=document.createElement('span');s.className=opts.pre+'-fijo';s.textContent='0';el.appendChild(s);ins[i].push(null);continue;}
+    const inp=document.createElement('input');inp.type='number';inp.step=opts.step;inp.min=opts.min;inp.max=opts.max;inp.value=A[i][j];inp.setAttribute('aria-label','entrada fila '+(i+1)+' columna '+(j+1));
+    inp.addEventListener('input',()=>{const v0=parseFloat(inp.value),v=opts.step>=1?Math.round(v0):v0;if(Number.isFinite(v)){A[i][j]=Math.max(opts.min,Math.min(opts.max,v));cb();}});el.appendChild(inp);ins[i].push(inp);}}
+  return {sync:()=>{for(let i=0;i<n;i++)for(let j=0;j<m;j++){const inp=ins[i][j];if(inp&&document.activeElement!==inp)inp.value=A[i][j];}}};};
+const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+const nubeGrande=(semilla)=>{const r=mulberry32(semilla||2026),P=[];for(let i=0;i<60;i++){const u=r()||1e-9,v=r(),R=Math.sqrt(-2*Math.log(u)),x=6+3*R*Math.cos(2*Math.PI*v);P.push([x,6.9+0.85*x+1.2*R*Math.sin(2*Math.PI*v)]);}return P;};
+const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+// autovalores y autovectores reales de una 2x2 (flotantes)
+const eigs2=(a,b,c,d)=>{const t=a+d,det=a*d-b*c,D=t*t-4*det;
+  if(D<-1e-9)return {cx:true,re:t/2,im:Math.sqrt(-D)/2,tr:t,det,D,list:[],escalar:false};
+  const s=Math.sqrt(Math.max(D,0));const ls=D<1e-9?[t/2]:[(t+s)/2,(t-s)/2];
+  const nm=v=>{const h=Math.hypot(v[0],v[1])||1;return [v[0]/h,v[1]/h];};
+  const list=ls.map(l=>{const r1=[a-l,b],r2=[c,d-l];let v;
+    if(Math.hypot(...r1)>=Math.hypot(...r2)&&Math.hypot(...r1)>1e-9)v=[b,l-a];else if(Math.hypot(...r2)>1e-9)v=[l-d,c];else v=[1,0];return {l,v:nm(v)};});
+  const escalar=D<1e-9&&Math.abs(b)<1e-9&&Math.abs(c)<1e-9;
+  return {cx:false,tr:t,det,D,list,escalar};};
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+const A=[[1,-1,0],[1,2,-1],[0,-1,1]];let paso=0;const cam={az:0.6,el:0.35};let lamSel=null;
+const ed=matEd($('#ala4e-A'),A,{min:-3,max:3,step:1,pre:'ala4e'},()=>{paso=0;lamSel=null;leer();});
+const ent=v=>{const l=v.reduce((a,x)=>a*x.d/mg(a,x.d),1);let w=v.map(x=>x.mul(fr(l)));const g=w.reduce((a,x)=>mg(a,x.n),0)||1;return w.map(x=>fr(x.n/g));};
+const completar=v=>{const n=v.length;const i=v.findIndex(x=>!x.z());const idx=[...Array(n).keys()].filter(k=>k!==i);
+  const cols=[v].concat(idx.map(k=>Array.from({length:n},(_,r)=>fr(r===k?1:0))));return cols[0].map((_,r)=>cols.map(c=>c[r]));};
+const calc=()=>{
+  const M=fm(A);const r=raicesEnteras(polcar(M));const D={ok:r.resto===0,M,raices:r.raices};if(!D.ok)return D;
+  const ls=r.raices.map(q=>q.l);if(lamSel===null||!ls.includes(lamSel))lamSel=ls[0];
+  D.l1=lamSel;D.v1=ent(nucleo(msub(M,mesc(fr(D.l1),ident(3))))[0]);
+  D.P1=completar(D.v1);D.M1=mmul(inv(D.P1),mmul(M,D.P1));
+  D.B=[[D.M1[1][1],D.M1[1][2]],[D.M1[2][1],D.M1[2][2]]];
+  const rb=raicesEnteras(polcar(D.B));D.mu=rb.raices[0].l;
+  D.w=ent(nucleo(msub(D.B,mesc(fr(D.mu),ident(2))))[0]);D.Q=completar(D.w);D.B2=mmul(inv(D.Q),mmul(D.B,D.Q));
+  const P2=[[fr(1),fr(0),fr(0)],[fr(0),D.Q[0][0],D.Q[0][1]],[fr(0),D.Q[1][0],D.Q[1][1]]];
+  D.P=mmul(D.P1,P2);D.T=mmul(inv(D.P),mmul(M,D.P));return D;};
+let D=null;
+const col=(X,j)=>X.map(r=>r[j].v());
+const unit=a=>{const h=Math.hypot(...a)||1;return a.map(x=>x/h);};
+const dib=canvasWidget($('#ala4e-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+  const V=vista3d(w,h,cam,5);ctx.clearRect(0,0,w,h);ejes3d(ctx,V,4,coma);if(!D||!D.ok)return;
+  const p1=unit(col(D.P,0)),p2=unit(col(D.P,1)),p3=unit(col(D.P,2));
+  if(paso>=3){const c=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,b])=>[0,1,2].map(i=>3*(a*p1[i]+b*p2[i])));poli3d(ctx,V,c,rgba('--c-apl',.2),tok('--c-apl'),2);}
+  if(paso>=1){linea3d(ctx,V,p1.map(x=>-3.6*x),p1.map(x=>3.6*x),tok('--accent'),3.2);}
+  if(paso>=4){[p1,p2,p3].forEach(p=>{const a=V.P([0,0,0]),b=V.P(p.map(x=>3*x));arrow(ctx,a[0],a[1],b[0],b[1],tok('--good'),3);});
+    ['p₁','p₂','p₃'].forEach((t,i)=>{const q=V.P([p1,p2,p3][i].map(x=>3.4*x));label(ctx,t,q[0]+6,q[1]-8,tok('--good'));});}
+  const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+});
+const vt=v=>'('+v.map(x=>x.s()).join(', ')+')';
+const mh=(X,rojo)=>mhtml('ala4e-m',X,rojo);
+function leer(){
+  D=calc();const L=[];
+  if(!D.ok){L.push('<span class="warn">Esta matriz tiene autovalores no enteros: este laboratorio solo trabaja con enteros. Cambia las entradas.</span>');dib();$('#ala4e-out').innerHTML=L.join('');return;}
+  // opciones del autovalor inicial
+  const sel=$('#ala4e-lam');if(sel.dataset.m!==D.raices.map(q=>q.l).join()){sel.innerHTML=D.raices.map(q=>'<option value="'+q.l+'">'+q.l+' (m_a = '+q.m+')</option>').join('');sel.dataset.m=D.raices.map(q=>q.l).join();}
+  sel.value=D.l1;
+  L.push('<span class="big">Paso '+paso+' de 4</span>');
+  L.push('<span>M = '+mh(D.M)+'  autovalores enteros: '+D.raices.map(q=>q.l+(q.m>1?' (doble)':'')).join(', ')+'.</span>');
+  if(paso>=1)L.push('<span>1. Un autovector de λ₁ = '+D.l1+': v₁ = '+vt(D.v1)+'. Se cumple Mv₁ = λ₁v₁: '+vt(mmul(D.M,D.v1.map(x=>[x])).map(r=>r[0]))+' = '+D.l1+'·v₁. La recta V₁ = gen{v₁} es invariante.</span>');
+  if(paso>=2)L.push('<span>2. Se completa a una base con vectores canónicos: P₁ = '+mh(D.P1)+' y P₁⁻¹MP₁ = '+mh(D.M1,(i,j)=>j===0&&i>0&&D.M1[i][j].z()?'ala4e-r':'')+'  La primera columna ya es (λ₁, 0, 0); queda el bloque B = '+mh(D.B)+'</span>');
+  if(paso>=3)L.push('<span>3. Se repite en B (2×2): un autovalor μ = '+D.mu+' con vector w = '+vt(D.w)+'; Q = '+mh(D.Q)+' y Q⁻¹BQ = '+mh(D.B2,(i,j)=>i>j&&D.B2[i][j].z()?'ala4e-r':'')+'  Con p₁ y p₂ = P₁(0,w) se forma el plano invariante V₂.</span>');
+  if(paso>=4){L.push('<span>4. P = P₁·diag(1, Q) = '+mh(D.P)+' y P⁻¹MP = '+mh(D.T,(i,j)=>i>j&&D.T[i][j].z()?'ala4e-r':'')+'</span>');
+    const tri=D.T[1][0].z()&&D.T[2][0].z()&&D.T[2][1].z();
+    L.push(tri?'<span class="ok">Triangular superior: la diagonal ('+[0,1,2].map(i=>D.T[i][i].s()).join(', ')+') son los autovalores con su multiplicidad. V₁ ⊂ V₂ ⊂ ℝ³ es una cadena de subespacios invariantes.</span>':'<span class="warn">No quedó triangular: revisa.</span>');}
+  else L.push('<span>Pulsa «Siguiente paso» para continuar.</span>');
+  $('#ala4e-ant').disabled=paso===0;$('#ala4e-sig').disabled=paso===4;$('#ala4e-az').value=cam.az;
+  ed.sync();dib();$('#ala4e-out').innerHTML=L.join('');
+}
+girar3d($('#ala4e-cv'),cam,()=>{$('#ala4e-az').value=cam.az;dib();},()=>false);
+$('#ala4e-az').addEventListener('input',e=>{cam.az=+e.target.value;dib();});
+$('#ala4e-sig').addEventListener('click',()=>{if(paso<4){paso++;leer();}});
+$('#ala4e-ant').addEventListener('click',()=>{if(paso>0){paso--;leer();}});
+$('#ala4e-rei').addEventListener('click',()=>{paso=0;leer();});
+$('#ala4e-lam').addEventListener('change',e=>{lamSel=+e.target.value;paso=0;leer();});
+$('#ala4e-pre').addEventListener('change',()=>{const p=$('#ala4e-pre').value.split(',').map(Number);for(let i=0;i<9;i++)A[i/3|0][i%3]=p[i];paso=0;lamSel=null;leer();});
+leer();
+
+})();
+</script>
+</body>
+</html>

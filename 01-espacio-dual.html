@@ -1,0 +1,1145 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Espacio dual · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="espacio-dual">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 14</span><h1>El espacio dual</h1><p class="lede">Un termómetro, una balanza y un velocímetro hacen lo mismo: reciben algo complicado y devuelven un solo número, y lo hacen de forma lineal. Los instrumentos de medida de un espacio vectorial se llaman funcionales, y juntos forman otro espacio, el dual, con su propia base. Este capítulo muestra cómo se construye, qué es el anulador de un subespacio, por qué un vector también es un instrumento (el doble dual) y qué le pasa a una transformación vista desde el lado de los instrumentos: su transpuesta.</p><p class="descargas"><a href="01-espacio-dual.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Funcionales lineales: medir un vector con un número</h2><div class="prose"><p>Una persona de la nube de datos del curso es un vector: Ana es <span class="math">(10,7,16)</span>, sus horas de estudio por semana, sus horas de sueño por noche y su nota. Para hablar de ella no hace falta el vector entero: a veces basta un número, como el total de horas que registra, <span class="math">10+7=17</span>. Ese «instrumento» recibe un vector y entrega un número, y lo hace con una regla simple: si se duplica el vector, se duplica la lectura; si se suman dos personas, se suman sus lecturas.</p></div><div class="enunciado enunciado-definicion" id="c01-funcional"><p class="enunciado-t"><b>Definición 1.1</b> <span class="nombre">(funcional lineal)</span></p><p>Sea <span class="math">V</span> un espacio vectorial sobre <span class="math">\mathbb K</span>. Un <b>funcional lineal</b> (<i>linear functional</i>, o <i>linear form</i>) sobre <span class="math">V</span> es una función <span class="math">\varphi\colon V\to\mathbb K</span> que cumple <span class="math">\varphi(\mathbf u+\mathbf v)=\varphi(\mathbf u)+\varphi(\mathbf v)</span> y <span class="math">\varphi(c\mathbf v)=c\,\varphi(\mathbf v)</span> para todos <span class="math">\mathbf u,\mathbf v\in V</span> y <span class="math">c\in\mathbb K</span>. Es una transformación lineal (<a href="https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html" target="_blank" rel="noopener">capítulo 10 de Álgebra lineal</a>) cuyo espacio de llegada es el propio cuerpo.</p></div><div class="enunciado enunciado-ejemplo" id="c01-ej-funcionales"><p class="enunciado-t"><b>Ejemplo 1.2</b> <span class="nombre">(instrumentos de medida)</span></p><p>(a) En <span class="math">\mathbb K^n</span>, la <span class="math">i</span>-ésima coordenada <span class="math">\mathbf x\mapsto x_i</span>. (b) En la nube, <span class="math">\varphi(x,y,z)=x+y</span> da el total de horas: 17 para Ana, 12 para Bruno, 14 para Carla, 11 para Darío y 11 para Eva. (c) En <span class="math">M_n(\mathbb K)</span>, la traza. (d) En <span class="math">\mathcal P_n</span>, la evaluación <span class="math">p\mapsto p(a)</span> y también <span class="math">p\mapsto p'(0)</span>. (e) En <span class="math">C[0,1]</span>, la integral <span class="math">f\mapsto\int_0^1 f</span>.</p><p>No son funcionales: <span class="math">x\mapsto x+1</span> en <span class="math">\mathbb R</span> (manda <span class="math">0</span> a <span class="math">1</span>), <span class="math">\mathbf v\mapsto\lVert\mathbf v\rVert</span> (no es aditiva: <span class="math">\lVert(1,0)+(-1,0)\rVert=0\ne2</span>) ni el determinante en <span class="math">M_2(\mathbb K)</span>, porque <span class="math">\det(2I)=4\ne2\det I</span>.</p></div><figure class="fig fig-esquema" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Un funcional lineal es un instrumento que recibe un vector y devuelve un número. Dos ejemplos con Ana, de coordenadas diez, siete, dieciséis: el funcional x más y da diecisiete, el total de horas, y el funcional z da dieciséis, la nota. A la derecha, las dos reglas de la linealidad: la lectura de una suma es la suma de las lecturas y la lectura del doble es el doble.">
+<defs><marker id="m01-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN FUNCIONAL ES UN INSTRUMENTO DE MEDIDA</text>
+<rect x="20" y="70" width="150" height="70" rx="10" class="caja c-enl"/>
+<text x="95" y="100" class="t t-s t-m" text-anchor="middle">vector</text>
+<text x="95" y="122" class="t t-mono t-s t-b" text-anchor="middle">Ana = (10, 7, 16)</text>
+<path d="M174 105 L226 105" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m01-d1-accent)"/>
+<rect x="230" y="70" width="190" height="70" rx="10" class="caja c-red"/>
+<text x="325" y="100" class="t t-mono t-b" text-anchor="middle">φ(x, y, z) = x + y</text>
+<text x="325" y="122" class="t t-s" text-anchor="middle">total de horas</text>
+<path d="M424 105 L476 105" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m01-d1-accent)"/>
+<rect x="480" y="70" width="90" height="70" rx="10" class="caja c-tra"/>
+<text x="525" y="100" class="t t-s t-m" text-anchor="middle">número</text>
+<text x="525" y="124" class="t t-b" text-anchor="middle" style="font-size:20px">17</text>
+<rect x="20" y="190" width="150" height="70" rx="10" class="caja c-enl"/>
+<text x="95" y="220" class="t t-s t-m" text-anchor="middle">vector</text>
+<text x="95" y="242" class="t t-mono t-s t-b" text-anchor="middle">Ana = (10, 7, 16)</text>
+<path d="M174 225 L226 225" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m01-d1-accent)"/>
+<rect x="230" y="190" width="190" height="70" rx="10" class="caja c-red"/>
+<text x="325" y="220" class="t t-mono t-b" text-anchor="middle">ψ(x, y, z) = z</text>
+<text x="325" y="242" class="t t-s" text-anchor="middle">la nota</text>
+<path d="M424 225 L476 225" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m01-d1-accent)"/>
+<rect x="480" y="190" width="90" height="70" rx="10" class="caja c-tra"/>
+<text x="525" y="220" class="t t-s t-m" text-anchor="middle">número</text>
+<text x="525" y="244" class="t t-b" text-anchor="middle" style="font-size:20px">16</text>
+<rect x="596" y="70" width="150" height="190" rx="10" class="caja"/>
+<text x="671" y="98" class="t t-xs t-b k-red" text-anchor="middle">LINEALIDAD</text>
+<text x="671" y="128" class="t t-mono t-s" text-anchor="middle">φ(u + v)</text>
+<text x="671" y="146" class="t t-mono t-s" text-anchor="middle">= φ(u) + φ(v)</text>
+<text x="671" y="184" class="t t-mono t-s" text-anchor="middle">φ(c·v)</text>
+<text x="671" y="202" class="t t-mono t-s" text-anchor="middle">= c·φ(v)</text>
+<text x="671" y="236" class="t t-s t-m" text-anchor="middle">sumar o escalar da lo</text>
+<text x="671" y="252" class="t t-s t-m" text-anchor="middle">mismo antes que después</text>
+<text x="380" y="330" class="t t-s t-m" text-anchor="middle">Los instrumentos también se suman y se escalan: ese conjunto es el espacio dual V*.</text>
+</svg></div><figcaption><b>Un funcional es un instrumento.</b> Entra un vector, sale un número. Con la nube: el total de horas <span class="math">x+y</span> y la nota <span class="math">z</span> miden a Ana, y dan <span class="math">17</span> y <span class="math">16</span>. Los instrumentos se pueden sumar y escalar, y eso es lo que hará del conjunto de todos ellos un espacio.</figcaption></figure><div class="prose"><p>En <span class="math">\mathbb K^n</span> no hay más funcionales que los de la forma «combinación de coordenadas».</p></div><div class="enunciado enunciado-proposicion" id="c01-fila"><p class="enunciado-t"><b>Proposición 1.3</b> <span class="nombre">(los funcionales de K^n son filas)</span></p><p>Un <span class="math">\varphi\colon\mathbb K^n\to\mathbb K</span> es lineal si y solo si existen <span class="math">a_1,\dots,a_n\in\mathbb K</span> con <span class="math">\varphi(\mathbf x)=a_1x_1+\cdots+a_nx_n</span>. Los <span class="math">a_i</span> son <span class="math">\varphi(\mathbf e_i)</span>, y se escriben como una fila: <span class="math">\varphi(\mathbf x)=(a_1\ \cdots\ a_n)\,\mathbf x</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-fila">Proposición 1.3</a></summary><p>Si <span class="math">\varphi</span> es lineal, <span class="math">\mathbf x=\sum_i x_i\mathbf e_i</span> da <span class="math">\varphi(\mathbf x)=\sum_i x_i\varphi(\mathbf e_i)</span>, y se toma <span class="math">a_i=\varphi(\mathbf e_i)</span>. Recíprocamente, <span class="math">\mathbf x\mapsto\mathbf a^{\mathsf T}\mathbf x</span> es lineal por las propiedades del producto de matrices. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Los vectores son columnas y los funcionales son filas: por eso <span class="math">\varphi(\mathbf x)</span> es un producto de una fila por una columna. Para ver qué hace un funcional conviene mirar dónde vale lo mismo. En <span class="math">\mathbb R^2</span>, <span class="math">\varphi(x,y)=ax+by</span> vale <span class="math">0</span> en una recta por el origen y <span class="math">c</span> en una recta paralela a ella: un funcional es una familia de rectas paralelas, igualmente espaciadas y numeradas <span class="math">\dots,-1,0,1,2,\dots</span>. Un funcional «grande» tiene las rectas apretadas.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Funcionales como rectas de nivel: elige un funcional en R² y mira la familia de rectas donde vale 0, 1, 2…</h3></div><p class="hint">Elige <span class="math">a</span> y <span class="math">b</span> de <span class="math">\varphi(x,y)=ax+by</span>. El laboratorio dibuja las rectas <span class="math">\varphi=c</span> para valores enteros de <span class="math">c</span>. Arrastra el vector <span class="math">\mathbf v</span> o escribe sus coordenadas: la lectura da <span class="math">\varphi(\mathbf v)</span> y dice entre qué dos rectas cae. Con <span class="math">\varphi=0</span> no hay rectas que numerar, y con <span class="math">\varphi</span> grande las rectas se aprietan.</p><style>
+[id="01-lab-1"] .ala1a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="01-lab-1"] .ala1a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="01-lab-1"] .ala1a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="01-lab-1"] .ala1a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="01-lab-1"] .ala1a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="01-lab-1"] .ala1a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="01-lab-1"] .ala1a-par canvas{min-width:0}
+@media (max-width:640px){[id="01-lab-1"] .ala1a-par{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-1"] .readout .big{display:block}
+[id="01-lab-1"] .ala1a-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="01-lab-1"] .ala1a-tab th,[id="01-lab-1"] .ala1a-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Funcional φ(x, y) = a·x + b·y
+    <select id="ala1a-pre">
+      <option value="1,0">φ = x</option>
+      <option value="0,1">φ = y</option>
+      <option value="1,1" selected>φ = x + y</option>
+      <option value="2,1">φ = 2x + y</option>
+      <option value="1,-1">φ = x − y</option>
+      <option value="0.5,0.5">φ = 0,5x + 0,5y</option>
+      <option value="3,-2">φ = 3x − 2y</option>
+      <option value="0,0">φ = 0 (el funcional nulo)</option>
+    </select></label>
+</div>
+<div class="ala1a-fila">
+  <div><b>v = (x, y)</b> <div class="ala1a-ed" style="--nc:2" role="group" aria-label="Entradas de v"><input type="number" step="0.5" min="-6" max="6" value="3" id="ala1a-v1" aria-label="x de v"><input type="number" step="0.5" min="-5" max="5" value="2" id="ala1a-v2" aria-label="y de v"></div></div>
+  <div><b>φ = (a, b)</b> <div class="ala1a-ed" style="--nc:2" role="group" aria-label="Entradas de φ"><input type="number" step="0.5" min="-3" max="3" value="1" id="ala1a-f11" aria-label="f11"><input type="number" step="0.5" min="-3" max="3" value="1" id="ala1a-f12" aria-label="f12"></div></div>
+</div>
+<canvas id="ala1a-cv" role="img" aria-label="Plano con las rectas de nivel del funcional φ para valores enteros, la recta donde vale cero más gruesa, y un punto naranja arrastrable v con su propia recta de nivel en guiones. Las rectas son paralelas y equiespaciadas."></canvas>
+<p class="hint">Arrastra el punto naranja (el vector v, en pasos de 0,5) o escribe sus coordenadas, o cambia a y b. Las rectas son paralelas y están numeradas: la lectura dice entre qué dos rectas cae v.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>φ = 0 (un subespacio)</span><span><i style="background:var(--muted)"></i>φ = c, con c entero</span><span><i style="background:var(--warm)"></i>v, que arrastras</span></div>
+<div class="readout texto" id="ala1a-out" aria-live="polite"></div></div></section>
+<section><h2>El espacio dual y la base dual</h2><div class="prose"><p>Los instrumentos de un espacio se pueden combinar: la suma de dos termómetros es un instrumento, y el doble de uno también. Es la suma de funciones de siempre.</p></div><div class="enunciado enunciado-definicion" id="c01-dual"><p class="enunciado-t"><b>Definición 1.4</b> <span class="nombre">(espacio dual)</span></p><p>El <b>espacio dual</b> (<i>dual space</i>) de <span class="math">V</span> es el conjunto <span class="math">V^*</span> de todos los funcionales lineales sobre <span class="math">V</span>, con <span class="math">(\varphi+\psi)(\mathbf v)=\varphi(\mathbf v)+\psi(\mathbf v)</span> y <span class="math">(c\varphi)(\mathbf v)=c\,\varphi(\mathbf v)</span>. Es el espacio de las transformaciones lineales <span class="math">V\to\mathbb K</span>, y por tanto un espacio vectorial; su cero es el funcional nulo.</p></div><div class="prose"><p>La <a class="ref" href="#c01-fila">Proposición 1.3</a> dice que <span class="math">(\mathbb K^n)^*</span> es el espacio de las filas de longitud <span class="math">n</span>. ¿Qué dimensión tiene <span class="math">V^*</span> en general? Para contestar hace falta una base, y hay una natural.</p></div><div class="enunciado enunciado-definicion" id="c01-base-dual"><p class="enunciado-t"><b>Definición 1.5</b> <span class="nombre">(base dual)</span></p><p>Sea <span class="math">\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}</span> una base de <span class="math">V</span>. Su <b>base dual</b> (<i>dual basis</i>) es <span class="math">\mathcal B^*=\{\varphi_1,\dots,\varphi_n\}\subseteq V^*</span>, donde <span class="math">\varphi_i</span> es el único funcional con <span class="math">\varphi_i(\mathbf v_j)=\delta_{ij}</span> (vale <span class="math">1</span> si <span class="math">i=j</span> y <span class="math">0</span> si no). Existe y es único porque una transformación lineal queda determinada por lo que hace con una base. En palabras: <span class="math">\varphi_i(\mathbf v)</span> es la <span class="math">i</span>-ésima coordenada de <span class="math">\mathbf v</span> en <span class="math">\mathcal B</span>.</p></div><div class="enunciado enunciado-teorema" id="c01-dim-dual"><p class="enunciado-t"><b>Teorema 1.6</b> <span class="nombre">(la base dual es una base)</span></p><p>Si <span class="math">\dim V=n</span>, entonces <span class="math">\mathcal B^*</span> es una base de <span class="math">V^*</span> y <span class="math">\dim V^*=n</span>. Además, todo <span class="math">\varphi\in V^*</span> cumple <span class="math">\varphi=\sum_{i}\varphi(\mathbf v_i)\,\varphi_i</span>, y todo <span class="math">\mathbf v\in V</span> cumple <span class="math">\mathbf v=\sum_i\varphi_i(\mathbf v)\,\mathbf v_i</span>.</p></div><div class="prose"><p>La idea: un funcional queda determinado por sus valores en la base, y esos valores son justo los coeficientes en <span class="math">\mathcal B^*</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-dim-dual">Teorema 1.6</a></summary><p>Sea <span class="math">\varphi\in V^*</span> y <span class="math">\psi=\sum_i\varphi(\mathbf v_i)\varphi_i</span>. Entonces <span class="math">\psi(\mathbf v_j)=\sum_i\varphi(\mathbf v_i)\delta_{ij}=\varphi(\mathbf v_j)</span> para todo <span class="math">j</span>; como dos transformaciones lineales que coinciden en una base son iguales, <span class="math">\psi=\varphi</span>. Así <span class="math">\mathcal B^*</span> genera <span class="math">V^*</span>. Si <span class="math">\sum_i c_i\varphi_i=0</span>, evaluar en <span class="math">\mathbf v_j</span> da <span class="math">c_j=0</span>, de modo que es independiente. La última igualdad es la definición de coordenadas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c01-ej-base"><p class="enunciado-t"><b>Ejemplo 1.7</b> <span class="nombre">(la base de referencia)</span></p><p>Sea <span class="math">\mathcal B=\{(2,1),(1,1)\}</span>. Se busca <span class="math">\varphi_1(x,y)=ax+by</span> con <span class="math">\varphi_1(2,1)=1</span> y <span class="math">\varphi_1(1,1)=0</span>: <span class="math">2a+b=1</span> y <span class="math">a+b=0</span> dan <span class="math">a=1</span>, <span class="math">b=-1</span>, y <span class="math">\varphi_1(x,y)=x-y</span>. Igual, <span class="math">\varphi_2(x,y)=-x+2y</span>. Para <span class="math">(3,4)</span> resulta <span class="math">\varphi_1(3,4)=-1</span> y <span class="math">\varphi_2(3,4)=5</span>, que son sus coordenadas en <span class="math">\mathcal B</span>: <span class="math">(3,4)=-(2,1)+5(1,1)</span>.</p></div><div class="prose"><p>Hay una forma de hacerlo sin resolver sistemas.</p></div><div class="enunciado enunciado-proposicion" id="c01-filas-inversa"><p class="enunciado-t"><b>Proposición 1.8</b> <span class="nombre">(la base dual como filas de P⁻¹)</span></p><p>Si <span class="math">\mathcal B</span> es una base de <span class="math">\mathbb K^n</span> y <span class="math">P</span> es la matriz cuyas columnas son sus vectores, los funcionales de la base dual son las filas de <span class="math">P^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-filas-inversa">Proposición 1.8</a></summary><p>El producto de la fila <span class="math">i</span> de <span class="math">P^{-1}</span> por la columna <span class="math">j</span> de <span class="math">P</span> es la entrada <span class="math">(i,j)</span> de <span class="math">P^{-1}P=I</span>, es decir, <span class="math">\delta_{ij}</span>. Eso es la definición de <span class="math">\varphi_i</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En el ejemplo, <span class="math">P=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span> y <span class="math">P^{-1}=\begin{pmatrix}1&amp;-1\\-1&amp;2\end{pmatrix}</span>: sus filas son <span class="math">\varphi_1</span> y <span class="math">\varphi_2</span>. Y hay una trampa: <span class="math">\varphi_1</span> no depende solo de <span class="math">\mathbf v_1</span>, sino de toda la base. Si se cambia <span class="math">\mathbf v_2</span> por <span class="math">(1,0)</span>, el vector <span class="math">\mathbf v_1=(2,1)</span> sigue igual, pero la base dual pasa a ser <span class="math">\varphi_1=y</span> y <span class="math">\varphi_2=x-2y</span>.</p><p>Falta ver cómo cambian las coordenadas. Un vector <span class="math">\mathbf v</span> tiene coordenadas <span class="math">[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v</span>. Un funcional <span class="math">\varphi</span>, escrito como fila en la base canónica, tiene como coordenadas en <span class="math">\mathcal B^*</span> sus valores en la base, <span class="math">(\varphi(\mathbf v_1),\dots,\varphi(\mathbf v_n))=\varphi P</span>, por el <a class="ref" href="#c01-dim-dual">Teorema 1.6</a>: se multiplica por <span class="math">P</span>, mientras que al vector se lo multiplica por <span class="math">P^{-1}</span>. Las dos transformaciones van en sentidos contrarios y se compensan, de modo que el número <span class="math">\varphi(\mathbf v)=(\varphi P)(P^{-1}\mathbf v)</span> no depende de la base. Con <span class="math">\varphi=(5,7)</span> y <span class="math">\mathbf v=(3,4)</span>: las coordenadas son <span class="math">(17,12)</span> y <span class="math">(-1,5)</span>, y <span class="math">17\cdot(-1)+12\cdot5=43=5\cdot3+7\cdot4</span>. Los físicos llaman a estas dos maneras de cambiar <b>contravariante</b> (<i>contravariant</i>: los vectores) y <b>covariante</b> (<i>covariant</i>: los funcionales).</p></div><figure class="fig fig-esquema" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="La base dual de la base formada por los vectores dos, uno y uno, uno. En el plano se dibujan las rectas donde cada funcional dual vale cero y uno. La recta phi uno igual a cero pasa por el origen y por b dos; la recta phi uno igual a uno pasa por b uno, paralela a la anterior. Con phi dos es al revés: vale cero sobre b uno y uno sobre b dos. El punto tres, cuatro está marcado: phi uno vale menos uno y phi dos vale cinco, sus coordenadas en la base.">
+<defs><marker id="m01-d2-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m01-d2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CADA FUNCIONAL DUAL: DOS RECTAS, UN VECTOR EN CADA UNA</text>
+<path d="M20 348.6 L20 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M54 348.6 L54 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M88 348.6 L88 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M122 348.6 L122 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M156 348.6 L156 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M190 348.6 L190 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M224 348.6 L224 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M258 348.6 L258 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M292 348.6 L292 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M326 348.6 L326 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M360 348.6 L360 59.6" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 318 L360 318" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 284 L360 284" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 250 L360 250" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 216 L360 216" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 182 L360 182" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 148 L360 148" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 114 L360 114" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 80 L360 80" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<path d="M20 250 L360 250" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M190 348.6 L190 59.6" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M91.4 348.6 L360 80" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;stroke-dasharray:6 4"/>
+<path d="M125.4 348.6 L360 114" class="ln" style="stroke:var(--c-apl);stroke-width:2"/>
+<path d="M20 335 L360 165" class="ln" style="stroke:var(--good);stroke-width:2;stroke-dasharray:6 4"/>
+<path d="M20 318 L360 148" class="ln" style="stroke:var(--good);stroke-width:2"/>
+<text x="368" y="84" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">φ₁ = 0</text>
+<text x="368" y="118" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">φ₁ = 1</text>
+<text x="368" y="152" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">φ₂ = 1</text>
+<text x="368" y="179" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">φ₂ = 0</text>
+<path d="M190 250 L258 216" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m01-d2-c-apl)"/>
+<path d="M190 250 L224 216" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m01-d2-good)"/>
+<text x="266" y="232" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--c-apl)">b₁ = (2, 1)</text>
+<text x="216" y="206" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--good)">b₂ = (1, 1)</text>
+<circle cx="292" cy="114" r="6" style="fill:var(--warm)"/>
+<text x="282" y="118" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">(3, 4)</text>
+<circle cx="190" cy="250" r="3.5" style="fill:var(--ink)"/>
+<rect x="450" y="60" width="290" height="330" rx="10" class="caja"/>
+<text x="595" y="88" class="t t-xs t-b k-red" text-anchor="middle">LO QUE DICEN LAS RECTAS</text>
+<text x="468" y="124" class="t t-mono t-b" text-anchor="start" style="fill:var(--c-apl)">φ₁(x, y) = x − y</text>
+<text x="468" y="148" class="t t-mono t-b" text-anchor="start" style="fill:var(--good)">φ₂(x, y) = −x + 2y</text>
+<text x="468" y="188" class="t t-mono t-s" text-anchor="start">φ₁(b₁) = 1    φ₁(b₂) = 0</text>
+<text x="468" y="208" class="t t-mono t-s" text-anchor="start">φ₂(b₁) = 0    φ₂(b₂) = 1</text>
+<text x="468" y="246" class="t t-s" text-anchor="start">Son las filas de P⁻¹, con</text>
+<text x="468" y="264" class="t t-s t-mono" text-anchor="start" style="font-size:10px">P = (2 1 ; 1 1) y P⁻¹ = (1 −1 ; −1 2).</text>
+<text x="468" y="302" class="t t-s t-b" text-anchor="start">En (3, 4):</text>
+<text x="468" y="322" class="t t-mono t-s" text-anchor="start" style="fill:var(--warm)">φ₁ = −1,  φ₂ = 5</text>
+<text x="468" y="346" class="t t-s" text-anchor="start">son las coordenadas de (3, 4)</text>
+<text x="468" y="364" class="t t-s" text-anchor="start">en la base: −b₁ + 5 b₂.</text>
+</svg></div><figcaption><b>Cada funcional dual, dos rectas.</b> Para <span class="math">\mathcal B=\{(2,1),(1,1)\}</span>, la recta <span class="math">\varphi_1=0</span> pasa por <span class="math">\mathbf b_2</span> y la recta <span class="math">\varphi_1=1</span> pasa por <span class="math">\mathbf b_1</span>, paralela a la anterior. Con <span class="math">\varphi_2</span> es al revés. Por eso <span class="math">\varphi_i(\mathbf b_j)=\delta_{ij}</span>.</figcaption></figure><figure class="fig fig-comparacion" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 380" role="img" aria-label="Una base y su dual lado a lado. A la izquierda la matriz P cuyas columnas son los vectores de la base, dos, uno y uno, uno. En el centro la matriz P inversa, cuyas filas son los funcionales de la base dual, uno, menos uno y menos uno, dos. Su producto es la identidad: el funcional i aplicado al vector j da uno si i es igual a j y cero si no. Abajo, cómo cambian las coordenadas: un vector se multiplica por P inversa y un funcional por P.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA BASE Y SU DUAL, LADO A LADO</text>
+<rect x="20" y="50" width="220" height="150" rx="10" class="caja c-enl"/>
+<text x="130" y="76" class="t t-s t-b k-enl" text-anchor="middle">base dual B*  (filas)</text>
+<path d="M84 100 Q76 128 84 156" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M176 100 Q184 128 176 156" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="108" y="119.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="152" y="119.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="108" y="145.5" class="t t-mono" text-anchor="middle">−1</text>
+<text x="152" y="145.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="130" y="186" class="t t-s" text-anchor="middle">φ₁, φ₂ = filas de P⁻¹</text>
+<text x="262" y="128" class="t t-b" text-anchor="middle" style="font-size:22px">·</text>
+<rect x="284" y="50" width="220" height="150" rx="10" class="caja c-red"/>
+<text x="394" y="76" class="t t-s t-b k-red" text-anchor="middle">base B  (columnas)</text>
+<path d="M348 100 Q340 128 348 156" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M440 100 Q448 128 440 156" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="372" y="119.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="416" y="119.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="372" y="145.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="416" y="145.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="394" y="186" class="t t-s" text-anchor="middle">b₁, b₂ = columnas de P</text>
+<text x="526" y="128" class="t t-b" text-anchor="middle" style="font-size:22px">=</text>
+<rect x="548" y="50" width="190" height="150" rx="10" class="caja c-tra"/>
+<text x="643" y="76" class="t t-s t-b k-tra" text-anchor="middle">φᵢ(bⱼ) = δᵢⱼ</text>
+<path d="M597 100 Q589 128 597 156" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M689 100 Q697 128 689 156" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="621" y="119.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="665" y="119.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="621" y="145.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="665" y="145.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="643" y="186" class="t t-s" text-anchor="middle">cada uno vale 1 en el suyo</text>
+<rect x="20" y="226" width="358" height="118" rx="10" class="caja"/>
+<text x="199" y="250" class="t t-xs t-b k-red" text-anchor="middle">UN VECTOR v</text>
+<text x="199" y="278" class="t t-mono t-b" text-anchor="middle">coordenadas = P⁻¹ v</text>
+<text x="199" y="302" class="t t-mono t-s" text-anchor="middle">con v = (3, 4): (−1, 5)</text>
+<text x="199" y="326" class="t t-s t-m" text-anchor="middle">las mide la base dual</text>
+<rect x="398" y="226" width="342" height="118" rx="10" class="caja"/>
+<text x="569" y="250" class="t t-xs t-b k-red" text-anchor="middle">UN FUNCIONAL φ (fila)</text>
+<text x="569" y="278" class="t t-mono t-b" text-anchor="middle">coordenadas = φ P</text>
+<text x="569" y="302" class="t t-mono t-s" text-anchor="middle">con φ = (5, 7): (17, 12)</text>
+<text x="569" y="326" class="t t-s t-m" text-anchor="middle">son sus valores en la base</text>
+<text x="380" y="368" class="t t-s t-m" text-anchor="middle">Los dos cambios se compensan: (φ P)(P⁻¹ v) = φ v  →  17·(−1) + 12·5 = 43 = 5·3 + 7·4</text>
+</svg></div><figcaption><b>Una base y su dual, lado a lado.</b> Los vectores de <span class="math">\mathcal B</span> son las columnas de <span class="math">P</span> y los funcionales de <span class="math">\mathcal B^*</span> son las filas de <span class="math">P^{-1}</span>; unos se aplican a vectores y los otros los miden, y al encontrarse dan la identidad.</figcaption></figure><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La base dual: arrastra una base de R² y mira los dos funcionales duales, cada uno vale 1 en su vector y 0 en el otro</h3></div><p class="hint">Arrastra <span class="math">\mathbf b_1</span> y <span class="math">\mathbf b_2</span> (coordenadas enteras). Se dibujan las rectas <span class="math">\varphi_1=0,1</span> y <span class="math">\varphi_2=0,1</span> y la lectura da <span class="math">\varphi_1,\varphi_2</span> con fracciones exactas, como filas de <span class="math">P^{-1}</span>. Arrastra (o escribe) además un vector <span class="math">\mathbf v</span>: sus coordenadas son <span class="math">(\varphi_1(\mathbf v),\varphi_2(\mathbf v))</span>. Mueve solo <span class="math">\mathbf b_2</span> y mira cambiar <span class="math">\varphi_1</span>.</p><style>
+[id="01-lab-2"] .ala1b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="01-lab-2"] .ala1b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="01-lab-2"] .ala1b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="01-lab-2"] .ala1b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="01-lab-2"] .ala1b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="01-lab-2"] .ala1b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="01-lab-2"] .ala1b-par canvas{min-width:0}
+@media (max-width:640px){[id="01-lab-2"] .ala1b-par{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-2"] .readout .big{display:block}
+[id="01-lab-2"] .ala1b-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="01-lab-2"] .ala1b-tab th,[id="01-lab-2"] .ala1b-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Base B (columnas de P)
+    <select id="ala1b-pb">
+      <option value="2,1,1,1" selected>B = {(2,1),(1,1)}</option>
+      <option value="1,0,0,1">Canónica {(1,0),(0,1)}</option>
+      <option value="1,1,1,-1">{(1,1),(1,−1)}</option>
+      <option value="2,1,1,0">{(2,1),(1,0)}: mismo b₁, otro b₂</option>
+    </select></label>
+</div>
+<div class="ala1b-fila">
+  <div><b>v = (x, y)</b> <div class="ala1b-ed" style="--nc:2" role="group" aria-label="Entradas de v"><input type="number" step="1" min="-6" max="6" value="3" id="ala1b-v1" aria-label="x de v"><input type="number" step="1" min="-5" max="5" value="4" id="ala1b-v2" aria-label="y de v"></div></div>
+  <div><b>P = (b₁ b₂)</b> <div class="ala1b-ed" style="--nc:2" role="group" aria-label="Entradas de P"><input type="number" step="1" min="-4" max="4" value="2" id="ala1b-p11" aria-label="p11"><input type="number" step="1" min="-4" max="4" value="1" id="ala1b-p12" aria-label="p12"><input type="number" step="1" min="-4" max="4" value="1" id="ala1b-p21" aria-label="p21"><input type="number" step="1" min="-4" max="4" value="1" id="ala1b-p22" aria-label="p22"></div></div>
+</div>
+<canvas id="ala1b-cv" role="img" aria-label="Plano con los dos vectores de la base, b uno y b dos, como puntos naranjas arrastrables, un tercer punto v, y las rectas donde cada funcional dual vale cero y uno. La recta phi uno igual a uno pasa por b uno y la de phi dos igual a uno pasa por b dos."></canvas>
+<p class="hint">Arrastra b₁, b₂ y v (coordenadas enteras), o escribe P y v. La recta φ₁ = 1 pasa por b₁ y es paralela a b₂ (que está en φ₁ = 0); con φ₂ es al revés. Mueve solo b₂ y mira cambiar φ₁.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>b₁ y las rectas φ₁ = 0 (guiones) y φ₁ = 1</span><span><i style="background:var(--good)"></i>b₂ y las rectas φ₂ = 0 (guiones) y φ₂ = 1</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala1b-out" aria-live="polite"></div></div><div class="prose"><p>El mismo mecanismo funciona en espacios que no son <span class="math">\mathbb K^n</span>. En <span class="math">\mathcal P_2</span>, con la base <span class="math">\{1,x,x^2\}</span>, el dual es <span class="math">\varphi_k(p)=p^{(k)}(0)/k!</span>: los coeficientes de Taylor en <span class="math">0</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La base dual con NumPy</h3></div><p>Vas a calcular la base dual de la base de referencia como las filas de la inversa de la matriz de la base, y a comprobar que cada funcional vale 1 en su vector y 0 en los demás. Necesitas Python 3.10 o más reciente. Los comandos crean la carpeta <code>algebra-lineal-avanzada</code>, con un entorno virtual, que usan también las prácticas de los demás capítulos.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>mkdir $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy sympy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>mkdir ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python3 -m venv .venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install numpy sympy scipy matplotlib</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>base_dual.py</code> dentro de <code>algebra-lineal-avanzada</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La base dual de R^2 como las filas de la inversa de la matriz de la base.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python base_dual.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">np.set_printoptions(precision=3, suppress=True)</span>
+<span class="ln"></span>
+<span class="ln">P = np.array([[2, 1],</span>
+<span class="ln">              [1, 1]], dtype=float)  # las columnas de P son los vectores de la base B</span>
+<span class="ln">D = np.linalg.inv(P)                 # las filas de D son los funcionales de la base dual</span>
+<span class="ln"></span>
+<span class="ln">print("P (columnas = base B):\n", P)</span>
+<span class="ln">print("inv(P) (filas = base dual):\n", D)</span>
+<span class="ln"></span>
+<span class="ln">print("\nphi_i(v_j), con phi_i la fila i de inv(P) y v_j la columna j de P:")</span>
+<span class="ln">for i in range(2):</span>
+<span class="ln">    for j in range(2):</span>
+<span class="ln">        print(f"  phi_{i+1}(v_{j+1}) = {D[i] @ P[:, j]:.3f}")</span>
+<span class="ln">print("En una sola cuenta, inv(P) @ P =\n", D @ P)</span>
+<span class="ln"></span>
+<span class="ln">v = np.array([3, 4], dtype=float)</span>
+<span class="ln">print("\nphi_1(3,4), phi_2(3,4) =", D @ v, "  (son las coordenadas de (3,4) en B)")</span>
+<span class="ln"></span>
+<span class="ln">phi = np.array([5, 7], dtype=float)           # un funcional cualquiera: phi(x,y) = 5x + 7y</span>
+<span class="ln">coef = phi @ P                                # sus valores en la base: phi(v_1), phi(v_2)</span>
+<span class="ln">print("\nphi = (5,7) vale", coef, "en v_1 y v_2")</span>
+<span class="ln">print("coef[0]*phi_1 + coef[1]*phi_2 =", coef @ D, " (otra vez (5,7))")</span>
+<span class="ln"></span>
+<span class="ln">P2 = np.array([[2, 1],</span>
+<span class="ln">               [1, 0]], dtype=float)          # misma v_1 = (2,1), otro v_2</span>
+<span class="ln">print("\nCon v_2 = (1,0) la base dual es:\n", np.linalg.inv(P2))</span>
+<span class="ln">print("phi_1 cambio aunque v_1 sigue siendo (2,1).")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 33 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python base_dual.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 base_dual.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">P (columnas = base B):</span>
+<span class="ln"> [[2. 1.]</span>
+<span class="ln"> [1. 1.]]</span>
+<span class="ln">inv(P) (filas = base dual):</span>
+<span class="ln"> [[ 1. -1.]</span>
+<span class="ln"> [-1.  2.]]</span>
+<span class="ln"></span>
+<span class="ln">phi_i(v_j), con phi_i la fila i de inv(P) y v_j la columna j de P:</span>
+<span class="ln">  phi_1(v_1) = 1.000</span>
+<span class="ln">  phi_1(v_2) = 0.000</span>
+<span class="ln">  phi_2(v_1) = 0.000</span>
+<span class="ln">  phi_2(v_2) = 1.000</span>
+<span class="ln">En una sola cuenta, inv(P) @ P =</span>
+<span class="ln"> [[1. 0.]</span>
+<span class="ln"> [0. 1.]]</span>
+<span class="ln"></span>
+<span class="ln">phi_1(3,4), phi_2(3,4) = [-1.  5.]   (son las coordenadas de (3,4) en B)</span>
+<span class="ln"></span>
+<span class="ln">phi = (5,7) vale [17. 12.] en v_1 y v_2</span>
+<span class="ln">coef[0]*phi_1 + coef[1]*phi_2 = [5. 7.]  (otra vez (5,7))</span>
+<span class="ln"></span>
+<span class="ln">Con v_2 = (1,0) la base dual es:</span>
+<span class="ln"> [[ 0.  1.]</span>
+<span class="ln"> [ 1. -2.]]</span>
+<span class="ln">phi_1 cambio aunque v_1 sigue siendo (2,1).</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 25 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> las filas de <span class="math">P^{-1}</span> valen <span class="math">1</span> en su vector y <span class="math">0</span> en el otro: la tabla de <span class="math">\varphi_i(\mathbf v_j)</span> es la identidad. Aplicar la base dual a <span class="math">(3,4)</span> da sus coordenadas <span class="math">(-1,5)</span>, y un funcional cualquiera se reconstruye con sus valores en la base. Y al cambiar solo <span class="math">\mathbf v_2</span> cambia <span class="math">\varphi_1</span>.</p></div></section>
+<section><h2>El anulador de un subespacio y su dimensión</h2><div class="prose"><p>Un subespacio de <span class="math">\mathbb R^3</span> se describe con ecuaciones: el plano <span class="math">x+y+z=0</span> es el conjunto donde se anula el funcional <span class="math">x+y+z</span>. Pero un mismo plano cumple muchas ecuaciones equivalentes (<span class="math">2x+2y+2z=0</span>, por ejemplo), y una recta cumple varias distintas a la vez. El conjunto de todos los funcionales que se anulan sobre un subespacio es lo que hace falta estudiar.</p></div><div class="enunciado enunciado-definicion" id="c01-anulador"><p class="enunciado-t"><b>Definición 1.9</b> <span class="nombre">(anulador)</span></p><p>Sea <span class="math">W\subseteq V</span> un subespacio. Su <b>anulador</b> (<i>annihilator</i>) es <span class="math">W^0=\{\varphi\in V^*:\varphi(\mathbf w)=0\ \text{para todo }\mathbf w\in W\}</span>. Es un subespacio de <span class="math">V^*</span>. Si <span class="math">\mathbf w_1,\dots,\mathbf w_k</span> generan <span class="math">W</span>, basta pedir <span class="math">\varphi(\mathbf w_i)=0</span> para cada <span class="math">i</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c01-ej-anulador"><p class="enunciado-t"><b>Ejemplo 1.10</b> <span class="nombre">(una recta y dos planos en R³)</span></p><p>Sea <span class="math">W=\operatorname{gen}\{(1,1,0),(0,1,1)\}</span>. Un funcional <span class="math">(a,b,c)</span> está en <span class="math">W^0</span> si <span class="math">a+b=0</span> y <span class="math">b+c=0</span>, es decir, <span class="math">(a,b,c)=t(1,-1,1)</span>: <span class="math">W^0=\operatorname{gen}\{x-y+z\}</span>. Con el plano <span class="math">W=\{x+y+z=0\}</span> resulta <span class="math">W^0=\operatorname{gen}\{x+y+z\}</span>. Y la recta <span class="math">W=\operatorname{gen}\{(1,1,1)\}</span> tiene <span class="math">W^0=\{(a,b,c):a+b+c=0\}</span>, de dimensión 2: una recta se cumple con dos ecuaciones independientes.</p></div><div class="enunciado enunciado-teorema" id="c01-anulador-dim"><p class="enunciado-t"><b>Teorema 1.11</b> <span class="nombre">(dimensión del anulador)</span></p><p>Si <span class="math">\dim V=n</span> y <span class="math">W\subseteq V</span> es un subespacio, <span class="math">\dim W+\dim W^0=\dim V</span>.</p></div><div class="prose"><p>La idea: se completa una base de <span class="math">W</span> a una de <span class="math">V</span>, y los funcionales de la base dual que corresponden a los vectores nuevos son los que anulan <span class="math">W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-anulador-dim">Teorema 1.11</a></summary><p>Sea <span class="math">\{\mathbf v_1,\dots,\mathbf v_k\}</span> una base de <span class="math">W</span>, completada a una base <span class="math">\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}</span> de <span class="math">V</span>, con base dual <span class="math">\{\varphi_1,\dots,\varphi_n\}</span>. Para <span class="math">j&gt;k</span>, <span class="math">\varphi_j(\mathbf v_i)=0</span> si <span class="math">i\le k</span>, así que <span class="math">\varphi_{k+1},\dots,\varphi_n\in W^0</span>. Recíprocamente, si <span class="math">\varphi\in W^0</span>, entonces <span class="math">\varphi(\mathbf v_i)=0</span> para <span class="math">i\le k</span>, y la fórmula del <a class="ref" href="#c01-dim-dual">Teorema 1.6</a> queda <span class="math">\varphi=\sum_{i&gt;k}\varphi(\mathbf v_i)\varphi_i</span>. Luego <span class="math">\varphi_{k+1},\dots,\varphi_n</span> forman una base de <span class="math">W^0</span>, que tiene <span class="math">n-k</span> elementos. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De la demostración sale algo más: <span class="math">W=\ker\varphi_{k+1}\cap\dots\cap\ker\varphi_n</span>. Una base de <span class="math">W^0</span> es entonces un sistema de ecuaciones de <span class="math">W</span>: pasar de las ecuaciones paramétricas a las implícitas es calcular un anulador.</p></div><div class="enunciado enunciado-proposicion" id="c01-anulador-fil"><p class="enunciado-t"><b>Proposición 1.12</b> <span class="nombre">(el anulador del espacio nulo)</span></p><p>Para <span class="math">A\in M_{m\times n}(\mathbb K)</span>, el anulador de <span class="math">\operatorname{Nu}(A)</span> en <span class="math">(\mathbb K^n)^*</span> es <span class="math">\operatorname{Fil}(A)</span>: los funcionales que se anulan en todas las soluciones de <span class="math">A\mathbf x=\mathbf 0</span> son exactamente las combinaciones de las filas de <span class="math">A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-anulador-fil">Proposición 1.12</a></summary><p>Cada fila de <span class="math">A</span> se anula en <span class="math">\operatorname{Nu}(A)</span>, luego <span class="math">\operatorname{Fil}(A)\subseteq\operatorname{Nu}(A)^0</span>. Las dimensiones son <span class="math">\dim\operatorname{Fil}(A)=\operatorname{rg}A</span>, que es el <a href="https://aaramirez.github.io/mate-algebra-lineal/08-rango.html#c08-fila-columna" target="_blank" rel="noopener">teorema de Álgebra lineal (capítulo 8)</a> según el cual el rango por filas y el rango por columnas coinciden (aquí no se usa nada de este capítulo, y al final se obtendrá otra prueba), y <span class="math">n-\operatorname{nul}A=\operatorname{rg}A</span>, por el teorema anterior y el <a href="https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html" target="_blank" rel="noopener">teorema de la dimensión</a>. Un subespacio contenido en otro de igual dimensión finita es igual. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Esto responde una pregunta práctica: una consecuencia lineal de un sistema homogéneo es siempre una combinación de sus ecuaciones. Cuando el <a href="08-gram-schmidt-y-proyecciones.html">capítulo 8</a> proyecte sobre el plano <span class="math">x+y+z=0</span>, usará que su anulador está generado por <span class="math">(1,1,1)</span>.</p></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Dos espacios y dos dimensiones que suman tres. A la izquierda, el espacio R tres con el plano W generado por los vectores uno, uno, cero y cero, uno, uno. A la derecha, el espacio dual con el anulador de W, que es una recta generada por el funcional x menos y más z, es decir, el vector uno, menos uno, uno. La dimensión de W es dos, la de su anulador es uno, y suman tres.">
+<defs><marker id="m01-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m01-d4-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m01-d4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m01-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ANULADOR: DOS ESPACIOS, DOS DIMENSIONES QUE SUMAN 3</text>
+<text x="190" y="66" class="t t-b" text-anchor="middle">V = ℝ³</text>
+<path d="M182.4 241.3 L111.1 291.2" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d4-muted)"/>
+<text x="100.2" y="302.8" class="t t-s t-b t-m" text-anchor="middle">x</text>
+<path d="M145.2 250 L287.8 250" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d4-muted)"/>
+<text x="309.5" y="254" class="t t-s t-b t-m" text-anchor="middle">y</text>
+<path d="M170 274.8 L170 132.2" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d4-muted)"/>
+<text x="170" y="114.5" class="t t-s t-b t-m" text-anchor="middle">z</text>
+<path d="M95.6 282.2 L145.2 317 L244.4 217.8 L194.8 183z" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.16"/>
+<path d="M170 250 L201 271.7" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m01-d4-c-apl)"/>
+<path d="M170 250 L232 188" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m01-d4-good)"/>
+<text x="211" y="285.7" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--c-apl)">(1, 1, 0)</text>
+<text x="242" y="182" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--good)">(0, 1, 1)</text>
+<text x="188.8" y="173" class="t t-b" text-anchor="end" style="fill:var(--accent)">W (plano)</text>
+<text x="170" y="356" class="t t-b" text-anchor="middle" style="fill:var(--accent)">dim W = 2</text>
+<text x="600" y="66" class="t t-b" text-anchor="middle">V* = (ℝ³)*</text>
+<path d="M602.4 241.3 L531.1 291.2" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d4-muted)"/>
+<text x="520.2" y="302.8" class="t t-s t-b t-m" text-anchor="middle">a</text>
+<path d="M565.2 250 L707.8 250" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d4-muted)"/>
+<text x="729.5" y="254" class="t t-s t-b t-m" text-anchor="middle">b</text>
+<path d="M590 274.8 L590 132.2" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d4-muted)"/>
+<text x="590" y="114.5" class="t t-s t-b t-m" text-anchor="middle">c</text>
+<path d="M701.6 298.4 L450.5 189.6" class="ln" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#m01-d4-warm)"/>
+<circle cx="497" cy="209.7" r="5" style="fill:var(--warm)"/>
+<text x="507" y="201.7" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--warm)">x − y + z</text>
+<text x="697.6" y="302.4" class="t t-b" text-anchor="end" style="fill:var(--warm)">W⁰ (recta)</text>
+<text x="590" y="356" class="t t-b" text-anchor="middle" style="fill:var(--warm)">dim W⁰ = 1</text>
+<path d="M330 170 L430 170" class="ln" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4" marker-end="url(#m01-d4-muted)"/>
+<text x="380" y="156" class="t t-s t-m" text-anchor="middle">anulador</text>
+<text x="380" y="392" class="t t-b" text-anchor="middle">2 + 1 = 3 = dim V</text>
+</svg></div><figcaption><b>Dos espacios, dos dimensiones que suman 3.</b> A la izquierda, <span class="math">V=\mathbb R^3</span> con el plano <span class="math">W</span> generado por <span class="math">(1,1,0)</span> y <span class="math">(0,1,1)</span>. A la derecha, <span class="math">V^*</span> con su anulador <span class="math">W^0</span>, la recta generada por <span class="math">x-y+z</span>. <span class="math">\dim W+\dim W^0=2+1=3</span>.</figcaption></figure><div class="lab" id="01-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El anulador: elige un subespacio de R³ y mira los funcionales que lo anulan como planos de nivel cero que lo contienen</h3></div><p class="hint">Elige una recta o un plano de <span class="math">\mathbb R^3</span> con uno o dos generadores enteros. La lectura calcula, con fracciones, una base de <span class="math">W^0</span> y comprueba <span class="math">\dim W+\dim W^0=3</span>. El deslizador recorre los funcionales de <span class="math">W^0</span> y muestra el plano <span class="math">\varphi=0</span> que contiene a <span class="math">W</span>: con una recta hay un plano para cada ángulo, con un plano solo uno. Arrastra en vacío para girar la vista.</p><style>
+[id="01-lab-4"] .ala1d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="01-lab-4"] .ala1d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="01-lab-4"] .ala1d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="01-lab-4"] .ala1d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="01-lab-4"] .ala1d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="01-lab-4"] .ala1d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="01-lab-4"] .ala1d-par canvas{min-width:0}
+@media (max-width:640px){[id="01-lab-4"] .ala1d-par{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-4"] .readout .big{display:block}
+[id="01-lab-4"] .ala1d-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="01-lab-4"] .ala1d-tab th,[id="01-lab-4"] .ala1d-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Subespacio W
+    <select id="ala1d-pre">
+      <option value="1,1,0,0,1,1" selected>Plano gen{(1,1,0),(0,1,1)}</option>
+      <option value="1,1,1,0,0,0">Recta gen{(1,1,1)}</option>
+      <option value="1,2,3,0,0,0">Recta gen{(1,2,3)}</option>
+      <option value="1,-1,0,0,1,-1">Plano x + y + z = 0</option>
+      <option value="1,0,0,0,1,0">Plano z = 0 (el plano xy)</option>
+    </select></label>
+</div>
+<div class="ala1d-fila">
+  <div><b>generadores de W (filas)</b> <div class="ala1d-ed" style="--nc:3" role="group" aria-label="Entradas de los generadores de W"><input type="number" step="1" min="-3" max="3" value="1" id="ala1d-g11" aria-label="g11"><input type="number" step="1" min="-3" max="3" value="1" id="ala1d-g12" aria-label="g12"><input type="number" step="1" min="-3" max="3" value="0" id="ala1d-g13" aria-label="g13"><input type="number" step="1" min="-3" max="3" value="0" id="ala1d-g21" aria-label="g21"><input type="number" step="1" min="-3" max="3" value="1" id="ala1d-g22" aria-label="g22"><input type="number" step="1" min="-3" max="3" value="1" id="ala1d-g23" aria-label="g23"></div></div>
+  <label>φ en W⁰ (ángulo o escala) <input type="range" id="ala1d-t" min="0" max="180" step="1" value="40"> <output id="ala1d-t-o"></output></label>
+  <label>Girar la vista <input type="range" id="ala1d-az" min="-314" max="314" step="1" value="60" aria-label="Girar la vista"></label>
+</div>
+<canvas id="ala1d-cv" role="img" aria-label="Espacio tridimensional con el subespacio W, una recta o un plano, en azul, y el plano donde se anula un funcional de su anulador, en rosa, que contiene a W. El deslizador recorre los funcionales del anulador."></canvas>
+<p class="hint">Escribe uno o dos generadores enteros (una fila de ceros deja una recta). Con una recta, el deslizador gira el plano φ = 0 alrededor de ella. Arrastra en vacío para girar la vista, o usa «Girar la vista».</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>W</span><span><i style="background:var(--c-apl)"></i>el plano φ = 0, con φ ∈ W⁰ (contiene a W)</span></div>
+<div class="readout texto" id="ala1d-out" aria-live="polite"></div></div></section>
+<section><h2>El doble dual y el isomorfismo canónico</h2><div class="prose"><p>Un funcional mide vectores. Pero también se puede mirar al revés: un vector fijo <span class="math">\mathbf v</span> mide funcionales, porque a cada <span class="math">\varphi</span> le asigna el número <span class="math">\varphi(\mathbf v)</span>. Instrumentos y objetos intercambian papeles.</p></div><div class="enunciado enunciado-definicion" id="c01-doble-dual"><p class="enunciado-t"><b>Definición 1.13</b> <span class="nombre">(doble dual y evaluación)</span></p><p>El <b>doble dual</b> (<i>double dual</i>, <i>bidual</i>) es <span class="math">V^{**}=(V^*)^*</span>. Para cada <span class="math">\mathbf v\in V</span>, la <b>evaluación</b> en <span class="math">\mathbf v</span> es <span class="math">\operatorname{ev}_{\mathbf v}\colon V^*\to\mathbb K</span>, <span class="math">\operatorname{ev}_{\mathbf v}(\varphi)=\varphi(\mathbf v)</span>. Es lineal en <span class="math">\varphi</span>, así que <span class="math">\operatorname{ev}_{\mathbf v}\in V^{**}</span>.</p></div><div class="enunciado enunciado-teorema" id="c01-iso-canonico"><p class="enunciado-t"><b>Teorema 1.14</b> <span class="nombre">(isomorfismo canónico con el doble dual)</span></p><p>Si <span class="math">\dim V&lt;\infty</span>, la función <span class="math">\Phi\colon V\to V^{**}</span>, <span class="math">\Phi(\mathbf v)=\operatorname{ev}_{\mathbf v}</span>, es un isomorfismo. No depende de ninguna base.</p></div><div class="prose"><p>La idea: es lineal por construcción; es inyectiva porque, si <span class="math">\mathbf v\neq\mathbf 0</span>, algún funcional lo mide distinto de cero; y las dimensiones coinciden.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-iso-canonico">Teorema 1.14</a></summary><p><span class="math">\Phi</span> es lineal: <span class="math">\operatorname{ev}_{\mathbf u+c\mathbf v}(\varphi)=\varphi(\mathbf u)+c\varphi(\mathbf v)</span>. Si <span class="math">\mathbf v\ne\mathbf 0</span>, se completa <span class="math">\{\mathbf v\}</span> a una base y se toma su primer funcional dual <span class="math">\varphi_1</span>: <span class="math">\operatorname{ev}_{\mathbf v}(\varphi_1)=1\ne0</span>, luego <span class="math">\Phi(\mathbf v)\ne0</span> y <span class="math">\ker\Phi=\{\mathbf 0\}</span>. Por el <a class="ref" href="#c01-dim-dual">Teorema 1.6</a>, <span class="math">\dim V^{**}=\dim V^*=\dim V</span>, y una lineal inyectiva entre espacios de la misma dimensión finita es sobreyectiva. La definición de <span class="math">\Phi</span> no usó bases. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Eso es lo que significa «canónico»: sin elegir nada. Compáralo con el isomorfismo <span class="math">V\to V^*</span> que lleva <span class="math">\mathbf v_i</span> a <span class="math">\varphi_i</span>: existe, pero cambia con la base. Con <span class="math">\mathcal B=\{(2,1),(1,1)\}</span> lleva <span class="math">(2,1)</span> a <span class="math">x-y</span>; con <span class="math">\{(2,1),(1,0)\}</span> lleva el mismo <span class="math">(2,1)</span> a <span class="math">y</span>. Elegir un isomorfismo <span class="math">V\cong V^*</span> exige algo más, como un producto interno, y de eso trata el <a href="07-producto-interno.html">capítulo 7</a>. En cambio <span class="math">V\cong V^{**}</span> viene gratis.</p></div><div class="enunciado enunciado-corolario" id="c01-bidual-anulador"><p class="enunciado-t"><b>Corolario 1.15</b> <span class="nombre">(el doble anulador)</span></p><p>Toda base de <span class="math">V^*</span> es la base dual de una única base de <span class="math">V</span>, y para un subespacio <span class="math">W</span>, identificando <span class="math">V</span> con <span class="math">V^{**}</span>, <span class="math">(W^0)^0=W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-bidual-anulador">Corolario 1.15</a></summary><p>Si <span class="math">\{\varphi_i\}</span> es base de <span class="math">V^*</span>, su base dual en <span class="math">V^{**}</span> es <span class="math">\{\operatorname{ev}_{\mathbf v_i}\}</span> para ciertos <span class="math">\mathbf v_i</span>, y <span class="math">\varphi_i(\mathbf v_j)=\operatorname{ev}_{\mathbf v_j}(\varphi_i)=\delta_{ij}</span>. Para el doble anulador, <span class="math">W\subseteq(W^0)^0</span> por definición y, por el <a class="ref" href="#c01-anulador-dim">Teorema 1.11</a> aplicado dos veces, <span class="math">\dim(W^0)^0=n-(n-\dim W)=\dim W</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Tres espacios y dos caminos. De V al doble dual V doble estrella hay un isomorfismo sin elección, que lleva v a la evaluación en v, dibujado con una línea continua. De V al dual V estrella hay un isomorfismo por cada base, dibujados con líneas punteadas, y dos bases distintas dan dos isomorfismos distintos. Las tres dimensiones son iguales.">
+<defs><marker id="m01-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m01-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m01-d5-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TRES ESPACIOS, DOS CAMINOS</text>
+<rect x="40" y="230" width="150" height="70" rx="10" class="caja c-enl"/>
+<text x="115" y="258" class="t t-b" text-anchor="middle" style="font-size:18px">V</text>
+<text x="115" y="280" class="t t-s" text-anchor="middle">los vectores</text>
+<rect x="570" y="230" width="150" height="70" rx="10" class="caja c-tra"/>
+<text x="645" y="258" class="t t-b" text-anchor="middle">V** = (V*)*</text>
+<text x="645" y="280" class="t t-s" text-anchor="middle">el dual del dual</text>
+<rect x="305" y="60" width="150" height="70" rx="10" class="caja c-red"/>
+<text x="380" y="88" class="t t-b" text-anchor="middle" style="font-size:18px">V*</text>
+<text x="380" y="110" class="t t-s" text-anchor="middle">los funcionales</text>
+<path d="M194 265 L566 265" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#m01-d5-accent)"/>
+<text x="380" y="252" class="t t-mono t-b" text-anchor="middle" style="fill:var(--accent)">v ↦ ev_v   (ev_v(φ) = φ(v))</text>
+<text x="380" y="288" class="t t-s" text-anchor="middle" style="fill:var(--accent)">isomorfismo canónico: no elige nada</text>
+<path d="M150 226 Q200 120 301 100" style="stroke:var(--warm);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:6 4;fill:none" marker-end="url(#m01-d5-warm)"/>
+<path d="M180 228 Q235 150 301 118" style="stroke:var(--c-apl);stroke-width:2.2;stroke-linejoin:round;stroke-dasharray:6 4;fill:none" marker-end="url(#m01-d5-c-apl)"/>
+<text x="30" y="90" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--warm)">base B:  vᵢ ↦ φᵢ</text>
+<text x="30" y="110" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--c-apl)">base B′: otro isomorfismo</text>
+<text x="540" y="108" class="t t-s t-b" text-anchor="middle">dim V = dim V* = dim V** = n</text>
+<text x="540" y="128" class="t t-s t-m" text-anchor="middle">(en dimensión finita)</text>
+<text x="380" y="336" class="t t-s t-m" text-anchor="middle">Línea continua: sin elegir. Líneas punteadas: hay que elegir una base (o un producto interno).</text>
+</svg></div><figcaption><b>Tres espacios, dos caminos.</b> De <span class="math">V</span> a <span class="math">V^{**}</span> hay un isomorfismo sin elección (línea continua). De <span class="math">V</span> a <span class="math">V^*</span> hay uno por cada base (líneas punteadas), y no coinciden entre sí.</figcaption></figure><div class="prose"><p>En dimensión infinita, <span class="math">\Phi</span> sigue siendo inyectiva pero ya no sobreyectiva en general; los espacios donde sí lo es se llaman <b>reflexivos</b> (<i>reflexive</i>) y se estudian en <a href="https://aaramirez.github.io/mate-analisis-funcional/temario.html" target="_blank" rel="noopener">Análisis funcional</a>.</p></div><div class="lab" id="01-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Evaluar en v: elige un vector y mira la función que evalúa cada funcional en él; cambia la base y mira que la correspondencia no cambia</h3></div><p class="hint">A la izquierda, el espacio <span class="math">V=\mathbb R^2</span> con el vector <span class="math">\mathbf v</span> y una base <span class="math">\mathcal B</span> a elección. A la derecha, el espacio <span class="math">V^*</span>, donde cada punto <span class="math">(a,b)</span> es el funcional <span class="math">ax+by</span>: las rectas <span class="math">\operatorname{ev}_{\mathbf v}=c</span> y los funcionales de la base dual. Arrastra <span class="math">\mathbf v</span> y un funcional <span class="math">\varphi</span> (o escribe sus coordenadas y coeficientes) y mira que <span class="math">\operatorname{ev}_{\mathbf v}(\varphi)=\varphi(\mathbf v)</span>. Al cambiar de base, la evaluación no se mueve, pero el isomorfismo <span class="math">V\to V^*</span> de esa base sí.</p><style>
+[id="01-lab-3"] .ala1c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="01-lab-3"] .ala1c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="01-lab-3"] .ala1c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="01-lab-3"] .ala1c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="01-lab-3"] .ala1c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="01-lab-3"] .ala1c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="01-lab-3"] .ala1c-par canvas{min-width:0}
+@media (max-width:640px){[id="01-lab-3"] .ala1c-par{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-3"] .readout .big{display:block}
+[id="01-lab-3"] .ala1c-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="01-lab-3"] .ala1c-tab th,[id="01-lab-3"] .ala1c-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Base B (columnas de P)
+    <select id="ala1c-pb">
+      <option value="2,1,1,1" selected>B = {(2,1),(1,1)}</option>
+      <option value="1,0,0,1">Canónica {(1,0),(0,1)}</option>
+      <option value="1,1,1,-1">{(1,1),(1,−1)}</option>
+      <option value="2,1,1,0">{(2,1),(1,0)}</option>
+    </select></label>
+</div>
+<div class="ala1c-fila">
+  <div><b>v = (x, y)</b> <div class="ala1c-ed" style="--nc:2" role="group" aria-label="Entradas de v"><input type="number" step="1" min="-6" max="6" value="3" id="ala1c-v1" aria-label="x de v"><input type="number" step="1" min="-6" max="6" value="4" id="ala1c-v2" aria-label="y de v"></div></div>
+  <div><b>φ = (a, b)</b> <div class="ala1c-ed" style="--nc:2" role="group" aria-label="Entradas de φ"><input type="number" step="0.5" min="-4" max="4" value="1" id="ala1c-f1" aria-label="a de φ"><input type="number" step="0.5" min="-4" max="4" value="1" id="ala1c-f2" aria-label="b de φ"></div></div>
+</div>
+<div class="ala1c-par">
+  <div><b>V = ℝ²: el vector v y la base B</b><canvas id="ala1c-cv1" role="img" aria-label="El espacio V con la base B, el vector v como punto naranja arrastrable y las rectas de nivel del funcional phi en gris."></canvas></div>
+  <div><b>V* = (ℝ²)*: el funcional φ = (a, b) y las rectas de la evaluación en v</b><canvas id="ala1c-cv2" role="img" aria-label="El espacio dual con los funcionales de la base dual como flechas, el funcional phi como punto naranja arrastrable, y las rectas donde la evaluación en v vale un entero. El punto phi sub v marca la imagen de v por el isomorfismo que depende de la base."></canvas></div>
+</div>
+<p class="hint">Arrastra v a la izquierda y φ a la derecha (en pasos de 0,5), o escribe sus entradas: la evaluación ev_v(φ) = φ(v) es la misma en las dos figuras. Cambia la base B: las flechas φ₁, φ₂ y el punto φ_v se mueven, pero las rectas de ev_v no.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>b₁ y φ₁</span><span><i style="background:var(--good)"></i>b₂ y φ₂</span><span><i style="background:var(--accent)"></i>rectas ev_v = c (en V*)</span><span><i style="background:var(--muted)"></i>φ_v: la imagen de v por el isomorfismo V → V* de la base B</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala1c-out" aria-live="polite"></div></div></section>
+<section><h2>La transpuesta de una transformación lineal</h2><div class="prose"><p>Una transformación <span class="math">T\colon V\to W</span> lleva vectores de <span class="math">V</span> a vectores de <span class="math">W</span>. Los instrumentos viajan al revés: un instrumento <span class="math">\psi</span> sobre <span class="math">W</span> se convierte en un instrumento sobre <span class="math">V</span> si primero se aplica <span class="math">T</span> y después se mide con <span class="math">\psi</span>.</p></div><div class="enunciado enunciado-definicion" id="c01-transpuesta"><p class="enunciado-t"><b>Definición 1.16</b> <span class="nombre">(transpuesta)</span></p><p>La <b>transpuesta</b> (<i>transpose</i>, también <i>dual map</i>) de una transformación lineal <span class="math">T\colon V\to W</span> es <span class="math">T^{\mathsf T}\colon W^*\to V^*</span>, <span class="math">T^{\mathsf T}(\psi)=\psi\circ T</span>. Es decir, <span class="math">(T^{\mathsf T}\psi)(\mathbf v)=\psi(T\mathbf v)</span>.</p></div><div class="prose"><p>Es lineal, cumple <span class="math">(S\circ T)^{\mathsf T}=T^{\mathsf T}\circ S^{\mathsf T}</span> (el orden se invierte, porque <span class="math">\psi\circ S\circ T</span> se arma de afuera hacia adentro) y <span class="math">\operatorname{id}^{\mathsf T}=\operatorname{id}</span>. Y se llama transpuesta con razón.</p></div><div class="enunciado enunciado-teorema" id="c01-matriz-transpuesta"><p class="enunciado-t"><b>Teorema 1.17</b> <span class="nombre">(la matriz de la transpuesta)</span></p><p>Sean <span class="math">\mathcal B</span> y <span class="math">\mathcal C</span> bases de <span class="math">V</span> y <span class="math">W</span> con bases duales <span class="math">\mathcal B^*</span> y <span class="math">\mathcal C^*</span>, y <span class="math">A=[T]_{\mathcal B}^{\mathcal C}</span>. Entonces <span class="math">[T^{\mathsf T}]_{\mathcal C^*}^{\mathcal B^*}=A^{\mathsf T}</span>.</p></div><div class="prose"><p>La idea: cada columna de <span class="math">A</span> dice cómo <span class="math">T</span> expresa <span class="math">T(\mathbf v_j)</span> en <span class="math">\mathcal C</span>; cada fila dice cómo <span class="math">T^{\mathsf T}</span> expresa <span class="math">T^{\mathsf T}\psi_i</span> en <span class="math">\mathcal B^*</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-matriz-transpuesta">Teorema 1.17</a></summary><p>Sean <span class="math">\mathcal B=\{\mathbf v_j\}</span>, <span class="math">\mathcal C=\{\mathbf w_i\}</span>, <span class="math">\mathcal C^*=\{\psi_i\}</span>, <span class="math">\mathcal B^*=\{\varphi_j\}</span>. Por el <a class="ref" href="#c01-dim-dual">Teorema 1.6</a>, <span class="math">T^{\mathsf T}\psi_i=\sum_j(T^{\mathsf T}\psi_i)(\mathbf v_j)\,\varphi_j</span> y <span class="math">(T^{\mathsf T}\psi_i)(\mathbf v_j)=\psi_i(T\mathbf v_j)=\psi_i\bigl(\sum_k a_{kj}\mathbf w_k\bigr)=a_{ij}</span>. Entonces <span class="math">T^{\mathsf T}\psi_i=\sum_ja_{ij}\varphi_j</span>: la columna <span class="math">i</span> de <span class="math">[T^{\mathsf T}]</span> es la fila <span class="math">i</span> de <span class="math">A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c01-ej-transpuesta"><p class="enunciado-t"><b>Ejemplo 1.18</b> <span class="nombre">(una transformación de R² a R³)</span></p><p>Sea <span class="math">T(x,y)=(x+y,\ x-y,\ 2x)</span>, de matriz <span class="math">A=\begin{pmatrix}1&amp;1\\1&amp;-1\\2&amp;0\end{pmatrix}</span>. Un funcional <span class="math">\psi=(a,b,c)</span> de <span class="math">\mathbb R^3</span> se convierte en <span class="math">T^{\mathsf T}\psi=\psi\circ T=(a+b+2c)\,x+(a-b)\,y</span>, es decir, <span class="math">A^{\mathsf T}(a,b,c)</span>. Con <span class="math">\psi=(1,1,1)</span> da <span class="math">(4,0)</span>, y en <span class="math">(3,1)</span>: <span class="math">\psi(T(3,1))=\psi(4,2,6)=12</span> y <span class="math">(T^{\mathsf T}\psi)(3,1)=4\cdot3+0\cdot1=12</span>.</p></div><figure class="fig fig-flujo" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="La transpuesta es componer. Un diagrama triangular: la transformación T va de V a W, el funcional psi va de W a los números, y el funcional T transpuesta de psi, que es psi compuesto con T, va de V a los números. Los dos caminos de V a los números dan lo mismo. Con T de matriz uno, uno; uno, menos uno; dos, cero, el vector tres, uno y psi igual a uno, uno, uno, los dos caminos dan doce.">
+<defs><marker id="m01-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m01-d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m01-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA TRANSPUESTA ES COMPONER: Tᵀψ = ψ ∘ T</text>
+<rect x="40" y="210" width="130" height="70" rx="10" class="caja c-enl"/>
+<text x="105" y="240" class="t t-b" text-anchor="middle" style="font-size:18px">V</text>
+<text x="105" y="262" class="t t-s t-mono" text-anchor="middle">v = (3, 1)</text>
+<rect x="330" y="210" width="130" height="70" rx="10" class="caja c-red"/>
+<text x="395" y="240" class="t t-b" text-anchor="middle" style="font-size:18px">W</text>
+<text x="395" y="262" class="t t-s t-mono" text-anchor="middle">Tv = (4, 2, 6)</text>
+<rect x="185" y="60" width="130" height="70" rx="10" class="caja c-tra"/>
+<text x="250" y="90" class="t t-b" text-anchor="middle">𝕂 (números)</text>
+<text x="250" y="112" class="t t-s t-mono t-b" text-anchor="middle">= 12</text>
+<path d="M174 245 L326 245" class="ln" style="stroke:var(--accent);stroke-width:2.6" marker-end="url(#m01-d6-accent)"/>
+<text x="250" y="236" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">T</text>
+<path d="M400 206 L310 134" class="ln" style="stroke:var(--good);stroke-width:2.6" marker-end="url(#m01-d6-good)"/>
+<text x="378" y="160" class="t t-s t-b t-mono" text-anchor="start" style="fill:var(--good)">ψ = (1, 1, 1)</text>
+<path d="M110 206 L190 134" class="ln" style="stroke:var(--warm);stroke-width:2.6" marker-end="url(#m01-d6-warm)"/>
+<text x="100" y="160" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">Tᵀψ = ψ ∘ T</text>
+<text x="100" y="178" class="t t-s t-b t-mono" text-anchor="end" style="fill:var(--warm)">= (4, 0)</text>
+<rect x="520" y="60" width="220" height="220" rx="10" class="caja"/>
+<text x="630" y="86" class="t t-xs t-b k-red" text-anchor="middle">DOS CAMINOS, UN NÚMERO</text>
+<text x="536" y="120" class="t t-s t-mono" text-anchor="start">ψ(T v) = ψ(4, 2, 6)</text>
+<text x="536" y="140" class="t t-s t-mono" text-anchor="start">       = 4 + 2 + 6 = 12</text>
+<text x="536" y="176" class="t t-s t-mono" text-anchor="start">(Tᵀψ)(v) = (4, 0)·(3, 1)</text>
+<text x="536" y="196" class="t t-s t-mono" text-anchor="start">         = 12</text>
+<text x="536" y="236" class="t t-s" text-anchor="start">El orden se invierte:</text>
+<text x="536" y="256" class="t t-s t-mono t-b" text-anchor="start">(S∘T)ᵀ = Tᵀ ∘ Sᵀ</text>
+<text x="380" y="320" class="t t-s t-m" text-anchor="middle">Un funcional de salida ψ se «jala hacia atrás» por T y se vuelve un funcional de entrada.</text>
+</svg></div><figcaption><b>La transpuesta es componer.</b> Para medir <span class="math">T\mathbf v</span> con <span class="math">\psi</span> hay dos caminos que dan el mismo número: aplicar <span class="math">T</span> y luego <span class="math">\psi</span>, o aplicar <span class="math">T^{\mathsf T}\psi=\psi\circ T</span> directamente a <span class="math">\mathbf v</span>. Con <span class="math">T</span> del ejemplo y <span class="math">\psi=(1,1,1)</span>, los dos dan <span class="math">12</span> en <span class="math">(3,1)</span>.</figcaption></figure><div class="lab" id="01-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La transpuesta en acción: mide T(v) con φ y mide v con Tᵀφ y mira que dan el mismo número</h3></div><p class="hint">Elige la matriz de <span class="math">T\colon\mathbb R^2\to\mathbb R^2</span> y un funcional <span class="math">\psi=(p,q)</span>. A la izquierda, <span class="math">V</span> con <span class="math">\mathbf v</span> y las rectas de nivel de <span class="math">T^{\mathsf T}\psi</span>; a la derecha, <span class="math">W</span> con <span class="math">T\mathbf v</span> y las rectas de nivel de <span class="math">\psi</span>. Arrastra <span class="math">\mathbf v</span> (o escribe sus coordenadas): las dos lecturas coinciden siempre. Si <span class="math">T</span> es singular, <span class="math">T^{\mathsf T}\psi</span> puede ser nulo aunque <span class="math">\psi</span> no lo sea.</p><style>
+[id="01-lab-5"] .ala1e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="01-lab-5"] .ala1e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="01-lab-5"] .ala1e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="01-lab-5"] .ala1e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="01-lab-5"] .ala1e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="01-lab-5"] .ala1e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="01-lab-5"] .ala1e-par canvas{min-width:0}
+@media (max-width:640px){[id="01-lab-5"] .ala1e-par{grid-template-columns:minmax(0,1fr)}}
+[id="01-lab-5"] .readout .big{display:block}
+[id="01-lab-5"] .ala1e-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="01-lab-5"] .ala1e-tab th,[id="01-lab-5"] .ala1e-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Transformación T (matriz A)
+    <select id="ala1e-pa">
+      <option value="1,2,3,1" selected>A = (1 2 ; 3 1)</option>
+      <option value="2,1,1,2">La simétrica (2 1 ; 1 2)</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="1,2,2,4">Singular (1 2 ; 2 4)</option>
+      <option value="0,-1,1,0">Rotación de 90°</option>
+    </select></label>
+</div>
+<div class="ala1e-fila">
+  <div><b>A</b> <div class="ala1e-ed" style="--nc:2" role="group" aria-label="Entradas de la matriz A"><input type="number" step="1" min="-3" max="3" value="1" id="ala1e-a11" aria-label="a11"><input type="number" step="1" min="-3" max="3" value="2" id="ala1e-a12" aria-label="a12"><input type="number" step="1" min="-3" max="3" value="3" id="ala1e-a21" aria-label="a21"><input type="number" step="1" min="-3" max="3" value="1" id="ala1e-a22" aria-label="a22"></div></div>
+  <div><b>v = (x, y)</b> <div class="ala1e-ed" style="--nc:2" role="group" aria-label="Entradas de v"><input type="number" step="1" min="-5" max="5" value="2" id="ala1e-v1" aria-label="x de v"><input type="number" step="1" min="-5" max="5" value="1" id="ala1e-v2" aria-label="y de v"></div></div>
+  <div><b>ψ = (p, q)</b> <div class="ala1e-ed" style="--nc:2" role="group" aria-label="Entradas de ψ"><input type="number" step="1" min="-3" max="3" value="1" id="ala1e-f11" aria-label="f11"><input type="number" step="1" min="-3" max="3" value="1" id="ala1e-f12" aria-label="f12"></div></div>
+</div>
+<div class="ala1e-par">
+  <div><b>V: v y las rectas de Tᵀψ</b><canvas id="ala1e-cv1" role="img" aria-label="Plano de partida con el vector v como punto naranja arrastrable y las rectas de nivel del funcional transpuesta de psi."></canvas></div>
+  <div><b>W: T(v) y las rectas de ψ</b><canvas id="ala1e-cv2" role="img" aria-label="Plano de llegada con la imagen de v por T y las rectas de nivel del funcional psi."></canvas></div>
+</div>
+<p class="hint">Arrastra v (coordenadas enteras) o escribe sus coordenadas. A la derecha, ψ mide T(v); a la izquierda, Tᵀψ = ψ∘T mide v: el nivel de la recta que pasa por cada punto es el mismo número.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>v, que arrastras</span><span><i style="background:var(--accent)"></i>T(v)</span><span><i style="background:var(--good)"></i>rectas de Tᵀψ (en V)</span><span><i style="background:var(--c-apl)"></i>rectas de ψ (en W)</span></div>
+<div class="readout texto" id="ala1e-out" aria-live="polite"></div></div><div class="prose"><p>Con esto se obtiene sin esfuerzo un resultado que en Álgebra lineal exigió trabajo: el rango por filas y por columnas coincide.</p></div><div class="enunciado enunciado-teorema" id="c01-nucleo-imagen"><p class="enunciado-t"><b>Teorema 1.19</b> <span class="nombre">(núcleo e imagen de la transpuesta)</span></p><p>Para <span class="math">T\colon V\to W</span> lineal con <span class="math">V,W</span> de dimensión finita: (a) <span class="math">\ker T^{\mathsf T}=(\operatorname{Im}T)^0</span>; (b) <span class="math">\operatorname{Im}T^{\mathsf T}=(\ker T)^0</span>; (c) <span class="math">\operatorname{rg}T^{\mathsf T}=\operatorname{rg}T</span>, y por tanto <span class="math">\operatorname{rg}A^{\mathsf T}=\operatorname{rg}A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-nucleo-imagen">Teorema 1.19</a></summary><p>(a) <span class="math">\psi\in\ker T^{\mathsf T}\iff\psi\circ T=0\iff\psi</span> se anula en toda imagen <span class="math">T\mathbf v\iff\psi\in(\operatorname{Im}T)^0</span>. (c) Por (a) y el <a class="ref" href="#c01-anulador-dim">Teorema 1.11</a>, <span class="math">\operatorname{nul}T^{\mathsf T}=\dim W-\operatorname{rg}T</span>, y por el teorema de la dimensión aplicado a <span class="math">T^{\mathsf T}</span>, <span class="math">\operatorname{rg}T^{\mathsf T}=\dim W^*-\operatorname{nul}T^{\mathsf T}=\operatorname{rg}T</span>. (b) Si <span class="math">\varphi=\psi\circ T</span> y <span class="math">T\mathbf v=\mathbf 0</span>, entonces <span class="math">\varphi(\mathbf v)=0</span>: <span class="math">\operatorname{Im}T^{\mathsf T}\subseteq(\ker T)^0</span>. Las dimensiones son <span class="math">\operatorname{rg}T^{\mathsf T}=\operatorname{rg}T</span> y <span class="math">\dim V-\operatorname{nul}T=\operatorname{rg}T</span>, y son iguales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="01-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 460" role="img" aria-label="Los cuatro subespacios y sus anuladores para una transformación T de V a W. Arriba, V con el núcleo de T y W con la imagen de T. Abajo, W estrella con el anulador de la imagen, que es el núcleo de la transpuesta, y V estrella con el anulador del núcleo, que es la imagen de la transpuesta. T va de V a W y la transpuesta va de W estrella a V estrella, al revés. Con T de R dos a R tres de rango dos, el núcleo es cero, la imagen es un plano y el núcleo de la transpuesta está generado por uno, uno, menos uno.">
+<defs><marker id="m01-d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m01-d7-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m01-d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS CUATRO SUBESPACIOS Y SUS ANULADORES</text>
+<rect x="30" y="50" width="290" height="150" rx="10" class="caja c-enl"/>
+<text x="44" y="72" class="t t-b" text-anchor="start">V</text>
+<rect x="440" y="50" width="290" height="150" rx="10" class="caja c-red"/>
+<text x="454" y="72" class="t t-b" text-anchor="start">W</text>
+<rect x="30" y="270" width="290" height="150" rx="10" class="caja c-enl"/>
+<text x="44" y="292" class="t t-b" text-anchor="start">V*</text>
+<rect x="440" y="270" width="290" height="150" rx="10" class="caja c-red"/>
+<text x="454" y="292" class="t t-b" text-anchor="start">W*</text>
+<ellipse cx="120" cy="140" rx="60" ry="32" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="120" y="136" class="t t-b" text-anchor="middle" style="fill:var(--warm)">ker T</text>
+<text x="120" y="152" class="t t-s" text-anchor="middle">dim n − r</text>
+<ellipse cx="230" cy="120" rx="48" ry="40" class="caja" style="fill:var(--card);stroke:var(--muted);stroke-dasharray:4 4"/>
+<text x="236" y="118" class="t t-s t-m" text-anchor="middle">resto</text>
+<ellipse cx="580" cy="130" rx="70" ry="36" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="580" y="126" class="t t-b" text-anchor="middle" style="fill:var(--accent)">Im T</text>
+<text x="580" y="144" class="t t-s" text-anchor="middle">dim r</text>
+<ellipse cx="120" cy="360" rx="60" ry="32" class="caja" style="fill:var(--accent-soft);stroke:var(--accent)"/>
+<text x="120" y="356" class="t t-b" text-anchor="middle" style="fill:var(--accent)">(ker T)⁰</text>
+<text x="120" y="372" class="t t-s" text-anchor="middle">= Im Tᵀ, dim r</text>
+<ellipse cx="580" cy="350" rx="70" ry="36" class="caja" style="fill:var(--warm-soft);stroke:var(--warm)"/>
+<text x="580" y="346" class="t t-b" text-anchor="middle" style="fill:var(--warm)">(Im T)⁰</text>
+<text x="580" y="364" class="t t-s" text-anchor="middle">= ker Tᵀ, dim m − r</text>
+<path d="M324 120 L436 120" class="ln" style="stroke:var(--accent);stroke-width:2.6" marker-end="url(#m01-d7-accent)"/>
+<text x="380" y="110" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)">T</text>
+<path d="M436 360 L324 360" class="ln" style="stroke:var(--warm);stroke-width:2.6" marker-end="url(#m01-d7-warm)"/>
+<text x="380" y="350" class="t t-b t-mono" text-anchor="middle" style="fill:var(--warm)">Tᵀ</text>
+<path d="M175 204 L175 266" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4" marker-end="url(#m01-d7-muted)"/>
+<path d="M585 204 L585 266" class="ln" style="stroke:var(--muted);stroke-width:1.4;stroke-dasharray:4 4" marker-end="url(#m01-d7-muted)"/>
+<text x="190" y="240" class="t t-s t-m" text-anchor="start">anulador</text>
+<text x="600" y="240" class="t t-s t-m" text-anchor="start">anulador</text>
+<text x="380" y="446" class="t t-s t-m" text-anchor="middle">Con T(x, y) = (x+y, x−y, 2x): ker T = {0}, Im T es un plano de ℝ³ y ker Tᵀ = gen{(1, 1, −1)}.</text>
+</svg></div><figcaption><b>Los cuatro subespacios y sus anuladores.</b> Arriba, <span class="math">V</span> con <span class="math">\ker T</span> y <span class="math">W</span> con <span class="math">\operatorname{Im}T</span>. Abajo, <span class="math">W^*</span> con <span class="math">(\operatorname{Im}T)^0=\ker T^{\mathsf T}</span> y <span class="math">V^*</span> con <span class="math">(\ker T)^0=\operatorname{Im}T^{\mathsf T}</span>. Las flechas de abajo van al revés. Con <span class="math">T</span> del ejemplo, <span class="math">\ker T^{\mathsf T}</span> está generado por <span class="math">(1,1,-1)</span>.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>Diferenciación automática en modo inverso.</b> Entrenar una red neuronal es minimizar un número, la pérdida, que depende de millones de parámetros. Su gradiente es un funcional: dice cuánto cambia la pérdida por cada cambio pequeño de los parámetros. Las bibliotecas como PyTorch (<code>torch.autograd</code>) y JAX (<code>jax.vjp</code>, <code>jax.grad</code>) lo calculan con la <i>retropropagación</i> (<i>backpropagation</i>): para una composición de funciones, el gradiente de la pérdida se obtiene aplicando, de la última capa a la primera, la transpuesta de la derivada (el jacobiano, <i>Jacobian</i>) de cada capa. Es exactamente <span class="math">(S\circ T)^{\mathsf T}=T^{\mathsf T}\circ S^{\mathsf T}</span>: el orden se invierte, y un funcional de salida viaja hacia atrás por la cadena. Por eso un solo paso hacia atrás cuesta del orden de lo que cuesta uno hacia adelante, aunque haya millones de parámetros.</p></div></section>
+<section><h2>Hiperplanos como núcleos de funcionales</h2><div class="prose"><p>El último dibujo del capítulo vuelve al primero. Si <span class="math">\varphi\ne0</span>, su conjunto de ceros es una «pared» que divide el espacio, y las paredes paralelas <span class="math">\varphi=1,2,\dots</span> son sus niveles.</p></div><div class="enunciado enunciado-definicion" id="c01-hiperplano"><p class="enunciado-t"><b>Definición 1.20</b> <span class="nombre">(hiperplano)</span></p><p>Un <b>hiperplano</b> (<i>hyperplane</i>) de <span class="math">V</span> es un subespacio de dimensión <span class="math">\dim V-1</span>. En <span class="math">\mathbb R^2</span> es una recta por el origen, y en <span class="math">\mathbb R^3</span>, un plano por el origen. Los conjuntos <span class="math">\{\varphi=c\}</span> son los <b>hiperplanos afines</b> paralelos.</p></div><div class="enunciado enunciado-teorema" id="c01-hiperplano-nucleo"><p class="enunciado-t"><b>Teorema 1.21</b> <span class="nombre">(hiperplanos y funcionales)</span></p><p>Si <span class="math">\varphi\in V^*</span> es no nulo, <span class="math">\ker\varphi</span> es un hiperplano. Recíprocamente, todo hiperplano <span class="math">H</span> es <span class="math">\ker\varphi</span> para algún <span class="math">\varphi\ne0</span>, y ese <span class="math">\varphi</span> es único salvo un múltiplo no nulo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-hiperplano-nucleo">Teorema 1.21</a></summary><p>Si <span class="math">\varphi\ne0</span>, su imagen es <span class="math">\mathbb K</span> (de dimensión 1) y el teorema de la dimensión da <span class="math">\dim\ker\varphi=\dim V-1</span>. Sea <span class="math">H</span> un hiperplano: por el <a class="ref" href="#c01-anulador-dim">Teorema 1.11</a>, <span class="math">\dim H^0=1</span>, generado por un <span class="math">\varphi\ne0</span> cuyo núcleo contiene a <span class="math">H</span>. Como <span class="math">\ker\varphi</span> tiene dimensión <span class="math">\dim V-1=\dim H</span>, son iguales. Otro <span class="math">\psi</span> con <span class="math">\ker\psi=H</span> está en <span class="math">H^0</span>, que es de dimensión 1, luego es múltiplo de <span class="math">\varphi</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c01-ej-hiperplano"><p class="enunciado-t"><b>Ejemplo 1.22</b> <span class="nombre">(hiperplanos en R⁴)</span></p><p>En <span class="math">\mathbb R^4</span>, <span class="math">\varphi=(1,-1,0,2)</span> da el hiperplano <span class="math">H=\{x_1-x_2+2x_4=0\}</span>, de dimensión <span class="math">3</span>; el nivel <span class="math">\varphi=1</span> contiene, por ejemplo, a <span class="math">(1,0,0,0)</span> y a <span class="math">(0,-1,0,0)</span>, y es <span class="math">H</span> trasladado. Con <span class="math">\psi=(0,1,1,0)</span>, la intersección <span class="math">H\cap\ker\psi</span> tiene dimensión <span class="math">2</span>: cada ecuación independiente quita una dimensión.</p></div><div class="enunciado enunciado-corolario" id="c01-interseccion"><p class="enunciado-t"><b>Corolario 1.23</b> <span class="nombre">(subespacios como intersección de hiperplanos)</span></p><p>Todo subespacio <span class="math">W</span> de dimensión <span class="math">n-k</span> en un espacio de dimensión <span class="math">n</span> es la intersección de <span class="math">k</span> hiperplanos.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c01-interseccion">Corolario 1.23</a></summary><p>Es la observación que sigue al <a class="ref" href="#c01-anulador-dim">Teorema 1.11</a>: con una base <span class="math">\psi_1,\dots,\psi_k</span> de <span class="math">W^0</span>, <span class="math">W=\ker\psi_1\cap\dots\cap\ker\psi_k</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="01-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Una pila de planos paralelos. El funcional phi de x, y, z igual a x más y más z en R tres: los planos phi igual a cero, uno y dos son paralelos y equiespaciados. El plano phi igual a cero es el hiperplano núcleo de phi, un subespacio; los otros son sus trasladados. Los puntos uno, cero, cero; cero, uno, cero y cero, cero, uno están en el plano phi igual a uno.">
+<defs><marker id="m01-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA PILA DE PLANOS: φ(x, y, z) = x + y + z</text>
+<path d="M264 220.2 L169.5 286.4" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d8-muted)"/>
+<text x="157.2" y="298.9" class="t t-s t-b t-m" text-anchor="middle">x</text>
+<path d="M222 230 L411 230" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d8-muted)"/>
+<text x="435.5" y="234" class="t t-s t-b t-m" text-anchor="middle">y</text>
+<path d="M250 258 L250 69" class="ln" style="stroke:var(--muted);stroke-width:1.2" marker-end="url(#m01-d8-muted)"/>
+<text x="250" y="48.5" class="t t-s t-b t-m" text-anchor="middle">z</text>
+<path d="M89 366.9 L330.5 310.5 L411 93.2 L169.5 149.5z" style="stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.2"/>
+<path d="M54 391.3 L295.5 335 L376 117.7 L134.5 174z" style="stroke:var(--good);stroke-width:2.2;stroke-linejoin:round;fill:var(--good);fill-opacity:0.14"/>
+<path d="M19 415.9 L260.5 359.5 L341 142.2 L99.5 198.5z" style="stroke:var(--c-apl);stroke-width:2.2;stroke-linejoin:round;fill:var(--c-apl);fill-opacity:0.12"/>
+<text x="419" y="97.2" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">φ = 0  (ker φ)</text>
+<text x="384" y="121.7" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">φ = 1</text>
+<text x="349" y="146.2" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">φ = 2</text>
+<circle cx="215" cy="254.5" r="4.5" style="fill:var(--warm)"/>
+<circle cx="320" cy="230" r="4.5" style="fill:var(--warm)"/>
+<circle cx="250" cy="160" r="4.5" style="fill:var(--warm)"/>
+<rect x="500" y="70" width="240" height="250" rx="10" class="caja"/>
+<text x="620" y="96" class="t t-xs t-b k-red" text-anchor="middle">LO QUE SE VE</text>
+<text x="516" y="128" class="t t-s" text-anchor="start">El plano φ = 0 es un</text>
+<text x="516" y="146" class="t t-s" text-anchor="start">subespacio: ker φ (dim 2).</text>
+<text x="516" y="178" class="t t-s" text-anchor="start">Los planos φ = 1, 2 son</text>
+<text x="516" y="196" class="t t-s" text-anchor="start">trasladados de él.</text>
+<text x="516" y="228" class="t t-s" text-anchor="start" style="fill:var(--warm)">Los puntos naranja</text>
+<text x="516" y="246" class="t t-s" text-anchor="start" style="fill:var(--warm)">e₁, e₂, e₃ están en φ = 1.</text>
+<text x="516" y="284" class="t t-s t-b" text-anchor="start">φ mide en qué piso</text>
+<text x="516" y="302" class="t t-s t-b" text-anchor="start">está cada punto.</text>
+</svg></div><figcaption><b>Una pila de planos.</b> El funcional <span class="math">\varphi(x,y,z)=x+y+z</span> en <span class="math">\mathbb R^3</span>: los planos <span class="math">\varphi=0,1,2</span> son paralelos y equiespaciados. El plano <span class="math">\varphi=0</span> es el hiperplano <span class="math">\ker\varphi</span> (un subespacio); los otros son sus trasladados. <span class="math">\varphi</span> mide en qué piso está cada punto.</figcaption></figure><div class="prose"><p>Esa imagen es la del cierre: un funcional lineal es un hiperplano con una escala. Los clasificadores lineales del aprendizaje automático (<i>machine learning</i>) la usan sin disfrazarla: el signo de <span class="math">\varphi(\mathbf x)</span> dice de qué lado del hiperplano cae un punto.</p></div><figure class="fig fig-flujo" id="01-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="El hilo del capítulo en siete pasos. Funcional: función lineal de V a los números. Espacio dual: todos los funcionales, de la misma dimensión que V. Base dual: phi i de v j igual a delta i j. Anulador: dimensión de W más dimensión de su anulador igual a la de V. Doble dual: V es isomorfo a V doble estrella sin elegir una base. Transpuesta: T transpuesta de psi es psi compuesto con T, de matriz la transpuesta. Hiperplano: el núcleo de un funcional no nulo.">
+<defs><marker id="m01-d9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL HILO DEL CAPÍTULO</text>
+<rect x="20" y="60" width="156" height="100" rx="10" class="caja c-red"/>
+<text x="98" y="98" class="t t-b" text-anchor="middle">Funcional</text>
+<text x="98" y="122" class="t t-s t-mono" text-anchor="middle">φ : V → 𝕂 lineal</text>
+<text x="34" y="80" class="t t-xs t-b t-m" text-anchor="start">1</text>
+<rect x="200" y="60" width="156" height="100" rx="10" class="caja c-red"/>
+<text x="278" y="98" class="t t-b" text-anchor="middle">Espacio dual</text>
+<text x="278" y="122" class="t t-s t-mono" text-anchor="middle">V* = todos los φ</text>
+<text x="278" y="138" class="t t-s t-mono" text-anchor="middle">dim V* = dim V</text>
+<text x="214" y="80" class="t t-xs t-b t-m" text-anchor="start">2</text>
+<rect x="380" y="60" width="156" height="100" rx="10" class="caja c-enl"/>
+<text x="458" y="98" class="t t-b" text-anchor="middle">Base dual</text>
+<text x="458" y="122" class="t t-s t-mono" text-anchor="middle">φᵢ(bⱼ) = δᵢⱼ</text>
+<text x="458" y="138" class="t t-s t-mono" text-anchor="middle">filas de P⁻¹</text>
+<text x="394" y="80" class="t t-xs t-b t-m" text-anchor="start">3</text>
+<rect x="560" y="60" width="156" height="100" rx="10" class="caja c-enl"/>
+<text x="638" y="98" class="t t-b" text-anchor="middle">Anulador</text>
+<text x="638" y="122" class="t t-s t-mono" text-anchor="middle">dim W + dim W⁰</text>
+<text x="638" y="138" class="t t-s t-mono" text-anchor="middle">= dim V</text>
+<text x="574" y="80" class="t t-xs t-b t-m" text-anchor="start">4</text>
+<rect x="560" y="220" width="156" height="100" rx="10" class="caja c-tra"/>
+<text x="638" y="258" class="t t-b" text-anchor="middle">Doble dual</text>
+<text x="638" y="282" class="t t-s t-mono" text-anchor="middle">V ≅ V** sin elegir</text>
+<text x="638" y="298" class="t t-s t-mono" text-anchor="middle">ninguna base</text>
+<text x="574" y="240" class="t t-xs t-b t-m" text-anchor="start">5</text>
+<rect x="380" y="220" width="156" height="100" rx="10" class="caja c-tra"/>
+<text x="458" y="258" class="t t-b" text-anchor="middle">Transpuesta</text>
+<text x="458" y="282" class="t t-s t-mono" text-anchor="middle">Tᵀψ = ψ ∘ T</text>
+<text x="458" y="298" class="t t-s t-mono" text-anchor="middle">matriz Aᵀ</text>
+<text x="394" y="240" class="t t-xs t-b t-m" text-anchor="start">6</text>
+<rect x="200" y="220" width="156" height="100" rx="10" class="caja c-apl"/>
+<text x="278" y="258" class="t t-b" text-anchor="middle">Hiperplano</text>
+<text x="278" y="282" class="t t-s t-mono" text-anchor="middle">ker φ, con φ ≠ 0</text>
+<text x="278" y="298" class="t t-s t-mono" text-anchor="middle">dimensión n − 1</text>
+<text x="214" y="240" class="t t-xs t-b t-m" text-anchor="start">7</text>
+<path d="M180 110 L196 110" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-accent)"/>
+<path d="M360 110 L376 110" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-accent)"/>
+<path d="M540 110 L556 110" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-accent)"/>
+<path d="M638 164 L638 216" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-accent)"/>
+<path d="M556 270 L540 270" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-accent)"/>
+<path d="M376 270 L360 270" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m01-d9-accent)"/>
+<text x="380" y="352" class="t t-s t-m" text-anchor="middle">Después: el capítulo 7 elige un producto interno para identificar V con V*,</text>
+<text x="380" y="370" class="t t-s t-m" text-anchor="middle">y el capítulo 13 usa la transpuesta en las ecuaciones normales.</text>
+</svg></div><figcaption><b>El hilo del capítulo.</b> Funcional, espacio dual, base dual, anulador, doble dual, transpuesta e hiperplano, con lo que cada paso agrega y dónde se usa después: la transpuesta en la regresión (capítulo 13), el producto interno que identifica <span class="math">V</span> con <span class="math">V^*</span> (capítulo 7).</figcaption></figure></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c01-ejr-1"><p class="enunciado-t"><b>Ejercicio 1.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>¿Cuáles son funcionales lineales? (a) <span class="math">\varphi(x,y,z)=2x-z</span> en <span class="math">\mathbb R^3</span>; (b) <span class="math">\varphi(x,y)=xy</span>; (c) <span class="math">\varphi(x,y)=x+1</span>; (d) <span class="math">\varphi(X)=\operatorname{tr}X</span> en <span class="math">M_2(\mathbb R)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Una función lineal manda <span class="math">\mathbf 0</span> a <span class="math">0</span> y cumple <span class="math">\varphi(2\mathbf v)=2\varphi(\mathbf v)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) Sí. (b) No: <span class="math">\varphi(2,2)=4\ne2\varphi(1,1)=2</span>. (c) No: <span class="math">\varphi(0,0)=1</span>. (d) Sí: <span class="math">\operatorname{tr}X=x_{11}+x_{22}</span>.</p></details><div class="ejercicio" id="c01-ejr-2"><p class="enunciado-t"><b>Ejercicio 1.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla la base dual de <span class="math">\mathcal B=\{(1,1),(1,-1)\}</span> y las coordenadas de <span class="math">(3,4)</span> en <span class="math">\mathcal B</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">P=\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}</span>; las filas de <span class="math">P^{-1}</span> son la base dual.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P^{-1}=\tfrac12\begin{pmatrix}1&amp;1\\1&amp;-1\end{pmatrix}</span>, así que <span class="math">\varphi_1=\tfrac{x+y}2</span> y <span class="math">\varphi_2=\tfrac{x-y}2</span>. Las coordenadas de <span class="math">(3,4)</span> son <span class="math">(\tfrac72,-\tfrac12)</span>: <span class="math">\tfrac72(1,1)-\tfrac12(1,-1)=(3,4)</span>.</p></details><div class="ejercicio" id="c01-ejr-3"><p class="enunciado-t"><b>Ejercicio 1.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">\psi</span> el funcional de <span class="math">\mathbb R^2</span> con <span class="math">\psi(2,1)=3</span> y <span class="math">\psi(1,1)=-2</span>. Exprésalo como combinación de la base dual de <span class="math">\mathcal B=\{(2,1),(1,1)\}</span> y da su fórmula en <span class="math">x,y</span>.</p></div><details class="pista"><summary>Pista</summary><p>Por el <a class="ref" href="#c01-dim-dual">Teorema 1.6</a>, <span class="math">\psi=\psi(\mathbf v_1)\varphi_1+\psi(\mathbf v_2)\varphi_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\psi=3\varphi_1-2\varphi_2=3(x-y)-2(-x+2y)=5x-7y</span>. Comprobación: <span class="math">\psi(2,1)=10-7=3</span> y <span class="math">\psi(1,1)=5-7=-2</span>.</p></details><div class="ejercicio" id="c01-ejr-4"><p class="enunciado-t"><b>Ejercicio 1.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">\mathcal P_2</span>, las evaluaciones <span class="math">\operatorname{ev}_0,\operatorname{ev}_1,\operatorname{ev}_2</span> forman una base de <span class="math">\mathcal P_2^*</span>. Halla la base de <span class="math">\mathcal P_2</span> de la que son la base dual.</p></div><details class="pista"><summary>Pista</summary><p>Busca polinomios <span class="math">L_k</span> de grado <span class="math">\le2</span> con <span class="math">L_k(j)=\delta_{kj}</span>: el que vale <span class="math">1</span> en un punto y <span class="math">0</span> en los otros dos.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">L_0=\tfrac12(x-1)(x-2)</span>, <span class="math">L_1=-x(x-2)</span> y <span class="math">L_2=\tfrac12x(x-1)</span> (los polinomios de Lagrange). Cada uno vale <span class="math">1</span> en su nodo y <span class="math">0</span> en los otros dos, y todo <span class="math">p\in\mathcal P_2</span> es <span class="math">p(0)L_0+p(1)L_1+p(2)L_2</span>.</p></details><div class="ejercicio" id="c01-ejr-5"><p class="enunciado-t"><b>Ejercicio 1.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla una base del anulador de (a) <span class="math">W=\operatorname{gen}\{(1,2,3)\}</span> y (b) <span class="math">W=\operatorname{gen}\{(1,1,1),(1,0,-1)\}</span> en <span class="math">(\mathbb R^3)^*</span>, y verifica <span class="math">\dim W+\dim W^0=3</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(a,b,c)\in W^0</span> si <span class="math">(a,b,c)\cdot\mathbf w=0</span> para cada generador <span class="math">\mathbf w</span>.</p></details><details class="solucion"><summary>Solución</summary><p>(a) <span class="math">a+2b+3c=0</span>: base <span class="math">(-2,1,0)</span> y <span class="math">(-3,0,1)</span>, dimensión <span class="math">2</span>, y <span class="math">1+2=3</span>. (b) <span class="math">a+b+c=0</span> y <span class="math">a-c=0</span> dan <span class="math">(1,-2,1)</span>: dimensión <span class="math">1</span>, y <span class="math">2+1=3</span>.</p></details><div class="ejercicio" id="c01-ejr-6"><p class="enunciado-t"><b>Ejercicio 1.6</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">(W_1+W_2)^0=W_1^0\cap W_2^0</span> y que <span class="math">W_1\subseteq W_2</span> implica <span class="math">W_2^0\subseteq W_1^0</span>.</p></div><details class="pista"><summary>Pista</summary><p>Un funcional se anula en <span class="math">W_1+W_2</span> si y solo si se anula en <span class="math">W_1</span> y en <span class="math">W_2</span>, por linealidad.</p></details><details class="solucion"><summary>Solución</summary><p>Si <span class="math">\varphi\in(W_1+W_2)^0</span>, se anula en <span class="math">W_1\subseteq W_1+W_2</span> y en <span class="math">W_2</span>, luego está en <span class="math">W_1^0\cap W_2^0</span>. Si se anula en ambos, en <span class="math">\mathbf w_1+\mathbf w_2</span> vale <span class="math">0+0</span>. Para la segunda parte: lo que anula <span class="math">W_2</span> anula cualquier parte de <span class="math">W_2</span>.</p></details><div class="ejercicio" id="c01-ejr-7"><p class="enunciado-t"><b>Ejercicio 1.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Con <span class="math">T(x,y)=(x+y,\ x-y,\ 2x)</span>, halla una base de <span class="math">\ker T^{\mathsf T}</span> de dos maneras: resolviendo <span class="math">A^{\mathsf T}\boldsymbol\psi=\mathbf 0</span> y calculando <span class="math">(\operatorname{Im}T)^0</span>. ¿Cuánto vale <span class="math">\operatorname{rg}T^{\mathsf T}</span>?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\operatorname{Im}T</span> está generado por las columnas <span class="math">(1,1,2)</span> y <span class="math">(1,-1,0)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">A^{\mathsf T}\boldsymbol\psi=\mathbf 0</span> da <span class="math">a+b+2c=0</span> y <span class="math">a-b=0</span>, es decir, <span class="math">(1,1,-1)</span>. Con el anulador: <span class="math">(a,b,c)\cdot(1,1,2)=0</span> y <span class="math">(a,b,c)\cdot(1,-1,0)=0</span> dan lo mismo. Como <span class="math">\dim\ker T^{\mathsf T}=1</span> y <span class="math">\dim\mathbb R^{3*}=3</span>, <span class="math">\operatorname{rg}T^{\mathsf T}=2=\operatorname{rg}T</span>.</p></details><div class="ejercicio" id="c01-ejr-8"><p class="enunciado-t"><b>Ejercicio 1.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">T</span> es sobreyectiva si y solo si <span class="math">T^{\mathsf T}</span> es inyectiva, y que <span class="math">T</span> es inyectiva si y solo si <span class="math">T^{\mathsf T}</span> es sobreyectiva.</p></div><details class="pista"><summary>Pista</summary><p>Usa el <a class="ref" href="#c01-nucleo-imagen">Teorema 1.19</a> y que <span class="math">W^0=\{0\}</span> solo si <span class="math">W=V</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">T^{\mathsf T}</span> es inyectiva <span class="math">\iff\ker T^{\mathsf T}=(\operatorname{Im}T)^0=\{0\}\iff\operatorname{Im}T=W</span> (por el <a class="ref" href="#c01-anulador-dim">Teorema 1.11</a>, <span class="math">\dim(\operatorname{Im}T)^0=\dim W-\operatorname{rg}T</span>). Y <span class="math">T^{\mathsf T}</span> es sobreyectiva <span class="math">\iff\operatorname{Im}T^{\mathsf T}=(\ker T)^0=V^*\iff\dim\ker T=0</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi base dual</h3></div><div class="code-copia"><pre><code>Te paso una base $\mathcal B$ de $\mathbb R^3$ y voy a calcular su base dual de dos maneras: resolviendo $\varphi_i(\mathbf v_j)=\delta_{ij}$ y con las filas de $P^{-1}$. No me des el resultado: dime si mis funcionales cumplen las condiciones, qué verificar con un vector cualquiera y por qué el primer funcional cambia si cambio el segundo vector de la base.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Anuladores en práctica</h3></div><div class="code-copia"><pre><code>Dame cinco subespacios de $\mathbb R^3$ o $\mathbb R^4$ (dados por generadores o por ecuaciones) y yo calculo su anulador. Corrígeme pidiéndome primero la dimensión que debe salir según $\dim W+\dim W^0=\dim V$, y explícame con una figura mental la diferencia entre el anulador $W^0$, que vive en el dual, y el subespacio $W$.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un funcional lineal es un hiperplano con una escala: sus rectas o planos de nivel son paralelos y equiespaciados, y numerarlos es medir. Los funcionales forman el espacio dual, de la misma dimensión, con una base dual para cada base; el anulador de un subespacio de dimensión <span class="math">k</span> tiene dimensión <span class="math">n-k</span>; el doble dual se identifica con el espacio sin elegir nada; y la transpuesta es la transformación vista desde el lado de los instrumentos: su matriz es la transpuesta.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuándo es lineal un <span class="math">\varphi\colon\mathbb K^n\to\mathbb K</span>?</summary><p>Cuando es <span class="math">\mathbf x\mapsto\mathbf a^{\mathsf T}\mathbf x</span> para algún <span class="math">\mathbf a</span>: una fila.</p></details><details><summary>¿Cuánto valen <span class="math">\varphi_i(\mathbf v_j)</span> en la base dual?</summary><p><span class="math">\delta_{ij}</span>: <span class="math">1</span> si <span class="math">i=j</span> y <span class="math">0</span> si no.</p></details><details><summary>Si <span class="math">P</span> tiene por columnas la base <span class="math">\mathcal B</span> de <span class="math">\mathbb K^n</span>, ¿dónde está su base dual?</summary><p>En las filas de <span class="math">P^{-1}</span>.</p></details><details><summary>Si <span class="math">\dim W=k</span> en un espacio de dimensión <span class="math">n</span>, ¿cuánto vale <span class="math">\dim W^0</span>?</summary><p><span class="math">n-k</span>.</p></details><details><summary>¿Por qué <span class="math">V\cong V^{**}</span> es canónico y <span class="math">V\cong V^*</span> no?</summary><p>Porque <span class="math">\mathbf v\mapsto\operatorname{ev}_{\mathbf v}</span> no usa bases, y <span class="math">\mathbf v_i\mapsto\varphi_i</span> sí.</p></details><details><summary>¿Qué matriz tiene <span class="math">T^{\mathsf T}</span> en las bases duales?</summary><p>La transpuesta de la matriz de <span class="math">T</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el producto tensorial <span class="math">V^*\otimes W</span> y por qué se identifica con las transformaciones lineales <span class="math">V\to W</span>?<small>Pista: busca «tensor product Hom(V,W) isomorphism».</small></li><li>¿Qué dice el teorema de representación de Riesz y qué pasa con <span class="math">V\cong V^*</span> cuando hay un producto interno?<small>Pista: busca «Riesz representation theorem Hilbert space».</small></li><li>¿Qué es una 1-forma diferencial, como <span class="math">dx</span>, y en qué sentido es un elemento del dual del espacio tangente?<small>Pista: busca «differential 1-form cotangent space».</small></li><li>¿Qué espacios de dimensión infinita son reflexivos y cuáles no?<small>Pista: busca «reflexive Banach space <span class="math">\ell^1</span> dual».</small></li><li>¿Cómo se define la dualidad en la programación lineal y qué relación tiene con el anulador y la transpuesta?<small>Pista: busca «linear programming duality transpose».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Dual_space" target="_blank" rel="noopener">Dual space <small>espacio dual, base dual, doble dual y el caso de dimensión infinita, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Transpose_of_a_linear_map" target="_blank" rel="noopener">Transpose of a linear map <small>la transpuesta de una transformación, su matriz y sus propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Linear_form" target="_blank" rel="noopener">Linear form <small>funcionales lineales, hiperplanos y sus ejemplos, en inglés</small></a><a class="vid" href="https://pytorch.org/docs/stable/notes/autograd.html" target="_blank" rel="noopener">Autograd mechanics, de PyTorch <small>cómo se calculan los gradientes hacia atrás, en inglés</small></a><a class="vid" href="https://jax.readthedocs.io/en/latest/notebooks/autodiff_cookbook.html" target="_blank" rel="noopener">Autodiff cookbook, de JAX <small>productos vector-jacobiano y jacobiano-vector, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.inv.html" target="_blank" rel="noopener">numpy.linalg.inv <small>la función que usa la práctica, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala1a-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  let a=1,b=1,v=[3,2],F=null,arr=false;
+  const dibujar=canvasWidget($('#ala1a-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    const q=a*a+b*b;
+    if(q>0){
+      const N=Math.ceil(6*(Math.abs(a)+Math.abs(b)))+1;
+      for(let c=-N;c<=N;c++){
+        const r=nivel(ctx,F,a,b,c,c===0?tok('--accent'):rgba('--muted',.55),c===0?3:1.2);
+        if(r&&c!==0){const p=r[0][1]>=r[1][1]?r[0]:r[1];txt(ctx,String(c).replace('-','−'),F.X(p[0])+(a*b>0?-4:4),F.Y(p[1])+(p[1]>F.y1-0.5?10:-9),tok('--muted'),'center');}
+      }
+      const val=a*v[0]+b*v[1];
+      nivel(ctx,F,a,b,val,tok('--warm'),2,[6,4]);
+    }
+    dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),7);
+    dot(ctx,F.X(0),F.Y(0),tok('--ink'),3.5);
+    label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-12,tok('--warm'));
+  });
+  const sg=(c,s)=>c===0?'':((c<0?' − ':' + ')+(Math.abs(c)===1?'':n2(Math.abs(c))+'·')+s);
+  function leer(){
+    const L=[];
+    const f=(a===0?'':(a<0?'−':'')+(Math.abs(a)===1?'':n2(Math.abs(a))+'·')+'x')+(b===0?'':(a===0?(b<0?'−':''):(b<0?' − ':' + '))+(Math.abs(b)===1?'':n2(Math.abs(b))+'·')+'y');
+    L.push('<span class="big">φ(x, y) = '+(f||'0')+'</span>');
+    const val=a*v[0]+b*v[1];
+    L.push('<span>v = ('+n2(v[0])+', '+n2(v[1])+'):  φ(v) = '+n2(a)+'·'+n2(v[0])+' + '+n2(b)+'·'+n2(v[1])+' = <b>'+n2(val)+'</b></span>');
+    if(a===0&&b===0){L.push('<span class="warn">El funcional nulo vale 0 en todo el plano: no hay rectas que numerar (el nivel 0 es todo el plano).</span>');}
+    else{
+      const k=Math.floor(val+1e-9);
+      L.push(Math.abs(val-k)<1e-9?'<span>v está sobre la recta φ = '+n2(k)+'.</span>':'<span>v cae entre las rectas φ = '+n2(k)+' y φ = '+n2(k+1)+'.</span>');
+      L.push('<span>La recta φ = 0 tiene dirección ('+n2(-b)+', '+n2(a)+'): es el núcleo de φ, de dimensión 1.</span>');
+      L.push('<span>Separación entre dos rectas consecutivas: 1/√(a² + b²) = '+n3(1/Math.sqrt(a*a+b*b))+(a*a+b*b>4?' (rectas apretadas: φ «grande»).':'.')+'</span>');
+      L.push('<span class="ok">Duplicar v duplica φ(v) ('+n2(2*val)+') y duplicar φ aprieta las rectas al doble: un funcional es un hiperplano con una escala.</span>');
+    }
+    ['a','b'].forEach((k,i)=>{const e=$('#ala1a-f1'+(i+1));if(document.activeElement!==e)e.value=i?b:a;});
+    [0,1].forEach(i=>{const e=$('#ala1a-v'+(i+1));if(document.activeElement!==e)e.value=v[i];});
+    $('#ala1a-out').innerHTML=L.join('');dibujar();
+  }
+  $('#ala1a-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);a=p[0];b=p[1];leer();});
+  ['1','2'].forEach(k=>$('#ala1a-f1'+k).addEventListener('input',e=>{const x=parseFloat(e.target.value);if(Number.isFinite(x)){const c=Math.max(-3,Math.min(3,Math.round(x*2)/2));if(k==='1')a=c;else b=c;leer();}}));
+  [0,1].forEach(i=>$('#ala1a-v'+(i+1)).addEventListener('input',e=>{const x=parseFloat(e.target.value);if(Number.isFinite(x)){const m=i?5:6;v[i]=Math.max(-m,Math.min(m,Math.round(x*2)/2));leer();}}));
+  const cv=$('#ala1a-cv');cv.style.touchAction='none';
+  const mover=ev=>{const r=cv.getBoundingClientRect();v=[Math.max(-6,Math.min(6,Math.round(F.IX(ev.clientX-r.left)*2)/2)),Math.max(-5,Math.min(5,Math.round(F.IY(ev.clientY-r.top)*2)/2))];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const r=cv.getBoundingClientRect();
+    if(Math.hypot(F.X(v[0])-(ev.clientX-r.left),F.Y(v[1])-(ev.clientY-r.top))<=26){arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  const fin=()=>{arr=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala1b-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const P=[[2,1],[1,1]];let v=[3,4],F=null,quien=null;
+  const LIM=4;
+  const dibujar=canvasWidget($('#ala1b-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    const Pf=fm(P),D=det2(Pf);
+    const b1=[P[0][0],P[1][0]],b2=[P[0][1],P[1][1]];
+    if(!D.z()){
+      const Pi=inv2(Pf);
+      const f1=[Pi[0][0].v(),Pi[0][1].v()],f2=[Pi[1][0].v(),Pi[1][1].v()];
+      nivel(ctx,F,f1[0],f1[1],0,rgba('--c-apl',.8),2,[6,4]);nivel(ctx,F,f1[0],f1[1],1,tok('--c-apl'),2.4);
+      nivel(ctx,F,f2[0],f2[1],0,rgba('--good',.8),2,[6,4]);nivel(ctx,F,f2[0],f2[1],1,tok('--good'),2.4);
+    }
+    const o=[F.X(0),F.Y(0)];
+    arrow(ctx,o[0],o[1],F.X(b1[0]),F.Y(b1[1]),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(b2[0]),F.Y(b2[1]),tok('--good'),3);
+    dot(ctx,F.X(b1[0]),F.Y(b1[1]),tok('--warm'),7);dot(ctx,F.X(b2[0]),F.Y(b2[1]),tok('--warm'),7);dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),6);
+    label(ctx,'b₁',F.X(b1[0])+10,F.Y(b1[1])-12,tok('--c-apl'));label(ctx,'b₂',F.X(b2[0])+10,F.Y(b2[1])-12,tok('--good'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-12,tok('--warm'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const form=r=>{const a=r[0],b=r[1];let s='';if(!a.z())s+=(a.s()==='1'?'':a.s()==='−1'?'−':a.s())+'x';if(!b.z()){const t=b.s();const ab=t.replace('−','');const co=ab==='1'?'':ab;s+=(s?(b.n<0?' − ':' + '):(b.n<0?'−':''))+co+'y';}return s||'0';};
+  function leer(){
+    const Pf=fm(P),D=det2(Pf),L=[];
+    L.push('<span class="big">P = '+mhtml(Pf)+'</span>');
+    if(D.z()){L.push('<span class="warn">b₁ y b₂ son paralelos: no forman una base de ℝ² y no hay base dual. Mueve uno de ellos.</span>');}
+    else{
+      const Pi=inv2(Pf);
+      L.push('<span><b>P⁻¹</b> = '+mhtml(Pi)+'  (sus filas son φ₁ y φ₂)</span>');
+      L.push('<span>φ₁(x, y) = '+form(Pi[0])+'   φ₂(x, y) = '+form(Pi[1])+'</span>');
+      const T=mmul(Pi,Pf);
+      L.push('<table class="ala1b-tab"><thead><tr><th></th><th>b₁</th><th>b₂</th></tr></thead><tbody><tr><td>φ₁</td><td>'+T[0][0].s()+'</td><td>'+T[0][1].s()+'</td></tr><tr><td>φ₂</td><td>'+T[1][0].s()+'</td><td>'+T[1][1].s()+'</td></tr></tbody></table>');
+      const c=[Pi[0][0].mul(fr(v[0])).add(Pi[0][1].mul(fr(v[1]))),Pi[1][0].mul(fr(v[0])).add(Pi[1][1].mul(fr(v[1])))];
+      L.push('<span>v = ('+v[0]+', '+v[1]+'):  (φ₁(v), φ₂(v)) = ('+c[0].s()+', '+c[1].s()+')  →  v = '+c[0].s()+'·b₁ + '+c[1].s()+'·b₂: las coordenadas de v en B.</span>');
+      L.push('<span class="ok">Cada φᵢ vale 1 en bᵢ y 0 en el otro vector. Cambia solo b₂ y φ₁ cambia aunque b₁ no se mueva: φ₁ depende de toda la base.</span>');
+    }
+    ['11','12','21','22'].forEach((k,i)=>{const e=$('#ala1b-p'+k);if(document.activeElement!==e)e.value=P[i>>1][i&1];});
+    [0,1].forEach(i=>{const e=$('#ala1b-v'+(i+1));if(document.activeElement!==e)e.value=v[i];});
+    $('#ala1b-out').innerHTML=L.join('');dibujar();
+  }
+  const clamp=x=>Math.max(-LIM,Math.min(LIM,Math.round(x)));
+  $('#ala1b-pb').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);P[0][0]=p[0];P[0][1]=p[1];P[1][0]=p[2];P[1][1]=p[3];leer();});
+  ['11','12','21','22'].forEach(k=>$('#ala1b-p'+k).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){P[+k[0]-1][+k[1]-1]=clamp(x);leer();}}));
+  [0,1].forEach(i=>$('#ala1b-v'+(i+1)).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){const m=i?5:6;v[i]=Math.max(-m,Math.min(m,x));leer();}}));
+  const cv=$('#ala1b-cv');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const d=[Math.hypot(F.X(P[0][0])-px,F.Y(P[1][0])-py),Math.hypot(F.X(P[0][1])-px,F.Y(P[1][1])-py),Math.hypot(F.X(v[0])-px,F.Y(v[1])-py)];
+    const m=Math.min(...d);if(m>24)return null;return d.indexOf(m)+1;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();const x=F.IX(ev.clientX-r.left),y=F.IY(ev.clientY-r.top);
+    if(quien===3){v=[Math.max(-6,Math.min(6,Math.round(x))),Math.max(-5,Math.min(5,Math.round(y)))];}
+    else if(quien===1){P[0][0]=clamp(x);P[1][0]=clamp(y);}else{P[0][1]=clamp(x);P[1][1]=clamp(y);}leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala1d-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const G=[[1,1,0],[0,1,1]];let t=40;const cam={az:0.6,el:0.35};let ancho=0;
+  // eliminación de Gauss-Jordan con fracciones: devuelve filas no nulas y columnas pivote
+  function rref(M){const A=M.map(r=>r.slice());const piv=[];let r=0;
+    for(let c=0;c<3&&r<A.length;c++){let k=-1;for(let i=r;i<A.length;i++)if(!A[i][c].z()){k=i;break;}if(k<0)continue;
+      [A[r],A[k]]=[A[k],A[r]];const p=A[r][c];A[r]=A[r].map(x=>x.div(p));
+      for(let i=0;i<A.length;i++)if(i!==r&&!A[i][c].z()){const f=A[i][c];A[i]=A[i].map((x,j)=>x.sub(f.mul(A[r][j])));}
+      piv.push(c);r++;}
+    return {R:A.slice(0,r),piv};}
+  function anulador(){const Gf=fm(G);const {R,piv}=rref(Gf);const libres=[0,1,2].filter(c=>!piv.includes(c));
+    const base=libres.map(f=>{const v=[fr(0),fr(0),fr(0)];v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});
+    return {W:R,base};}
+  const forma=r=>{const nom=['x','y','z'];let s='';r.forEach((c,i)=>{if(c.z())return;const a=c.s().replace('−','');const co=a==='1'?'':a;s+=(s?(c.n<0?' − ':' + '):(c.n<0?'−':''))+co+nom[i];});return s||'0';};
+  const cruz=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const nrm=a=>{const h=Math.hypot(...a)||1;return a.map(x=>x/h);};
+  function phi(An){const B=An.base.map(v=>v.map(x=>x.v()));
+    if(B.length===2){const c=Math.cos(t*Math.PI/180),s=Math.sin(t*Math.PI/180);return B[0].map((x,i)=>c*x+s*B[1][i]);}
+    if(B.length===1){const s=(t-90)/45;return B[0].map(x=>s*x);}
+    return null;}
+  let An=null;
+  const dibujar=canvasWidget($('#ala1d-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    if(!An)return;
+    const V=vista3d(w,h,cam,4.6);
+    ejes3d(ctx,V,4,coma);
+    const f=phi(An);
+    if(f){const nn=nrm(f);let e=Math.abs(nn[0])<0.8?[1,0,0]:[0,1,0];let e1=nrm(cruz(nn,e)),e2=nrm(cruz(nn,e1));const R=3.4;
+      const pts=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([s1,s2])=>[R*(s1*e1[0]+s2*e2[0]),R*(s1*e1[1]+s2*e2[1]),R*(s1*e1[2]+s2*e2[2])]);
+      poli3d(ctx,V,pts,rgba('--c-apl',.18),tok('--c-apl'),2);}
+    const W=An.W;
+    if(W.length===1){const u=W[0].map(x=>x.v());const m=Math.max(...u.map(Math.abs));const k=3.6/m;linea3d(ctx,V,u.map(x=>-k*x),u.map(x=>k*x),tok('--accent'),4);}
+    if(W.length===2){const u=W[0].map(x=>x.v()),q=W[1].map(x=>x.v());const m=Math.max(...u.map(Math.abs))+Math.max(...q.map(Math.abs));const k=3.2/m;
+      const pts=[[1,1],[1,-1],[-1,-1],[-1,1]].map(([s1,s2])=>u.map((x,i)=>k*(s1*x+s2*q[i])));
+      poli3d(ctx,V,pts,rgba('--accent',.22),tok('--accent'),2.5);}
+    dot(ctx,V.P([0,0,0])[0],V.P([0,0,0])[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    An=anulador();const k=An.W.length,L=[];
+    L.push('<span class="big">dim W = '+k+',  dim W⁰ = '+An.base.length+',  suma = '+(k+An.base.length)+' = dim ℝ³</span>');
+    L.push('<span>Base de W (por filas): '+(An.W.length?An.W.map(r=>'('+r.map(x=>x.s()).join(', ')+')').join(' y '):'solo el origen')+'.</span>');
+    L.push('<span>Base de W⁰ (ecuaciones de W): '+(An.base.length?An.base.map(r=>'('+r.map(x=>x.s()).join(', ')+') = «'+forma(r)+'»').join(' y '):'ninguna')+'.</span>');
+    const f=phi(An);
+    const out=$('#ala1d-t-o');
+    if(An.base.length===2){out.textContent=t+'°';
+      if(f)L.push('<span>φ = cos '+t+'°·φ_a + sen '+t+'°·φ_b = ('+f.map(n3).join(', ')+'): su plano φ = 0 contiene a W (φ vale 0 en cada generador).</span>');
+      L.push('<span class="ok">Hay un plano φ = 0 por cada dirección del anulador: los planos que contienen a la recta W forman un haz.</span>');}
+    else if(An.base.length===1){const s=(t-90)/45;out.textContent='×'+n2(s);
+      L.push('<span>φ = '+n2(s)+'·('+forma(An.base[0])+'): '+(Math.abs(s)<1e-9?'el funcional nulo (cualquier plano lo anula).':'su plano φ = 0 es el propio W; cambiar la escala no lo mueve.')+'</span>');
+      L.push('<span class="ok">W es un plano: es el núcleo de un único funcional, salvo escala.</span>');}
+    else if(An.base.length===3){out.textContent='';L.push('<span class="warn">W = {0}: todos los funcionales lo anulan (dim W⁰ = 3). Escribe un generador no nulo.</span>');}
+    else{out.textContent='';L.push('<span class="warn">W = ℝ³: solo el funcional nulo lo anula.</span>');}
+    ['11','12','13','21','22','23'].forEach((c,i)=>{const e=$('#ala1d-g'+c);if(document.activeElement!==e)e.value=G[i/3|0][i%3];});
+    $('#ala1d-out').innerHTML=L.join('');dibujar();
+  }
+  $('#ala1d-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);for(let i=0;i<6;i++)G[i/3|0][i%3]=p[i];leer();});
+  ['11','12','13','21','22','23'].forEach(c=>$('#ala1d-g'+c).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){G[+c[0]-1][+c[1]-1]=Math.max(-3,Math.min(3,x));leer();}}));
+  $('#ala1d-t').addEventListener('input',e=>{t=+e.target.value;leer();});
+  $('#ala1d-az').addEventListener('input',e=>{cam.az=+e.target.value/100;dibujar();});
+  const cv=$('#ala1d-cv');girar3d(cv,cam,()=>{$('#ala1d-az').value=Math.round(Math.max(-314,Math.min(314,cam.az*100)));dibujar();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala1c-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const P=[[2,1],[1,1]];let v=[3,4],ph=[1,1],F1=null,F2=null,quien=null;
+  const BASES=[['B = {(2,1),(1,1)}',[[2,1],[1,1]]],['canónica',[[1,0],[0,1]]],['{(1,1),(1,−1)}',[[1,1],[1,-1]]],['{(2,1),(1,0)}',[[2,1],[1,0]]]];
+  const d1=canvasWidget($('#ala1c-cv1'),1.0,(ctx,w,h)=>{
+    F1=frame(ctx,w,h,{x0:-6,x1:6,equal:true,etiqueta:coma});
+    if(ph[0]!==0||ph[1]!==0){const N=Math.ceil(6*(Math.abs(ph[0])+Math.abs(ph[1])))+1;for(let c=-N;c<=N;c++)nivel(ctx,F1,ph[0],ph[1],c,rgba('--muted',.4),1);
+      nivel(ctx,F1,ph[0],ph[1],ph[0]*v[0]+ph[1]*v[1],tok('--warm'),2,[6,4]);}
+    const o=[F1.X(0),F1.Y(0)];
+    arrow(ctx,o[0],o[1],F1.X(P[0][0]),F1.Y(P[1][0]),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F1.X(P[0][1]),F1.Y(P[1][1]),tok('--good'),3);
+    dot(ctx,F1.X(v[0]),F1.Y(v[1]),tok('--warm'),7);label(ctx,'v',F1.X(v[0])+10,F1.Y(v[1])-12,tok('--warm'));
+    label(ctx,'b₁',F1.X(P[0][0])+8,F1.Y(P[1][0])-10,tok('--c-apl'));label(ctx,'b₂',F1.X(P[0][1])+8,F1.Y(P[1][1])-10,tok('--good'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const d2=canvasWidget($('#ala1c-cv2'),1.0,(ctx,w,h)=>{
+    F2=frame(ctx,w,h,{x0:-4,x1:4,equal:true,etiqueta:coma});
+    const N=Math.ceil(4*(Math.abs(v[0])+Math.abs(v[1])))+1;
+    for(let c=-N;c<=N;c++)nivel(ctx,F2,v[0],v[1],c,c===0?tok('--accent'):rgba('--accent',.4),c===0?2.5:1.2);
+    const Pf=fm(P),D=det2(Pf);
+    const o=[F2.X(0),F2.Y(0)];
+    if(!D.z()){const Pi=inv2(Pf);
+      arrow(ctx,o[0],o[1],F2.X(Pi[0][0].v()),F2.Y(Pi[0][1].v()),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F2.X(Pi[1][0].v()),F2.Y(Pi[1][1].v()),tok('--good'),3);
+      label(ctx,'φ₁',F2.X(Pi[0][0].v())+8,F2.Y(Pi[0][1].v())-10,tok('--c-apl'));label(ctx,'φ₂',F2.X(Pi[1][0].v())+8,F2.Y(Pi[1][1].v())-10,tok('--good'));
+      const pv=[Pi[0][0].mul(fr(v[0])).add(Pi[1][0].mul(fr(v[1]))).v(),Pi[0][1].mul(fr(v[0])).add(Pi[1][1].mul(fr(v[1]))).v()];
+      // φ_v = Σ cᵢ φᵢ = (P⁻¹ v)ᵀ P⁻¹ = vᵀ P⁻ᵀ P⁻¹
+      const c=[Pi[0][0].mul(fr(v[0])).add(Pi[0][1].mul(fr(v[1]))),Pi[1][0].mul(fr(v[0])).add(Pi[1][1].mul(fr(v[1])))];
+      const fv=[c[0].mul(Pi[0][0]).add(c[1].mul(Pi[1][0])).v(),c[0].mul(Pi[0][1]).add(c[1].mul(Pi[1][1])).v()];
+      ctx.strokeStyle=tok('--muted');ctx.lineWidth=2;ctx.setLineDash([4,4]);ctx.beginPath();ctx.arc(F2.X(fv[0]),F2.Y(fv[1]),7,0,7);ctx.stroke();ctx.setLineDash([]);
+      label(ctx,'φ_v',F2.X(fv[0])+10,F2.Y(fv[1])+12,tok('--muted'));}
+    dot(ctx,F2.X(ph[0]),F2.Y(ph[1]),tok('--warm'),7);label(ctx,'φ',F2.X(ph[0])+10,F2.Y(ph[1])-12,tok('--warm'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const Pf=fm(P),D=det2(Pf),L=[];
+    const val=ph[0]*v[0]+ph[1]*v[1];
+    L.push('<span class="big">ev_v(φ) = φ(v) = '+n2(ph[0])+'·'+n2(v[0])+' + '+n2(ph[1])+'·'+n2(v[1])+' = '+n2(val)+'</span>');
+    L.push('<span>v = ('+v[0]+', '+v[1]+'),  φ = ('+n2(ph[0])+', '+n2(ph[1])+'). A la izquierda φ(v) es el nivel de la recta que pasa por v; a la derecha, el nivel de la recta de ev_v que pasa por φ.</span>');
+    if(D.z()){L.push('<span class="warn">Esos dos vectores no forman una base. Elige otra base.</span>');}
+    else{
+      const Pi=inv2(Pf);
+      const c=[Pi[0][0].mul(fr(v[0])).add(Pi[0][1].mul(fr(v[1]))),Pi[1][0].mul(fr(v[0])).add(Pi[1][1].mul(fr(v[1])))];
+      const pf=[fr(Math.round(ph[0]*2),2),fr(Math.round(ph[1]*2),2)];
+      const co=[pf[0].mul(fr(P[0][0])).add(pf[1].mul(fr(P[1][0]))),pf[0].mul(fr(P[0][1])).add(pf[1].mul(fr(P[1][1])))];
+      L.push('<span>En la base B: [v]_B = ('+c[0].s()+', '+c[1].s()+'),  [φ]_B* = (φ(b₁), φ(b₂)) = ('+co[0].s()+', '+co[1].s()+').  Producto: '+co[0].s()+'·'+c[0].s()+' + '+co[1].s()+'·'+c[1].s()+' = '+co[0].mul(c[0]).add(co[1].mul(c[1])).s()+', el mismo número.</span>');
+      let tab='<table class="ala1c-tab"><thead><tr><th>base</th><th>[v]_B</th><th>φ_v = Σ cᵢφᵢ (iso de la base)</th><th>ev_v(φ)</th></tr></thead><tbody>';
+      BASES.forEach(([nom,M])=>{const Mf=fm(M),Dm=det2(Mf);if(Dm.z())return;const Mi=inv2(Mf);
+        const cc=[Mi[0][0].mul(fr(v[0])).add(Mi[0][1].mul(fr(v[1]))),Mi[1][0].mul(fr(v[0])).add(Mi[1][1].mul(fr(v[1])))];
+        const fv=[cc[0].mul(Mi[0][0]).add(cc[1].mul(Mi[1][0])),cc[0].mul(Mi[0][1]).add(cc[1].mul(Mi[1][1]))];
+        tab+='<tr><td>'+nom+'</td><td>('+cc[0].s()+', '+cc[1].s()+')</td><td>('+fv[0].s()+', '+fv[1].s()+')</td><td>'+n2(val)+'</td></tr>';});
+      L.push(tab+'</tbody></table>');
+      L.push('<span class="ok">La columna φ_v cambia con la base: ese isomorfismo V → V* no es canónico. La columna ev_v(φ) no cambia: v ↦ ev_v no usa ninguna base.</span>');
+    }
+    [0,1].forEach(i=>{const e=$('#ala1c-v'+(i+1));if(document.activeElement!==e)e.value=v[i];const f=$('#ala1c-f'+(i+1));if(document.activeElement!==f)f.value=ph[i];});
+    $('#ala1c-out').innerHTML=L.join('');d1();d2();
+  }
+  $('#ala1c-pb').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);P[0][0]=p[0];P[0][1]=p[1];P[1][0]=p[2];P[1][1]=p[3];leer();});
+  const arrastrar=(cv,get,f)=>{cv.style.touchAction='none';let on=false;
+    const mover=ev=>{const r=cv.getBoundingClientRect();f(ev.clientX-r.left,ev.clientY-r.top);leer();};
+    cv.addEventListener('pointerdown',ev=>{const F=get();if(!F)return;const r=cv.getBoundingClientRect();const q=f.pos();
+      if(Math.hypot(F.X(q[0])-(ev.clientX-r.left),F.Y(q[1])-(ev.clientY-r.top))<=26){on=true;cv.setPointerCapture(ev.pointerId);mover(ev);}});
+    cv.addEventListener('pointermove',ev=>{if(on)mover(ev);});
+    const fin=()=>{on=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);};
+  const fv_=(px,py)=>{v=[Math.max(-6,Math.min(6,Math.round(F1.IX(px)))),Math.max(-6,Math.min(6,Math.round(F1.IY(py))))];};fv_.pos=()=>v;
+  const fp_=(px,py)=>{ph=[Math.max(-4,Math.min(4,Math.round(F2.IX(px)*2)/2)),Math.max(-4,Math.min(4,Math.round(F2.IY(py)*2)/2))];};fp_.pos=()=>ph;
+  [0,1].forEach(i=>{
+    $('#ala1c-v'+(i+1)).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){v[i]=Math.max(-6,Math.min(6,x));leer();}});
+    $('#ala1c-f'+(i+1)).addEventListener('input',e=>{const x=parseFloat(e.target.value);if(Number.isFinite(x)){ph[i]=Math.max(-4,Math.min(4,Math.round(x*2)/2));leer();}});});
+  arrastrar($('#ala1c-cv1'),()=>F1,fv_);arrastrar($('#ala1c-cv2'),()=>F2,fp_);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala1e-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const A=[[1,2],[3,1]],ps=[1,1];let v=[2,1],F1=null,F2=null,arr=false;
+  const imag=()=>[A[0][0]*v[0]+A[0][1]*v[1],A[1][0]*v[0]+A[1][1]*v[1]];
+  const tp=()=>[ps[0]*A[0][0]+ps[1]*A[1][0],ps[0]*A[0][1]+ps[1]*A[1][1]];
+  const lineas=(ctx,F,a,b,H,color)=>{if(a===0&&b===0)return;const N=Math.ceil(H*(Math.abs(a)+Math.abs(b)))+1;const m=Math.max(1,Math.ceil(N/22));
+    for(let c=-N;c<=N;c++){if(c%m)continue;nivel(ctx,F,a,b,c,c===0?color:rgba(color===tok('--good')?'--good':'--c-apl',.45),c===0?2.5:1.1);}};
+  const d1=canvasWidget($('#ala1e-cv1'),1.0,(ctx,w,h)=>{
+    F1=frame(ctx,w,h,{x0:-5,x1:5,equal:true,etiqueta:coma});const r=tp();lineas(ctx,F1,r[0],r[1],5,tok('--good'));
+    dot(ctx,F1.X(v[0]),F1.Y(v[1]),tok('--warm'),7);label(ctx,'v',F1.X(v[0])+10,F1.Y(v[1])-12,tok('--warm'));dot(ctx,F1.X(0),F1.Y(0),tok('--ink'),3.5);});
+  const d2=canvasWidget($('#ala1e-cv2'),1.0,(ctx,w,h)=>{
+    const t=imag();const H=Math.max(6,Math.ceil(Math.max(Math.abs(t[0]),Math.abs(t[1]))*1.25));
+    F2=frame(ctx,w,h,{x0:-H,x1:H,equal:true,etiqueta:coma});lineas(ctx,F2,ps[0],ps[1],H,tok('--c-apl'));
+    dot(ctx,F2.X(t[0]),F2.Y(t[1]),tok('--accent'),7);label(ctx,'T(v)',F2.X(t[0])+10,F2.Y(t[1])-12,tok('--accent'));dot(ctx,F2.X(0),F2.Y(0),tok('--ink'),3.5);});
+  function leer(){
+    const Af=fm(A),L=[],t=imag(),r=tp();
+    const mn=x=>String(x).replace(/-/g,'−');
+    L.push('<span class="big">T(v) = A v = ('+mn(t.join(', '))+'),  Tᵀψ = ψ∘T = ('+mn(r.join(', '))+')</span>');
+    const a=ps[0]*t[0]+ps[1]*t[1],b=r[0]*v[0]+r[1]*v[1];
+    L.push('<span>Con ψ: ψ(T v) = '+mn(ps[0])+'·'+mn(t[0])+' + '+mn(ps[1])+'·'+mn(t[1])+' = <b>'+mn(a)+'</b></span>');
+    L.push('<span>Con Tᵀψ: (Tᵀψ)(v) = '+mn(r[0])+'·'+mn(v[0])+' + '+mn(r[1])+'·'+mn(v[1])+' = <b>'+mn(b)+'</b></span>');
+    L.push(a===b?'<span class="ok">Los dos números coinciden: ψ(T v) = (Tᵀψ)(v), con la matriz Aᵀ = '+mhtml([[Af[0][0],Af[1][0]],[Af[0][1],Af[1][1]]])+'aplicada a (p, q).</span>':'<span class="warn">No coinciden (no debería pasar).</span>');
+    if(r[0]===0&&r[1]===0&&(ps[0]!==0||ps[1]!==0))L.push('<span class="warn">Tᵀψ = 0 aunque ψ ≠ 0: ψ se anula en toda la imagen de T, o sea ψ ∈ (Im T)⁰ = ker Tᵀ. T no es sobreyectiva.</span>');
+    L.push('<span>det A = '+det2(Af).s()+': '+(det2(Af).z()?'A es singular y Tᵀ también (los rangos son iguales).':'A y Aᵀ tienen el mismo rango, 2.')+'</span>');
+    ['11','12','21','22'].forEach((k,i)=>{const e=$('#ala1e-a'+k);if(document.activeElement!==e)e.value=A[i>>1][i&1];});
+    ['11','12'].forEach((k,i)=>{const e=$('#ala1e-f'+k);if(document.activeElement!==e)e.value=ps[i];});
+    [0,1].forEach(i=>{const e=$('#ala1e-v'+(i+1));if(document.activeElement!==e)e.value=v[i];});
+    $('#ala1e-out').innerHTML=L.join('');d1();d2();
+  }
+  const cl=x=>Math.max(-3,Math.min(3,Math.round(x)));
+  $('#ala1e-pa').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);A[0][0]=p[0];A[0][1]=p[1];A[1][0]=p[2];A[1][1]=p[3];leer();});
+  ['11','12','21','22'].forEach(k=>$('#ala1e-a'+k).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){A[+k[0]-1][+k[1]-1]=cl(x);leer();}}));
+  ['11','12'].forEach((k,i)=>$('#ala1e-f'+k).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){ps[i]=cl(x);leer();}}));
+  [0,1].forEach(i=>$('#ala1e-v'+(i+1)).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){v[i]=Math.max(-5,Math.min(5,x));leer();}}));
+  const cv=$('#ala1e-cv1');cv.style.touchAction='none';
+  const mover=ev=>{const r=cv.getBoundingClientRect();v=[Math.max(-5,Math.min(5,Math.round(F1.IX(ev.clientX-r.left)))),Math.max(-5,Math.min(5,Math.round(F1.IY(ev.clientY-r.top))))];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F1)return;const r=cv.getBoundingClientRect();
+    if(Math.hypot(F1.X(v[0])-(ev.clientX-r.left),F1.Y(v[1])-(ev.clientY-r.top))<=26){arr=true;cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(arr)mover(ev);});
+  const fin=()=>{arr=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+</body>
+</html>

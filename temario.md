@@ -77,10 +77,10 @@ Buscar la base en que un operador se ve más simple: diagonal si se puede, de Jo
 
 Polinomio característico, multiplicidades y el criterio para que un operador sea diagonalizable.
 
-- Valores y vectores propios de un operador
+- Autovalores y autovectores de un operador
 - El polinomio característico
 - Subespacios propios: multiplicidad algebraica y geométrica
-- Vectores propios de valores distintos son independientes
+- Autovectores de autovalores distintos son independientes
 - Criterio de diagonalización
 - Semejanza de matrices y lo que se conserva
 - Autovalores complejos de matrices reales
@@ -95,9 +95,9 @@ Polinomio característico, multiplicidades y el criterio para que un operador se
 
 **Prácticas**
 
-- Con SymPy, `charpoly`, `eigenvects` y `diagonalize` sobre una matriz con valor propio repetido. Qué observar: diagonalizar falla cuando la multiplicidad geométrica es menor que la algebraica.
+- Con SymPy, `charpoly`, `eigenvects` y `diagonalize` sobre una matriz con autovalor repetido. Qué observar: diagonalizar falla cuando la multiplicidad geométrica es menor que la algebraica.
 
-**La idea clave:** Un operador es diagonalizable cuando sus vectores propios alcanzan para formar una base.
+**La idea clave:** Un operador es diagonalizable cuando sus autovectores alcanzan para formar una base.
 
 ### 04. Cayley-Hamilton, polinomio minimal y subespacios invariantes
 

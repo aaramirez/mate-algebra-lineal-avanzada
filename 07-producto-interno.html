@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Producto interno · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="producto-interno">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 07 DE 14</span><h1>Espacios con producto interno</h1><p class="lede">Un espacio vectorial, por sí solo, no sabe medir: no dice cuánto mide un vector ni qué ángulo forman dos. Es un mapa sin escala ni transportador. El producto interno añade las dos cosas, y con ellas aparecen la longitud, la distancia, el ángulo y la perpendicularidad. Este capítulo fija sus axiomas, los comprueba en ejemplos que no son flechas (matrices y funciones), demuestra la desigualdad de Cauchy-Schwarz, que hace posible hablar de ángulos, y termina con una sorpresa: el coeficiente de correlación de la estadística es el coseno de un ángulo.</p><p class="descargas"><a href="07-producto-interno.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>El producto interno en Rⁿ y sus axiomas</h2><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html" target="_blank" rel="noopener">Álgebra lineal</a> el producto <span class="math">\mathbf x^{\mathsf T}\mathbf y</span> de dos columnas era solo una cuenta: la suma de los productos entrada por entrada. Aquí esa cuenta se vuelve una herramienta: con ella se mide. Piensa en una ciudad dibujada sin escala. Sabes qué calles se cruzan, pero no cuántos metros hay entre dos esquinas ni si una esquina es recta. El producto interno es la escala y el transportador. Se define por lo que debe cumplir, no por una fórmula, y por eso sirve en espacios muy distintos.</p></div><div class="enunciado enunciado-definicion" id="c07-producto-interno"><p class="enunciado-t"><b>Definición 7.1</b> <span class="nombre">(producto interno real)</span></p><p>Sea <span class="math">V</span> un espacio vectorial sobre <span class="math">\mathbb R</span>. Un <b>producto interno</b> (<i>inner product</i>) es una función <span class="math">\langle\cdot,\cdot\rangle\colon V\times V\to\mathbb R</span> que cumple, para todo <span class="math">\mathbf u,\mathbf v,\mathbf w\in V</span> y <span class="math">a,b\in\mathbb R</span>:</p><p>(i) <b>simetría</b>: <span class="math">\langle\mathbf u,\mathbf v\rangle=\langle\mathbf v,\mathbf u\rangle</span>;</p><p>(ii) <b>linealidad en el primer argumento</b>: <span class="math">\langle a\mathbf u+b\mathbf w,\mathbf v\rangle=a\langle\mathbf u,\mathbf v\rangle+b\langle\mathbf w,\mathbf v\rangle</span>;</p><p>(iii) <b>positividad</b>: <span class="math">\langle\mathbf v,\mathbf v\rangle&gt;0</span> si <span class="math">\mathbf v\neq\mathbf 0</span>.</p><p>Un espacio con producto interno se llama <i>inner product space</i> (si tiene dimensión finita y es real, también espacio euclídeo).</p></div><div class="prose"><p>De (i) y (ii) sale que también es lineal en el segundo argumento, y de la linealidad, que <span class="math">\langle\mathbf 0,\mathbf v\rangle=0</span>; por tanto <span class="math">\langle\mathbf v,\mathbf v\rangle=0</span> solo para <span class="math">\mathbf v=\mathbf 0</span>. El ejemplo de siempre es <span class="math">V=\mathbb R^n</span> con <span class="math">\langle\mathbf x,\mathbf y\rangle=\sum_k x_ky_k=\mathbf x^{\mathsf T}\mathbf y</span>: simétrico y lineal porque la suma lo es, y positivo porque <span class="math">\langle\mathbf x,\mathbf x\rangle=\sum_k x_k^2</span> solo se anula si todas las entradas son cero.</p><p>Dos contraejemplos muestran que cada axioma pesa. La función <span class="math">\langle\mathbf u,\mathbf v\rangle=u_1v_1-u_2v_2</span> es simétrica y bilineal, pero <span class="math">\langle(0,1),(0,1)\rangle=-1</span>: no cumple (iii). Es la métrica de la relatividad especial, que se estudia en el <a href="10-formas-bilineales.html">capítulo 10</a>. Y <span class="math">\langle\mathbf u,\mathbf v\rangle=u_1v_1</span> en <span class="math">\mathbb R^2</span> cumple (i) y (ii), pero <span class="math">\langle(0,1),(0,1)\rangle=0</span> con <span class="math">(0,1)\neq\mathbf 0</span>: no distingue el vector nulo.</p></div><figure class="fig fig-mapa" id="07-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Qué da un producto interno. Arriba, la caja producto interno de u y v. De ella salen cuatro flechas hacia cuatro ideas: la norma, que es la raíz de producto interno de u consigo mismo; la distancia, que es la norma de u menos v; el ángulo, cuyo coseno es el producto interno entre el producto de las normas; y la ortogonalidad, que es producto interno cero. Con u igual a tres, uno y v igual a uno, dos: producto interno 5, norma de u raíz de 10, distancia raíz de 5, coseno raíz de 2 sobre 2 y ángulo de 45 grados.">
+<defs><marker id="m07-d1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN PRODUCTO INTERNO DA LONGITUDES Y ÁNGULOS</text>
+<rect x="190" y="46" width="260" height="64" rx="10" class="caja c-red"/>
+<text x="320" y="74" class="t t-b t-mono" text-anchor="middle" style="font-size:18px">⟨u, v⟩</text>
+<text x="320" y="96" class="t t-s" text-anchor="middle">la única herramienta</text>
+<path d="M320 112 L85 170" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m07-d1-muted)"/>
+<rect x="10" y="172" width="155" height="118" rx="10" class="caja c-enl"/>
+<text x="87" y="196" class="t t-b" text-anchor="middle">norma</text>
+<text x="87" y="222" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">‖u‖ = √⟨u, u⟩</text>
+<text x="87" y="242" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">‖(3, 1)‖ = √10</text>
+<text x="87" y="262" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">≈ 3,162</text>
+<path d="M320 112 L240 170" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m07-d1-muted)"/>
+<rect x="165" y="172" width="155" height="118" rx="10" class="caja c-enl"/>
+<text x="242" y="196" class="t t-b" text-anchor="middle">distancia</text>
+<text x="242" y="222" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">d(u, v) = ‖u − v‖</text>
+<text x="242" y="242" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">u − v = (2, −1)</text>
+<text x="242" y="262" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">√5 ≈ 2,236</text>
+<path d="M320 112 L395 170" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m07-d1-muted)"/>
+<rect x="320" y="172" width="155" height="118" rx="10" class="caja c-apl"/>
+<text x="397" y="196" class="t t-b" text-anchor="middle">ángulo</text>
+<text x="397" y="222" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">cos θ =</text>
+<text x="397" y="242" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">⟨u,v⟩ / (‖u‖‖v‖)</text>
+<text x="397" y="262" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">= √2/2,  θ = 45°</text>
+<path d="M320 112 L550 170" class="ln" style="stroke:var(--muted);stroke-width:1.6;" marker-end="url(#m07-d1-muted)"/>
+<rect x="475" y="172" width="155" height="118" rx="10" class="caja c-tra"/>
+<text x="552" y="196" class="t t-b" text-anchor="middle">ortogonal</text>
+<text x="552" y="222" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">u ⊥ v ⇔ ⟨u,v⟩ = 0</text>
+<text x="552" y="242" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">aquí vale 5 ≠ 0</text>
+<text x="552" y="262" class="t t-s t-mono" text-anchor="middle" style="font-size:10.5px">no son ⊥</text>
+<text x="320" y="318" class="t t-s t-m" text-anchor="middle">La desigualdad de Cauchy-Schwarz garantiza que el cociente del ángulo está entre −1 y 1.</text>
+</svg></div><figcaption><b>Qué da un producto interno.</b> De una sola función <span class="math">\langle\mathbf u,\mathbf v\rangle</span> salen la norma, la distancia, el ángulo y la perpendicularidad. Los números son los de <span class="math">\mathbf u=(3,1)</span> y <span class="math">\mathbf v=(1,2)</span>.</figcaption></figure><figure class="fig fig-comparacion" id="07-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Los axiomas del producto interno, real frente a hermítico. Cuatro filas. Simetría: en lo real, producto de u y v igual a producto de v y u; en lo complejo, igual al conjugado de producto de v y u. Linealidad en el primer argumento: igual en los dos casos. Segundo argumento: en lo real es lineal; en lo complejo es conjugado-lineal, es decir, un escalar sale conjugado. Positividad: producto de v consigo mismo es mayor que cero si v no es cero, igual en los dos. Abajo, el producto estándar: suma de u i por v i en R n y suma de u i por el conjugado de v i en C n.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS AXIOMAS: REAL Y HERMÍTICO</text>
+<rect x="20" y="44" width="600" height="34" rx="10" class="caja"/>
+<text x="40" y="66" class="t t-b t-s" text-anchor="start">axioma</text>
+<text x="300" y="66" class="t t-b t-s" text-anchor="middle">real  (K = ℝ)</text>
+<text x="500" y="66" class="t t-b t-s" text-anchor="middle">hermítico  (K = ℂ)</text>
+<rect x="20" y="82" width="600" height="42" rx="10" class="caja"/>
+<text x="40" y="108" class="t t-s" text-anchor="start">simetría</text>
+<text x="300" y="108" class="t t-s t-mono" text-anchor="middle">⟨u, v⟩ = ⟨v, u⟩</text>
+<text x="500" y="108" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">⟨u, v⟩ = conj ⟨v, u⟩</text>
+<rect x="20" y="128" width="600" height="42" rx="10" class="caja"/>
+<text x="40" y="154" class="t t-s" text-anchor="start">1.er argumento</text>
+<text x="300" y="154" class="t t-s t-mono" text-anchor="middle">⟨au + bw, v⟩ = a⟨u, v⟩ + b⟨w, v⟩</text>
+<text x="500" y="154" class="t t-s t-mono" text-anchor="middle">igual</text>
+<rect x="20" y="174" width="600" height="42" rx="10" class="caja"/>
+<text x="40" y="200" class="t t-s" text-anchor="start">2.º argumento</text>
+<text x="300" y="200" class="t t-s t-mono" text-anchor="middle">⟨u, av⟩ = a⟨u, v⟩</text>
+<text x="500" y="200" class="t t-s t-mono" text-anchor="middle" style="fill:var(--warm)">⟨u, av⟩ = ā ⟨u, v⟩</text>
+<rect x="20" y="220" width="600" height="42" rx="10" class="caja"/>
+<text x="40" y="246" class="t t-s" text-anchor="start">positividad</text>
+<text x="300" y="246" class="t t-s t-mono" text-anchor="middle">⟨v, v⟩ &gt; 0 si v ≠ 0</text>
+<text x="500" y="246" class="t t-s t-mono" text-anchor="middle">igual (⟨v, v⟩ es real)</text>
+<rect x="20" y="274" width="600" height="50" rx="10" class="caja c-red"/>
+<text x="40" y="296" class="t t-s t-b" text-anchor="start">estándar</text>
+<text x="300" y="296" class="t t-s t-mono" text-anchor="middle">Σ uₖ vₖ  =  vᵀu</text>
+<text x="500" y="296" class="t t-s t-mono" text-anchor="middle">Σ uₖ conj(vₖ)  =  v*u</text>
+<text x="300" y="314" class="t t-s t-m" text-anchor="middle">lo que cambia al pasar a ℂ está en naranja</text>
+</svg></div><figcaption><b>Los axiomas, real frente a hermítico.</b> Lo único que cambia al pasar a los complejos (sección 6) es la simetría y el segundo argumento, que se conjugan.</figcaption></figure></section>
+<section><h2>Ejemplos: ponderado, de matrices y de funciones continuas</h2><div class="prose"><p>El producto usual no es el único sobre <span class="math">\mathbb R^n</span>. Si <span class="math">G</span> es una matriz simétrica, <span class="math">\langle\mathbf u,\mathbf v\rangle_G=\mathbf u^{\mathsf T}G\mathbf v</span> cumple (i) y (ii) siempre. Falta (iii), y ahí manda <span class="math">G</span>. Con <span class="math">G=\operatorname{diag}(w_1,\dots,w_n)</span> queda el producto <b>ponderado</b> <span class="math">\sum_k w_ku_kv_k</span>, que es producto interno exactamente cuando todos los pesos son positivos. En general (todo producto interno de <span class="math">\mathbb R^n</span> es de esta forma, con <span class="math">G=(\langle\mathbf e_i,\mathbf e_j\rangle)</span>) la condición es que <span class="math">G</span> sea definida positiva (<i>positive definite</i>), tema del <a href="11-formas-cuadraticas.html">capítulo 11</a>. Para <span class="math">2\times2</span> se puede probar a mano.</p></div><div class="enunciado enunciado-proposicion" id="c07-matriz-g"><p class="enunciado-t"><b>Proposición 7.2</b> <span class="nombre">(producto interno de una matriz 2×2)</span></p><p>Sea <span class="math">G=\begin{pmatrix}a&amp;b\\b&amp;c\end{pmatrix}</span> simétrica. Entonces <span class="math">\mathbf u^{\mathsf T}G\mathbf v</span> es un producto interno si y solo si <span class="math">a&gt;0</span> y <span class="math">ac-b^2&gt;0</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-matriz-g">Proposición 7.2</a></summary><p>Completar el cuadrado da, para <span class="math">a\neq0</span>, <span class="math">\;\mathbf x^{\mathsf T}G\mathbf x=ax^2+2bxy+cy^2=a\bigl(x+\tfrac bay\bigr)^2+\tfrac{ac-b^2}{a}y^2</span>. Si <span class="math">a&gt;0</span> y <span class="math">ac-b^2&gt;0</span>, es una suma de dos términos no negativos que solo se anula con <span class="math">y=0</span> y luego <span class="math">x=0</span>: vale (iii). Recíprocamente, (iii) con <span class="math">\mathbf x=(1,0)</span> da <span class="math">a&gt;0</span>, y con <span class="math">\mathbf x=(-b,a)</span> da <span class="math">a(ac-b^2)&gt;0</span>, o sea <span class="math">ac-b^2&gt;0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c07-ej-a1"><p class="enunciado-t"><b>Ejemplo 7.3</b> <span class="nombre">(la matriz simétrica del curso)</span></p><p>Con <span class="math">G=A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span> se tiene <span class="math">a=2&gt;0</span> y <span class="math">ac-b^2=3&gt;0</span>: es un producto interno, <span class="math">\langle\mathbf u,\mathbf v\rangle=2u_1v_1+u_1v_2+u_2v_1+2u_2v_2</span>. Aquí <span class="math">\langle\mathbf e_1,\mathbf e_1\rangle=2</span> y <span class="math">\langle\mathbf e_1,\mathbf e_2\rangle=1</span>: los vectores canónicos ya no miden 1 ni son perpendiculares. En cambio <span class="math">(1,1)</span> y <span class="math">(1,-1)</span> sí lo son: <span class="math">\langle(1,1),(1,-1)\rangle=(1,1)\cdot A_1(1,-1)=(1,1)\cdot(1,-1)=0</span>. La silla <span class="math">\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}</span> tiene <span class="math">ac-b^2=-3</span>: no es producto interno.</p></div><figure class="fig fig-comparacion" id="07-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="El círculo unidad cambia con el producto interno. A la izquierda, con el producto usual, el conjunto de vectores de norma 1 es un círculo y los vectores canónicos e uno y e dos son perpendiculares. A la derecha, con la matriz G igual a dos, uno, uno, dos, es una elipse inclinada 45 grados con semieje 1 sobre raíz de 3, es decir 0,577, a lo largo del vector uno, uno, y semieje 1 a lo largo de uno, menos uno. Esos dos vectores son los perpendiculares para G, mientras que e uno y e dos ya no lo son.">
+<defs><marker id="m07-d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m07-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m07-d3-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA FORMA DEL «CÍRCULO» DEPENDE DEL PRODUCTO INTERNO</text>
+<path d="M30 190 L290 190" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M160 65 L160 315" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<text x="160" y="322" class="t t-b t-s" text-anchor="middle">producto usual</text>
+<path d="M350 190 L610 190" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M480 65 L480 315" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<text x="480" y="322" class="t t-b t-s" text-anchor="middle">G = (2 1 ; 1 2)</text>
+<circle cx="160" cy="190" r="100" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>
+<ellipse cx="480" cy="190" rx="57.7" ry="100" transform="rotate(-45 480 190)" style="fill:var(--accent);fill-opacity:.12;stroke:var(--accent);stroke-width:2.6"/>
+<circle cx="480" cy="190" r="100" style="fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:6 5"/>
+<path d="M160 190 L260 190" class="ln" style="stroke:var(--warm);stroke-width:2.4;" marker-end="url(#m07-d3-warm)"/>
+<path d="M160 190 L160 90" class="ln" style="stroke:var(--warm);stroke-width:2.4;" marker-end="url(#m07-d3-warm)"/>
+<text x="256" y="206" class="t t-s t-b" text-anchor="end">e₁</text>
+<text x="170" y="102" class="t t-s t-b" text-anchor="start">e₂</text>
+<path d="M480 190 L580 190" class="ln" style="stroke:var(--warm);stroke-width:2.4;" marker-end="url(#m07-d3-warm)"/>
+<path d="M480 190 L480 90" class="ln" style="stroke:var(--warm);stroke-width:2.4;" marker-end="url(#m07-d3-warm)"/>
+<text x="576" y="206" class="t t-s t-b" text-anchor="end">e₁</text>
+<text x="490" y="102" class="t t-s t-b" text-anchor="start">e₂</text>
+<path d="M480 190 L521 149" class="ln" style="stroke:var(--good);stroke-width:2.4;" marker-end="url(#m07-d3-good)"/>
+<path d="M480 190 L551 261" class="ln" style="stroke:var(--c-apl);stroke-width:2.4;" marker-end="url(#m07-d3-c-apl)"/>
+<text x="526" y="142" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">(1, 1)/√6</text>
+<text x="554" y="278" class="t t-s t-mono" text-anchor="start" style="fill:var(--c-apl)">(1, −1)/√2</text>
+<text x="160" y="62" class="t t-s" text-anchor="middle">e₁ ⊥ e₂, longitud 1</text>
+<text x="480" y="62" class="t t-s" text-anchor="middle">norma 1 ⇒ elipse; (1,1) ⊥ (1,−1) para G</text>
+</svg></div><figcaption><b>La forma del «círculo» depende del producto.</b> Los vectores de norma 1 forman un círculo con el producto usual y una elipse con <span class="math">G=A_1</span>; los ejes de la elipse son las direcciones perpendiculares para ese producto.</figcaption></figure><div class="lab" id="07-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cambia el producto interno: con una matriz de pesos, mira cómo el círculo unidad se vuelve elipse y cambian los ángulos rectos</h3></div><p class="hint">Elige la matriz simétrica <span class="math">G</span> y arrastra <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span>. El conjunto de vectores de norma 1 para <span class="math">\langle\cdot,\cdot\rangle_G</span> aparece en azul, el círculo usual en guiones, y la lectura compara el ángulo usual con el ángulo para <span class="math">G</span>. Con una <span class="math">G</span> que no cumple <span class="math">a&gt;0</span> y <span class="math">ac-b^2&gt;0</span> el laboratorio avisa que no es un producto interno.</p><style>
+[id="07-lab-1"] .ala7a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="07-lab-1"] .ala7a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="07-lab-1"] .ala7a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="07-lab-1"] .ala7a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="07-lab-1"] .ala7a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="07-lab-1"] .ala7a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="07-lab-1"] .ala7a-par canvas{min-width:0}
+@media (max-width:640px){[id="07-lab-1"] .ala7a-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-1"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Producto interno (matriz G)
+    <select id="ala7a-pre">
+      <option value="1,0,1">Usual: G = (1 0 ; 0 1)</option>
+      <option value="2,1,2" selected>G = A₁ = (2 1 ; 1 2)</option>
+      <option value="4,0,1">Ponderado: G = diag(4, 1)</option>
+      <option value="1,0,4">Ponderado: G = diag(1, 4)</option>
+      <option value="1,2,1">La silla (1 2 ; 2 1): no es producto interno</option>
+      <option value="1,0,0">(1 0 ; 0 0): tampoco es producto interno</option>
+    </select></label>
+</div>
+<div class="ala7a-fila">
+  <div><b>G</b> <div class="ala7a-ed" role="group" aria-label="Entradas de la matriz simétrica G"><input type="number" step="0.5" min="-5" max="5" value="2" id="ala7a-a" aria-label="a, entrada 1,1"><input type="number" step="0.5" min="-5" max="5" value="1" id="ala7a-b" aria-label="b, entradas 1,2 y 2,1"><input type="number" step="0.5" value="1" id="ala7a-b2" aria-label="b repetida (simétrica)" readonly tabindex="-1"><input type="number" step="0.5" min="-5" max="5" value="2" id="ala7a-c" aria-label="c, entrada 2,2"></div></div>
+</div>
+<canvas id="ala7a-cv" role="img" aria-label="Plano con el círculo unidad usual en guiones grises, el conjunto de vectores de norma 1 para el producto interno de la matriz G en azul (una elipse si G es definida positiva), los vectores u y v con un punto naranja arrastrable en cada punta, la recta perpendicular a u para el producto usual en guiones y la recta perpendicular a u para el producto de G en verde."></canvas>
+<p class="hint">Arrastra los puntos naranjas (u y v, con coordenadas enteras) o cambia a, b, c. La recta verde es la de los vectores perpendiculares a u para el producto de G; la de guiones, la de los perpendiculares usuales.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>norma 1 para G, y el vector u</span><span><i style="background:var(--muted)"></i>círculo usual y perpendicular usual</span><span><i style="background:var(--c-apl)"></i>el vector v</span><span><i style="background:var(--good)"></i>perpendiculares a u para G</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala7a-out" aria-live="polite"></div></div><div class="prose"><p>Hay una manera de ver todos los productos internos de un espacio de dimensión finita con una sola tabla. Si <span class="math">\mathcal B=\{\mathbf b_1,\dots,\mathbf b_n\}</span> es una base y <span class="math">G=(\langle\mathbf b_i,\mathbf b_j\rangle)</span> es la <b>matriz de Gram</b> (<i>Gram matrix</i>) de esa base, entonces, por la bilinealidad, <span class="math">\langle\mathbf u,\mathbf v\rangle=[\mathbf u]_{\mathcal B}^{\mathsf T}\,G\,[\mathbf v]_{\mathcal B}</span>: basta conocer los <span class="math">n^2</span> productos entre los vectores de la base. Para <span class="math">\mathbb R^n</span> con el producto usual y la base canónica, <span class="math">G=I_n</span>; para el producto <span class="math">\langle\cdot,\cdot\rangle_G</span> de arriba y la canónica, es la propia <span class="math">G</span>. Cambiar de base cambia la matriz de Gram, y cómo cambia (por congruencia <span class="math">P^{\mathsf T}GP</span>) es el asunto del <a href="10-formas-bilineales.html">capítulo 10</a>.</p><p>El segundo ejemplo ya no usa flechas. En el espacio <span class="math">M_{m\times n}(\mathbb R)</span> se define <span class="math">\langle A,B\rangle=\operatorname{tr}(A^{\mathsf T}B)=\sum_{i,j}a_{ij}b_{ij}</span> (la <a href="https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html" target="_blank" rel="noopener">traza</a> de <span class="math">A^{\mathsf T}B</span> suma justo los productos de entradas del mismo lugar). Es el producto usual de <span class="math">\mathbb R^{mn}</span> con las entradas escritas en tabla, así que cumple los axiomas. Por ejemplo, <span class="math">\|I_2\|^2=1+1=2</span> y <span class="math">\bigl\langle\begin{pmatrix}1&amp;2\\3&amp;4\end{pmatrix},I_2\bigr\rangle=1+4=5</span>. Su norma, <span class="math">\sqrt{\sum a_{ij}^2}</span>, es la de Frobenius, que reaparece en el <a href="12-valores-singulares.html">capítulo 12</a>.</p><p>El tercero cambia la suma por una integral. En <span class="math">C[a,b]</span>, las funciones continuas, se define <span class="math">\langle f,g\rangle=\int_a^b f(x)g(x)\,dx</span>. Es simétrico y lineal porque la integral lo es. La positividad usa la continuidad: si <span class="math">f</span> no es la función cero, hay un intervalo donde <span class="math">|f|&gt;\delta&gt;0</span>, y entonces <span class="math">\int f^2&gt;0</span>. Sin continuidad falla (una función que vale 0 salvo en un punto tiene integral cero); arreglarlo da los espacios <span class="math">L^2</span> del <a href="14-espacios-de-hilbert.html">capítulo 14</a>. Con <span class="math">[a,b]=[-1,1]</span>, <span class="math">\langle1,x\rangle=0</span> y <span class="math">\langle1,x^2\rangle=\tfrac23</span>; con <span class="math">[-\pi,\pi]</span>, <span class="math">\langle\operatorname{sen},\cos\rangle=0</span> y <span class="math">\|\operatorname{sen}\|^2=\pi</span>.</p></div><figure class="fig fig-comparacion" id="07-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Cuatro productos internos. En R dos con matriz de pesos G igual a dos, uno, uno, dos: producto de u y v es u transpuesta por G por v, y los vectores canónicos ya no son perpendiculares porque su producto vale 1. En R tres ponderado con pesos 1, 2, 3: la norma al cuadrado de uno, uno, uno vale 6. En matrices de dos por dos, producto igual a la traza de A transpuesta por B, suma de los productos entrada por entrada: la identidad tiene norma al cuadrado 2. En funciones continuas en menos pi a pi, producto igual a la integral de f por g: seno y coseno son perpendiculares y la norma al cuadrado del seno vale pi.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CUATRO ESPACIOS, CUATRO PRODUCTOS INTERNOS</text>
+<rect x="20" y="44" width="290" height="124" rx="10" class="caja c-enl"/>
+<text x="165" y="68" class="t t-b" text-anchor="middle">ℝ² con matriz G</text>
+<text x="165" y="94" class="t t-s t-mono" text-anchor="middle">⟨u, v⟩ = uᵀ G v</text>
+<text x="165" y="114" class="t t-s t-mono" text-anchor="middle">G = (2 1 ; 1 2)</text>
+<text x="165" y="134" class="t t-s t-mono" text-anchor="middle">⟨e₁, e₂⟩ = 1 ≠ 0</text>
+<text x="165" y="154" class="t t-s t-mono" text-anchor="middle">(e₁ y e₂ ya no son ⊥)</text>
+<rect x="330" y="44" width="290" height="124" rx="10" class="caja c-apl"/>
+<text x="475" y="68" class="t t-b" text-anchor="middle">ℝ³ ponderado</text>
+<text x="475" y="94" class="t t-s t-mono" text-anchor="middle">⟨u, v⟩ = Σ wᵢ uᵢ vᵢ</text>
+<text x="475" y="114" class="t t-s t-mono" text-anchor="middle">w = (1, 2, 3)</text>
+<text x="475" y="134" class="t t-s t-mono" text-anchor="middle">‖(1, 1, 1)‖² = 1+2+3 = 6</text>
+<text x="475" y="154" class="t t-s t-mono" text-anchor="middle">pesos positivos siempre</text>
+<rect x="20" y="184" width="290" height="124" rx="10" class="caja c-tra"/>
+<text x="165" y="208" class="t t-b" text-anchor="middle">M₂ₓ₂(ℝ): matrices</text>
+<text x="165" y="234" class="t t-s t-mono" text-anchor="middle">⟨A, B⟩ = tr(AᵀB) = Σ aᵢⱼ bᵢⱼ</text>
+<text x="165" y="254" class="t t-s t-mono" text-anchor="middle">‖I‖² = 1 + 1 = 2</text>
+<text x="165" y="274" class="t t-s t-mono" text-anchor="middle">⟨(1 2 ; 3 4), I⟩ = 1 + 4 = 5</text>
+<text x="165" y="294" class="t t-s t-mono" text-anchor="middle">es el producto de ℝ⁴</text>
+<rect x="330" y="184" width="290" height="124" rx="10" class="caja c-red"/>
+<text x="475" y="208" class="t t-b" text-anchor="middle">C[−π, π]: funciones</text>
+<text x="475" y="234" class="t t-s t-mono" text-anchor="middle">⟨f, g⟩ = ∫ f(x) g(x) dx</text>
+<text x="475" y="254" class="t t-s t-mono" text-anchor="middle">⟨sen, cos⟩ = 0</text>
+<text x="475" y="274" class="t t-s t-mono" text-anchor="middle">‖sen‖² = π</text>
+<text x="475" y="294" class="t t-s t-mono" text-anchor="middle">la suma pasa a integral</text>
+</svg></div><figcaption><b>Cuatro espacios, cuatro productos.</b> En todos vale lo mismo que en <span class="math">\mathbb R^n</span>: lo que sigue (normas, ángulos, desigualdades) solo usa los axiomas.</figcaption></figure></section>
+<section><h2>Norma, distancia y ángulo</h2><div class="prose"><p>Con los axiomas ya se puede medir. La longitud de un vector es la raíz de su producto consigo mismo, que existe porque <span class="math">\langle\mathbf v,\mathbf v\rangle\ge0</span>.</p></div><div class="enunciado enunciado-definicion" id="c07-norma"><p class="enunciado-t"><b>Definición 7.4</b> <span class="nombre">(norma, distancia y ángulo)</span></p><p>En un espacio con producto interno real, la <b>norma</b> (<i>norm</i>) de <span class="math">\mathbf v</span> es <span class="math">\lVert\mathbf v\rVert=\sqrt{\langle\mathbf v,\mathbf v\rangle}</span>; la <b>distancia</b> entre <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> es <span class="math">d(\mathbf u,\mathbf v)=\lVert\mathbf u-\mathbf v\rVert</span>; y el <b>ángulo</b> entre <span class="math">\mathbf u,\mathbf v\neq\mathbf 0</span> es el único <span class="math">\theta\in[0,\pi]</span> con</p><div class="math-display">\cos\theta=\frac{\langle\mathbf u,\mathbf v\rangle}{\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert}.</div></div><div class="prose"><p>La fórmula del ángulo solo tiene sentido si el cociente cae en <span class="math">[-1,1]</span>: eso lo garantiza la siguiente sección. De la definición salen <span class="math">\lVert c\mathbf v\rVert=|c|\lVert\mathbf v\rVert</span> y que <span class="math">\mathbf v/\lVert\mathbf v\rVert</span> tiene norma 1 (es <b>unitario</b>). Un ejemplo: para <span class="math">\mathbf u=(1,1,0)</span> y <span class="math">\mathbf v=(1,0,1)</span>, <span class="math">\langle\mathbf u,\mathbf v\rangle=1</span> y <span class="math">\lVert\mathbf u\rVert=\lVert\mathbf v\rVert=\sqrt2</span>, así que <span class="math">\cos\theta=\tfrac12</span> y <span class="math">\theta=60^\circ</span>.</p></div><figure class="fig fig-esquema" id="07-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 320" role="img" aria-label="El ángulo entre dos vectores. En el plano, u igual a tres, uno y v igual a uno, dos, con un ángulo de 45 grados entre ellos. La proyección de v sobre la recta de u tiene longitud producto interno entre norma de u, que vale 5 sobre raíz de 10, aproximadamente 1,581. El coseno del ángulo es 5 entre raíz de 10 por raíz de 5, que es raíz de 2 sobre 2. A la derecha, la lectura del coseno: 1 son paralelos del mismo sentido, 0 son perpendiculares, menos 1 son opuestos.">
+<defs><marker id="m07-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m07-d5-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ÁNGULO: EL COSENO ES UN PRODUCTO INTERNO NORMALIZADO</text>
+<path d="M40 262 L272 184.66666666666669" class="ln" style="stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;"/>
+<path d="M40 262 L196 210" class="ln" style="stroke:var(--accent);stroke-width:3;" marker-end="url(#m07-d5-accent)"/>
+<path d="M40 262 L92 158" class="ln" style="stroke:var(--c-apl);stroke-width:3;" marker-end="url(#m07-d5-c-apl)"/>
+<path d="M92 158 L118.0 236.0" class="ln" style="stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 4;"/>
+<path d="M110.6 232.6 L107.5 225.6 L114.9 222.2" style="fill:none;stroke:var(--muted);stroke-width:1.2;"/>
+<circle cx="118.0" cy="236.0" r="3.5" style="fill:var(--good)"/>
+<path d="M83.64068797411404 247.45729209720494 A46 46 0 0 0 60.57537902726067 220.85812622297615" style="fill:none;stroke:var(--warm);stroke-width:2;"/>
+<text x="70" y="240" class="t t-b" text-anchor="middle" style="fill:var(--warm)">θ</text>
+<text x="202" y="228" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--accent)">u = (3, 1)</text>
+<text x="96" y="148" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">v = (1, 2)</text>
+<text x="138.0" y="270.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">proyección de v</text>
+<text x="138.0" y="284.0" class="t t-s" text-anchor="middle" style="fill:var(--good)">⟨u,v⟩/‖u‖ ≈ 1,581</text>
+<rect x="300" y="50" width="320" height="118" rx="10" class="caja c-red"/>
+<text x="460" y="74" class="t t-b t-mono t-s" text-anchor="middle">cos θ = ⟨u, v⟩ / (‖u‖ ‖v‖)</text>
+<text x="460" y="98" class="t t-mono t-s" text-anchor="middle">= 5 / (√10 · √5)</text>
+<text x="460" y="118" class="t t-mono t-s" text-anchor="middle">= √2 / 2  ≈ 0,707</text>
+<text x="460" y="138" class="t t-mono t-s" text-anchor="middle">θ = 45°</text>
+<rect x="300" y="192" width="320" height="32" rx="10" class="caja"/>
+<text x="330" y="213" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">cos = 1</text>
+<text x="375" y="213" class="t t-s" text-anchor="start">paralelos, mismo sentido  (θ = 0°)</text>
+<rect x="300" y="230" width="320" height="32" rx="10" class="caja"/>
+<text x="330" y="251" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">cos = 0</text>
+<text x="375" y="251" class="t t-s" text-anchor="start">perpendiculares  (θ = 90°)</text>
+<rect x="300" y="268" width="320" height="32" rx="10" class="caja"/>
+<text x="330" y="289" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">cos = −1</text>
+<text x="375" y="289" class="t t-s" text-anchor="start">opuestos  (θ = 180°)</text>
+</svg></div><figcaption><b>El ángulo.</b> Para <span class="math">\mathbf u=(3,1)</span> y <span class="math">\mathbf v=(1,2)</span>: <span class="math">\cos\theta=5/(\sqrt{10}\sqrt5)=\sqrt2/2</span>, así que <span class="math">\theta=45^\circ</span>. A la derecha, la lectura del coseno.</figcaption></figure><div class="prose"><p>También se mide con funciones. En <span class="math">C[-\pi,\pi]</span>, <span class="math">\lVert\operatorname{sen}\rVert=\sqrt\pi</span>, y la distancia entre <span class="math">\operatorname{sen}</span> y <span class="math">\cos</span> es <span class="math">\lVert\operatorname{sen}-\cos\rVert=\sqrt{\pi+\pi-0}=\sqrt{2\pi}\approx2{,}507</span>. Esa distancia no mide cuánto se separan las gráficas en un punto: mide el <b>error cuadrático medio</b> acumulado en todo el intervalo, que es la distancia que usa la aproximación por mínimos cuadrados.</p><p>Dos identidades muestran que la norma y el producto interno se determinan uno al otro. Desarrollando <span class="math">\lVert\mathbf u\pm\mathbf v\rVert^2=\lVert\mathbf u\rVert^2\pm2\langle\mathbf u,\mathbf v\rangle+\lVert\mathbf v\rVert^2</span> se obtienen la ley del paralelogramo y la polarización (<i>polarization identity</i>):</p><div class="math-display">\lVert\mathbf u+\mathbf v\rVert^2+\lVert\mathbf u-\mathbf v\rVert^2=2\lVert\mathbf u\rVert^2+2\lVert\mathbf v\rVert^2,\qquad\langle\mathbf u,\mathbf v\rangle=\tfrac14\bigl(\lVert\mathbf u+\mathbf v\rVert^2-\lVert\mathbf u-\mathbf v\rVert^2\bigr).</div><p>La primera dice que en un paralelogramo la suma de los cuadrados de las diagonales es la de los cuadrados de los cuatro lados. Sirve para descartar normas: <span class="math">\lVert\mathbf x\rVert_1=\sum|x_k|</span> no viene de ningún producto interno, porque con <span class="math">\mathbf e_1,\mathbf e_2</span> da <span class="math">4+4\neq2+2</span>.</p></div></section>
+<section><h2>La desigualdad de Cauchy-Schwarz, con demostración, y la triangular</h2><div class="prose"><p>Hay que probar que el coseno no se sale de <span class="math">[-1,1]</span>. La idea es descomponer <span class="math">\mathbf u</span> en una parte sobre la recta de <span class="math">\mathbf v</span> y un resto perpendicular, y usar que una longitud al cuadrado no es negativa.</p></div><div class="enunciado enunciado-teorema" id="c07-cauchy-schwarz"><p class="enunciado-t"><b>Teorema 7.5</b> <span class="nombre">(desigualdad de Cauchy-Schwarz)</span></p><p>Para todo <span class="math">\mathbf u,\mathbf v</span> de un espacio con producto interno real, <span class="math">\;|\langle\mathbf u,\mathbf v\rangle|\le\lVert\mathbf u\rVert\,\lVert\mathbf v\rVert</span>, y la igualdad ocurre si y solo si <span class="math">\mathbf u,\mathbf v</span> son linealmente dependientes.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-cauchy-schwarz">Teorema 7.5</a></summary><p>Si <span class="math">\mathbf v=\mathbf 0</span> ambos lados valen 0 y los vectores son dependientes. Sea <span class="math">\mathbf v\neq\mathbf 0</span>, <span class="math">c=\langle\mathbf u,\mathbf v\rangle/\langle\mathbf v,\mathbf v\rangle</span> y <span class="math">\mathbf w=\mathbf u-c\mathbf v</span>. Entonces <span class="math">\langle\mathbf w,\mathbf v\rangle=\langle\mathbf u,\mathbf v\rangle-c\langle\mathbf v,\mathbf v\rangle=0</span>, y por tanto</p><div class="math-display">0\le\langle\mathbf w,\mathbf w\rangle=\langle\mathbf w,\mathbf u\rangle-c\langle\mathbf w,\mathbf v\rangle=\langle\mathbf u,\mathbf u\rangle-c\langle\mathbf v,\mathbf u\rangle=\lVert\mathbf u\rVert^2-\frac{\langle\mathbf u,\mathbf v\rangle^2}{\lVert\mathbf v\rVert^2}.</div><p>Multiplicando por <span class="math">\lVert\mathbf v\rVert^2</span> queda <span class="math">\langle\mathbf u,\mathbf v\rangle^2\le\lVert\mathbf u\rVert^2\lVert\mathbf v\rVert^2</span>. La igualdad vale exactamente cuando <span class="math">\langle\mathbf w,\mathbf w\rangle=0</span>, es decir <span class="math">\mathbf w=\mathbf 0</span>, es decir <span class="math">\mathbf u=c\mathbf v</span>; y si <span class="math">\mathbf u=a\mathbf v</span> para algún <span class="math">a</span>, entonces <span class="math">c=a</span> y <span class="math">\mathbf w=\mathbf 0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="07-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 320" role="img" aria-label="La idea de la demostración de Cauchy-Schwarz. Se descompone u en la parte c por v, sobre la recta de v, y un resto w perpendicular a v. Forman un triángulo rectángulo con u de hipotenusa. Por Pitágoras, norma de u al cuadrado es el módulo de c al cuadrado por la norma de v al cuadrado, más la norma de w al cuadrado. Como la norma de w al cuadrado no es negativa, norma de u al cuadrado es mayor o igual que el módulo del producto interno al cuadrado entre la norma de v al cuadrado. La igualdad ocurre si y solo si w es cero, es decir, si u está sobre la recta de v.">
+<defs><marker id="m07-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m07-d6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m07-d6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m07-d6-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CAUCHY-SCHWARZ: U = CV + W, CON W PERPENDICULAR A V</text>
+<path d="M40 260 L270 260" class="ln" style="stroke:var(--accent);stroke-width:3.2;" marker-end="url(#m07-d6-accent)"/>
+<path d="M40 260 L200 140" class="ln" style="stroke:var(--muted);stroke-width:3;" marker-end="url(#m07-d6-muted)"/>
+<path d="M40 276 L200 276" class="ln" style="stroke:var(--good);stroke-width:2.4;" marker-end="url(#m07-d6-good)"/>
+<path d="M200 260 L200 140" class="ln" style="stroke:var(--c-apl);stroke-width:3;" marker-end="url(#m07-d6-c-apl)"/>
+<path d="M188 260 L188 248 L200 248" style="fill:none;stroke:var(--muted);stroke-width:1.3;"/>
+<text x="278" y="264" class="t t-b" text-anchor="start" style="fill:var(--accent)">v</text>
+<text x="110" y="184" class="t t-b" text-anchor="end">u</text>
+<text x="120" y="296" class="t t-s" text-anchor="middle" style="fill:var(--good)">c·v  (c = ⟨u, v⟩ / ⟨v, v⟩)</text>
+<text x="210" y="200" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">w = u − c·v</text>
+<rect x="330" y="50" width="290" height="196" rx="10" class="caja"/>
+<text x="345" y="78" class="t t-s t-mono" text-anchor="start">‖u‖² = |c|²‖v‖² + ‖w‖²</text>
+<text x="345" y="104" class="t t-s t-mono" text-anchor="start">        (Pitágoras, porque w ⊥ v)</text>
+<text x="345" y="130" class="t t-s t-mono" text-anchor="start">‖u‖² ≥ |c|²‖v‖² = |⟨u, v⟩|² / ‖v‖²</text>
+<text x="345" y="156" class="t t-s t-mono" text-anchor="start">|⟨u, v⟩| ≤ ‖u‖ ‖v‖</text>
+<text x="345" y="196" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">Igualdad  ⇔  w = 0  ⇔  u está en la recta de v</text>
+<text x="345" y="222" class="t t-s t-m" text-anchor="start">(el caso v = 0 es trivial: 0 ≤ 0)</text>
+</svg></div><figcaption><b>La demostración en una figura.</b> <span class="math">\mathbf u=c\mathbf v+\mathbf w</span> con <span class="math">\mathbf w\perp\mathbf v</span> forma un triángulo rectángulo; la hipotenusa <span class="math">\lVert\mathbf u\rVert</span> no es menor que el cateto <span class="math">|c|\lVert\mathbf v\rVert</span>.</figcaption></figure><div class="prose"><p>Un caso numérico: para <span class="math">\mathbf u=(1,2,3)</span> y <span class="math">\mathbf v=(4,5,6)</span>, <span class="math">\langle\mathbf u,\mathbf v\rangle^2=32^2=1024\le14\cdot77=1078</span>, y no hay igualdad porque no son paralelos. Con el teorema, el ángulo de la sección anterior queda bien definido. La desigualdad apareció para sumas con Cauchy en 1821, para integrales con Bunyakovski en 1859 y para productos internos generales con Schwarz a fines del siglo XIX, y hoy es la misma frase en cuatro lenguajes.</p></div><figure class="fig fig-esquema" id="07-diagrama-7"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="La desigualdad de Cauchy-Schwarz en cuatro lenguajes, todos el mismo enunciado. Sumas: el cuadrado de la suma de u i por v i es menor o igual que la suma de u i cuadrado por la suma de v i cuadrado. Integrales: el cuadrado de la integral de f por g es menor o igual que la integral de f cuadrado por la integral de g cuadrado. Estadística: la covarianza al cuadrado es menor o igual que el producto de las varianzas, es decir, la correlación está entre menos 1 y 1. Geometría: el coseno del ángulo está entre menos 1 y 1. En todos, la igualdad ocurre cuando un vector es múltiplo del otro.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA DESIGUALDAD, CUATRO LENGUAJES</text>
+<rect x="20" y="44" width="290" height="100" rx="10" class="caja c-enl"/>
+<text x="165" y="68" class="t t-b" text-anchor="middle">sumas (ℝⁿ)</text>
+<text x="165" y="96" class="t t-s t-mono" text-anchor="middle">(Σ uₖ vₖ)² ≤ (Σ uₖ²)(Σ vₖ²)</text>
+<text x="165" y="120" class="t t-s t-mono" text-anchor="middle">igualdad: u = c·v</text>
+<rect x="330" y="44" width="290" height="100" rx="10" class="caja c-apl"/>
+<text x="475" y="68" class="t t-b" text-anchor="middle">integrales (funciones)</text>
+<text x="475" y="96" class="t t-s t-mono" text-anchor="middle">(∫ f g)² ≤ (∫ f²)(∫ g²)</text>
+<text x="475" y="120" class="t t-s t-mono" text-anchor="middle">igualdad: f = c·g</text>
+<rect x="20" y="168" width="290" height="100" rx="10" class="caja c-tra"/>
+<text x="165" y="192" class="t t-b" text-anchor="middle">estadística</text>
+<text x="165" y="220" class="t t-s t-mono" text-anchor="middle">Cov(X, Y)² ≤ Var X · Var Y</text>
+<text x="165" y="244" class="t t-s t-mono" text-anchor="middle">|r| ≤ 1; igualdad: Y = aX + b</text>
+<rect x="330" y="168" width="290" height="100" rx="10" class="caja c-red"/>
+<text x="475" y="192" class="t t-b" text-anchor="middle">geometría</text>
+<text x="475" y="220" class="t t-s t-mono" text-anchor="middle">|cos θ| ≤ 1</text>
+<text x="475" y="244" class="t t-s t-mono" text-anchor="middle">igualdad: θ = 0° o 180°</text>
+<text x="320" y="296" class="t t-s t-m" text-anchor="middle">Todas salen de |⟨u, v⟩| ≤ ‖u‖ ‖v‖ en el producto interno que corresponda.</text>
+</svg></div><figcaption><b>Un enunciado, cuatro lenguajes.</b> Sumas, integrales, estadística y geometría son el mismo teorema aplicado a cuatro productos internos.</figcaption></figure><div class="lab" id="07-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cauchy-Schwarz: arrastra u y v y compara |⟨u, v⟩| con ‖u‖·‖v‖; mira que solo se igualan cuando están alineados</h3></div><p class="hint">Arrastra <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> en el plano (con coordenadas enteras) y elige el producto interno. Dos barras comparan <span class="math">|\langle\mathbf u,\mathbf v\rangle|</span> con <span class="math">\lVert\mathbf u\rVert\lVert\mathbf v\rVert</span>, y la lectura muestra, con fracciones exactas, que la diferencia de cuadrados vale <span class="math">\det(G)\cdot\det[\mathbf u\ \mathbf v]^2</span>: cero solo si están alineados.</p><style>
+[id="07-lab-3"] .ala7c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="07-lab-3"] .ala7c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="07-lab-3"] .ala7c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="07-lab-3"] .ala7c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="07-lab-3"] .ala7c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="07-lab-3"] .ala7c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="07-lab-3"] .ala7c-par canvas{min-width:0}
+@media (max-width:640px){[id="07-lab-3"] .ala7c-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Producto interno
+    <select id="ala7c-pre">
+      <option value="1,0,1" selected>Usual</option>
+      <option value="2,1,2">G = A₁ = (2 1 ; 1 2)</option>
+      <option value="4,0,1">Ponderado: G = diag(4, 1)</option>
+    </select></label>
+</div>
+<div class="ala7c-par">
+  <div><canvas id="ala7c-c1" role="img" aria-label="Plano con los vectores u en azul y v en verde con un punto naranja arrastrable en cada punta, la parte de u sobre la recta de v (c por v) y el resto w en guiones."></canvas></div>
+  <div><canvas id="ala7c-c2" role="img" aria-label="Dos barras horizontales: la longitud de |producto interno de u y v| y la de norma de u por norma de v. La primera nunca es más larga que la segunda."></canvas></div>
+</div>
+<p class="hint">Arrastra los puntos naranjas (u y v, coordenadas enteras). La barra de arriba es |⟨u, v⟩|; la de abajo, ‖u‖‖v‖. Solo miden lo mismo cuando u y v están sobre una misma recta por el origen.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>u</span><span><i style="background:var(--c-apl)"></i>v</span><span><i style="background:var(--good)"></i>c·v, la parte de u sobre v</span><span><i style="background:var(--muted)"></i>w = u − c·v (perpendicular a v para el producto elegido)</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala7c-out" aria-live="polite"></div></div><div class="prose"><p>Una lectura útil: entre todos los vectores unitarios <span class="math">\mathbf x</span>, el valor <span class="math">\langle\mathbf a,\mathbf x\rangle</span> nunca pasa de <span class="math">\lVert\mathbf a\rVert</span>, y lo alcanza <span class="math">\mathbf x=\mathbf a/\lVert\mathbf a\rVert</span>. Es decir, el funcional <span class="math">\mathbf x\mapsto\langle\mathbf a,\mathbf x\rangle</span> del <a href="01-espacio-dual.html">capítulo 1</a> crece más rápido en la dirección de <span class="math">\mathbf a</span>, y su tasa de crecimiento máxima es la norma. Esa es la razón de que el gradiente apunte hacia donde una función sube más.</p><p>La segunda desigualdad es la que justifica que <span class="math">d</span> sea una distancia.</p></div><div class="enunciado enunciado-proposicion" id="c07-triangular"><p class="enunciado-t"><b>Proposición 7.6</b> <span class="nombre">(desigualdad triangular)</span></p><p><span class="math">\lVert\mathbf u+\mathbf v\rVert\le\lVert\mathbf u\rVert+\lVert\mathbf v\rVert</span>, con igualdad si y solo si uno de los vectores es un múltiplo no negativo del otro.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-triangular">Proposición 7.6</a></summary><p>Por la expansión de la sección anterior y Cauchy-Schwarz, <span class="math">\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+2\langle\mathbf u,\mathbf v\rangle+\lVert\mathbf v\rVert^2\le\lVert\mathbf u\rVert^2+2\lVert\mathbf u\rVert\lVert\mathbf v\rVert+\lVert\mathbf v\rVert^2=(\lVert\mathbf u\rVert+\lVert\mathbf v\rVert)^2</span>; se toma raíz cuadrada. Hay igualdad exactamente si <span class="math">\langle\mathbf u,\mathbf v\rangle=\lVert\mathbf u\rVert\lVert\mathbf v\rVert</span>, que por la igualdad de Cauchy-Schwarz significa <span class="math">\mathbf u=c\mathbf v</span> (o <span class="math">\mathbf v=\mathbf 0</span>) con <span class="math">c\ge0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Aplicada a <span class="math">\mathbf u-\mathbf v</span> y <span class="math">\mathbf v-\mathbf w</span> da <span class="math">d(\mathbf u,\mathbf w)\le d(\mathbf u,\mathbf v)+d(\mathbf v,\mathbf w)</span>: ir directo nunca es más largo que dar un rodeo.</p></div></section>
+<section><h2>Ortogonalidad y el teorema de Pitágoras</h2><div class="prose"><p>Cuando el coseno vale 0, el ángulo es recto. Esa es la definición, y no necesita dibujos: sirve también para matrices y funciones.</p></div><div class="enunciado enunciado-definicion" id="c07-ortogonal"><p class="enunciado-t"><b>Definición 7.7</b> <span class="nombre">(ortogonalidad)</span></p><p>Dos vectores son <b>ortogonales</b> (<i>orthogonal</i>), <span class="math">\mathbf u\perp\mathbf v</span>, si <span class="math">\langle\mathbf u,\mathbf v\rangle=0</span>. Un conjunto es ortogonal si lo son sus elementos de dos en dos.</p></div><div class="prose"><p>El vector <span class="math">\mathbf 0</span> es ortogonal a todo, y es el único ortogonal a sí mismo. Con una pequeña cuenta se obtiene que la ortogonalidad implica independencia.</p></div><div class="enunciado enunciado-proposicion" id="c07-independientes"><p class="enunciado-t"><b>Proposición 7.8</b> <span class="nombre">(ortogonales implica independientes)</span></p><p>Un conjunto ortogonal de vectores no nulos es linealmente independiente.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-independientes">Proposición 7.8</a></summary><p>Si <span class="math">\sum_ic_i\mathbf v_i=\mathbf 0</span>, se toma el producto interno con <span class="math">\mathbf v_j</span>: todos los términos con <span class="math">i\neq j</span> se anulan y queda <span class="math">c_j\lVert\mathbf v_j\rVert^2=0</span>; como <span class="math">\mathbf v_j\neq\mathbf 0</span>, <span class="math">c_j=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-teorema" id="c07-pitagoras"><p class="enunciado-t"><b>Teorema 7.9</b> <span class="nombre">(Pitágoras)</span></p><p>Si <span class="math">\mathbf u\perp\mathbf v</span>, entonces <span class="math">\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2</span>. En un espacio real vale también el recíproco.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-pitagoras">Teorema 7.9</a></summary><p>Por la expansión, <span class="math">\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+2\langle\mathbf u,\mathbf v\rangle+\lVert\mathbf v\rVert^2</span>. El término del medio es <span class="math">0</span> exactamente cuando <span class="math">\mathbf u\perp\mathbf v</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por inducción, <span class="math">\lVert\mathbf v_1+\cdots+\mathbf v_k\rVert^2=\sum\lVert\mathbf v_i\rVert^2</span> para un conjunto ortogonal. La expansión es también la ley de los cosenos: el signo de <span class="math">\langle\mathbf u,\mathbf v\rangle</span> dice si la diagonal es más larga (ángulo agudo), igual (recto) o más corta (obtuso) que la hipotenusa «pitagórica».</p></div><figure class="fig fig-comparacion" id="07-diagrama-8"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Pitágoras y la ley de los cosenos con u igual a tres, cero. Tres paneles con v colocado en la punta de u. Con v igual a uno, dos, el producto interno vale 3, positivo: el ángulo es agudo y la norma de u más v al cuadrado, 20, es mayor que la suma de normas al cuadrado, 14. Con v igual a cero, dos, el producto vale 0: son perpendiculares y la norma al cuadrado de la suma, 13, es exactamente la suma 9 más 4. Con v igual a menos uno, dos, el producto vale menos 3: el ángulo es obtuso y la norma al cuadrado de la suma, 8, es menor que 14. La fórmula general es norma de u más v al cuadrado igual a norma de u al cuadrado más 2 producto interno más norma de v al cuadrado.">
+<defs><marker id="m07-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m07-d8-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m07-d8-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m07-d8-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m07-d8-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">‖u + v‖² = ‖u‖² + 2⟨u, v⟩ + ‖v‖²: TRES CASOS CON u = (3, 0)</text>
+<rect x="20" y="44" width="176" height="270" rx="10" class="caja"/>
+<path d="M80 160 L158 160" class="ln" style="stroke:var(--accent);stroke-width:2.6;" marker-end="url(#m07-d8-accent)"/>
+<path d="M158 160 L184 108" class="ln" style="stroke:var(--good);stroke-width:2.6;" marker-end="url(#m07-d8-good)"/>
+<path d="M80 160 L184 108" class="ln" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;" marker-end="url(#m07-d8-muted)"/>
+<text x="108" y="66" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--good)">v = (1, 2)</text>
+<text x="108" y="208" class="t t-s t-mono" text-anchor="middle">⟨u, v⟩ = 3 &gt; 0</text>
+<text x="108" y="228" class="t t-s t-mono" text-anchor="middle">‖u+v‖² = 20</text>
+<text x="108" y="248" class="t t-s t-mono" text-anchor="middle">‖u‖²+‖v‖² = 14</text>
+<text x="108" y="268" class="t t-s t-mono" text-anchor="middle">mayor: ángulo agudo</text>
+<rect x="232" y="44" width="176" height="270" rx="10" class="caja"/>
+<path d="M292 160 L370 160" class="ln" style="stroke:var(--accent);stroke-width:2.6;" marker-end="url(#m07-d8-accent)"/>
+<path d="M370 160 L370 108" class="ln" style="stroke:var(--warm);stroke-width:2.6;" marker-end="url(#m07-d8-warm)"/>
+<path d="M292 160 L370 108" class="ln" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;" marker-end="url(#m07-d8-muted)"/>
+<text x="320" y="66" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--warm)">v = (0, 2)</text>
+<text x="320" y="208" class="t t-s t-mono" text-anchor="middle">⟨u, v⟩ = 0</text>
+<text x="320" y="228" class="t t-s t-mono" text-anchor="middle">‖u+v‖² = 13</text>
+<text x="320" y="248" class="t t-s t-mono" text-anchor="middle">‖u‖²+‖v‖² = 13</text>
+<text x="320" y="268" class="t t-s t-mono" text-anchor="middle">igual: Pitágoras</text>
+<rect x="444" y="44" width="176" height="270" rx="10" class="caja"/>
+<path d="M504 160 L582 160" class="ln" style="stroke:var(--accent);stroke-width:2.6;" marker-end="url(#m07-d8-accent)"/>
+<path d="M582 160 L556 108" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;" marker-end="url(#m07-d8-c-apl)"/>
+<path d="M504 160 L556 108" class="ln" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;" marker-end="url(#m07-d8-muted)"/>
+<text x="532" y="66" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--c-apl)">v = (−1, 2)</text>
+<text x="532" y="208" class="t t-s t-mono" text-anchor="middle">⟨u, v⟩ = −3 &lt; 0</text>
+<text x="532" y="228" class="t t-s t-mono" text-anchor="middle">‖u+v‖² = 8</text>
+<text x="532" y="248" class="t t-s t-mono" text-anchor="middle">‖u‖²+‖v‖² = 14</text>
+<text x="532" y="268" class="t t-s t-mono" text-anchor="middle">menor: ángulo obtuso</text>
+</svg></div><figcaption><b>Tres ángulos, tres resultados.</b> Con <span class="math">\mathbf u=(3,0)</span> y tres elecciones de <span class="math">\mathbf v</span>, la norma de la suma queda por encima, igual o por debajo de la de Pitágoras según el signo de <span class="math">\langle\mathbf u,\mathbf v\rangle</span>.</figcaption></figure><div class="lab" id="07-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Pitágoras con normas: arrastra u y v y mira cuándo ‖u + v‖² = ‖u‖² + ‖v‖²</h3></div><p class="hint">Arrastra <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> (coordenadas enteras); <span class="math">\mathbf v</span> se dibuja en la punta de <span class="math">\mathbf u</span> y la diagonal es <span class="math">\mathbf u+\mathbf v</span>. La lectura compara los dos lados con enteros exactos y muestra que la diferencia es <span class="math">2\langle\mathbf u,\mathbf v\rangle</span>. El botón «Hacer v perpendicular» gira <span class="math">\mathbf v</span> a <span class="math">(-u_2,u_1)</span>.</p><style>
+[id="07-lab-4"] .ala7d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="07-lab-4"] .ala7d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="07-lab-4"] .ala7d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="07-lab-4"] .ala7d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="07-lab-4"] .ala7d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="07-lab-4"] .ala7d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="07-lab-4"] .ala7d-par canvas{min-width:0}
+@media (max-width:640px){[id="07-lab-4"] .ala7d-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-4"] .readout .big{display:block}
+</style>
+<div class="ala7d-fila"><div class="btns"><button type="button" id="ala7d-perp">Hacer v perpendicular a u</button><button type="button" id="ala7d-par">Hacer v paralelo a u</button><button type="button" id="ala7d-opu">Hacer v opuesto a u</button></div></div>
+<canvas id="ala7d-cv" role="img" aria-label="Plano con el vector u en azul desde el origen, el vector v en verde dibujado desde la punta de u, la suma u más v en naranja desde el origen, y una diferencia u menos v en guiones. Con u y v perpendiculares forman un triángulo rectángulo."></canvas>
+<p class="hint">Arrastra los puntos naranjas: el de u (la punta de u) y el de v (la punta de la suma u + v). Coordenadas enteras.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>u</span><span><i style="background:var(--c-apl)"></i>v, colocado en la punta de u</span><span><i style="background:var(--good)"></i>u + v</span><span><i style="background:var(--muted)"></i>u − v</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala7d-out" aria-live="polite"></div></div><div class="prose"><p>Pitágoras es lo que hace que muchas sumas de cuadrados se separen en partes. Si un vector se escribe como suma de piezas ortogonales, su norma al cuadrado es la suma de las normas de las piezas, sin términos cruzados: se pierde el <span class="math">2\langle\mathbf u,\mathbf v\rangle</span> y todo se simplifica. Esta propiedad, con las piezas elegidas con cuidado, será la descomposición de la variabilidad de los datos en una parte explicada y un residuo (<a href="13-pseudoinversas-y-minimos-cuadrados.html">capítulo 13</a>).</p><p>En <span class="math">C[-\pi,\pi]</span>, <span class="math">\operatorname{sen}</span> y <span class="math">\cos</span> son perpendiculares, así que <span class="math">\lVert\operatorname{sen}+\cos\rVert^2=\pi+\pi=2\pi</span>: se puede aplicar Pitágoras a funciones. También hay ángulos entre funciones: en <span class="math">C[-1,1]</span>, <span class="math">\cos\theta=\langle1,x^2\rangle/(\lVert1\rVert\lVert x^2\rVert)=\tfrac23\big/\sqrt{2\cdot\tfrac25}=\tfrac{\sqrt5}3</span>, unos <span class="math">41{,}8^\circ</span>.</p></div><div class="lab" id="07-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Funciones perpendiculares: elige dos funciones en [−π, π] y mira el área bajo su producto; sen x y cos x dan cero</h3></div><p class="hint">Elige <span class="math">f</span> y <span class="math">g</span> entre ocho funciones. Se dibujan las dos y su producto, con el área positiva y la negativa en colores distintos. La lectura da <span class="math">\langle f,g\rangle</span> exacto (de una tabla calculada con álgebra simbólica), las normas, el coseno del ángulo y una comprobación numérica con la regla de Simpson.</p><style>
+[id="07-lab-5"] .ala7e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="07-lab-5"] .ala7e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="07-lab-5"] .ala7e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="07-lab-5"] .ala7e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="07-lab-5"] .ala7e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="07-lab-5"] .ala7e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="07-lab-5"] .ala7e-par canvas{min-width:0}
+@media (max-width:640px){[id="07-lab-5"] .ala7e-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-5"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Función f
+    <select id="ala7e-f"><option value="sen" selected>sen x</option><option value="cos">cos x</option><option value="1">1</option><option value="x">x</option><option value="x2">x²</option><option value="x3">x³</option><option value="sen2">sen 2x</option><option value="cos2">cos 2x</option></select></label>
+  <label>Función g
+    <select id="ala7e-g"><option value="sen">sen x</option><option value="cos" selected>cos x</option><option value="1">1</option><option value="x">x</option><option value="x2">x²</option><option value="x3">x³</option><option value="sen2">sen 2x</option><option value="cos2">cos 2x</option></select></label>
+</div>
+<div class="ala7e-par">
+  <div><canvas id="ala7e-c1" role="img" aria-label="Gráficas de f en azul y g en verde en el intervalo de menos pi a pi."></canvas></div>
+  <div><canvas id="ala7e-c2" role="img" aria-label="Gráfica del producto f por g en el intervalo de menos pi a pi, con el área sobre el eje en azul y el área bajo el eje en naranja. El producto interno es el área con signo."></canvas></div>
+</div>
+<p class="hint">El producto interno ⟨f, g⟩ es el área con signo bajo f·g entre −π y π: lo que queda por encima del eje suma, lo que queda por debajo resta. Si se compensan, f y g son perpendiculares.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>f, y el área positiva de f·g</span><span><i style="background:var(--good)"></i>g</span><span><i style="background:var(--warm)"></i>el área negativa de f·g</span></div>
+<div class="readout texto" id="ala7e-out" aria-live="polite"></div></div></section>
+<section><h2>Producto interno hermítico en Cⁿ</h2><div class="prose"><p>En <span class="math">\mathbb C</span> la definición real falla: para <span class="math">z=i</span>, <span class="math">z\cdot z=-1&lt;0</span>, y no habría longitudes. La salida es conjugar. Se pide que <span class="math">\langle\mathbf v,\mathbf v\rangle</span> sea un número real positivo, y eso se logra con <span class="math">\sum v_k\bar v_k=\sum|v_k|^2</span>.</p></div><div class="enunciado enunciado-definicion" id="c07-hermitico"><p class="enunciado-t"><b>Definición 7.10</b> <span class="nombre">(producto interno hermítico)</span></p><p>Sea <span class="math">V</span> un espacio vectorial sobre <span class="math">\mathbb C</span>. Un <b>producto interno hermítico</b> (<i>Hermitian inner product</i>) es una función <span class="math">\langle\cdot,\cdot\rangle\colon V\times V\to\mathbb C</span> con: (i) <span class="math">\langle\mathbf u,\mathbf v\rangle=\overline{\langle\mathbf v,\mathbf u\rangle}</span>; (ii) lineal en el primer argumento; (iii) <span class="math">\langle\mathbf v,\mathbf v\rangle&gt;0</span> si <span class="math">\mathbf v\neq\mathbf 0</span> (es real por (i)). De (i) y (ii) sale que es <b>conjugado-lineal</b> en el segundo: <span class="math">\langle\mathbf u,a\mathbf v\rangle=\bar a\langle\mathbf u,\mathbf v\rangle</span>.</p></div><div class="prose"><p>La convención de este curso es la de los matemáticos: lineal en el primer argumento. La física (la notación <span class="math">\langle\psi|\varphi\rangle</span> de la mecánica cuántica) usa la opuesta, conjugado-lineal en el primero; los resultados son los mismos con el orden cambiado. En <span class="math">\mathbb C^n</span> el estándar es <span class="math">\langle\mathbf x,\mathbf y\rangle=\sum_kx_k\bar y_k=\mathbf y^*\mathbf x</span>, con <span class="math">A^*=\overline A^{\mathsf T}</span> la conjugada transpuesta; en <span class="math">\mathbb R^n</span> la conjugación no hace nada y se recupera el real. Ejemplo: con <span class="math">\mathbf u=(1,i)</span> y <span class="math">\mathbf v=(i,1)</span>, <span class="math">\langle\mathbf u,\mathbf v\rangle=1\cdot\bar i+i\cdot\bar1=-i+i=0</span> y <span class="math">\lVert\mathbf u\rVert^2=|1|^2+|i|^2=2</span>. Las matrices complejas también forman un espacio con producto: <span class="math">\langle A,B\rangle=\operatorname{tr}(B^*A)</span>.</p><p>Se puede ver <span class="math">\mathbb C^n</span> como <span class="math">\mathbb R^{2n}</span> (cada <span class="math">z_k=a_k+ib_k</span> aporta dos coordenadas) y entonces <span class="math">\lVert\mathbf z\rVert^2=\sum(a_k^2+b_k^2)</span> es la norma usual de <span class="math">\mathbb R^{2n}</span>: la norma hermítica no inventa longitudes nuevas. Lo que añade es el producto con parte imaginaria, que registra a la vez el ángulo y el giro relativo.</p><p>La norma y la distancia se definen igual. Lo que cambia es el ángulo: <span class="math">\langle\mathbf u,\mathbf v\rangle</span> es un número complejo y no hay un <span class="math">\theta</span> natural; se conserva la ortogonalidad. Las dos desigualdades siguen valiendo, con el módulo.</p></div><div class="enunciado enunciado-teorema" id="c07-cs-hermitico"><p class="enunciado-t"><b>Teorema 7.11</b> <span class="nombre">(Cauchy-Schwarz y triangular en ℂⁿ)</span></p><p>En un espacio con producto interno hermítico, <span class="math">|\langle\mathbf u,\mathbf v\rangle|\le\lVert\mathbf u\rVert\lVert\mathbf v\rVert</span> y <span class="math">\lVert\mathbf u+\mathbf v\rVert\le\lVert\mathbf u\rVert+\lVert\mathbf v\rVert</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c07-cs-hermitico">Teorema 7.11</a></summary><p>Se repite la prueba del <a class="ref" href="#c07-cauchy-schwarz">Teorema 7.5</a> con <span class="math">\mathbf v\neq\mathbf 0</span>, <span class="math">c=\langle\mathbf u,\mathbf v\rangle/\langle\mathbf v,\mathbf v\rangle</span> y <span class="math">\mathbf w=\mathbf u-c\mathbf v</span>, que sigue cumpliendo <span class="math">\langle\mathbf w,\mathbf v\rangle=0</span>. Como <span class="math">\langle\mathbf w,c\mathbf v\rangle=\bar c\langle\mathbf w,\mathbf v\rangle=0</span>, <span class="math">0\le\langle\mathbf w,\mathbf w\rangle=\langle\mathbf w,\mathbf u\rangle=\lVert\mathbf u\rVert^2-c\langle\mathbf v,\mathbf u\rangle</span>, y <span class="math">c\langle\mathbf v,\mathbf u\rangle=|\langle\mathbf u,\mathbf v\rangle|^2/\lVert\mathbf v\rVert^2</span>. Eso da la primera. Para la segunda, <span class="math">\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+2\operatorname{Re}\langle\mathbf u,\mathbf v\rangle+\lVert\mathbf v\rVert^2</span> y <span class="math">\operatorname{Re}z\le|z|\le\lVert\mathbf u\rVert\lVert\mathbf v\rVert</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Un cuidado con Pitágoras: en <span class="math">\mathbb C</span> la suma es <span class="math">\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+2\operatorname{Re}\langle\mathbf u,\mathbf v\rangle+\lVert\mathbf v\rVert^2</span>. Ortogonal implica la igualdad pitagórica, pero el recíproco falla: en <span class="math">\mathbb C</span> con <span class="math">\langle z,w\rangle=z\bar w</span>, <span class="math">\mathbf u=1</span> y <span class="math">\mathbf v=i</span> cumplen <span class="math">\lVert1+i\rVert^2=2=1+1</span> y no son ortogonales (<span class="math">\langle1,i\rangle=-i</span>).</p></div></section>
+<section><h2>La correlación como coseno de un ángulo</h2><div class="prose"><p>Esta es la primera vez que la nube de datos del curso, las cinco personas de Álgebra lineal, se mira como geometría. Cada columna (horas de estudio, de sueño, nota) es un vector de <span class="math">\mathbb R^5</span>. Al restar a cada una su media se obtienen las <b>columnas centradas</b>, <span class="math">\mathbf x_c=\mathbf x-\bar x\mathbf 1</span>, que miden cuánto se aparta cada persona del promedio. Y el coeficiente de correlación de Pearson, que se enseña como una fórmula con sumas y raíces, resulta ser un coseno.</p></div><div class="enunciado enunciado-definicion" id="c07-correlacion"><p class="enunciado-t"><b>Definición 7.12</b> <span class="nombre">(correlación)</span></p><p>Sean <span class="math">\mathbf x,\mathbf y\in\mathbb R^n</span> no constantes. Su <b>correlación</b> (<i>correlation coefficient</i>) es</p><div class="math-display">r=\frac{\langle\mathbf x_c,\mathbf y_c\rangle}{\lVert\mathbf x_c\rVert\,\lVert\mathbf y_c\rVert}=\frac{\sum_i(x_i-\bar x)(y_i-\bar y)}{\sqrt{\sum_i(x_i-\bar x)^2}\sqrt{\sum_i(y_i-\bar y)^2}}=\cos\theta,</div><p>el coseno del ángulo <span class="math">\theta</span> entre las dos columnas centradas.</p></div><div class="prose"><p>Por Cauchy-Schwarz <span class="math">|r|\le1</span>, y <span class="math">r=\pm1</span> exactamente cuando <span class="math">\mathbf y_c=a\mathbf x_c</span>, es decir, cuando los puntos <span class="math">(x_i,y_i)</span> están sobre una recta (de pendiente positiva si <span class="math">r=1</span> y negativa si <span class="math">r=-1</span>). Si <span class="math">r=0</span>, las columnas centradas son ortogonales. Además <span class="math">r</span> no cambia al pasar de <span class="math">x</span> a <span class="math">ax+b</span> con <span class="math">a&gt;0</span>: el vector centrado se multiplica por <span class="math">a</span>, y el coseno no ve la escala.</p></div><div class="enunciado enunciado-ejemplo" id="c07-ej-correlacion"><p class="enunciado-t"><b>Ejemplo 7.13</b> <span class="nombre">(estudio, sueño y nota)</span></p><p>Con Ana, Bruno, Carla, Darío y Eva, <span class="math">\mathbf x_c=(4,-2,2,-4,0)</span> y <span class="math">\mathbf y_c=(4,-1,2,-3,-2)</span> (estudio y nota). Entonces <span class="math">\langle\mathbf x_c,\mathbf y_c\rangle=34</span>, <span class="math">\lVert\mathbf x_c\rVert^2=40</span> y <span class="math">\lVert\mathbf y_c\rVert^2=34</span>, así que <span class="math">r=34/\sqrt{40\cdot34}=\sqrt{85}/10\approx0{,}922</span> y <span class="math">\theta\approx22{,}8^\circ</span>: dos vectores casi paralelos. Dividir <span class="math">\langle\mathbf x_c,\mathbf y_c\rangle</span> por <span class="math">n-1=4</span> da la covarianza <span class="math">\tfrac{17}2</span>. Con el sueño centrado, <span class="math">\mathbf s_c=(0,1,-1,2,-2)</span>, estudio y sueño dan <span class="math">r=-12/\sqrt{40\cdot10}=-\tfrac35</span> (quien más estudia duerme menos en esta nube), y sueño y nota, <span class="math">r=-5/\sqrt{340}\approx-0{,}271</span>.</p></div><figure class="fig fig-flujo" id="07-diagrama-9"><div class="lienzo"><svg viewBox="0 0 640 430" role="img" aria-label="La correlación como coseno. Cuatro pasos con la nube de cinco personas. Primero, las dos columnas: horas de estudio 10, 4, 8, 2, 6 con media 6 y notas 16, 11, 14, 9, 10 con media 12. Segundo, se centran restando la media: x centrada igual a 4, menos 2, 2, menos 4, 0 y y centrada igual a 4, menos 1, 2, menos 3, menos 2. Tercero, son dos vectores de R cinco con producto interno 34 y normas al cuadrado 40 y 34. Cuarto, el coseno del ángulo entre ellos es 34 entre raíz de 40 por 34, es decir raíz de 85 sobre 10, aproximadamente 0,922, un ángulo de unos 22,8 grados: es la correlación r.">
+<defs><marker id="m07-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m07-d9-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m07-d9-c-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA CORRELACIÓN ES EL COSENO ENTRE DOS COLUMNAS CENTRADAS</text>
+<rect x="20" y="46" width="290" height="96" rx="10" class="caja c-enl"/>
+<text x="165" y="70" class="t t-b t-s" text-anchor="middle">1. dos columnas</text>
+<text x="165" y="96" class="t t-s t-mono" text-anchor="middle">x = (10, 4, 8, 2, 6),  media 6</text>
+<text x="165" y="118" class="t t-s t-mono" text-anchor="middle">y = (16, 11, 14, 9, 10),  media 12</text>
+<rect x="330" y="46" width="290" height="96" rx="10" class="caja c-apl"/>
+<text x="475" y="70" class="t t-b t-s" text-anchor="middle">2. se centran (restar la media)</text>
+<text x="475" y="96" class="t t-s t-mono" text-anchor="middle">x_c = (4, −2, 2, −4, 0)</text>
+<text x="475" y="118" class="t t-s t-mono" text-anchor="middle">y_c = (4, −1, 2, −3, −2)</text>
+<rect x="20" y="168" width="290" height="96" rx="10" class="caja c-tra"/>
+<text x="165" y="192" class="t t-b t-s" text-anchor="middle">3. dos vectores de ℝ⁵</text>
+<text x="165" y="218" class="t t-s t-mono" text-anchor="middle">⟨x_c, y_c⟩ = 34</text>
+<text x="165" y="240" class="t t-s t-mono" text-anchor="middle">‖x_c‖² = 40,   ‖y_c‖² = 34</text>
+<rect x="330" y="168" width="290" height="96" rx="10" class="caja c-red"/>
+<text x="475" y="192" class="t t-b t-s" text-anchor="middle">4. su coseno</text>
+<text x="475" y="218" class="t t-s t-mono" text-anchor="middle">r = 34 / √(40·34) = √85/10 ≈ 0,922</text>
+<text x="475" y="240" class="t t-s t-mono" text-anchor="middle">θ ≈ 22,8°</text>
+<path d="M312 94 L328 94" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m07-d9-muted)"/>
+<path d="M475 144 L165 166" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m07-d9-muted)"/>
+<path d="M312 216 L328 216" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m07-d9-muted)"/>
+<path d="M130 392 L290 392" class="ln" style="stroke:var(--c-apl);stroke-width:3;" marker-end="url(#m07-d9-c-apl)"/>
+<path d="M130 392 L277.5127113166862 330.03226646068134" class="ln" style="stroke:var(--c-tra);stroke-width:3;" marker-end="url(#m07-d9-c-tra)"/>
+<path d="M200 392 A70 70 0 0 0 194.53681120105023 364.8891165765481" style="fill:none;stroke:var(--warm);stroke-width:2;"/>
+<text x="216" y="380" class="t t-b" text-anchor="start" style="fill:var(--warm)">θ</text>
+<text x="298" y="408" class="t t-s t-mono" text-anchor="start">x_c</text>
+<text x="285.5127113166862" y="328.03226646068134" class="t t-s t-mono" text-anchor="start">y_c</text>
+<text x="470" y="340" class="t t-s" text-anchor="middle">Coseno cercano a 1: las dos columnas</text>
+<text x="470" y="358" class="t t-s" text-anchor="middle">casi apuntan en la misma dirección de ℝ⁵.</text>
+<text x="470" y="392" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">Estudio y sueño: r = −12/20 = −0,6</text>
+</svg></div><figcaption><b>De la nube al ángulo.</b> Las dos columnas se centran, se miran como vectores de <span class="math">\mathbb R^5</span> y su coseno es la correlación.</figcaption></figure><div class="prose"><p>Y el cero engaña. Con <span class="math">\mathbf x=(-2,-1,0,1,2)</span> y <span class="math">\mathbf y=\mathbf x^2=(4,1,0,1,4)</span>, la media de <span class="math">\mathbf y</span> es 2 y <span class="math">\mathbf y_c=(2,-1,-2,-1,2)</span>, así que <span class="math">\langle\mathbf x_c,\mathbf y_c\rangle=-4+1+0-1+4=0</span>: la correlación es nula aunque <span class="math">\mathbf y</span> sea función exacta de <span class="math">\mathbf x</span>. La correlación mide solo la dependencia <b>lineal</b>: el ángulo es recto, pero la relación existe, solo que es una parábola y no una recta.</p><p>Una correlación alta dice que las dos columnas apuntan en la misma dirección, no que una cause la otra. Y centrar importa: sin restar la media, el coseno de las columnas originales de estudio y nota sería <span class="math">0{,}967</span>, no <span class="math">0{,}922</span>. Restar la media será una proyección ortogonal en el <a href="08-gram-schmidt-y-proyecciones.html">capítulo 8</a>, y las covarianzas de todas las columnas juntas formarán la matriz que el <a href="09-teorema-espectral.html">capítulo 9</a> diagonaliza.</p></div><div class="lab" id="07-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Correlación y ángulo: arrastra puntos de la nube y mira el coseno entre las dos columnas centradas</h3></div><p class="hint">A la izquierda, los cinco puntos (estudio, nota); arrástralos (coordenadas enteras). A la derecha, las dos columnas centradas como flechas de longitud 1 con el ángulo <span class="math">\theta</span> que forman. La lectura da <span class="math">\mathbf x_c</span>, <span class="math">\mathbf y_c</span>, <span class="math">\langle\mathbf x_c,\mathbf y_c\rangle</span> y <span class="math">r^2</span> con fracciones exactas, y <span class="math">r=\cos\theta</span>. También puedes cambiar a una nube más grande del mismo tipo.</p><style>
+[id="07-lab-2"] .ala7b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="07-lab-2"] .ala7b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="07-lab-2"] .ala7b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="07-lab-2"] .ala7b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="07-lab-2"] .ala7b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="07-lab-2"] .ala7b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="07-lab-2"] .ala7b-par canvas{min-width:0}
+@media (max-width:640px){[id="07-lab-2"] .ala7b-par{grid-template-columns:minmax(0,1fr)}}
+[id="07-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Datos
+    <select id="ala7b-dat">
+      <option value="5" selected>Las cinco personas (arrastra los puntos)</option>
+      <option value="60">Una nube más grande del mismo tipo (60 puntos)</option>
+    </select></label>
+</div>
+<div class="ala7b-par">
+  <div><canvas id="ala7b-c1" role="img" aria-label="Diagrama de dispersión de horas de estudio contra nota, con una cruz gris en las medias y los puntos de las personas; en la nube de cinco los puntos son naranjas y se pueden arrastrar."></canvas></div>
+  <div><canvas id="ala7b-c2" role="img" aria-label="Las dos columnas centradas, normalizadas a longitud 1, dibujadas como flechas desde el origen: la de estudio horizontal en verde y la de nota en azul, con el ángulo theta entre ellas, y la proyección de la segunda sobre la primera, cuya longitud es el coseno."></canvas></div>
+</div>
+<div class="ala7b-fila"><div class="btns"><button type="button" id="ala7b-rest">Restaurar los cinco puntos</button></div></div>
+<p class="hint">Arrastra un punto naranja (horas de estudio en el eje horizontal, nota en el vertical; coordenadas enteras). A la derecha, las columnas centradas como flechas de longitud 1: el coseno del ángulo entre ellas es la correlación.</p>
+<div class="legend"><span><i style="background:var(--warm)"></i>lo que arrastras</span><span><i style="background:var(--c-apl)"></i>estudio centrado</span><span><i style="background:var(--accent)"></i>nota centrada</span><span><i style="background:var(--good)"></i>la proyección: su longitud es r</span></div>
+<div class="readout texto" id="ala7b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>El coeficiente de correlación es un coseno</h3></div><p>Vas a centrar las columnas de la nube, calcular el coseno entre ellas con <code>@</code> y <code>np.linalg.norm</code>, y compararlo con <code>np.corrcoef</code>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal-avanzada</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>correlacion_coseno.py</code> dentro de <code>algebra-lineal-avanzada</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""El coeficiente de correlación es el coseno del ángulo entre las columnas centradas.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python correlacion_coseno.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">estudio = np.array([10, 4, 8, 2, 6], dtype=float)</span>
+<span class="ln">nota = np.array([16, 11, 14, 9, 10], dtype=float)</span>
+<span class="ln">sueno = np.array([7, 8, 6, 9, 5], dtype=float)</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def centrar(x):</span>
+<span class="ln">    return x - x.mean()</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def coseno(a, b):</span>
+<span class="ln">    return (a @ b) / (np.linalg.norm(a) * np.linalg.norm(b))</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">xc, yc = centrar(estudio), centrar(nota)</span>
+<span class="ln">c = coseno(xc, yc)</span>
+<span class="ln">print("columnas centradas:", xc, yc)</span>
+<span class="ln">print("producto interno:", xc @ yc, " normas al cuadrado:", xc @ xc, yc @ yc)</span>
+<span class="ln">print("coseno:", round(c, 6), " ángulo en grados:", round(np.degrees(np.arccos(c)), 2))</span>
+<span class="ln">print("np.corrcoef:", round(np.corrcoef(estudio, nota)[0, 1], 6))</span>
+<span class="ln">print("diferencia:", abs(c - np.corrcoef(estudio, nota)[0, 1]))</span>
+<span class="ln">print("sin centrar:", round(coseno(estudio, nota), 6))</span>
+<span class="ln">print("estudio y sueño:", round(coseno(centrar(estudio), centrar(sueno)), 6), round(np.corrcoef(estudio, sueno)[0, 1], 6))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python correlacion_coseno.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 correlacion_coseno.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">columnas centradas: [ 4. -2.  2. -4.  0.] [ 4. -1.  2. -3. -2.]</span>
+<span class="ln">producto interno: 34.0  normas al cuadrado: 40.0 34.0</span>
+<span class="ln">coseno: 0.921954  ángulo en grados: 22.79</span>
+<span class="ln">np.corrcoef: 0.921954</span>
+<span class="ln">diferencia: 0.0</span>
+<span class="ln">sin centrar: 0.967385</span>
+<span class="ln">estudio y sueño: -0.6 -0.6</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> el coseno entre las columnas centradas y <code>np.corrcoef</code> dan el mismo número, 0,921954, con una diferencia de cero o de un redondeo del orden de <span class="math">10^{-16}</span>: la correlación es exactamente ese coseno. Sin centrar sale 0,967, otro número, porque ya no mide el apartamiento del promedio. Y el producto 34 y las normas al cuadrado 40 y 34 son los del ejemplo.</p></div><div class="ml"><b>En la práctica</b><p><b>Similitud coseno en buscadores y bases de datos vectoriales.</b> Para buscar documentos, canciones o imágenes parecidos, los sistemas convierten cada objeto en un vector (un conteo ponderado de palabras, o un vector que produce una red neuronal) y miden el parecido con el coseno del ángulo entre vectores, no con la distancia: dos textos sobre el mismo tema, uno largo y otro corto, apuntan en la misma dirección aunque sus longitudes difieran, y el coseno no ve la longitud. Si los vectores se normalizan a norma 1, el coseno es simplemente el producto interno, y por eso muchos índices vectoriales solo implementan productos internos (FAISS, por ejemplo, tiene índices de producto interno que equivalen a la similitud coseno con vectores normalizados). Hay bases de datos con el coseno como operación propia: la extensión pgvector de PostgreSQL tiene el operador <code>&lt;=&gt;</code> para la distancia coseno, que es <span class="math">1-\cos\theta</span>, y Elasticsearch ofrece la similitud <code>cosine</code> en sus campos <code>dense_vector</code>. Detrás de cada «resultados parecidos» hay una desigualdad de Cauchy-Schwarz que asegura que el puntaje cae siempre entre <span class="math">-1</span> y <span class="math">1</span>.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c07-ejr-1"><p class="enunciado-t"><b>Ejercicio 7.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Comprueba que <span class="math">\langle\mathbf u,\mathbf v\rangle=2u_1v_1+3u_2v_2</span> es un producto interno en <span class="math">\mathbb R^2</span>. Calcula <span class="math">\langle(1,2),(3,-1)\rangle</span> y <span class="math">\lVert(1,2)\rVert</span> con este producto.</p></div><details class="pista"><summary>Pista</summary><p>Es <span class="math">\mathbf u^{\mathsf T}G\mathbf v</span> con <span class="math">G=\operatorname{diag}(2,3)</span>: usa la <a class="ref" href="#c07-matriz-g">Proposición 7.2</a>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a=2&gt;0</span> y <span class="math">ac-b^2=6&gt;0</span>, así que lo es. <span class="math">\langle(1,2),(3,-1)\rangle=2\cdot3+3\cdot2\cdot(-1)=0</span> (son ortogonales para este producto) y <span class="math">\lVert(1,2)\rVert=\sqrt{2+12}=\sqrt{14}</span>.</p></details><div class="ejercicio" id="c07-ejr-2"><p class="enunciado-t"><b>Ejercicio 7.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla el coseno del ángulo entre <span class="math">(1,2,2)</span> y <span class="math">(3,0,4)</span> con el producto usual.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\langle\mathbf u,\mathbf v\rangle</span> y las dos normas.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\langle\mathbf u,\mathbf v\rangle=3+0+8=11</span>, <span class="math">\lVert\mathbf u\rVert=3</span>, <span class="math">\lVert\mathbf v\rVert=5</span>, y <span class="math">\cos\theta=\tfrac{11}{15}</span>, unos <span class="math">42{,}8^\circ</span>.</p></details><div class="ejercicio" id="c07-ejr-3"><p class="enunciado-t"><b>Ejercicio 7.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Para qué valores de <span class="math">k</span> es <span class="math">G=\begin{pmatrix}1&amp;k\\k&amp;4\end{pmatrix}</span> la matriz de un producto interno?</p></div><details class="pista"><summary>Pista</summary><p>Usa la <a class="ref" href="#c07-matriz-g">Proposición 7.2</a>: <span class="math">a&gt;0</span> y <span class="math">ac-b^2&gt;0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">a=1&gt;0</span> siempre, y <span class="math">ac-b^2=4-k^2&gt;0</span> si y solo si <span class="math">|k|&lt;2</span>.</p></details><div class="ejercicio" id="c07-ejr-4"><p class="enunciado-t"><b>Ejercicio 7.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">M_2(\mathbb R)</span> con <span class="math">\langle A,B\rangle=\operatorname{tr}(A^{\mathsf T}B)</span>, calcula el ángulo entre <span class="math">I_2</span> y <span class="math">J=\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\langle A,B\rangle</span> es la suma de los productos entrada por entrada.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\langle I,J\rangle=1+1=2</span>, <span class="math">\lVert I\rVert=\sqrt2</span>, <span class="math">\lVert J\rVert=2</span>, así que <span class="math">\cos\theta=\tfrac2{2\sqrt2}=\tfrac{\sqrt2}2</span> y <span class="math">\theta=45^\circ</span>.</p></details><div class="ejercicio" id="c07-ejr-5"><p class="enunciado-t"><b>Ejercicio 7.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">C[0,1]</span> con <span class="math">\langle f,g\rangle=\int_0^1fg</span>, halla el ángulo entre <span class="math">1</span> y <span class="math">x</span>, y la constante <span class="math">a</span> para la que <span class="math">x-a</span> es ortogonal a <span class="math">1</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\int_0^1x\,dx=\tfrac12</span> y <span class="math">\int_0^1x^2dx=\tfrac13</span>. Para <span class="math">a</span>, plantea <span class="math">\langle x-a,1\rangle=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\cos\theta=\tfrac12\big/(1\cdot\tfrac1{\sqrt3})=\tfrac{\sqrt3}2</span>, es decir <span class="math">30^\circ</span>. Y <span class="math">\langle x-a,1\rangle=\tfrac12-a=0</span> da <span class="math">a=\tfrac12</span> (restar la media).</p></details><div class="ejercicio" id="c07-ejr-6"><p class="enunciado-t"><b>Ejercicio 7.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Usa Cauchy-Schwarz para probar que <span class="math">(a+b+c)^2\le3(a^2+b^2+c^2)</span> para todo real, y di cuándo hay igualdad.</p></div><details class="pista"><summary>Pista</summary><p>Toma <span class="math">\mathbf u=(a,b,c)</span> y <span class="math">\mathbf v=(1,1,1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\langle\mathbf u,\mathbf v\rangle=a+b+c</span>, <span class="math">\lVert\mathbf v\rVert^2=3</span>, y el <a class="ref" href="#c07-cauchy-schwarz">Teorema 7.5</a> da la desigualdad. Hay igualdad si y solo si <span class="math">\mathbf u</span> es múltiplo de <span class="math">(1,1,1)</span>, es decir, <span class="math">a=b=c</span>.</p></details><div class="ejercicio" id="c07-ejr-7"><p class="enunciado-t"><b>Ejercicio 7.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra la ley del paralelogramo en un espacio con producto interno real y úsala para probar que <span class="math">\lVert\mathbf x\rVert_\infty=\max_k|x_k|</span> no viene de ningún producto interno en <span class="math">\mathbb R^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Suma las expansiones de <span class="math">\lVert\mathbf u+\mathbf v\rVert^2</span> y <span class="math">\lVert\mathbf u-\mathbf v\rVert^2</span>. Para la norma del máximo, prueba con <span class="math">\mathbf e_1</span> y <span class="math">\mathbf e_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sumando, el término <span class="math">2\langle\mathbf u,\mathbf v\rangle</span> se cancela y queda <span class="math">2\lVert\mathbf u\rVert^2+2\lVert\mathbf v\rVert^2</span>. Con <span class="math">\mathbf e_1,\mathbf e_2</span>: <span class="math">\lVert\mathbf e_1+\mathbf e_2\rVert_\infty=\lVert\mathbf e_1-\mathbf e_2\rVert_\infty=1</span>, de modo que el lado izquierdo vale <span class="math">2</span>, y el derecho <span class="math">2+2=4</span>. Como <span class="math">2\neq4</span>, la norma del máximo no cumple la ley del paralelogramo.</p></details><div class="ejercicio" id="c07-ejr-8"><p class="enunciado-t"><b>Ejercicio 7.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>En <span class="math">\mathbb C^2</span> con el producto hermítico estándar, sean <span class="math">\mathbf u=(1+i,2)</span> y <span class="math">\mathbf v=(i,1-i)</span>. Calcula <span class="math">\langle\mathbf u,\mathbf v\rangle</span>, las normas, y verifica Cauchy-Schwarz.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\langle\mathbf u,\mathbf v\rangle=u_1\bar v_1+u_2\bar v_2</span>; recuerda <span class="math">\bar i=-i</span> y <span class="math">\overline{1-i}=1+i</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\langle\mathbf u,\mathbf v\rangle=(1+i)(-i)+2(1+i)=(1-i)+(2+2i)=3+i</span>. <span class="math">\lVert\mathbf u\rVert^2=2+4=6</span> y <span class="math">\lVert\mathbf v\rVert^2=1+2=3</span>. Entonces <span class="math">|3+i|^2=10\le6\cdot3=18</span>. No hay igualdad: no son dependientes.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Verificar un producto interno</h3></div><div class="code-copia"><pre><code>Quiero decidir si una función $\langle\mathbf u,\mathbf v\rangle$ que invento es un producto interno (por ejemplo $u_1v_1+2u_1v_2+2u_2v_1+3u_2v_2$ en $\mathbb R^2$). No me des la respuesta: pídeme que compruebe uno a uno los tres axiomas, y si falla alguno, ayúdame a encontrar un vector concreto que lo rompa. Después pídeme que explique cómo se ve el círculo unidad de ese producto.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Correlación como ángulo</h3></div><div class="code-copia"><pre><code>Te paso dos listas de cinco números. Guíame para calcular su correlación como el coseno entre las columnas centradas, a mano, paso a paso: media, centrado, producto interno, normas. Luego dime qué ángulo es y qué diría la desigualdad de Cauchy-Schwarz si me saliera una correlación de 1,2.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Un producto interno (simétrico, lineal y definido positivo; hermítico en <span class="math">\mathbb C</span>) da longitudes, distancias, ángulos y perpendicularidad en cualquier espacio, de flechas, matrices o funciones. La desigualdad de Cauchy-Schwarz, <span class="math">|\langle\mathbf u,\mathbf v\rangle|\le\lVert\mathbf u\rVert\lVert\mathbf v\rVert</span>, dice que el coseno no pasa de 1, y de ella salen la desigualdad triangular y el sentido de la correlación: el coseno entre dos columnas centradas.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres axiomas definen un producto interno real?</summary><p>Simetría, linealidad en el primer argumento y positividad (<span class="math">\langle\mathbf v,\mathbf v\rangle&gt;0</span> si <span class="math">\mathbf v\neq\mathbf 0</span>).</p></details><details><summary>¿Qué cambia en el caso complejo?</summary><p>La simetría se conjuga, <span class="math">\langle\mathbf u,\mathbf v\rangle=\overline{\langle\mathbf v,\mathbf u\rangle}</span>, y el producto es conjugado-lineal en el segundo argumento.</p></details><details><summary>¿Cuándo se da la igualdad en Cauchy-Schwarz?</summary><p>Cuando <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span> son linealmente dependientes.</p></details><details><summary>¿Qué dice <span class="math">\lVert\mathbf u+\mathbf v\rVert^2=\lVert\mathbf u\rVert^2+\lVert\mathbf v\rVert^2</span>?</summary><p>Que <span class="math">\mathbf u\perp\mathbf v</span> (en un espacio real).</p></details><details><summary>¿Cuánto vale <span class="math">r</span> para dos columnas centradas ortogonales?</summary><p>Cero, porque su coseno es cero.</p></details><details><summary>¿Por qué se centra antes de calcular la correlación?</summary><p>Porque la correlación mide cómo se mueven las columnas respecto de su promedio; sin centrar es otro número.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la distancia de Mahalanobis y cómo usa una matriz <span class="math">G=\Sigma^{-1}</span> para medir distancias entre datos correlacionados?<small>Pista: busca «Mahalanobis distance inverse covariance matrix».</small></li><li>¿Qué es la desigualdad de Hölder y cómo generaliza Cauchy-Schwarz a las normas <span class="math">\ell^p</span>?<small>Pista: busca «Hölder inequality p q conjugate exponents».</small></li><li>¿Por qué una matriz de Gram es semidefinida positiva?<small>Pista: busca «Gram matrix positive semidefinite inner products».</small></li><li>¿Cuándo una norma viene de un producto interno?<small>Pista: busca «Jordan von Neumann theorem parallelogram law».</small></li><li>¿Qué es un espacio de Hilbert y qué se le exige a un espacio con producto interno para que lo sea?<small>Pista: busca «Hilbert space complete inner product space».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.3blue1brown.com/lessons/dot-products" target="_blank" rel="noopener">Dot products and duality, de 3Blue1Brown <small>el producto punto como proyección y como transformación, con animaciones, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Inner_product_space" target="_blank" rel="noopener">Inner product space <small>axiomas, ejemplos y propiedades, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Cauchy%E2%80%93Schwarz_inequality" target="_blank" rel="noopener">Cauchy–Schwarz inequality <small>demostraciones, historia y casos particulares, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.corrcoef.html" target="_blank" rel="noopener">numpy.corrcoef <small>la función de la práctica, en inglés</small></a><a class="vid" href="https://github.com/pgvector/pgvector" target="_blank" rel="noopener">pgvector <small>búsqueda por similitud coseno dentro de PostgreSQL, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+
+  let G=[fr(2),fr(1),fr(2)];            // a, b, c
+  let u=[2,1],v=[-1,2],F=null,quien=null;
+  const LIM=4;
+  const ip=(x,y)=>G[0].mul(fr(x[0]*y[0])).add(G[1].mul(fr(x[0]*y[1]+x[1]*y[0]))).add(G[2].mul(fr(x[1]*y[1])));
+  const posdef=()=>G[0].cmp(F0)>0&&G[0].mul(G[2]).sub(G[1].mul(G[1])).cmp(F0)>0;
+  const dibujar=canvasWidget($('#ala7a-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-4.5,x1:4.5,equal:true,etiqueta:coma});
+    ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');
+    ctx.beginPath();for(let i=0;i<=120;i++){const t=i/120*2*Math.PI;i?ctx.lineTo(F.X(Math.cos(t)),F.Y(Math.sin(t))):ctx.moveTo(F.X(Math.cos(t)),F.Y(Math.sin(t)));}ctx.stroke();ctx.setLineDash([]);
+    const pd=posdef();
+    if(pd){
+      const A=G[0].v(),B=G[1].v(),C=G[2].v(),m=(A+C)/2,d=Math.hypot((A-C)/2,B),l1=m+d,l2=m-d;
+      let e1=Math.abs(B)>1e-12?[l1-C,B]:(A>=C?[1,0]:[0,1]);const nn=Math.hypot(e1[0],e1[1]);e1=[e1[0]/nn,e1[1]/nn];const e2=[-e1[1],e1[0]];
+      const P=[];for(let i=0;i<=160;i++){const t=i/160*2*Math.PI,a=Math.cos(t)/Math.sqrt(l1),b=Math.sin(t)/Math.sqrt(l2);P.push([a*e1[0]+b*e2[0],a*e1[1]+b*e2[1]]);}
+      ctx.fillStyle=rgba('--accent',.14);trazo(ctx,F,P,true);ctx.fill();
+      ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.lineJoin='round';trazo(ctx,F,P,true);ctx.stroke();
+    }
+    // perpendicular a u: usual (guiones) y para G (verde)
+    F.clip();
+    const rec=(n,color,lw,dash)=>{ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash);const d=[-n[1],n[0]],L=20/Math.hypot(d[0],d[1]);
+      ctx.beginPath();ctx.moveTo(F.X(-d[0]*L),F.Y(-d[1]*L));ctx.lineTo(F.X(d[0]*L),F.Y(d[1]*L));ctx.stroke();ctx.setLineDash([]);};
+    if(u[0]||u[1]){rec(u,tok('--muted'),1.5,[4,4]);
+      if(pd){const g=[G[0].v()*u[0]+G[1].v()*u[1],G[1].v()*u[0]+G[2].v()*u[1]];rec(g,tok('--good'),2.2,[]);}}
+    ctx.restore();
+    const o=[F.X(0),F.Y(0)];
+    arrow(ctx,o[0],o[1],F.X(u[0]),F.Y(u[1]),tok('--accent'),3);arrow(ctx,o[0],o[1],F.X(v[0]),F.Y(v[1]),tok('--c-apl'),3);
+    dot(ctx,F.X(u[0]),F.Y(u[1]),tok('--warm'),7);dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),7);
+    label(ctx,'u',F.X(u[0])+10,F.Y(u[1])-12,tok('--accent'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-12,tok('--c-apl'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const ang=(a,b,c)=>{const t=a/Math.sqrt(b*c);return Math.acos(Math.max(-1,Math.min(1,t)))*180/Math.PI;};
+  function leer(){
+    const L=[],pd=posdef();
+    const duv=ip(u,v),nu=ip(u,u),nv=ip(v,v);
+    const eu=u[0]*v[0]+u[1]*v[1],eun=u[0]*u[0]+u[1]*u[1],evn=v[0]*v[0]+v[1]*v[1];
+    L.push('<span class="big">G = '+mhtml('ala7a-m',[[G[0],G[1]],[G[1],G[2]]])+', u = ('+u.join(', ').replace(/-/g,'−')+'), v = ('+v.join(', ').replace(/-/g,'−')+')</span>');
+    if(!pd){
+      L.push('<span class="warn">G no es un producto interno: hace falta a &gt; 0 y ac − b² &gt; 0, y aquí a = '+G[0].s()+' y ac − b² = '+G[0].mul(G[2]).sub(G[1].mul(G[1])).s()+'. Por ejemplo ⟨u, u⟩ = '+nu.s()+' puede salir 0 o negativo, y entonces no hay longitud ni ángulo.</span>');
+    }else{
+      L.push('<span>⟨u, v⟩<sub>G</sub> = <b>'+duv.s()+'</b>;  ‖u‖<sub>G</sub>² = '+nu.s()+',  ‖v‖<sub>G</sub>² = '+nv.s()+'  (‖u‖<sub>G</sub> ≈ '+n3(Math.sqrt(nu.v()))+', ‖v‖<sub>G</sub> ≈ '+n3(Math.sqrt(nv.v()))+').</span>');
+      if((u[0]||u[1])&&(v[0]||v[1])){
+        L.push('<span>Ángulo para G: '+n2(ang(duv.v(),nu.v(),nv.v()))+'°.  Ángulo usual: '+n2(ang(eu,eun,evn))+'°.</span>');
+        if(duv.z()&&eu!==0)L.push('<span class="ok">u y v son perpendiculares para G sin serlo para el producto usual (⟨u, v⟩ usual = '+eu+').</span>');
+        else if(!duv.z()&&eu===0)L.push('<span class="ok">u y v son perpendiculares para el producto usual, pero para G no (⟨u, v⟩<sub>G</sub> = '+duv.s()+').</span>');
+        else if(duv.z())L.push('<span class="ok">u y v son perpendiculares también para G.</span>');
+      }else L.push('<span class="warn">Un vector es nulo: no hay ángulo.</span>');
+    }
+    $('#ala7a-a').value=G[0].v();$('#ala7a-b').value=G[1].v();$('#ala7a-b2').value=G[1].v();$('#ala7a-c').value=G[2].v();
+    $('#ala7a-out').innerHTML=L.join('');dibujar();
+  }
+  const media=s=>{const e=parseFloat(s);return Number.isFinite(e)?fr(Math.round(e*2),2):null;};
+  ['a','b','c'].forEach((k,i)=>$('#ala7a-'+k).addEventListener('input',e=>{const f=media(e.target.value);if(f){G[i]=f;leer();}}));
+  $('#ala7a-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);G=[fr(p[0]),fr(p[1]),fr(p[2])];leer();});
+  const cv=$('#ala7a-cv');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const d1=Math.hypot(F.X(u[0])-px,F.Y(u[1])-py),d2=Math.hypot(F.X(v[0])-px,F.Y(v[1])-py);
+    if(Math.min(d1,d2)>24)return null;return d1<=d2?1:2;};
+  const cl=x=>Math.max(-LIM,Math.min(LIM,Math.round(x)));
+  const mover=ev=>{const r=cv.getBoundingClientRect();const x=cl(F.IX(ev.clientX-r.left)),y=cl(F.IY(ev.clientY-r.top));if(quien===1)u=[x,y];else v=[x,y];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+
+  let G=[fr(1),fr(0),fr(1)],u=[3,1],v=[1,2],F=null,quien=null;
+  const LIM=4;
+  const ip=(x,y)=>G[0].mul(fr(x[0]*y[0])).add(G[1].mul(fr(x[0]*y[1]+x[1]*y[0]))).add(G[2].mul(fr(x[1]*y[1])));
+  const dib1=canvasWidget($('#ala7c-c1'),w=>w<520?1.0:0.9,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-5,x1:5,equal:true,etiqueta:coma});
+    const o=[F.X(0),F.Y(0)],nv=ip(v,v);
+    if(!nv.z()){const c=ip(u,v).div(nv).v(),cv_=[c*v[0],c*v[1]];
+      ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(F.X(cv_[0]),F.Y(cv_[1]));ctx.lineTo(F.X(u[0]),F.Y(u[1]));ctx.stroke();ctx.setLineDash([]);
+      arrow(ctx,o[0],o[1],F.X(cv_[0]),F.Y(cv_[1]),rgba('--good',.9),4);}
+    arrow(ctx,o[0],o[1],F.X(u[0]),F.Y(u[1]),tok('--accent'),3);arrow(ctx,o[0],o[1],F.X(v[0]),F.Y(v[1]),tok('--c-apl'),3);
+    dot(ctx,F.X(u[0]),F.Y(u[1]),tok('--warm'),7);dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),7);
+    label(ctx,'u',F.X(u[0])+10,F.Y(u[1])-12,tok('--accent'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-12,tok('--c-apl'));dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const dib2=canvasWidget($('#ala7c-c2'),w=>w<520?0.7:0.9,(ctx,w,h)=>{
+    const a=Math.abs(ip(u,v).v()),b=Math.sqrt(ip(u,u).v()*ip(v,v).v()),mx=Math.max(b,1e-9),x0=14,W=w-28;
+    ctx.clearRect(0,0,w,h);
+    const barra=(y,val,col,txt)=>{ctx.fillStyle=rgba(col,.35);ctx.fillRect(x0,y,Math.max(1,W*val/mx),h*0.18);ctx.strokeStyle=tok(col);ctx.lineWidth=2;ctx.strokeRect(x0,y,Math.max(1,W*val/mx),h*0.18);
+      ctx.font='600 13px '+tok('--f-body');ctx.fillStyle=tok('--ink');ctx.textAlign='left';ctx.textBaseline='bottom';ctx.fillText(txt,x0,y-5);};
+    barra(h*0.16,a,'--accent','|⟨u, v⟩| ≈ '+n3(a));
+    barra(h*0.55,b,'--c-apl','‖u‖·‖v‖ ≈ '+n3(b));
+    ctx.font='12px '+tok('--f-body');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';
+    ctx.fillText(b>0?'cociente = |cos θ| ≈ '+n3(a/b):'',x0,h*0.80);
+  });
+  function leer(){
+    const L=[],d=ip(u,v),nu=ip(u,u),nvv=ip(v,v),lhs=d.mul(d),rhs=nu.mul(nvv),gap=rhs.sub(lhs);
+    const det=u[0]*v[1]-u[1]*v[0],dG=G[0].mul(G[2]).sub(G[1].mul(G[1])),pred=dG.mul(fr(det*det));
+    L.push('<span class="big">u = ('+u.join(', ').replace(/-/g,'−')+'), v = ('+v.join(', ').replace(/-/g,'−')+')</span>');
+    L.push('<span>⟨u, v⟩ = <b>'+d.s()+'</b>,  ‖u‖² = '+nu.s()+',  ‖v‖² = '+nvv.s()+'.</span>');
+    L.push('<span>⟨u, v⟩² = '+lhs.s()+'  ≤  ‖u‖²‖v‖² = '+rhs.s()+'.  Diferencia = '+gap.s()+'  = det G · det[u v]² = '+dG.s()+' · '+det*det+(gap.cmp(pred)===0?'  ✓':'')+'.</span>');
+    if(gap.z())L.push('<span class="ok">Igualdad: u y v están sobre la misma recta por el origen (linealmente dependientes), como dice el teorema.</span>');
+    else L.push('<span>Desigualdad estricta: u y v no están alineados. Para que sea igualdad la diferencia debe ser 0.</span>');
+    $('#ala7c-out').innerHTML=L.join('');dib1();dib2();
+  }
+  $('#ala7c-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);G=[fr(p[0]),fr(p[1]),fr(p[2])];leer();});
+  const cv=$('#ala7c-c1');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const d1=Math.hypot(F.X(u[0])-px,F.Y(u[1])-py),d2=Math.hypot(F.X(v[0])-px,F.Y(v[1])-py);if(Math.min(d1,d2)>24)return null;return d1<=d2?1:2;};
+  const cl=x=>Math.max(-LIM,Math.min(LIM,Math.round(x)));
+  const mover=ev=>{const r=cv.getBoundingClientRect();const x=cl(F.IX(ev.clientX-r.left)),y=cl(F.IY(ev.clientY-r.top));if(quien===1)u=[x,y];else v=[x,y];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+
+  let u=[3,0],v=[0,2],F=null,quien=null;
+  const LIM=3;
+  const dibujar=canvasWidget($('#ala7d-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-6.5,x1:6.5,equal:true,etiqueta:coma});
+    const o=[F.X(0),F.Y(0)],s=[u[0]+v[0],u[1]+v[1]],d=[u[0]-v[0],u[1]-v[1]];
+    ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(o[0],o[1]);ctx.lineTo(F.X(d[0]),F.Y(d[1]));ctx.moveTo(F.X(u[0]),F.Y(u[1]));ctx.lineTo(F.X(d[0]),F.Y(d[1]));ctx.stroke();ctx.setLineDash([]);
+    arrow(ctx,o[0],o[1],F.X(s[0]),F.Y(s[1]),tok('--good'),3);
+    arrow(ctx,o[0],o[1],F.X(u[0]),F.Y(u[1]),tok('--accent'),3);
+    arrow(ctx,F.X(u[0]),F.Y(u[1]),F.X(s[0]),F.Y(s[1]),tok('--c-apl'),3);
+    dot(ctx,F.X(u[0]),F.Y(u[1]),tok('--warm'),7);dot(ctx,F.X(s[0]),F.Y(s[1]),tok('--warm'),7);
+    label(ctx,'u',F.X(u[0]/2)-6,F.Y(u[1]/2)+16,tok('--accent'),'right');label(ctx,'v',F.X(u[0]+v[0]/2)+10,F.Y(u[1]+v[1]/2)-10,tok('--c-apl'));label(ctx,'u+v',F.X(s[0])+10,F.Y(s[1])-12,tok('--good'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const sg=a=>a.join(', ').replace(/-/g,'−');
+  function leer(){
+    const dot_=u[0]*v[0]+u[1]*v[1],nu=u[0]**2+u[1]**2,nv=v[0]**2+v[1]**2,s=[u[0]+v[0],u[1]+v[1]],d=[u[0]-v[0],u[1]-v[1]];
+    const ns=s[0]**2+s[1]**2,nd=d[0]**2+d[1]**2,L=[];
+    L.push('<span class="big">u = ('+sg(u)+'), v = ('+sg(v)+'), u + v = ('+sg(s)+')</span>');
+    L.push('<span>‖u + v‖² = '+ns+'  frente a  ‖u‖² + ‖v‖² = '+nu+' + '+nv+' = '+(nu+nv)+'.  Diferencia = '+(ns-nu-nv)+' = 2⟨u, v⟩ = 2·('+String(dot_).replace('-','−')+').</span>');
+    L.push('<span>‖u − v‖² = '+nd+'  (es igual a ‖u + v‖² si y solo si ⟨u, v⟩ = 0: las dos diagonales del rectángulo miden lo mismo).</span>');
+    if(dot_===0)L.push('<span class="ok">⟨u, v⟩ = 0: u ⊥ v y vale Pitágoras, ‖u + v‖² = ‖u‖² + ‖v‖².</span>');
+    else if(dot_>0)L.push('<span>⟨u, v⟩ &gt; 0: el ángulo es agudo y la diagonal u + v es más larga que la «hipotenusa» pitagórica.</span>');
+    else L.push('<span>⟨u, v⟩ &lt; 0: el ángulo es obtuso y la diagonal u + v es más corta que la pitagórica.</span>');
+    $('#ala7d-out').innerHTML=L.join('');dibujar();
+  }
+  const cl=x=>Math.max(-LIM,Math.min(LIM,Math.round(x)));
+  $('#ala7d-perp').addEventListener('click',()=>{v=[cl(-u[1]),cl(u[0])];leer();});
+  $('#ala7d-par').addEventListener('click',()=>{v=[u[0],u[1]];leer();});
+  $('#ala7d-opu').addEventListener('click',()=>{v=[-u[0],-u[1]];leer();});
+  const cv=$('#ala7d-cv');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const d1=Math.hypot(F.X(u[0])-px,F.Y(u[1])-py),d2=Math.hypot(F.X(u[0]+v[0])-px,F.Y(u[1]+v[1])-py);if(Math.min(d1,d2)>24)return null;return d1<=d2?1:2;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();const x=F.IX(ev.clientX-r.left),y=F.IY(ev.clientY-r.top);
+    if(quien===1)u=[cl(x),cl(y)];else v=[cl(x-u[0]),cl(y-u[1])];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+
+  const TAB={"1|1": ["2π", 6.283185307179586], "1|x": ["0", 0.0], "1|x2": ["2π³/3", 20.67085112019988], "1|x3": ["0", 0.0], "1|sen": ["0", 0.0], "1|cos": ["0", 0.0], "1|sen2": ["0", 0.0], "1|cos2": ["0", 0.0], "x|x": ["2π³/3", 20.67085112019988], "x|x2": ["0", 0.0], "x|x3": ["2π⁵/5", 122.40787391411259], "x|sen": ["2π", 6.283185307179586], "x|cos": ["0", 0.0], "x|sen2": ["−π", -3.141592653589793], "x|cos2": ["0", 0.0], "x2|x2": ["2π⁵/5", 122.40787391411259], "x2|x3": ["0", 0.0], "x2|sen": ["0", 0.0], "x2|cos": ["−4π", -12.566370614359172], "x2|sen2": ["0", 0.0], "x2|cos2": ["π", 3.141592653589793], "x3|x3": ["2π⁷/7", 862.9409222219406], "x3|sen": ["2π(−6 + π²)", 24.313441517522122], "x3|cos": ["0", 0.0], "x3|sen2": ["π(3/2 − π²)", -26.293887699915132], "x3|cos2": ["0", 0.0], "sen|sen": ["π", 3.141592653589793], "sen|cos": ["0", 0.0], "sen|sen2": ["0", 0.0], "sen|cos2": ["0", 0.0], "cos|cos": ["π", 3.141592653589793], "cos|sen2": ["0", 0.0], "cos|cos2": ["0", 0.0], "sen2|sen2": ["π", 3.141592653589793], "sen2|cos2": ["0", 0.0], "cos2|cos2": ["π", 3.141592653589793]};
+  const FN={'1':x=>1,'x':x=>x,'x2':x=>x*x,'x3':x=>x*x*x,'sen':Math.sin,'cos':Math.cos,'sen2':x=>Math.sin(2*x),'cos2':x=>Math.cos(2*x)};
+  const NM={'1':'1','x':'x','x2':'x²','x3':'x³','sen':'sen x','cos':'cos x','sen2':'sen 2x','cos2':'cos 2x'};
+  const ORD=Object.keys(FN);
+  const ent=(a,b)=>{const i=ORD.indexOf(a),j=ORD.indexOf(b);return TAB[i<=j?a+'|'+b:b+'|'+a];};
+  const PI=Math.PI,H=PI/2;
+  const et=n=>{const k=n/H;if(Math.abs(k-Math.round(k))<1e-6&&Math.abs(n)>1.2){const m=Math.round(k);return m===0?'0':(m<0?'−':'')+(Math.abs(m)===2?'π':Math.abs(m)===1?'π/2':Math.abs(m)+'π/2');}return coma(n);};
+  let f='sen',g='cos';
+  const simpson=(h)=>{const N=2000,dx=2*PI/N;let s=h(-PI)+h(PI);for(let i=1;i<N;i++)s+=h(-PI+i*dx)*(i%2?4:2);return s*dx/3;};
+  function ventana(){let m=1;for(let i=0;i<=200;i++){const x=-PI+2*PI*i/200;m=Math.max(m,Math.abs(FN[f](x)),Math.abs(FN[g](x)),Math.abs(FN[f](x)*FN[g](x)));}return m;}
+  function frame2(ctx,w,h,m){const t=Math.ceil(m*1.1);return frame(ctx,w,h,{x0:-PI-.15,x1:PI+.15,y0:-t,y1:t,sx:H,sy:t>6?Math.ceil(t/4):1,etiqueta:et});}
+  const d1=canvasWidget($('#ala7e-c1'),w=>w<520?0.8:0.7,(ctx,w,h)=>{
+    const F=frame2(ctx,w,h,ventana());
+    curve(ctx,F,FN[f],tok('--accent'),2.5);curve(ctx,F,FN[g],tok('--good'),2.5);
+  });
+  const d2=canvasWidget($('#ala7e-c2'),w=>w<520?0.8:0.7,(ctx,w,h)=>{
+    const F=frame2(ctx,w,h,ventana());
+    const p=x=>FN[f](x)*FN[g](x);
+    F.clip();
+    [[1,'--accent'],[-1,'--warm']].forEach(([sg,col])=>{ctx.fillStyle=rgba(col,.35);ctx.beginPath();ctx.moveTo(F.X(-PI),F.Y(0));
+      for(let i=0;i<=400;i++){const x=-PI+2*PI*i/400,y=p(x)*sg>0?p(x):0;ctx.lineTo(F.X(x),F.Y(y));}ctx.lineTo(F.X(PI),F.Y(0));ctx.closePath();ctx.fill();});
+    ctx.restore();
+    curve(ctx,F,p,tok('--ink'),2);
+  });
+  function leer(){
+    const [ex,val]=ent(f,g),[,nf]=ent(f,f),[,ng]=ent(g,g),num=simpson(x=>FN[f](x)*FN[g](x)),L=[];
+    L.push('<span class="big">⟨'+NM[f]+', '+NM[g]+'⟩ = ∫ '+NM[f]+' · '+NM[g]+' dx  de −π a π</span>');
+    L.push('<span>Valor exacto: <b>'+ex+'</b>'+(Math.abs(val)>1e-12?' ≈ '+n3(val):'')+'.  Comprobación numérica (Simpson): '+n3(num)+'.</span>');
+    L.push('<span>‖'+NM[f]+'‖² = '+ent(f,f)[0]+' ≈ '+n3(nf)+',  ‖'+NM[g]+'‖² = '+ent(g,g)[0]+' ≈ '+n3(ng)+'.</span>');
+    const c=val/Math.sqrt(nf*ng);
+    if(f===g)L.push('<span>Es la misma función: cos θ = 1, θ = 0°.</span>');
+    else if(Math.abs(val)<1e-12)L.push('<span class="ok">⟨f, g⟩ = 0: son perpendiculares (el área positiva y la negativa se compensan). cos θ = 0, θ = 90°.</span>');
+    else L.push('<span>cos θ = ⟨f, g⟩ / (‖f‖‖g‖) ≈ '+n3(c)+', θ ≈ '+n2(Math.acos(c)*180/PI)+'°: no son perpendiculares.</span>');
+    $('#ala7e-out').innerHTML=L.join('');d1();d2();
+  }
+  $('#ala7e-f').addEventListener('change',e=>{f=e.target.value;leer();});
+  $('#ala7e-g').addEventListener('change',e=>{g=e.target.value;leer();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+
+  function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+  function nubeGrande(semilla=2026){const r=mulberry32(semilla),P=[];for(let i=0;i<60;i++){const u=r()||1e-9,v=r(),R=Math.sqrt(-2*Math.log(u)),x=6+3*R*Math.cos(2*Math.PI*v);P.push([x,6.9+0.85*x+1.2*R*Math.sin(2*Math.PI*v)]);}return P}
+  const ORIG=[[10,16],[4,11],[8,14],[2,9],[6,10]],NOM=['Ana','Bruno','Carla','Darío','Eva'];
+  let pts=ORIG.map(p=>p.slice()),modo=5,grande=nubeGrande(2026),R=null,F1=null,quien=-1;
+  function calcula(){
+    const P=modo===5?pts:grande,n=P.length;
+    if(modo===5){
+      const sx=P.reduce((s,p)=>s.add(fr(p[0])),F0),sy=P.reduce((s,p)=>s.add(fr(p[1])),F0),mx=sx.div(fr(n)),my=sy.div(fr(n));
+      const xc=P.map(p=>fr(p[0]).sub(mx)),yc=P.map(p=>fr(p[1]).sub(my));
+      const dot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+      const sxx=dot(xc,xc),syy=dot(yc,yc),sxy=dot(xc,yc);
+      R={n,mx,my,xc,yc,sxx,syy,sxy,ok:!sxx.z()&&!syy.z()};
+      if(R.ok){R.r2=sxy.mul(sxy).div(sxx.mul(syy));R.r=Math.sign(sxy.v())*Math.sqrt(R.r2.v());}
+    }else{
+      const mx=P.reduce((s,p)=>s+p[0],0)/n,my=P.reduce((s,p)=>s+p[1],0)/n;
+      let sxx=0,syy=0,sxy=0;P.forEach(p=>{sxx+=(p[0]-mx)**2;syy+=(p[1]-my)**2;sxy+=(p[0]-mx)*(p[1]-my);});
+      R={n,mx,my,sxx,syy,sxy,ok:true,r:sxy/Math.sqrt(sxx*syy)};
+    }
+  }
+  const dib1=canvasWidget($('#ala7b-c1'),w=>w<520?1.0:0.9,(ctx,w,h)=>{
+    if(!R)return;
+    const gr=modo!==5;
+    F1=frame(ctx,w,h,gr?{x0:-4,x1:16,y0:0,y1:24,sx:4,sy:4,etiqueta:coma}:{x0:0,x1:12,y0:6,y1:18,sx:2,sy:2,etiqueta:coma});
+    const mx=gr?R.mx:R.mx.v(),my=gr?R.my:R.my.v();
+    F1.clip();ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');
+    ctx.beginPath();ctx.moveTo(F1.X(mx),F1.Y(F1.y0));ctx.lineTo(F1.X(mx),F1.Y(F1.y1));ctx.moveTo(F1.X(F1.x0),F1.Y(my));ctx.lineTo(F1.X(F1.x1),F1.Y(my));ctx.stroke();ctx.setLineDash([]);ctx.restore();
+    const P=gr?grande:pts;
+    P.forEach((p,i)=>{dot(ctx,F1.X(p[0]),F1.Y(p[1]),gr?rgba('--accent',.8):tok('--warm'),gr?3.5:7);if(!gr)label(ctx,NOM[i],F1.X(p[0])+10,F1.Y(p[1])-12,tok('--muted'));});
+    label(ctx,'estudio (h/semana) →',F1.X(F1.x1)-4,F1.Y(F1.y0)-12,tok('--muted'),'right');
+    label(ctx,'nota ↑',F1.X(F1.x0)+6,F1.Y(F1.y1)+12,tok('--muted'));
+  });
+  const dib2=canvasWidget($('#ala7b-c2'),w=>w<520?1.0:0.9,(ctx,w,h)=>{
+    if(!R)return;
+    const F=frame(ctx,w,h,{x0:-1.5,x1:1.5,equal:true,sx:.5,sy:.5,etiqueta:coma});
+    ctx.setLineDash([6,5]);ctx.lineWidth=1.5;ctx.strokeStyle=tok('--muted');ctx.beginPath();for(let i=0;i<=120;i++){const t=i/120*2*Math.PI;i?ctx.lineTo(F.X(Math.cos(t)),F.Y(Math.sin(t))):ctx.moveTo(F.X(Math.cos(t)),F.Y(Math.sin(t)));}ctx.stroke();ctx.setLineDash([]);
+    if(!R.ok)return;
+    const r=Math.max(-1,Math.min(1,R.r)),th=Math.acos(r),s=Math.sin(th),o=[F.X(0),F.Y(0)];
+    ctx.strokeStyle=tok('--warm');ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=40;i++){const a=th*i/40*1,rr=.3;i?ctx.lineTo(F.X(rr*Math.cos(a)),F.Y(rr*Math.sin(a))):ctx.moveTo(F.X(rr*Math.cos(a)),F.Y(rr*Math.sin(a)));}ctx.stroke();
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([4,4]);ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(F.X(r),F.Y(s));ctx.lineTo(F.X(r),F.Y(0));ctx.stroke();ctx.setLineDash([]);
+    ctx.strokeStyle=tok('--good');ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(F.X(0),F.Y(0));ctx.lineTo(F.X(r),F.Y(0));ctx.stroke();
+    arrow(ctx,o[0],o[1],F.X(1),F.Y(0),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(r),F.Y(s),tok('--accent'),3);
+    label(ctx,'x_c',F.X(1)-6,F.Y(0)+16,tok('--c-apl'),'right');label(ctx,'y_c',F.X(r)+8,F.Y(s)-10,tok('--accent'));
+    label(ctx,'θ',F.X(.38*Math.cos(th/2)),F.Y(.38*Math.sin(th/2)),tok('--warm'),'center');
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const fl=a=>'('+a.map(x=>x.s()).join(', ')+')';
+  function leer(){
+    calcula();const L=[];
+    if(modo===5){
+      L.push('<span>Medias: estudio '+R.mx.s()+', nota '+R.my.s()+'.  x<sub>c</sub> = '+fl(R.xc)+',  y<sub>c</sub> = '+fl(R.yc)+'.</span>');
+      L.push('<span>⟨x<sub>c</sub>, y<sub>c</sub>⟩ = <b>'+R.sxy.s()+'</b>,  ‖x<sub>c</sub>‖² = '+R.sxx.s()+',  ‖y<sub>c</sub>‖² = '+R.syy.s()+'.  Covarianza = '+R.sxy.div(fr(R.n-1)).s()+'.</span>');
+      if(!R.ok)L.push('<span class="warn">Una columna centrada es cero (todos los valores iguales): no hay ángulo. Mueve algún punto.</span>');
+      else{
+        const t=Math.acos(Math.max(-1,Math.min(1,R.r)))*180/Math.PI;
+        L.push('<span>r² = ⟨x<sub>c</sub>, y<sub>c</sub>⟩² / (‖x<sub>c</sub>‖²‖y<sub>c</sub>‖²) = '+R.r2.s()+'  (exacto).</span>');
+        L.push('<span class="ok">r = cos θ ≈ <b>'+n3(R.r)+'</b>, θ ≈ '+n2(t)+'°'+(R.r2.cmp(fr(1))===0?'. Los puntos están sobre una recta: la igualdad de Cauchy-Schwarz.':'.')+'</span>');
+      }
+    }else{
+      L.push('<span>60 puntos; medias: estudio '+n2(R.mx)+', nota '+n2(R.my)+'.  Σ(x−x̄)(y−ȳ) ≈ '+n2(R.sxy)+'.</span>');
+      L.push('<span class="ok">r = cos θ ≈ <b>'+n3(R.r)+'</b>, θ ≈ '+n2(Math.acos(R.r)*180/Math.PI)+'°. (Algunos puntos pueden quedar fuera de la ventana.)</span>');
+    }
+    $('#ala7b-out').innerHTML=L.join('');dib1();dib2();
+  }
+  $('#ala7b-dat').addEventListener('change',e=>{modo=+e.target.value;leer();});
+  $('#ala7b-rest').addEventListener('click',()=>{pts=ORIG.map(p=>p.slice());leer();});
+  const cv=$('#ala7b-c1');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=-1,bd=24;pts.forEach((p,i)=>{const d=Math.hypot(F1.X(p[0])-px,F1.Y(p[1])-py);if(d<bd){bd=d;b=i;}});return b;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();pts[quien]=[Math.max(0,Math.min(12,Math.round(F1.IX(ev.clientX-r.left)))),Math.max(6,Math.min(18,Math.round(F1.IY(ev.clientY-r.top))))];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(modo!==5||!F1)return;quien=cerca(ev);if(quien>=0){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien>=0)mover(ev);});
+  const fin=()=>{quien=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+</body>
+</html>

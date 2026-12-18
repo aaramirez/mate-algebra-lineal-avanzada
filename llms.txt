@@ -9,3 +9,32 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/mate-algebra-lineal-avanzada/temario.md)
+
+## Parte 1 · Dualidad y determinantes
+
+- [01. Espacio dual](https://aaramirez.github.io/mate-algebra-lineal-avanzada/01-espacio-dual.md)
+- [02. La función determinante](https://aaramirez.github.io/mate-algebra-lineal-avanzada/02-funcion-determinante.md)
+
+## Parte 2 · La estructura de un operador
+
+- [03. Valores propios](https://aaramirez.github.io/mate-algebra-lineal-avanzada/03-valores-propios.md)
+- [04. Polinomio minimal](https://aaramirez.github.io/mate-algebra-lineal-avanzada/04-polinomio-minimal.md)
+- [05. Descomposición prima](https://aaramirez.github.io/mate-algebra-lineal-avanzada/05-descomposicion-prima.md)
+- [06. Forma de Jordan](https://aaramirez.github.io/mate-algebra-lineal-avanzada/06-forma-de-jordan.md)
+
+## Parte 3 · La geometría del producto interno
+
+- [07. Producto interno](https://aaramirez.github.io/mate-algebra-lineal-avanzada/07-producto-interno.md)
+- [08. Gram-Schmidt y proyecciones](https://aaramirez.github.io/mate-algebra-lineal-avanzada/08-gram-schmidt-y-proyecciones.md)
+- [09. Teorema espectral](https://aaramirez.github.io/mate-algebra-lineal-avanzada/09-teorema-espectral.md)
+
+## Parte 4 · Formas bilineales y cuadráticas
+
+- [10. Formas bilineales](https://aaramirez.github.io/mate-algebra-lineal-avanzada/10-formas-bilineales.md)
+- [11. Formas cuadráticas](https://aaramirez.github.io/mate-algebra-lineal-avanzada/11-formas-cuadraticas.md)
+
+## Parte 5 · Descomposiciones y mínimos cuadrados
+
+- [12. Valores singulares](https://aaramirez.github.io/mate-algebra-lineal-avanzada/12-valores-singulares.md)
+- [13. Pseudoinversas](https://aaramirez.github.io/mate-algebra-lineal-avanzada/13-pseudoinversas-y-minimos-cuadrados.md)
+- [14. Espacios de Hilbert](https://aaramirez.github.io/mate-algebra-lineal-avanzada/14-espacios-de-hilbert.md)

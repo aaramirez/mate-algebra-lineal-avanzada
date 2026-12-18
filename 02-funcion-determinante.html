@@ -1,0 +1,1364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La función determinante · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="funcion-determinante">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 02 DE 14</span><h1>La función determinante</h1><p class="lede">Para medir el volumen de una caja no hace falta una fórmula: basta saber tres cosas. Si se alarga una arista al doble, el volumen se duplica; si una arista es suma de dos, el volumen se reparte; y si dos aristas coinciden, la caja se aplasta y no tiene volumen. Este capítulo toma esas tres propiedades como definición del determinante y demuestra que solo una función las cumple. De ahí salen la fórmula de Leibniz, el determinante del producto y el determinante de un operador lineal (*linear operator*), que no depende de la base.</p><p class="descargas"><a href="02-funcion-determinante.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Formas multilineales y alternadas</h2><div class="prose"><p>En <a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">Álgebra lineal</a> el determinante se calculó con cofactores y se usó. Aquí se pregunta qué es: qué propiedades lo caracterizan, de modo que no haga falta ninguna fórmula para definirlo. La guía es el volumen de una caja de aristas <span class="math">\mathbf a_1,\mathbf a_2,\mathbf a_3</span>. Si una arista se alarga al doble, el volumen se duplica; si una arista es una suma <span class="math">\mathbf u+\mathbf u'</span>, la caja se parte en dos cuyos volúmenes suman; si dos aristas coinciden, la caja es plana y su volumen es cero.</p><p>Una matriz <span class="math">A\in M_n(\mathbb K)</span> se lee como la lista de sus <span class="math">n</span> columnas <span class="math">\mathbf a_1,\dots,\mathbf a_n\in\mathbb K^n</span>, y se escribe <span class="math">D(\mathbf a_1,\dots,\mathbf a_n)</span> para una función <span class="math">D\colon M_n(\mathbb K)\to\mathbb K</span>.</p></div><div class="enunciado enunciado-definicion" id="c02-multilineal"><p class="enunciado-t"><b>Definición 2.1</b> <span class="nombre">(forma multilineal)</span></p><p>Una función <span class="math">D\colon M_n(\mathbb K)\to\mathbb K</span> es una <b>forma multilineal</b> (<i>multilinear form</i>, aquí <span class="math">n</span>-lineal en las columnas) si es lineal en cada columna cuando las demás se mantienen fijas:</p><div class="math-display">D(\dots,\mathbf u+c\mathbf v,\dots)=D(\dots,\mathbf u,\dots)+c\,D(\dots,\mathbf v,\dots).</div></div><div class="prose"><p>Dos ejemplos en <span class="math">2\times2</span>: <span class="math">D(A)=a_{11}a_{22}</span> es multilineal (lineal en cada columna), y la traza no lo es, porque <span class="math">\operatorname{tr}</span> no cambia como <span class="math">c\cdot\operatorname{tr}</span> al escalar una sola columna. «Multilineal» no es «lineal»: una forma multilineal cumple <span class="math">D(cA)=c^nD(A)</span>, no <span class="math">cD(A)</span>.</p></div><div class="enunciado enunciado-definicion" id="c02-alternada"><p class="enunciado-t"><b>Definición 2.2</b> <span class="nombre">(forma alternada)</span></p><p>Una forma multilineal <span class="math">D</span> es <b>alternada</b> (<i>alternating</i>) si vale <span class="math">0</span> siempre que dos columnas son iguales: <span class="math">D(\dots,\mathbf u,\dots,\mathbf u,\dots)=0</span>.</p></div><div class="prose"><p>La forma <span class="math">a_{11}a_{22}</span> no es alternada (en <span class="math">\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span> vale <span class="math">1</span>), pero <span class="math">D(A)=a_{11}a_{22}-a_{12}a_{21}</span> sí: es lineal en cada columna y, con columnas iguales, <span class="math">a_{11}=a_{12}</span> y <span class="math">a_{21}=a_{22}</span> la hacen cero. Es el área con signo del paralelogramo de las columnas.</p></div><div class="enunciado enunciado-proposicion" id="c02-propiedades"><p class="enunciado-t"><b>Proposición 2.3</b> <span class="nombre">(consecuencias de ser alternada)</span></p><p>Sea <span class="math">D</span> multilineal alternada. (a) Intercambiar dos columnas cambia el signo de <span class="math">D</span>. (b) Sumar a una columna un múltiplo de otra no cambia <span class="math">D</span>. (c) Si las columnas son linealmente dependientes, <span class="math">D=0</span>.</p></div><div class="prose"><p>La idea: con columnas iguales se anula, y de ahí, por linealidad, salen las tres reglas de eliminación.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-propiedades">Proposición 2.3</a></summary><p>(a) Con las demás columnas fijas, <span class="math">0=D(\mathbf u+\mathbf v,\mathbf u+\mathbf v)=D(\mathbf u,\mathbf u)+D(\mathbf u,\mathbf v)+D(\mathbf v,\mathbf u)+D(\mathbf v,\mathbf v)=D(\mathbf u,\mathbf v)+D(\mathbf v,\mathbf u)</span>. (b) <span class="math">D(\dots,\mathbf a_j+c\mathbf a_k,\dots,\mathbf a_k,\dots)=D(\dots,\mathbf a_j,\dots,\mathbf a_k,\dots)+c\,D(\dots,\mathbf a_k,\dots,\mathbf a_k,\dots)</span>, y el último término es cero. (c) Si <span class="math">\mathbf a_k=\sum_{j\ne k}c_j\mathbf a_j</span>, la linealidad en la columna <span class="math">k</span> da <span class="math">D=\sum_{j\ne k}c_j\,D(\dots,\mathbf a_j,\dots,\mathbf a_j,\dots)=0</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="02-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 300" role="img" aria-label="Las tres propiedades del determinante en un paralelogramo con columnas u igual a dos, cero y v igual a uno, dos. Primero, el paralelogramo de u y v tiene área cuatro. Segundo, alargar u al doble da el paralelogramo de área ocho. Tercero, deslizar u en la dirección de v, sumándole medio v, da un paralelogramo distinto con la misma área cuatro. Cuarto, con u igual a v el paralelogramo se aplasta en un segmento de área cero.">
+<defs><marker id="m02-d1-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m02-d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS TRES PROPIEDADES EN UN PARALELOGRAMO</text>
+<path d="M40 200 L180 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M40 200 L40 107.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M40 200 L96 200 L124 144 L68 144z" style="stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.2"/>
+<path d="M40 200 L96 200" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m02-d1-c-apl)"/>
+<path d="M40 200 L68 144" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m02-d1-good)"/>
+<text x="100" y="228" class="t t-mono t-b" text-anchor="middle">D(u, v)</text>
+<text x="100" y="248" class="t t-mono t-b" text-anchor="middle" style="fill:var(--accent)">= 4</text>
+<text x="100" y="66" class="t t-s t-m" text-anchor="middle">a la base</text>
+<path d="M230 200 L370 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M230 200 L230 107.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M230 200 L342 200 L370 144 L258 144z" style="stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.2"/>
+<path d="M230 200 L342 200" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m02-d1-c-apl)"/>
+<path d="M230 200 L258 144" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m02-d1-good)"/>
+<text x="290" y="228" class="t t-mono t-b" text-anchor="middle">D(2u, v)</text>
+<text x="290" y="248" class="t t-mono t-b" text-anchor="middle" style="fill:var(--accent)">= 8</text>
+<text x="290" y="66" class="t t-s t-m" text-anchor="middle">alargar u al doble</text>
+<path d="M420 200 L560 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M420 200 L420 107.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M420 200 L490 172 L518 116 L448 144z" style="stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.2"/>
+<path d="M420 200 L490 172" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m02-d1-c-apl)"/>
+<path d="M420 200 L448 144" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m02-d1-good)"/>
+<text x="480" y="228" class="t t-mono t-b" text-anchor="middle">D(u + ½v, v)</text>
+<text x="480" y="248" class="t t-mono t-b" text-anchor="middle" style="fill:var(--accent)">= 4</text>
+<text x="480" y="66" class="t t-s t-m" text-anchor="middle">deslizar u sobre v</text>
+<path d="M600 200 L740 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M600 200 L600 107.6" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M600 200 L628 144 L656 88 L628 144z" style="stroke:var(--accent);stroke-width:2.2;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.2"/>
+<path d="M600 200 L628 144" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m02-d1-c-apl)"/>
+<path d="M600 200 L628 144" class="ln" style="stroke:var(--good);stroke-width:3" marker-end="url(#m02-d1-good)"/>
+<text x="660" y="228" class="t t-mono t-b" text-anchor="middle">D(v, v)</text>
+<text x="660" y="248" class="t t-mono t-b" text-anchor="middle" style="fill:var(--warm)">= 0</text>
+<text x="660" y="66" class="t t-s t-m" text-anchor="middle">columnas iguales</text>
+<text x="380" y="282" class="t t-s t-m" text-anchor="middle">u en rosa y v en verde; el área es con signo (aquí, positiva).</text>
+</svg></div><figcaption><b>Las tres propiedades en un paralelogramo.</b> Con columnas <span class="math">\mathbf u</span> y <span class="math">\mathbf v</span>: alargar <span class="math">\mathbf u</span> al doble duplica el área; deslizar <span class="math">\mathbf u</span> en la dirección de <span class="math">\mathbf v</span> (sumarle un múltiplo de <span class="math">\mathbf v</span>) no la cambia; y con <span class="math">\mathbf u=\mathbf v</span> el paralelogramo se aplasta en un segmento de área cero.</figcaption></figure><figure class="fig fig-comparacion" id="02-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 330" role="img" aria-label="Tres operaciones con columnas y su efecto sobre una forma multilineal alternada D. Con la matriz uno, dos; tres, cuatro, de determinante menos dos: intercambiar las columnas da dos, uno; cuatro, tres, con determinante dos, el opuesto; multiplicar la primera columna por tres da tres, dos; nueve, cuatro, con determinante menos seis, el triple; sumar a la segunda columna dos veces la primera da uno, cuatro; tres, diez, con determinante menos dos, el mismo.">
+<defs><marker id="m02-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">TRES OPERACIONES CON COLUMNAS, TRES EFECTOS</text>
+<text x="130" y="62" class="t t-xs t-b t-m" text-anchor="middle">operación</text>
+<text x="390" y="62" class="t t-xs t-b t-m" text-anchor="middle">M  →  M′</text>
+<text x="640" y="62" class="t t-xs t-b t-m" text-anchor="middle">efecto en D</text>
+<rect x="20" y="76" width="720" height="70" rx="10" class="caja"/>
+<text x="34" y="102" class="t t-b" text-anchor="start" style="fill:var(--warm)">Intercambiar</text>
+<text x="34" y="120" class="t t-s" text-anchor="start">dos columnas</text>
+<text x="34" y="136" class="t t-s t-mono" text-anchor="start" style="fill:var(--warm)">C₁ ↔ C₂</text>
+<path d="M270 89 Q262 111 270 133" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M330 89 Q338 111 330 133" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="286" y="105.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="314" y="105.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="286" y="125.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="314" y="125.5" class="t t-mono" text-anchor="middle">4</text>
+<path d="M340 111 L372 111" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m02-d2-muted)"/>
+<path d="M390 89 Q382 111 390 133" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M450 89 Q458 111 450 133" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="406" y="105.5" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">2</text>
+<text x="434" y="105.5" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">1</text>
+<text x="406" y="125.5" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">4</text>
+<text x="434" y="125.5" class="t t-mono" text-anchor="middle" style="fill:var(--warm)">3</text>
+<text x="520" y="104" class="t t-mono t-b" text-anchor="start" style="fill:var(--warm)">D(M′) = −D(M)</text>
+<text x="520" y="126" class="t t-mono t-s" text-anchor="start">2 = −(−2)</text>
+<rect x="20" y="156" width="720" height="70" rx="10" class="caja"/>
+<text x="34" y="182" class="t t-b" text-anchor="start" style="fill:var(--accent)">Multiplicar</text>
+<text x="34" y="200" class="t t-s" text-anchor="start">una columna por 3</text>
+<text x="34" y="216" class="t t-s t-mono" text-anchor="start" style="fill:var(--accent)">C₁ → 3·C₁</text>
+<path d="M270 169 Q262 191 270 213" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M330 169 Q338 191 330 213" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="286" y="185.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="314" y="185.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="286" y="205.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="314" y="205.5" class="t t-mono" text-anchor="middle">4</text>
+<path d="M340 191 L372 191" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m02-d2-muted)"/>
+<path d="M390 169 Q382 191 390 213" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M450 169 Q458 191 450 213" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="406" y="185.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">3</text>
+<text x="434" y="185.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">2</text>
+<text x="406" y="205.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">9</text>
+<text x="434" y="205.5" class="t t-mono" text-anchor="middle" style="fill:var(--accent)">4</text>
+<text x="520" y="184" class="t t-mono t-b" text-anchor="start" style="fill:var(--accent)">D(M′) = 3·D(M)</text>
+<text x="520" y="206" class="t t-mono t-s" text-anchor="start">−6 = 3·(−2)</text>
+<rect x="20" y="236" width="720" height="70" rx="10" class="caja"/>
+<text x="34" y="262" class="t t-b" text-anchor="start" style="fill:var(--good)">Sumar a una columna</text>
+<text x="34" y="280" class="t t-s" text-anchor="start">un múltiplo de otra</text>
+<text x="34" y="296" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">C₂ → C₂ + 2·C₁</text>
+<path d="M270 249 Q262 271 270 293" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M330 249 Q338 271 330 293" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="286" y="265.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="314" y="265.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="286" y="285.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="314" y="285.5" class="t t-mono" text-anchor="middle">4</text>
+<path d="M340 271 L372 271" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m02-d2-muted)"/>
+<path d="M390 249 Q382 271 390 293" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M450 249 Q458 271 450 293" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="406" y="265.5" class="t t-mono" text-anchor="middle" style="fill:var(--good)">1</text>
+<text x="434" y="265.5" class="t t-mono" text-anchor="middle" style="fill:var(--good)">4</text>
+<text x="406" y="285.5" class="t t-mono" text-anchor="middle" style="fill:var(--good)">3</text>
+<text x="434" y="285.5" class="t t-mono" text-anchor="middle" style="fill:var(--good)">10</text>
+<text x="520" y="264" class="t t-mono t-b" text-anchor="start" style="fill:var(--good)">D(M′) = D(M)</text>
+<text x="520" y="286" class="t t-mono t-s" text-anchor="start">−2 = −2</text>
+<text x="380" y="322" class="t t-s t-m" text-anchor="middle">Con M = (1 2 ; 3 4), D(M) = −2.</text>
+</svg></div><figcaption><b>Tres operaciones con columnas, tres efectos.</b> Intercambiar dos columnas multiplica <span class="math">D</span> por <span class="math">-1</span>; multiplicar una columna por <span class="math">c</span> multiplica <span class="math">D</span> por <span class="math">c</span>; sumarle a una columna un múltiplo de otra no cambia <span class="math">D</span>. Con ellas se calculará el determinante de cualquier matriz.</figcaption></figure><div class="lab" id="02-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Multilineal y alternada: mueve una columna y mira el volumen cambiar en forma lineal; iguala dos columnas y mira el volumen caer a cero</h3></div><p class="hint">Dos columnas <span class="math">\mathbf u</span> (arrastrable) y <span class="math">\mathbf v</span> de <span class="math">2\times2</span> y un segundo vector <span class="math">\mathbf u'</span>. El laboratorio (la ventana se ensancha si los vectores son grandes) dibuja los paralelogramos de <span class="math">(\mathbf u,\mathbf v)</span>, <span class="math">(\mathbf u',\mathbf v)</span> y <span class="math">(\mathbf u+\mathbf u',\mathbf v)</span> y sus áreas con signo: la tercera es la suma de las otras dos. El deslizador <span class="math">c</span> escala <span class="math">\mathbf u</span> y el área escala igual; «igualar» pone <span class="math">\mathbf u=\mathbf v</span> y el área cae a cero.</p><style>
+[id="02-lab-2"] .ala2b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="02-lab-2"] .ala2b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="02-lab-2"] .ala2b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="02-lab-2"] .ala2b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="02-lab-2"] .ala2b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="02-lab-2"] .ala2b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="02-lab-2"] .ala2b-par canvas{min-width:0}
+@media (max-width:640px){[id="02-lab-2"] .ala2b-par{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-2"] .readout .big{display:block}
+[id="02-lab-2"] .ala2b-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="02-lab-2"] .ala2b-tab th,[id="02-lab-2"] .ala2b-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Qué mirar
+    <select id="ala2b-modo">
+      <option value="suma" selected>Aditividad: D(u + u′, v) = D(u, v) + D(u′, v)</option>
+      <option value="esc">Homogeneidad: D(c·u, v) = c·D(u, v)</option>
+    </select></label>
+  <label>Escala c <input type="range" id="ala2b-c" min="-3" max="3" step="0.5" value="2"> <output id="ala2b-c-o"></output></label>
+</div>
+<div class="ala2b-fila">
+  <div><b>u</b> <div class="ala2b-ed" style="--nc:2" role="group" aria-label="Entradas de u"><input type="number" step="1" min="-5" max="5" value="2" id="ala2b-u11" aria-label="u11"><input type="number" step="1" min="-5" max="5" value="0" id="ala2b-u12" aria-label="u12"></div></div>
+  <div><b>u′</b> <div class="ala2b-ed" style="--nc:2" role="group" aria-label="Entradas de u′"><input type="number" step="1" min="-5" max="5" value="0" id="ala2b-w11" aria-label="w11"><input type="number" step="1" min="-5" max="5" value="2" id="ala2b-w12" aria-label="w12"></div></div>
+  <div><b>v</b> <div class="ala2b-ed" style="--nc:2" role="group" aria-label="Entradas de v"><input type="number" step="1" min="-5" max="5" value="1" id="ala2b-v11" aria-label="v11"><input type="number" step="1" min="-5" max="5" value="2" id="ala2b-v12" aria-label="v12"></div></div>
+  <div class="btns"><button type="button" id="ala2b-igual">Igualar u a v</button><button type="button" id="ala2b-rest">Restaurar</button></div>
+</div>
+<canvas id="ala2b-cv" role="img" aria-label="Plano con los paralelogramos de las columnas: el de u y v en azul, el de u prima y v en verde, y el de u más u prima y v en rosa. El área con signo del tercero es la suma de las otras dos. En el modo de homogeneidad, el paralelogramo de c por u y v."></canvas>
+<p class="hint">Arrastra u, u′ y v (coordenadas enteras) o escribe sus coordenadas; la ventana se ensancha si el dibujo no cabe. El área con signo es D(a, b) = a₁b₂ − a₂b₁: positiva si b queda a la izquierda de a. «Igualar u a v» aplasta el paralelogramo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>(u, v)</span><span><i style="background:var(--good)"></i>(u′, v)</span><span><i style="background:var(--c-apl)"></i>(u + u′, v) o (c·u, v)</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala2b-out" aria-live="polite"></div></div></section>
+<section><h2>Permutaciones y su signo</h2><div class="prose"><p>Si <span class="math">D</span> es multilineal, calcular <span class="math">D(A)</span> obliga a mirar las columnas una por una, y en cada una a elegir una fila: aparecen funciones de <span class="math">\{1,\dots,n\}</span> en sí mismo. Las que importan son las que no repiten filas.</p></div><div class="enunciado enunciado-definicion" id="c02-signo"><p class="enunciado-t"><b>Definición 2.4</b> <span class="nombre">(permutación y signo)</span></p><p>Una <b>permutación</b> (<i>permutation</i>) de <span class="math">\{1,\dots,n\}</span> es una biyección <span class="math">\sigma</span> de ese conjunto en sí mismo; el conjunto de las <span class="math">n!</span> permutaciones es <span class="math">S_n</span>. Una <b>inversión</b> (<i>inversion</i>) de <span class="math">\sigma</span> es un par <span class="math">i&lt;j</span> con <span class="math">\sigma(i)&gt;\sigma(j)</span>. El <b>signo</b> (<i>sign</i>) de <span class="math">\sigma</span> es <span class="math">\operatorname{sgn}\sigma=(-1)^{\text{número de inversiones}}\in\{1,-1\}</span>; es <b>par</b> si vale <span class="math">1</span> e <b>impar</b> si vale <span class="math">-1</span>.</p></div><div class="prose"><p><b>Convención del capítulo.</b> Una permutación se escribe «en una línea», como la lista de sus imágenes: <span class="math">\sigma=(\sigma(1)\ \sigma(2)\ \cdots\ \sigma(n))</span>. Así se rotulan también las figuras y los laboratorios; no se usa la notación de ciclos, y la transposición que intercambia solo <span class="math">k</span> y <span class="math">\ell</span> se escribe <span class="math">\tau_{k\ell}</span>. Se dibuja con flechas: una fila superior <span class="math">1,\dots,n</span>, una inferior con las mismas posiciones y una flecha de <span class="math">i</span> a <span class="math">\sigma(i)</span>. Cada inversión es un cruce de flechas. La permutación <span class="math">\sigma=(2\ 3\ 1)</span> (es decir, <span class="math">\sigma(1)=2</span>, <span class="math">\sigma(2)=3</span>, <span class="math">\sigma(3)=1</span>) tiene las inversiones <span class="math">(1,3)</span> y <span class="math">(2,3)</span>: signo <span class="math">+1</span>.</p></div><div class="enunciado enunciado-teorema" id="c02-signo-producto"><p class="enunciado-t"><b>Teorema 2.5</b> <span class="nombre">(el signo es multiplicativo)</span></p><p>Para <span class="math">\sigma,\tau\in S_n</span>, <span class="math">\operatorname{sgn}(\sigma\tau)=\operatorname{sgn}\sigma\,\operatorname{sgn}\tau</span>. En particular, una <b>transposición</b> (<i>transposition</i>), <span class="math">\tau_{k\ell}</span>, que intercambia <span class="math">k</span> y <span class="math">\ell</span> y deja fijos los demás, tiene signo <span class="math">-1</span> y <span class="math">\operatorname{sgn}\sigma^{-1}=\operatorname{sgn}\sigma</span>.</p></div><div class="prose"><p>La idea: el signo se puede calcular como un producto sobre todos los pares, que se reordena al componer.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-signo-producto">Teorema 2.5</a></summary><p>Sea <span class="math">s(\sigma)=\prod_{i&lt;j}\dfrac{\sigma(j)-\sigma(i)}{j-i}</span>. Cada par <span class="math">\{a,b\}</span> aparece una vez en el numerador, con signo según su orden, y en el denominador está el producto de todas las diferencias positivas, así que <span class="math">s(\sigma)=\pm1</span>, y el signo es <span class="math">-1</span> elevado al número de pares invertidos: <span class="math">s(\sigma)=\operatorname{sgn}\sigma</span>. Ahora, <span class="math">s(\sigma\tau)=\prod_{i&lt;j}\dfrac{\sigma(\tau j)-\sigma(\tau i)}{\tau j-\tau i}\cdot\prod_{i&lt;j}\dfrac{\tau j-\tau i}{j-i}</span>. El segundo factor es <span class="math">s(\tau)</span>. El primero recorre cada par <span class="math">\{\tau i,\tau j\}</span> una vez, y el cociente no cambia si se intercambian los dos elementos del par, de modo que vale <span class="math">s(\sigma)</span>. Una transposición <span class="math">\tau_{k\ell}</span> con <span class="math">k&lt;\ell</span> tiene <span class="math">2(\ell-k)-1</span> inversiones, que son impares. Y <span class="math">\operatorname{sgn}\sigma\operatorname{sgn}\sigma^{-1}=\operatorname{sgn}(\mathrm{id})=1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="02-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Las seis permutaciones de tres elementos, cada una dibujada con flechas entre dos filas de puntos. La identidad, uno, dos, tres, tiene cero cruces y signo más. Los intercambios dos, uno, tres; uno, tres, dos; y tres, dos, uno tienen uno, uno y tres cruces y signo menos. Los giros dos, tres, uno; y tres, uno, dos tienen dos cruces y signo más. Tres permutaciones pares y tres impares.">
+<defs><marker id="m02-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS 6 PERMUTACIONES DE 3 ELEMENTOS: CRUCES Y SIGNO</text>
+<rect x="20" y="50" width="235" height="168" rx="10" class="caja"/>
+<text x="34" y="72" class="t t-mono t-b" text-anchor="start">σ = (1 2 3)</text>
+<path d="M75 107 L75 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M137 107 L137 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M199 107 L199 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<circle cx="75" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="75" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="75" y="90" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="75" y="184" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="137" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="137" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="137" y="90" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="137" y="184" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="199" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="199" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="199" y="90" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="199" y="184" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="34" y="206" class="t t-s t-mono" text-anchor="start">cruces: 0</text>
+<text x="241" y="206" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">signo +1  par</text>
+<rect x="265" y="50" width="235" height="168" rx="10" class="caja"/>
+<text x="279" y="72" class="t t-mono t-b" text-anchor="start">σ = (2 1 3)</text>
+<path d="M320 107 L382 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M382 107 L320 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M444 107 L444 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<circle cx="320" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="320" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="320" y="90" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="320" y="184" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="382" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="382" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="382" y="90" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="382" y="184" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="444" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="444" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="444" y="90" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="444" y="184" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="279" y="206" class="t t-s t-mono" text-anchor="start">cruces: 1</text>
+<text x="486" y="206" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">signo −1  impar</text>
+<rect x="510" y="50" width="235" height="168" rx="10" class="caja"/>
+<text x="524" y="72" class="t t-mono t-b" text-anchor="start">σ = (1 3 2)</text>
+<path d="M565 107 L565 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M627 107 L689 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M689 107 L627 157" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<circle cx="565" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="565" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="565" y="90" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="565" y="184" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="627" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="627" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="627" y="90" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="627" y="184" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="689" cy="102" r="6" style="fill:var(--ink)"/>
+<circle cx="689" cy="162" r="6" style="fill:var(--ink)"/>
+<text x="689" y="90" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="689" y="184" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="524" y="206" class="t t-s t-mono" text-anchor="start">cruces: 1</text>
+<text x="731" y="206" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">signo −1  impar</text>
+<rect x="20" y="230" width="235" height="168" rx="10" class="caja"/>
+<text x="34" y="252" class="t t-mono t-b" text-anchor="start">σ = (3 2 1)</text>
+<path d="M75 287 L199 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M137 287 L137 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M199 287 L75 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<circle cx="75" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="75" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="75" y="270" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="75" y="364" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="137" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="137" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="137" y="270" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="137" y="364" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="199" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="199" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="199" y="270" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="199" y="364" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="34" y="386" class="t t-s t-mono" text-anchor="start">cruces: 3</text>
+<text x="241" y="386" class="t t-s t-b" text-anchor="end" style="fill:var(--warm)">signo −1  impar</text>
+<rect x="265" y="230" width="235" height="168" rx="10" class="caja"/>
+<text x="279" y="252" class="t t-mono t-b" text-anchor="start">σ = (2 3 1)</text>
+<path d="M320 287 L382 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M382 287 L444 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M444 287 L320 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<circle cx="320" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="320" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="320" y="270" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="320" y="364" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="382" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="382" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="382" y="270" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="382" y="364" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="444" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="444" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="444" y="270" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="444" y="364" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="279" y="386" class="t t-s t-mono" text-anchor="start">cruces: 2</text>
+<text x="486" y="386" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">signo +1  par</text>
+<rect x="510" y="230" width="235" height="168" rx="10" class="caja"/>
+<text x="524" y="252" class="t t-mono t-b" text-anchor="start">σ = (3 1 2)</text>
+<path d="M565 287 L689 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M627 287 L565 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<path d="M689 287 L627 337" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d3-accent)"/>
+<circle cx="565" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="565" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="565" y="270" class="t t-s t-m" text-anchor="middle">1</text>
+<text x="565" y="364" class="t t-s t-m" text-anchor="middle">1</text>
+<circle cx="627" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="627" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="627" y="270" class="t t-s t-m" text-anchor="middle">2</text>
+<text x="627" y="364" class="t t-s t-m" text-anchor="middle">2</text>
+<circle cx="689" cy="282" r="6" style="fill:var(--ink)"/>
+<circle cx="689" cy="342" r="6" style="fill:var(--ink)"/>
+<text x="689" y="270" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="689" y="364" class="t t-s t-m" text-anchor="middle">3</text>
+<text x="524" y="386" class="t t-s t-mono" text-anchor="start">cruces: 2</text>
+<text x="731" y="386" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">signo +1  par</text>
+<text x="380" y="412" class="t t-s t-m" text-anchor="middle">Tres pares y tres impares: la mitad de las n! permutaciones tiene cada signo.</text>
+</svg></div><figcaption><b>Las seis permutaciones de tres elementos.</b> Cada una con sus flechas, sus cruces y su signo: la identidad y los dos giros de tres elementos son pares, y las tres transposiciones son impares. Tres y tres: la mitad de las <span class="math">n!</span> permutaciones son pares.</figcaption></figure><div class="lab" id="02-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El signo por cruces: dibuja una permutación como flechas entre dos filas, cuenta los cruces y mira que la paridad no depende de cómo la desenredes</h3></div><p class="hint">Elige una permutación de <span class="math">5</span> elementos (al azar con semilla; se rotula en una línea, <span class="math">\sigma=(\sigma(1)\ \dots\ \sigma(5))</span>). Cada clic intercambia dos elementos vecinos de la fila inferior y cambia el número de cruces en <span class="math">\pm1</span>, de modo que el signo se invierte en cada paso. El botón «desenredar» la devuelve a la identidad de dos maneras distintas (con intercambios de vecinos y con intercambios cualesquiera): el número de pasos difiere, la paridad no.</p><style>
+[id="02-lab-3"] .ala2c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="02-lab-3"] .ala2c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="02-lab-3"] .ala2c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="02-lab-3"] .ala2c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="02-lab-3"] .ala2c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="02-lab-3"] .ala2c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="02-lab-3"] .ala2c-par canvas{min-width:0}
+@media (max-width:640px){[id="02-lab-3"] .ala2c-par{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-3"] .readout .big{display:block}
+[id="02-lab-3"] .ala2c-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="02-lab-3"] .ala2c-tab th,[id="02-lab-3"] .ala2c-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Semilla <input type="number" id="ala2c-sem" value="7" step="1" min="1" max="999" style="width:5em;height:2.4em;align-self:flex-start"></label>
+  <div class="btns">
+    <button type="button" id="ala2c-otra">Otra permutación</button>
+    <button type="button" id="ala2c-vec">Un paso: desenredar con vecinos</button>
+    <button type="button" id="ala2c-cual">Un paso: desenredar con intercambios cualesquiera</button>
+    <button type="button" id="ala2c-rest">Volver al inicio</button>
+  </div>
+</div>
+<div class="btns" id="ala2c-sw" role="group" aria-label="Intercambiar dos posiciones vecinas de la fila inferior"></div>
+<canvas id="ala2c-cv" role="img" aria-label="Dos filas de cinco puntos unidas por flechas que representan una permutación. Cada cruce de dos flechas está marcado con un punto naranja. Debajo de la fila inferior hay botones para intercambiar dos posiciones vecinas."></canvas>
+<p class="hint">Cada intercambio de dos vecinos cambia el número de cruces en 1, así que cambia el signo. La permutación se rotula en una línea: σ = (σ(1) … σ(5)). Pulsa los botones ⇄ de debajo de la fila inferior para desenredar a tu manera, o deja que lo hagan los botones automáticos.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>flecha i → σ(i)</span><span><i style="background:var(--warm)"></i>un cruce (una inversión)</span></div>
+<div class="readout texto" id="ala2c-out" aria-live="polite"></div></div></section>
+<section><h2>Existencia y unicidad de la función determinante, con demostración</h2><div class="prose"><p>Ahora el resultado central. Las tres propiedades (multilineal, alternada y <span class="math">D(I)=1</span>) parecen pocas, y sin embargo lo deciden todo: hay una función que las cumple y no hay más.</p></div><div class="enunciado enunciado-teorema" id="c02-unicidad"><p class="enunciado-t"><b>Teorema 2.6</b> <span class="nombre">(existencia y unicidad del determinante)</span></p><p>(a) Existe una función <span class="math">\det\colon M_n(\mathbb K)\to\mathbb K</span> multilineal en las columnas, alternada y con <span class="math">\det I=1</span>. (b) Toda forma <span class="math">D</span> multilineal alternada cumple <span class="math">D(A)=D(I)\cdot\det A</span>. En particular <span class="math">\det</span> es la única con las tres propiedades, y vale</p><div class="math-display">\det A=\sum_{\sigma\in S_n}\operatorname{sgn}\sigma\;a_{\sigma(1)1}\,a_{\sigma(2)2}\cdots a_{\sigma(n)n}.</div></div><div class="prose"><p>La idea: al escribir cada columna en la base canónica, <span class="math">D</span> se vuelve una suma de términos <span class="math">D(\mathbf e_{f(1)},\dots,\mathbf e_{f(n)})</span>; la alternancia mata los que repiten un vector, y los que quedan son permutaciones de <span class="math">I</span>, que valen <span class="math">\pm D(I)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-unicidad">Teorema 2.6</a></summary><p>(b) Sea <span class="math">D</span> multilineal alternada. La columna <span class="math">j</span> es <span class="math">\mathbf a_j=\sum_{i}a_{ij}\mathbf e_i</span>. Desarrollando con la multilinealidad, columna por columna,</p><div class="math-display">D(A)=\sum_{f}a_{f(1)1}\cdots a_{f(n)n}\,D(\mathbf e_{f(1)},\dots,\mathbf e_{f(n)}),</div><p>donde <span class="math">f</span> recorre todas las funciones de <span class="math">\{1,\dots,n\}</span> en sí mismo. Si <span class="math">f</span> repite un valor, dos columnas son iguales y <span class="math">D(\dots)=0</span>. Quedan las <span class="math">f=\sigma</span> biyectivas. Toda permutación <span class="math">\sigma</span> es un producto de <span class="math">k</span> transposiciones (basta ordenar la lista <span class="math">\sigma(1),\dots,\sigma(n)</span> intercambiando dos entradas a la vez, como al ordenar una baraja: esos intercambios, en orden inverso, arman a <span class="math">\sigma</span> desde la identidad), y <span class="math">\operatorname{sgn}\sigma=(-1)^k</span> por el <a class="ref" href="#c02-signo-producto">Teorema 2.5</a>; para pasar de <span class="math">I</span> a la matriz de columnas <span class="math">\mathbf e_{\sigma(1)},\dots,\mathbf e_{\sigma(n)}</span> se intercambian <span class="math">k</span> veces dos columnas, y cada intercambio cambia el signo (<a class="ref" href="#c02-propiedades">Proposición 2.3</a>): <span class="math">D(\mathbf e_{\sigma(1)},\dots,\mathbf e_{\sigma(n)})=\operatorname{sgn}\sigma\,D(I)</span>. Esto es la fórmula con <span class="math">D(I)</span> como factor, y prueba (b) y la unicidad cuando <span class="math">D(I)=1</span>.</p><p>(a) Se toma esa fórmula como definición. Es multilineal: cada término es lineal en cada columna, porque la columna <span class="math">j</span> aparece una sola vez, como <span class="math">a_{\sigma(j)j}</span>. Es alternada: si las columnas <span class="math">k</span> y <span class="math">\ell</span> son iguales, sea <span class="math">\tau=\tau_{k\ell}</span>. La función <span class="math">\sigma\mapsto\sigma\tau</span> intercambia las permutaciones pares con las impares. En el término de <span class="math">\sigma\tau</span> las columnas <span class="math">k</span> y <span class="math">\ell</span> aportan <span class="math">a_{\sigma(\ell)k}\,a_{\sigma(k)\ell}</span>, que por ser iguales esas columnas es <span class="math">a_{\sigma(\ell)\ell}\,a_{\sigma(k)k}</span>, lo mismo que aportan en el de <span class="math">\sigma</span>. Los dos términos tienen los mismos factores y signos opuestos: se cancelan por pares. Y en <span class="math">I</span> solo sobrevive <span class="math">\sigma=\mathrm{id}</span>, con valor <span class="math">1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="02-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 450" role="img" aria-label="Cómo se construye la prueba de unicidad del determinante, en cinco pasos. Uno: escribir cada columna en la base canónica. Dos: por multilinealidad, desarrollar D de A como una suma sobre todas las funciones f de términos a de f de uno uno por a de f de n n por D de e de f de uno a e de f de n. Tres: por ser alternada, los términos con f que repite un valor son cero. Cuatro: quedan las permutaciones, y cada una vale su signo por D de la identidad. Cinco: D de A es D de I por la suma de Leibniz. Existencia: esa fórmula cumple las tres propiedades.">
+<defs><marker id="m02-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LAS TRES PROPIEDADES A LA FÓRMULA</text>
+<rect x="20" y="46" width="470" height="68" rx="10" class="caja c-enl"/>
+<text x="34" y="72" class="t t-b" text-anchor="start">1  Escribir las columnas</text>
+<text x="34" y="96" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">aⱼ = Σᵢ aᵢⱼ eᵢ</text>
+<path d="M255 116 L255 126" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-accent)"/>
+<rect x="20" y="126" width="470" height="68" rx="10" class="caja c-red"/>
+<text x="34" y="152" class="t t-b" text-anchor="start">2  Multilinealidad</text>
+<text x="34" y="176" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">D(A) = Σ_f a_{f(1),1} ⋯ a_{f(n),n} · D(e_{f(1)}, …, e_{f(n)})</text>
+<path d="M255 196 L255 206" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-accent)"/>
+<rect x="20" y="206" width="470" height="68" rx="10" class="caja c-red"/>
+<text x="34" y="232" class="t t-b" text-anchor="start">3  Alternada</text>
+<text x="34" y="256" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">si f repite un valor, hay dos columnas iguales: ese término es 0</text>
+<path d="M255 276 L255 286" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-accent)"/>
+<rect x="20" y="286" width="470" height="68" rx="10" class="caja c-tra"/>
+<text x="34" y="312" class="t t-b" text-anchor="start">4  Quedan las permutaciones</text>
+<text x="34" y="336" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">D(e_{σ(1)}, …, e_{σ(n)}) = sgn σ · D(I)</text>
+<path d="M255 356 L255 366" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m02-d4-accent)"/>
+<rect x="20" y="366" width="470" height="68" rx="10" class="caja c-apl"/>
+<text x="34" y="392" class="t t-b" text-anchor="start">5  Resultado</text>
+<text x="34" y="416" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">D(A) = D(I) · Σ_σ sgn σ · a_{σ(1),1} ⋯ a_{σ(n),n}</text>
+<rect x="520" y="46" width="220" height="150" rx="10" class="caja"/>
+<text x="630" y="72" class="t t-xs t-b k-red" text-anchor="middle">CUÁNTOS TÉRMINOS</text>
+<text x="630" y="100" class="t t-s t-mono" text-anchor="middle">n^n funciones f</text>
+<text x="630" y="120" class="t t-s t-m" text-anchor="middle">↓ alternada</text>
+<text x="630" y="142" class="t t-s t-mono t-b" text-anchor="middle">n! permutaciones</text>
+<text x="630" y="170" class="t t-s t-m" text-anchor="middle">(3³ = 27  →  3! = 6)</text>
+<rect x="520" y="220" width="220" height="180" rx="10" class="caja"/>
+<text x="630" y="246" class="t t-xs t-b k-red" text-anchor="middle">EXISTENCIA</text>
+<text x="630" y="272" class="t t-s" text-anchor="middle">La fórmula misma es</text>
+<text x="630" y="290" class="t t-s" text-anchor="middle">multilineal (un factor</text>
+<text x="630" y="308" class="t t-s" text-anchor="middle">por columna), alternada</text>
+<text x="630" y="326" class="t t-s" text-anchor="middle">(σ y σ∘(k ℓ) se cancelan)</text>
+<text x="630" y="344" class="t t-s" text-anchor="middle">y vale 1 en I.</text>
+<text x="630" y="376" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">Entonces es el único det.</text>
+</svg></div><figcaption><b>Cómo se construye la prueba de unicidad.</b> De las tres propiedades a la fórmula, en cuatro pasos: desarrollar por multilinealidad, descartar las funciones que repiten un vector (alternada), reconocer las permutaciones, e intercambiar columnas hasta llegar a <span class="math">I</span> (el signo). Lo que queda no deja libertad: solo el valor <span class="math">D(I)</span>.</figcaption></figure><div class="prose"><p>La unicidad tiene una consecuencia práctica: el valor está forzado, y se puede calcular reduciendo la matriz con las tres operaciones de columna, cuyo efecto se conoce, hasta llegar a la identidad o a una columna nula. Para <span class="math">A=\begin{pmatrix}0&amp;2\\3&amp;1\end{pmatrix}</span>: intercambiar las columnas cambia el signo y da <span class="math">\begin{pmatrix}2&amp;0\\1&amp;3\end{pmatrix}</span>; sacar el factor <span class="math">2</span> de la primera columna y <span class="math">3</span> de la segunda multiplica por <span class="math">2\cdot3</span> y deja <span class="math">\begin{pmatrix}1&amp;0\\\tfrac12&amp;1\end{pmatrix}</span>; y restar a la primera columna <span class="math">\tfrac12</span> de la segunda deja <span class="math">I</span>. Luego <span class="math">\det A=-(2\cdot3)\cdot1=-6</span>, que coincide con <span class="math">0\cdot1-2\cdot3</span>.</p></div><div class="lab" id="02-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Unicidad por construcción: a partir de las tres propiedades, reduce cualquier matriz a la identidad y mira el valor que queda obligado</h3></div><p class="hint">Elige una matriz <span class="math">3\times3</span> de enteros (por defecto, la matriz de referencia, de determinante <span class="math">7</span>). Cada paso aplica una operación de columna (intercambiar, dividir por un escalar o restar un múltiplo) y la lectura anota el factor que <span class="math">\det</span> queda obligado a llevar; el paralelepípedo de las columnas se va convirtiendo en el cubo unidad. Si aparece una columna nula, <span class="math">\det=0</span>.</p><style>
+[id="02-lab-4"] .ala2d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="02-lab-4"] .ala2d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="02-lab-4"] .ala2d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="02-lab-4"] .ala2d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="02-lab-4"] .ala2d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="02-lab-4"] .ala2d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="02-lab-4"] .ala2d-par canvas{min-width:0}
+@media (max-width:640px){[id="02-lab-4"] .ala2d-par{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-4"] .readout .big{display:block}
+[id="02-lab-4"] .ala2d-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="02-lab-4"] .ala2d-tab th,[id="02-lab-4"] .ala2d-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Matriz 3×3
+    <select id="ala2d-pre">
+      <option value="1,1,1,2,-1,1,1,2,-1" selected>La de referencia A₀ (det 7)</option>
+      <option value="0,1,2,1,0,3,4,-3,8">Con un cero en la esquina (pide un intercambio)</option>
+      <option value="1,2,3,4,5,6,7,8,9">Singular (columnas dependientes)</option>
+      <option value="2,0,0,0,3,0,0,0,4">Diagonal (2, 3, 4)</option>
+    </select></label>
+</div>
+<div class="ala2d-fila">
+  <div><b>A (columnas a₁, a₂, a₃)</b> <div class="ala2d-ed" style="--nc:3" role="group" aria-label="Entradas de la matriz A"><input type="number" step="1" min="-5" max="5" value="1" id="ala2d-a11" aria-label="a11"><input type="number" step="1" min="-5" max="5" value="1" id="ala2d-a12" aria-label="a12"><input type="number" step="1" min="-5" max="5" value="1" id="ala2d-a13" aria-label="a13"><input type="number" step="1" min="-5" max="5" value="2" id="ala2d-a21" aria-label="a21"><input type="number" step="1" min="-5" max="5" value="-1" id="ala2d-a22" aria-label="a22"><input type="number" step="1" min="-5" max="5" value="1" id="ala2d-a23" aria-label="a23"><input type="number" step="1" min="-5" max="5" value="1" id="ala2d-a31" aria-label="a31"><input type="number" step="1" min="-5" max="5" value="2" id="ala2d-a32" aria-label="a32"><input type="number" step="1" min="-5" max="5" value="-1" id="ala2d-a33" aria-label="a33"></div></div>
+  <div class="btns"><button type="button" id="ala2d-ant">← Paso anterior</button><button type="button" id="ala2d-sig">Paso siguiente →</button><button type="button" id="ala2d-fin">Hasta el final</button><button type="button" id="ala2d-ini">Reiniciar</button></div>
+  <label>Girar la vista <input type="range" id="ala2d-az" min="-314" max="314" step="1" value="60" aria-label="Girar la vista"></label>
+</div>
+<canvas id="ala2d-cv" role="img" aria-label="Espacio tridimensional con el paralelepípedo que forman las columnas de la matriz actual, en azul, y el cubo unidad en guiones grises. Cada paso con operaciones de columna lo va deformando hasta convertirlo en el cubo unidad."></canvas>
+<p class="hint">Cada paso aplica una operación de columna. Las tres propiedades dicen qué le pasa al determinante: intercambiar cambia el signo, escalar una columna escala el determinante y sumar un múltiplo de otra columna no lo cambia. Arrastra en vacío para girar la vista.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el paralelepípedo de las columnas actuales</span><span><i style="background:var(--muted)"></i>el cubo unidad (la meta: la identidad)</span></div>
+<div class="readout texto" id="ala2d-out" aria-live="polite"></div></div></section>
+<section><h2>La fórmula de Leibniz</h2><div class="prose"><p>La fórmula de la demostración es la de Leibniz, y suele escribirse por filas.</p></div><div class="enunciado enunciado-teorema" id="c02-leibniz"><p class="enunciado-t"><b>Teorema 2.7</b> <span class="nombre">(fórmula de Leibniz)</span></p><div class="math-display">\det A=\sum_{\sigma\in S_n}\operatorname{sgn}\sigma\;a_{1\sigma(1)}\,a_{2\sigma(2)}\cdots a_{n\sigma(n)}.</div><p>Además <span class="math">\det A^{\mathsf T}=\det A</span>, y el determinante de una matriz triangular es el producto de su diagonal.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-leibniz">Teorema 2.7</a></summary><p>En la fórmula del <a class="ref" href="#c02-unicidad">Teorema 2.6</a> se cambia <span class="math">\sigma</span> por <span class="math">\sigma^{-1}</span>: los factores <span class="math">a_{\sigma(j)j}</span> son los <span class="math">a_{i\sigma^{-1}(i)}</span> reordenados, y <span class="math">\operatorname{sgn}\sigma^{-1}=\operatorname{sgn}\sigma</span> (<a class="ref" href="#c02-signo-producto">Teorema 2.5</a>). Esa es la forma por filas, y es la fórmula de <span class="math">A^{\mathsf T}</span> por columnas, así que <span class="math">\det A^{\mathsf T}=\det A</span>. En una triangular superior, un término no nulo exige <span class="math">\sigma(i)\ge i</span> para todo <span class="math">i</span>, y como <span class="math">\sigma</span> es biyectiva (la suma de los <span class="math">\sigma(i)</span> es la de los <span class="math">i</span>) eso obliga a <span class="math">\sigma=\mathrm{id}</span>; la inferior es igual con <span class="math">\le</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Como <span class="math">\det A^{\mathsf T}=\det A</span>, el determinante también es multilineal y alternado en las <b>filas</b>, y las operaciones de fila tienen los mismos efectos que las de columna. Con <span class="math">n=2</span> son dos términos, <span class="math">a_{11}a_{22}-a_{12}a_{21}</span>; con <span class="math">n=3</span>, seis, que es la regla de Sarrus.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-leibniz"><p class="enunciado-t"><b>Ejemplo 2.8</b> <span class="nombre">(la matriz de referencia)</span></p><p>Con <span class="math">A_0=\begin{pmatrix}1&amp;1&amp;1\\2&amp;-1&amp;1\\1&amp;2&amp;-1\end{pmatrix}</span>, los seis términos, con cada <span class="math">\sigma</span> en una línea, son: la identidad <span class="math">(1\,2\,3)</span>, <span class="math">+(1)(-1)(-1)=+1</span>; <span class="math">(2\,1\,3)</span>, <span class="math">-(1)(2)(-1)=+2</span>; <span class="math">(1\,3\,2)</span>, <span class="math">-(1)(1)(2)=-2</span>; <span class="math">(2\,3\,1)</span>, <span class="math">+(1)(1)(1)=+1</span>; <span class="math">(3\,1\,2)</span>, <span class="math">+(1)(2)(2)=+4</span>; y <span class="math">(3\,2\,1)</span>, <span class="math">-(1)(-1)(1)=+1</span>. Suman <span class="math">1+2-2+1+4+1=7=\det A_0</span>. Cada término toma una casilla por fila y por columna, como torres de ajedrez que no se atacan.</p></div><figure class="fig fig-esquema" id="02-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Los seis términos de la fórmula de Leibniz para la matriz de referencia A cero, de filas uno, uno, uno; dos, menos uno, uno; uno, dos, menos uno. Cada permutación elige una casilla por fila y por columna: la identidad da más uno; la permutación dos, uno, tres da más dos; uno, tres, dos da menos dos; dos, tres, uno da más uno; tres, uno, dos da más cuatro; tres, dos, uno da más uno. La suma es siete, el determinante.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LOS 6 TÉRMINOS DE LEIBNIZ PARA A₀: UNA CASILLA POR FILA Y COLUMNA</text>
+<rect x="20" y="46" width="235" height="176" rx="10" class="caja"/>
+<text x="34" y="68" class="t t-mono t-b" text-anchor="start">σ = (1 2 3)</text>
+<text x="241" y="68" class="t t-b" text-anchor="end" style="fill:var(--good)" style="font-size:18px">+</text>
+<circle cx="101" cy="98" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="101" y="102" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="137" y="102" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="173" y="102" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="101" y="130" class="t t-mono t-m" text-anchor="middle">2</text>
+<circle cx="137" cy="126" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="137" y="130" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="173" y="130" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="101" y="158" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="137" y="158" class="t t-mono t-m" text-anchor="middle">2</text>
+<circle cx="173" cy="154" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="173" y="158" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="137" y="198" class="t t-s t-mono" text-anchor="middle">1 · −1 · −1</text>
+<text x="137" y="214" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--good)">término: +1</text>
+<rect x="265" y="46" width="235" height="176" rx="10" class="caja"/>
+<text x="279" y="68" class="t t-mono t-b" text-anchor="start">σ = (2 1 3)</text>
+<text x="486" y="68" class="t t-b" text-anchor="end" style="fill:var(--warm)" style="font-size:18px">−</text>
+<text x="346" y="102" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="382" cy="98" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="382" y="102" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="418" y="102" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="346" cy="126" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="346" y="130" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="382" y="130" class="t t-mono t-m" text-anchor="middle">−1</text>
+<text x="418" y="130" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="346" y="158" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="382" y="158" class="t t-mono t-m" text-anchor="middle">2</text>
+<circle cx="418" cy="154" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="418" y="158" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="382" y="198" class="t t-s t-mono" text-anchor="middle">1 · 2 · −1</text>
+<text x="382" y="214" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--good)">término: +2</text>
+<rect x="510" y="46" width="235" height="176" rx="10" class="caja"/>
+<text x="524" y="68" class="t t-mono t-b" text-anchor="start">σ = (1 3 2)</text>
+<text x="731" y="68" class="t t-b" text-anchor="end" style="fill:var(--warm)" style="font-size:18px">−</text>
+<circle cx="591" cy="98" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="591" y="102" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="627" y="102" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="663" y="102" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="591" y="130" class="t t-mono t-m" text-anchor="middle">2</text>
+<text x="627" y="130" class="t t-mono t-m" text-anchor="middle">−1</text>
+<circle cx="663" cy="126" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="663" y="130" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="591" y="158" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="627" cy="154" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="627" y="158" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="663" y="158" class="t t-mono t-m" text-anchor="middle">−1</text>
+<text x="627" y="198" class="t t-s t-mono" text-anchor="middle">1 · 1 · 2</text>
+<text x="627" y="214" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--warm)">término: −2</text>
+<rect x="20" y="234" width="235" height="176" rx="10" class="caja"/>
+<text x="34" y="256" class="t t-mono t-b" text-anchor="start">σ = (2 3 1)</text>
+<text x="241" y="256" class="t t-b" text-anchor="end" style="fill:var(--good)" style="font-size:18px">+</text>
+<text x="101" y="290" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="137" cy="286" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="137" y="290" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="173" y="290" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="101" y="318" class="t t-mono t-m" text-anchor="middle">2</text>
+<text x="137" y="318" class="t t-mono t-m" text-anchor="middle">−1</text>
+<circle cx="173" cy="314" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="173" y="318" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="101" cy="342" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="101" y="346" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="137" y="346" class="t t-mono t-m" text-anchor="middle">2</text>
+<text x="173" y="346" class="t t-mono t-m" text-anchor="middle">−1</text>
+<text x="137" y="386" class="t t-s t-mono" text-anchor="middle">1 · 1 · 1</text>
+<text x="137" y="402" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--good)">término: +1</text>
+<rect x="265" y="234" width="235" height="176" rx="10" class="caja"/>
+<text x="279" y="256" class="t t-mono t-b" text-anchor="start">σ = (3 1 2)</text>
+<text x="486" y="256" class="t t-b" text-anchor="end" style="fill:var(--good)" style="font-size:18px">+</text>
+<text x="346" y="290" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="382" y="290" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="418" cy="286" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="418" y="290" class="t t-mono t-b" text-anchor="middle">1</text>
+<circle cx="346" cy="314" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="346" y="318" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="382" y="318" class="t t-mono t-m" text-anchor="middle">−1</text>
+<text x="418" y="318" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="346" y="346" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="382" cy="342" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="382" y="346" class="t t-mono t-b" text-anchor="middle">2</text>
+<text x="418" y="346" class="t t-mono t-m" text-anchor="middle">−1</text>
+<text x="382" y="386" class="t t-s t-mono" text-anchor="middle">1 · 2 · 2</text>
+<text x="382" y="402" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--good)">término: +4</text>
+<rect x="510" y="234" width="235" height="176" rx="10" class="caja"/>
+<text x="524" y="256" class="t t-mono t-b" text-anchor="start">σ = (3 2 1)</text>
+<text x="731" y="256" class="t t-b" text-anchor="end" style="fill:var(--warm)" style="font-size:18px">−</text>
+<text x="591" y="290" class="t t-mono t-m" text-anchor="middle">1</text>
+<text x="627" y="290" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="663" cy="286" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="663" y="290" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="591" y="318" class="t t-mono t-m" text-anchor="middle">2</text>
+<circle cx="627" cy="314" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="627" y="318" class="t t-mono t-b" text-anchor="middle">−1</text>
+<text x="663" y="318" class="t t-mono t-m" text-anchor="middle">1</text>
+<circle cx="591" cy="342" r="13" style="fill:var(--accent-soft);stroke:var(--accent);stroke-width:2"/>
+<text x="591" y="346" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="627" y="346" class="t t-mono t-m" text-anchor="middle">2</text>
+<text x="663" y="346" class="t t-mono t-m" text-anchor="middle">−1</text>
+<text x="627" y="386" class="t t-s t-mono" text-anchor="middle">1 · −1 · 1</text>
+<text x="627" y="402" class="t t-s t-b t-mono" text-anchor="middle" style="fill:var(--good)">término: +1</text>
+<text x="380" y="452" class="t t-b t-mono" text-anchor="middle">Suma: 1 + 2 − 2 + 1 + 4 + 1 = 7 = det A₀</text>
+</svg></div><figcaption><b>Los seis términos de <span class="math">A_0</span>.</b> Cada recuadro marca con un círculo las tres casillas que elige una permutación, con su signo y el valor del producto. Se suman: el determinante es <span class="math">7</span>.</figcaption></figure><div class="lab" id="02-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Los n! términos: para una matriz 3×3, enciende cada permutación y mira su término y su signo en la suma</h3></div><p class="hint">Escribe una matriz <span class="math">3\times3</span> o elige una. Enciende cada una de las seis permutaciones (o todas) y mira qué casillas elige, el signo y el valor del término, y cómo la suma acumulada va hacia el determinante. Con una matriz triangular solo un término es distinto de cero.</p><style>
+[id="02-lab-1"] .ala2a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="02-lab-1"] .ala2a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="02-lab-1"] .ala2a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="02-lab-1"] .ala2a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="02-lab-1"] .ala2a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="02-lab-1"] .ala2a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="02-lab-1"] .ala2a-par canvas{min-width:0}
+@media (max-width:640px){[id="02-lab-1"] .ala2a-par{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-1"] .readout .big{display:block}
+[id="02-lab-1"] .ala2a-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="02-lab-1"] .ala2a-tab th,[id="02-lab-1"] .ala2a-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+[id="02-lab-1"] .ala2a-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1.5px solid var(--line);border-radius:999px;font:600 .85rem var(--f-mono);cursor:pointer}
+[id="02-lab-1"] .ala2a-chips{display:flex;flex-wrap:wrap;gap:6px}
+</style>
+<div class="opciones">
+  <label>Matriz 3×3
+    <select id="ala2a-pre">
+      <option value="1,1,1,2,-1,1,1,2,-1" selected>La de referencia A₀ (det 7)</option>
+      <option value="2,3,1,0,4,5,0,0,3">Triangular superior</option>
+      <option value="1,0,0,0,1,0,0,0,1">La identidad</option>
+      <option value="1,2,3,4,5,6,7,8,9">Singular (filas dependientes)</option>
+      <option value="0,1,0,1,0,0,0,0,1">Una permutación (matriz de permutación)</option>
+    </select></label>
+</div>
+<div class="ala2a-fila">
+  <div><b>A</b> <div class="ala2a-ed" style="--nc:3" role="group" aria-label="Entradas de la matriz A"><input type="number" step="1" min="-5" max="5" value="1" id="ala2a-a11" aria-label="a11"><input type="number" step="1" min="-5" max="5" value="1" id="ala2a-a12" aria-label="a12"><input type="number" step="1" min="-5" max="5" value="1" id="ala2a-a13" aria-label="a13"><input type="number" step="1" min="-5" max="5" value="2" id="ala2a-a21" aria-label="a21"><input type="number" step="1" min="-5" max="5" value="-1" id="ala2a-a22" aria-label="a22"><input type="number" step="1" min="-5" max="5" value="1" id="ala2a-a23" aria-label="a23"><input type="number" step="1" min="-5" max="5" value="1" id="ala2a-a31" aria-label="a31"><input type="number" step="1" min="-5" max="5" value="2" id="ala2a-a32" aria-label="a32"><input type="number" step="1" min="-5" max="5" value="-1" id="ala2a-a33" aria-label="a33"></div></div>
+</div>
+<div class="ala2a-fila"><div class="ala2a-chips" role="group" aria-label="Permutaciones encendidas"><label class="ala2a-chip"><input type="checkbox" id="ala2a-s0" checked> <span id="ala2a-sl0"></span></label><label class="ala2a-chip"><input type="checkbox" id="ala2a-s1" checked> <span id="ala2a-sl1"></span></label><label class="ala2a-chip"><input type="checkbox" id="ala2a-s2" checked> <span id="ala2a-sl2"></span></label><label class="ala2a-chip"><input type="checkbox" id="ala2a-s3" checked> <span id="ala2a-sl3"></span></label><label class="ala2a-chip"><input type="checkbox" id="ala2a-s4" checked> <span id="ala2a-sl4"></span></label><label class="ala2a-chip"><input type="checkbox" id="ala2a-s5" checked> <span id="ala2a-sl5"></span></label></div>
+  <div class="btns"><button type="button" id="ala2a-todas">Encender todas</button><button type="button" id="ala2a-ning">Apagar todas</button><button type="button" id="ala2a-sig">Encender la siguiente</button></div></div>
+<canvas id="ala2a-cv" role="img" aria-label="A la izquierda, la matriz con anillos de colores en las casillas que elige cada permutación encendida. A la derecha, un gráfico de barras con el valor de cada uno de los seis términos de la fórmula de Leibniz, hacia arriba si es positivo y hacia abajo si es negativo, y una línea con la suma de los términos encendidos."></canvas>
+<p class="hint">Cada permutación elige una casilla por fila y por columna (como torres que no se atacan), con el signo de la permutación. Enciende o apaga cada una y mira cómo la suma se acerca al determinante.</p>
+<div class="readout texto" id="ala2a-out" aria-live="polite"></div></div><div class="prose"><p>La fórmula tiene un precio. El número de términos es <span class="math">n!</span>: <span class="math">6</span> para <span class="math">n=3</span>, <span class="math">3\,628\,800</span> para <span class="math">n=10</span> y unos <span class="math">2{,}4\cdot10^{18}</span> para <span class="math">n=20</span>. La eliminación con las operaciones de columna o de fila usa del orden de <span class="math">n^3</span> operaciones. Leibniz sirve para demostrar, no para calcular.</p></div><figure class="fig fig-comparacion" id="02-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Gráfica de barras con los logaritmos decimales de n factorial y de n al cubo para n de dos a doce. Los dos crecen, pero n factorial mucho más rápido: para n igual a doce, doce factorial es cuatrocientos setenta y nueve millones y n al cubo solo mil setecientos veintiocho.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">FACTORIAL CONTRA CUBO: log₁₀ DE n! Y DE n³</text>
+<path d="M70 340 L730 340" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="344" class="t t-s t-m" text-anchor="end">10⁰</text>
+<path d="M70 312.5 L730 312.5" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="316.5" class="t t-s t-m" text-anchor="end">10¹</text>
+<path d="M70 285 L730 285" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="289" class="t t-s t-m" text-anchor="end">10²</text>
+<path d="M70 257.5 L730 257.5" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="261.5" class="t t-s t-m" text-anchor="end">10³</text>
+<path d="M70 230 L730 230" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="234" class="t t-s t-m" text-anchor="end">10⁴</text>
+<path d="M70 202.5 L730 202.5" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="206.5" class="t t-s t-m" text-anchor="end">10⁵</text>
+<path d="M70 175 L730 175" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="179" class="t t-s t-m" text-anchor="end">10⁶</text>
+<path d="M70 147.5 L730 147.5" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="151.5" class="t t-s t-m" text-anchor="end">10⁷</text>
+<path d="M70 120 L730 120" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="124" class="t t-s t-m" text-anchor="end">10⁸</text>
+<path d="M70 92.5 L730 92.5" class="ln" style="stroke:var(--line);stroke-width:0.8"/>
+<text x="62" y="96.5" class="t t-s t-m" text-anchor="end">10⁹</text>
+<path d="M70 340 L730 340" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="90" y="331.7" width="20" height="8.3" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="112" y="315.2" width="20" height="24.8" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="111" y="358" class="t t-s t-b" text-anchor="middle">2</text>
+<rect x="144.5" y="318.6" width="20" height="21.4" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="166.5" y="300.6" width="20" height="39.4" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="165.5" y="358" class="t t-s t-b" text-anchor="middle">3</text>
+<rect x="199.1" y="302" width="20" height="38" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="221.1" y="290.3" width="20" height="49.7" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="220.1" y="358" class="t t-s t-b" text-anchor="middle">4</text>
+<rect x="253.6" y="282.8" width="20" height="57.2" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="275.6" y="282.3" width="20" height="57.7" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="274.6" y="358" class="t t-s t-b" text-anchor="middle">5</text>
+<rect x="308.2" y="261.4" width="20" height="78.6" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="330.2" y="275.8" width="20" height="64.2" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="329.2" y="358" class="t t-s t-b" text-anchor="middle">6</text>
+<rect x="362.7" y="238.2" width="20" height="101.8" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="384.7" y="270.3" width="20" height="69.7" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="383.7" y="358" class="t t-s t-b" text-anchor="middle">7</text>
+<rect x="417.3" y="213.3" width="20" height="126.7" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="439.3" y="265.5" width="20" height="74.5" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="438.3" y="358" class="t t-s t-b" text-anchor="middle">8</text>
+<rect x="471.8" y="187.1" width="20" height="152.9" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="493.8" y="261.3" width="20" height="78.7" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="492.8" y="358" class="t t-s t-b" text-anchor="middle">9</text>
+<rect x="526.4" y="159.6" width="20" height="180.4" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="548.4" y="257.5" width="20" height="82.5" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="547.4" y="358" class="t t-s t-b" text-anchor="middle">10</text>
+<rect x="580.9" y="131" width="20" height="209" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="602.9" y="254.1" width="20" height="85.9" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="601.9" y="358" class="t t-s t-b" text-anchor="middle">11</text>
+<rect x="635.5" y="101.3" width="20" height="238.7" rx="2" class="caja" style="fill:var(--warm);stroke:none;fill-opacity:.85"/>
+<rect x="657.5" y="251" width="20" height="89" rx="2" class="caja" style="fill:var(--accent);stroke:none;fill-opacity:.85"/>
+<text x="656.5" y="358" class="t t-s t-b" text-anchor="middle">12</text>
+<text x="362.7" y="378" class="t t-s t-m" text-anchor="middle">n</text>
+<rect x="90" y="54" width="330" height="80" rx="10" class="caja"/>
+<rect x="104" y="70" width="16" height="12" rx="2" class="caja" style="fill:var(--warm);stroke:none"/>
+<text x="128" y="81" class="t t-s" text-anchor="start">n!  (términos de Leibniz)</text>
+<rect x="104" y="94" width="16" height="12" rx="2" class="caja" style="fill:var(--accent);stroke:none"/>
+<text x="128" y="105" class="t t-s" text-anchor="start">n³  (orden de la eliminación)</text>
+<text x="104" y="126" class="t t-s t-mono t-b" text-anchor="start">n = 12:  12! = 479 001 600   frente a   12³ = 1 728</text>
+</svg></div><figcaption><b>Factorial contra cubo.</b> Los logaritmos decimales de <span class="math">n!</span> y de <span class="math">n^3</span> para <span class="math">n=2,\dots,12</span>: el número de términos de Leibniz crece mucho más rápido que el trabajo de la eliminación.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Leibniz frente a la eliminación</h3></div><p>Vas a programar la fórmula de Leibniz con <code>itertools.permutations</code>, a compararla con <code>np.linalg.det</code> y a medir cuánto tarda cada una al crecer <span class="math">n</span>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal-avanzada</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>leibniz.py</code> dentro de <code>algebra-lineal-avanzada</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""La formula de Leibniz con itertools.permutations, frente a np.linalg.det.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python leibniz.py</span>
+<span class="ln">"""</span>
+<span class="ln">import time</span>
+<span class="ln">from itertools import permutations</span>
+<span class="ln">from math import factorial</span>
+<span class="ln"></span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def signo(p):</span>
+<span class="ln">    """Signo de la permutacion p (tupla de 0..n-1): (-1)^(numero de inversiones)."""</span>
+<span class="ln">    inv = sum(1 for i in range(len(p)) for j in range(i + 1, len(p)) if p[i] &gt; p[j])</span>
+<span class="ln">    return -1 if inv % 2 else 1</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def leibniz(A):</span>
+<span class="ln">    n = len(A)</span>
+<span class="ln">    total = 0.0</span>
+<span class="ln">    for p in permutations(range(n)):</span>
+<span class="ln">        termino = signo(p)</span>
+<span class="ln">        for i in range(n):</span>
+<span class="ln">            termino *= A[i][p[i]]</span>
+<span class="ln">        total += termino</span>
+<span class="ln">    return total</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">A0 = [[1, 1, 1], [2, -1, 1], [1, 2, -1]]  # la matriz de referencia: det = 7</span>
+<span class="ln">print("A0: Leibniz =", leibniz(A0), "  np.linalg.det =", round(np.linalg.det(np.array(A0, dtype=float)), 6))</span>
+<span class="ln"></span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln">print("\n n   n!        Leibniz (s)   np.linalg.det (s)   diferencia")</span>
+<span class="ln">for n in range(2, 10):</span>
+<span class="ln">    M = rng.integers(-3, 4, size=(n, n)).astype(float)</span>
+<span class="ln">    t0 = time.perf_counter()</span>
+<span class="ln">    d1 = leibniz(M.tolist())</span>
+<span class="ln">    t1 = time.perf_counter()</span>
+<span class="ln">    d2 = np.linalg.det(M)</span>
+<span class="ln">    t2 = time.perf_counter()</span>
+<span class="ln">    print(f"{n:2d} {factorial(n):8d} {t1 - t0:12.5f} {t2 - t1:16.7f} {abs(d1 - d2):12.2e}")</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 41 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python leibniz.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 leibniz.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue (los tiempos cambian de una máquina a otra):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">A0: Leibniz = 7.0   np.linalg.det = 7.0</span>
+<span class="ln"></span>
+<span class="ln"> n   n!        Leibniz (s)   np.linalg.det (s)   diferencia</span>
+<span class="ln"> 2        2      0.00002        0.0000309     8.88e-16</span>
+<span class="ln"> 3        6      0.00002        0.0000120     1.78e-15</span>
+<span class="ln"> 4       24      0.00005        0.0000108     0.00e+00</span>
+<span class="ln"> 5      120      0.00027        0.0000109     0.00e+00</span>
+<span class="ln"> 6      720      0.00200        0.0000113     5.68e-14</span>
+<span class="ln"> 7     5040      0.01677        0.0000320     7.39e-13</span>
+<span class="ln"> 8    40320      0.16622        0.0000743     7.28e-12</span>
+<span class="ln"> 9   362880      1.76608        0.0000471     4.66e-10</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los dos métodos coinciden (la diferencia es de redondeo) y dan <span class="math">7</span> para la matriz de referencia. El tiempo de Leibniz se multiplica por un número parecido a <span class="math">n</span> al pasar de <span class="math">n-1</span> a <span class="math">n</span>, como <span class="math">n!</span>: de <span class="math">n=8</span> a <span class="math">n=9</span> pasa de <span class="math">0{,}17</span> a <span class="math">1{,}8</span> segundos. La eliminación de <code>np.linalg.det</code> sigue en microsegundos. Por eso el determinante se calcula con eliminación y la fórmula de Leibniz se reserva para demostrar.</p></div></section>
+<section><h2>det(AB) = det(A)·det(B) desde la unicidad</h2><div class="prose"><p>El producto de matrices parece no tener nada que ver con la definición del determinante. Y sin embargo la unicidad lo resuelve en cuatro líneas, sin cofactores ni matrices elementales.</p></div><div class="enunciado enunciado-teorema" id="c02-producto"><p class="enunciado-t"><b>Teorema 2.9</b> <span class="nombre">(el determinante del producto)</span></p><p>Para <span class="math">A,B\in M_n(\mathbb K)</span>, <span class="math">\det(AB)=\det A\cdot\det B</span>.</p></div><div class="prose"><p>La idea: con <span class="math">A</span> fija, <span class="math">B\mapsto\det(AB)</span> cumple las tres propiedades de un determinante, salvo la normalización; la unicidad dice que es <span class="math">\det(A)\cdot\det B</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-producto">Teorema 2.9</a></summary><p>Fija <span class="math">A</span> y define <span class="math">D(B)=\det(AB)</span>. Las columnas de <span class="math">AB</span> son <span class="math">A\mathbf b_1,\dots,A\mathbf b_n</span>. <span class="math">D</span> es multilineal en las columnas de <span class="math">B</span>, porque <span class="math">\mathbf b_j\mapsto A\mathbf b_j</span> es lineal y <span class="math">\det</span> es multilineal. Es alternada: si <span class="math">\mathbf b_k=\mathbf b_\ell</span>, entonces <span class="math">A\mathbf b_k=A\mathbf b_\ell</span> y <span class="math">\det(AB)=0</span>. Por la parte (b) del <a class="ref" href="#c02-unicidad">Teorema 2.6</a>, <span class="math">D(B)=D(I)\det B=\det(AI)\det B=\det A\,\det B</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-corolario" id="c02-invertible"><p class="enunciado-t"><b>Corolario 2.10</b> <span class="nombre">(determinante e invertibilidad)</span></p><p><span class="math">A</span> es invertible si y solo si <span class="math">\det A\ne0</span>, y entonces <span class="math">\det A^{-1}=1/\det A</span>. Además <span class="math">\det(A^k)=(\det A)^k</span> y <span class="math">\det(cA)=c^n\det A</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-invertible">Corolario 2.10</a></summary><p>Si <span class="math">A</span> es invertible, <span class="math">\det A\det A^{-1}=\det I=1</span>, luego <span class="math">\det A\ne0</span>. Si no lo es, sus columnas son dependientes y <span class="math">\det A=0</span> por la <a class="ref" href="#c02-propiedades">Proposición 2.3</a>. Las otras son consecuencias del producto y de la multilinealidad en <span class="math">n</span> columnas. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c02-ej-producto"><p class="enunciado-t"><b>Ejemplo 2.11</b> <span class="nombre">(las matrices de referencia)</span></p><p>Con <span class="math">A_1=\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span> (<span class="math">\det3</span>) y la cizalla <span class="math">S_h=\begin{pmatrix}1&amp;1\\0&amp;1\end{pmatrix}</span> (<span class="math">\det1</span>), el producto es <span class="math">A_1S_h=\begin{pmatrix}2&amp;3\\1&amp;3\end{pmatrix}</span> con <span class="math">\det=6-3=3=3\cdot1</span>. La casita, de área <span class="math">5</span>, pasa por <span class="math">A_1</span> a un área de <span class="math">15=5\cdot3</span>, y la cizalla (que preserva áreas) la deja en <span class="math">15</span>.</p></div><figure class="fig fig-esquema" id="02-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 280" role="img" aria-label="La casita, de área cinco, bajo dos transformaciones seguidas. La simétrica A uno, de matriz dos, uno; uno, dos y determinante tres, la lleva a una figura de área quince. La cizalla de matriz uno, uno; cero, uno y determinante uno la deja con el mismo área quince. El área final es cinco por tres por uno, que es cinco por el determinante del producto.">
+<defs><marker id="m02-d7-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">COMPONER MULTIPLICA LOS FACTORES DE ÁREA: det(S_h·A₁) = 1 · 3</text>
+<path d="M40 200 L265 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M40 200 L40 63.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M40 200 L76 200 L76 164 L58 146 L40 164z" style="stroke:var(--muted);stroke-width:2.4;stroke-linejoin:round;stroke-dasharray:6 5;fill:var(--muted);fill-opacity:0.18"/>
+<path d="M230 200 L455 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M230 200 L230 63.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M230 200 L302 164 L338 92 L320 74 L266 128z" style="stroke:var(--c-apl);stroke-width:2.4;stroke-linejoin:round;fill:var(--c-apl);fill-opacity:0.18"/>
+<path d="M470 200 L695 200" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M470 200 L470 63.2" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<path d="M470 200 L578 164 L686 92 L686 74 L578 128z" style="stroke:var(--accent);stroke-width:2.4;stroke-linejoin:round;fill:var(--accent);fill-opacity:0.18"/>
+<text x="70" y="240" class="t t-b" text-anchor="middle">área 5</text>
+<text x="70" y="258" class="t t-s t-m" text-anchor="middle">la casita</text>
+<text x="290" y="240" class="t t-b" text-anchor="middle" style="fill:var(--c-apl)">área 15 = 5 · 3</text>
+<text x="290" y="258" class="t t-s t-m" text-anchor="middle">tras A₁ (det 3)</text>
+<text x="560" y="240" class="t t-b" text-anchor="middle" style="fill:var(--accent)">área 15 = 15 · 1</text>
+<text x="560" y="258" class="t t-s t-m" text-anchor="middle">tras S_h (det 1)</text>
+<path d="M110 130 L196 130" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m02-d7-muted)"/>
+<text x="153" y="120" class="t t-s t-b t-mono" text-anchor="middle">A₁  ×3</text>
+<path d="M355 130 L450 130" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#m02-d7-muted)"/>
+<text x="402" y="120" class="t t-s t-b t-mono" text-anchor="middle">S_h  ×1</text>
+</svg></div><figcaption><b>Componer multiplica los factores de área.</b> La casita, de área <span class="math">5</span>, bajo <span class="math">A_1</span> (factor <span class="math">3</span>) y luego <span class="math">S_h</span> (factor <span class="math">1</span>): el área final es <span class="math">5\cdot3\cdot1=15</span>, que es <span class="math">5\cdot\det(S_hA_1)</span>.</figcaption></figure><div class="prose"><p>Hay una trampa clásica: <span class="math">\det(A+B)\ne\det A+\det B</span> en general. Con <span class="math">B=-A</span> y <span class="math">A=I_2</span> se tiene <span class="math">\det(A+B)=0</span> y <span class="math">\det A+\det B=2</span>. El determinante respeta productos y no sumas.</p></div></section>
+<section><h2>El determinante de un operador lineal no depende de la base</h2><div class="prose"><p>Sea <span class="math">T\colon V\to V</span> un operador lineal (<i>linear operator</i>: una transformación lineal de un espacio en sí mismo) sobre un espacio de dimensión finita. Un determinante «de <span class="math">T</span>» debería ser un número de <span class="math">T</span> y no de la tabla de números que lo representa en una base.</p></div><div class="enunciado enunciado-definicion" id="c02-det-operador"><p class="enunciado-t"><b>Definición 2.12</b> <span class="nombre">(determinante de un operador)</span></p><p>El <b>determinante</b> de <span class="math">T\colon V\to V</span> es <span class="math">\det T=\det[T]_{\mathcal B}</span> para cualquier base <span class="math">\mathcal B</span> de <span class="math">V</span>.</p></div><div class="enunciado enunciado-proposicion" id="c02-bien-definido"><p class="enunciado-t"><b>Proposición 2.13</b> <span class="nombre">(no depende de la base)</span></p><p>Si <span class="math">\mathcal B</span> y <span class="math">\mathcal B'</span> son bases de <span class="math">V</span>, <span class="math">\det[T]_{\mathcal B}=\det[T]_{\mathcal B'}</span>. Además <span class="math">\det(S\circ T)=\det S\det T</span>, <span class="math">\det T\ne0</span> si y solo si <span class="math">T</span> es un isomorfismo, y <span class="math">\det(cT)=c^n\det T</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-bien-definido">Proposición 2.13</a></summary><p>Por el <a href="https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html" target="_blank" rel="noopener">cambio de base</a>, <span class="math">[T]_{\mathcal B'}=P^{-1}[T]_{\mathcal B}P</span>, y por el <a class="ref" href="#c02-producto">Teorema 2.9</a>, <span class="math">\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A</span>. Las otras salen de que <span class="math">[S\circ T]=[S][T]</span> y del <a class="ref" href="#c02-invertible">Corolario 2.10</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Geométricamente, <span class="math">\det T</span> es el factor por el que <span class="math">T</span> multiplica los volúmenes (con signo: el negativo indica que invierte la orientación), y ese factor no puede depender de qué base se use para medirlos.</p></div><div class="enunciado enunciado-ejemplo" id="c02-ej-operadores"><p class="enunciado-t"><b>Ejemplo 2.14</b> <span class="nombre">(operadores de espacios de matrices y de polinomios)</span></p><p>(a) En <span class="math">M_2(\mathbb R)</span> con la base <span class="math">E_{11},E_{21},E_{12},E_{22}</span>, el operador <span class="math">X\mapsto A_1X</span> actúa sobre cada columna de <span class="math">X</span> con <span class="math">A_1</span>: su matriz es <span class="math">\begin{pmatrix}A_1&amp;O\\O&amp;A_1\end{pmatrix}</span> y su determinante es <span class="math">3\cdot3=9</span>. (b) <span class="math">X\mapsto X^{\mathsf T}</span> deja fijos <span class="math">E_{11}</span> y <span class="math">E_{22}</span> e intercambia <span class="math">E_{12}</span> con <span class="math">E_{21}</span>: es una transposición, de determinante <span class="math">-1</span>. (c) La derivada <span class="math">D</span> en <span class="math">\mathcal P_3</span> tiene una columna nula: <span class="math">\det D=0</span> y no es isomorfismo, y el desplazamiento <span class="math">p(x)\mapsto p(x+1)</span> en <span class="math">\mathcal P_2</span> tiene matriz triangular con unos en la diagonal: <span class="math">\det=1</span>.</p></div><figure class="fig fig-comparacion" id="02-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 340" role="img" aria-label="El mismo operador A uno, de matriz dos, uno; uno, dos, en tres bases distintas. En la base canónica su matriz es dos, uno; uno, dos. En la base formada por dos, uno y uno, uno es uno, cero; tres, tres. En la base de autovectores uno, uno y uno, menos uno es diagonal, tres, cero; cero, uno. Las matrices son distintas y el determinante es tres en las tres.">
+<defs><marker id="m02-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN NÚMERO, TRES MATRICES: det T = 3</text>
+<rect x="20" y="50" width="220" height="200" rx="10" class="caja c-red"/>
+<text x="130" y="78" class="t t-b t-mono" text-anchor="middle" style="font-size:12px">base canónica</text>
+<text x="130" y="98" class="t t-s t-m" text-anchor="middle">[T] = A₁</text>
+<path d="M80 118 Q72 150 80 182" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M180 118 Q188 150 180 182" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="106" y="139.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="154" y="139.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="106" y="169.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="154" y="169.5" class="t t-mono" text-anchor="middle">2</text>
+<text x="130" y="206" class="t t-s t-mono" text-anchor="middle">det = 2·2 − 1·1</text>
+<text x="130" y="232" class="t t-b" text-anchor="middle" style="fill:var(--good)" style="font-size:18px">= 3</text>
+<rect x="270" y="50" width="220" height="200" rx="10" class="caja c-enl"/>
+<text x="380" y="78" class="t t-b t-mono" text-anchor="middle" style="font-size:12px">B = {(2,1), (1,1)}</text>
+<text x="380" y="98" class="t t-s t-m" text-anchor="middle">[T]_B = P⁻¹ A₁ P</text>
+<path d="M330 118 Q322 150 330 182" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M430 118 Q438 150 430 182" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="356" y="139.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="404" y="139.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="356" y="169.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="404" y="169.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="380" y="206" class="t t-s t-mono" text-anchor="middle">det = 1·3 − 0·3</text>
+<text x="380" y="232" class="t t-b" text-anchor="middle" style="fill:var(--good)" style="font-size:18px">= 3</text>
+<rect x="520" y="50" width="220" height="200" rx="10" class="caja c-red"/>
+<text x="630" y="78" class="t t-b t-mono" text-anchor="middle" style="font-size:12px">{(1,1), (1,−1)}</text>
+<text x="630" y="98" class="t t-s t-m" text-anchor="middle">[T] diagonal</text>
+<path d="M580 118 Q572 150 580 182" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<path d="M680 118 Q688 150 680 182" style="stroke:var(--ink);stroke-width:1.6;stroke-linejoin:round;fill:none"/>
+<text x="606" y="139.5" class="t t-mono" text-anchor="middle">3</text>
+<text x="654" y="139.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="606" y="169.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="654" y="169.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="630" y="206" class="t t-s t-mono" text-anchor="middle">det = 3·1 − 0·0</text>
+<text x="630" y="232" class="t t-b" text-anchor="middle" style="fill:var(--good)" style="font-size:18px">= 3</text>
+<path d="M244 150 L266 150" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m02-d8-accent)"/>
+<path d="M494 150 L516 150" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m02-d8-accent)"/>
+<text x="380" y="290" class="t t-s" text-anchor="middle">Cambian las entradas; no cambia el número, porque det(P⁻¹AP) = det P⁻¹ · det A · det P = det A.</text>
+<text x="380" y="312" class="t t-s t-m" text-anchor="middle">Es el factor por el que T multiplica las áreas: la casita pasa de 5 a 15 en cualquier descripción.</text>
+</svg></div><figcaption><b>Un número, tres matrices.</b> El mismo operador <span class="math">A_1</span> en tres bases: la canónica, <span class="math">\{(2,1),(1,1)\}</span> y la de autovectores <span class="math">\{(1,1),(1,-1)\}</span>. Las matrices son distintas y el determinante es <span class="math">3</span> en las tres.</figcaption></figure><div class="lab" id="02-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Independiente de la base: elige un operador y dos bases y mira que las matrices difieren y el determinante es el mismo</h3></div><p class="hint">Elige un operador de <span class="math">\mathbb R^2</span> (su matriz en la base canónica) y dos bases (la segunda, también con sus cuatro entradas). El laboratorio calcula las dos matrices con fracciones exactas, compara los dos determinantes y dibuja el paralelogramo de cada base y su imagen: la razón entre sus áreas es la misma, <span class="math">\lvert\det T\rvert</span>, con cualquier base.</p><style>
+[id="02-lab-5"] .ala2e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="02-lab-5"] .ala2e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle;max-width:100%}
+[id="02-lab-5"] .ala2e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="02-lab-5"] .ala2e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="02-lab-5"] .ala2e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="02-lab-5"] .ala2e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="02-lab-5"] .ala2e-par canvas{min-width:0}
+@media (max-width:640px){[id="02-lab-5"] .ala2e-par{grid-template-columns:minmax(0,1fr)}}
+[id="02-lab-5"] .readout .big{display:block}
+[id="02-lab-5"] .ala2e-tab{border-collapse:collapse;margin:6px 0;font-family:var(--f-mono);font-size:.88rem}
+[id="02-lab-5"] .ala2e-tab th,[id="02-lab-5"] .ala2e-tab td{padding:3px 10px;border-bottom:1px solid var(--line);text-align:center}
+</style>
+<div class="opciones">
+  <label>Operador T (matriz A en la base canónica)
+    <select id="ala2e-pa">
+      <option value="2,1,1,2" selected>La simétrica A₁ = (2 1 ; 1 2)</option>
+      <option value="1,1,0,1">Cizalla (1 1 ; 0 1)</option>
+      <option value="2,0,0,1">Estiramiento (2 0 ; 0 1)</option>
+      <option value="0,-1,1,0">Rotación de 90°</option>
+      <option value="1,0,0,-1">Reflexión en el eje x</option>
+      <option value="1,2,2,4">Singular (1 2 ; 2 4)</option>
+    </select></label>
+  <label>Base 1
+    <select id="ala2e-p1">
+      <option value="1,0,0,1">Canónica {(1,0),(0,1)}</option>
+      <option value="2,1,1,1" selected>B = {(2,1),(1,1)}</option>
+      <option value="1,1,1,-1">{(1,1),(1,−1)}</option>
+      <option value="1,1,0,1">{(1,0),(1,1)}</option>
+    </select></label>
+  <label>Base 2
+    <select id="ala2e-p2">
+      <option value="1,0,0,1">Canónica {(1,0),(0,1)}</option>
+      <option value="2,1,1,1">B = {(2,1),(1,1)}</option>
+      <option value="1,1,1,-1" selected>{(1,1),(1,−1)}</option>
+      <option value="1,1,0,1">{(1,0),(1,1)}</option>
+      <option value="x" disabled>(la que arrastras)</option>
+    </select></label>
+</div>
+<div class="ala2e-fila">
+  <div><b>A</b> <div class="ala2e-ed" style="--nc:2" role="group" aria-label="Entradas de la matriz A"><input type="number" step="1" min="-3" max="3" value="2" id="ala2e-a11" aria-label="a11"><input type="number" step="1" min="-3" max="3" value="1" id="ala2e-a12" aria-label="a12"><input type="number" step="1" min="-3" max="3" value="1" id="ala2e-a21" aria-label="a21"><input type="number" step="1" min="-3" max="3" value="2" id="ala2e-a22" aria-label="a22"></div></div>
+</div>
+<div class="ala2e-fila">
+  <div><b>Base 2 (b₁ b₂ en columnas)</b> <div class="ala2e-ed" style="--nc:2" role="group" aria-label="Entradas de la base 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala2e-q11" aria-label="q11"><input type="number" step="1" min="-4" max="4" value="1" id="ala2e-q12" aria-label="q12"><input type="number" step="1" min="-4" max="4" value="1" id="ala2e-q21" aria-label="q21"><input type="number" step="1" min="-4" max="4" value="-1" id="ala2e-q22" aria-label="q22"></div></div>
+</div>
+<canvas id="ala2e-cv" role="img" aria-label="Plano con dos paralelogramos de bases distintas: el de la base 1 en rosa y el de la base 2 en verde, cada uno con su imagen por el operador en azul. La razón entre el área de la imagen y la del paralelogramo es la misma, el valor absoluto del determinante, con las dos bases."></canvas>
+<p class="hint">Cada base define una unidad de área (su paralelogramo). El operador multiplica esas áreas por el mismo número, |det T|, pero escribe distinto su matriz. Arrastra los dos puntos naranja, o escribe las entradas de la base 2: son sus vectores (coordenadas enteras).</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>paralelogramo de la base 1</span><span><i style="background:var(--good)"></i>paralelogramo de la base 2</span><span><i style="background:var(--accent)"></i>sus imágenes por T</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala2e-out" aria-live="polite"></div></div></section>
+<section><h2>Adjunta y regla de Cramer como consecuencias</h2><div class="prose"><p>Dos de los resultados clásicos de los determinantes salen de las propiedades de este capítulo sin más cuentas. Su cálculo práctico, con cofactores y menores, está en <a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">Álgebra lineal</a>.</p></div><div class="enunciado enunciado-teorema" id="c02-cramer"><p class="enunciado-t"><b>Teorema 2.15</b> <span class="nombre">(regla de Cramer)</span></p><p>Si <span class="math">\det A\ne0</span>, la solución de <span class="math">A\mathbf x=\mathbf b</span> es <span class="math">x_j=\dfrac{\det A_j}{\det A}</span>, donde <span class="math">A_j</span> es <span class="math">A</span> con la columna <span class="math">j</span> sustituida por <span class="math">\mathbf b</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c02-cramer">Teorema 2.15</a></summary><p>Como <span class="math">\mathbf b=\sum_kx_k\mathbf a_k</span>, la linealidad en la columna <span class="math">j</span> da <span class="math">\det A_j=\sum_kx_k\det(\mathbf a_1,\dots,\mathbf a_k,\dots,\mathbf a_n)</span>, con <span class="math">\mathbf a_k</span> en la posición <span class="math">j</span>. Para <span class="math">k\ne j</span> ese determinante tiene dos columnas iguales y vale <span class="math">0</span>; para <span class="math">k=j</span> vale <span class="math">\det A</span>. Luego <span class="math">\det A_j=x_j\det A</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con <span class="math">A_0</span> y <span class="math">\mathbf b=(3,2,2)</span>, los tres determinantes <span class="math">\det A_j</span> valen <span class="math">7</span> y la solución es <span class="math">(1,1,1)</span>. El mismo argumento, con <span class="math">\mathbf b=\mathbf e_k</span>, calcula la inversa: la columna <span class="math">k</span> de <span class="math">A^{-1}</span> tiene como entrada <span class="math">i</span> al número <span class="math">\det A_i(\mathbf e_k)/\det A</span>, donde <span class="math">A_i(\mathbf e_k)</span> es <span class="math">A</span> con la columna <span class="math">i</span> sustituida por <span class="math">\mathbf e_k</span>. Ese determinante es el cofactor <span class="math">C_{ki}</span> de <span class="math">A</span>, y se obtiene el siguiente resultado.</p></div><div class="enunciado enunciado-corolario" id="c02-adjunta"><p class="enunciado-t"><b>Corolario 2.16</b> <span class="nombre">(la adjunta)</span></p><p>Si <span class="math">\det A\ne0</span>, <span class="math">A^{-1}=\dfrac1{\det A}\operatorname{adj}A</span>, donde <span class="math">\operatorname{adj}A</span> (la <b>adjunta</b>, <i>adjugate</i>) tiene como entrada <span class="math">(i,k)</span> el cofactor <span class="math">C_{ki}</span>. La igualdad <span class="math">A\operatorname{adj}A=\det A\cdot I</span> vale también si <span class="math">\det A=0</span>.</p></div><div class="prose"><p>La demostración del último caso (con <span class="math">\det A=0</span>) se hace por cofactores y está en Álgebra lineal; para <span class="math">A_0</span>, <span class="math">\operatorname{adj}A_0=\begin{pmatrix}-1&amp;3&amp;2\\3&amp;-2&amp;1\\5&amp;-1&amp;-3\end{pmatrix}</span> y <span class="math">A_0^{-1}=\tfrac17\operatorname{adj}A_0</span>.</p></div><figure class="fig fig-mapa" id="02-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Línea de tiempo del determinante. 1683: Seki Takakazu en Japón lo halla al resolver sistemas. 1693: Leibniz lo describe en una carta. 1750: Cramer publica su regla. 1771: Vandermonde lo estudia como función. 1801: Gauss usa la palabra determinante, para el discriminante de una forma cuadrática. 1812: Binet y Cauchy demuestran que el determinante del producto es el producto de los determinantes. Después, la definición por propiedades.">
+<defs><marker id="m02-d9-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL DETERMINANTE NACIÓ ANTES QUE LAS MATRICES</text>
+<path d="M40 190 L725 190" class="ln" style="stroke:var(--muted);stroke-width:3" marker-end="url(#m02-d9-muted)"/>
+<circle cx="60" cy="190" r="7" style="fill:var(--accent)"/>
+<path d="M60 183 L60 150" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="60" y="70" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)" style="font-size:15px">1683</text>
+<text x="60" y="92" class="t t-b" text-anchor="middle">Seki Takakazu</text>
+<text x="60" y="110" class="t t-s" text-anchor="middle">Japón: lo halla al</text>
+<text x="60" y="126" class="t t-s t-m" text-anchor="middle">resolver sistemas</text>
+<circle cx="108" cy="190" r="7" style="fill:var(--accent)"/>
+<path d="M108 197 L108 230" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="108" y="258" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)" style="font-size:15px">1693</text>
+<text x="108" y="280" class="t t-b" text-anchor="middle">Leibniz</text>
+<text x="108" y="298" class="t t-s" text-anchor="middle">lo describe en</text>
+<text x="108" y="314" class="t t-s t-m" text-anchor="middle">una carta</text>
+<circle cx="381.6" cy="190" r="7" style="fill:var(--accent)"/>
+<path d="M381.6 183 L381.6 150" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="381.6" y="70" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)" style="font-size:15px">1750</text>
+<text x="381.6" y="92" class="t t-b" text-anchor="middle">Cramer</text>
+<text x="381.6" y="110" class="t t-s" text-anchor="middle">publica su regla</text>
+<text x="381.6" y="126" class="t t-s t-m" text-anchor="middle">(sin demostrarla)</text>
+<circle cx="482.4" cy="190" r="7" style="fill:var(--accent)"/>
+<path d="M482.4 197 L482.4 230" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="482.4" y="258" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)" style="font-size:15px">1771</text>
+<text x="482.4" y="280" class="t t-b" text-anchor="middle">Vandermonde</text>
+<text x="482.4" y="298" class="t t-s" text-anchor="middle">lo estudia como</text>
+<text x="482.4" y="314" class="t t-s t-m" text-anchor="middle">función propia</text>
+<circle cx="626.4" cy="190" r="7" style="fill:var(--accent)"/>
+<path d="M626.4 183 L626.4 150" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="626.4" y="70" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)" style="font-size:15px">1801</text>
+<text x="626.4" y="92" class="t t-b" text-anchor="middle">Gauss</text>
+<text x="626.4" y="110" class="t t-s" text-anchor="middle">la palabra «determinante»</text>
+<text x="626.4" y="126" class="t t-s t-m" text-anchor="middle">(para formas cuadráticas)</text>
+<circle cx="679.2" cy="190" r="7" style="fill:var(--accent)"/>
+<path d="M679.2 197 L679.2 230" class="ln" style="stroke:var(--line);stroke-width:1.2"/>
+<text x="679.2" y="258" class="t t-b t-mono" text-anchor="middle" style="fill:var(--accent)" style="font-size:15px">1812</text>
+<text x="679.2" y="280" class="t t-b" text-anchor="middle">Binet y Cauchy</text>
+<text x="679.2" y="298" class="t t-s" text-anchor="middle">demuestran el teorema</text>
+<text x="679.2" y="314" class="t t-s t-m" text-anchor="middle">del producto</text>
+<text x="735" y="176" class="t t-s t-b" text-anchor="end" style="fill:var(--good)">→ hoy</text>
+<text x="380" y="350" class="t t-s t-m" text-anchor="middle">La definición por tres propiedades, la de este capítulo, es la que usa la álgebra lineal moderna.</text>
+</svg></div><figcaption><b>Una línea de tiempo.</b> El determinante nació antes que las matrices: Seki en Japón (1683) y Leibniz (1693) lo hallaron resolviendo sistemas; Cramer publicó su regla en 1750; Vandermonde (1771) lo estudió como función; Gauss (1801) puso el nombre; y en 1812 Binet y Cauchy probaron que el determinante del producto es el producto.</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>El log-determinante en estadística.</b> La densidad de una normal multivariante con covarianza <span class="math">\Sigma</span> contiene <span class="math">\det\Sigma</span> en el denominador, y su logaritmo es <span class="math">-\tfrac12\bigl(k\log2\pi+\log\det\Sigma+(\mathbf x-\boldsymbol\mu)^{\mathsf T}\Sigma^{-1}(\mathbf x-\boldsymbol\mu)\bigr)</span>. Calcular <span class="math">\det\Sigma</span> y luego su logaritmo falla en la práctica: el determinante es un producto de muchos factores y sale del rango de los números de coma flotante. Con <span class="math">0{,}1\,I_{400}</span>, <code>np.linalg.det</code> devuelve <code>0.0</code> (el valor real es <span class="math">10^{-400}</span>) y con <span class="math">10\,I_{400}</span> devuelve <code>inf</code>. <code>numpy.linalg.slogdet</code> devuelve el signo y el logaritmo del valor absoluto, calculados a partir de una factorización (la eliminación del <a href="https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html" target="_blank" rel="noopener">capítulo 3 de Álgebra lineal</a>) sin salir del rango: en el ejemplo, <span class="math">-921{,}03</span> y <span class="math">921{,}03</span>, que son <span class="math">\pm400\ln10</span>. Por eso las bibliotecas de estadística trabajan siempre con el logaritmo del determinante (con <code>slogdet</code>, una factorización de Cholesky o los autovalores) y, por la misma razón, nadie calcula un determinante con la fórmula de Leibniz.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c02-ejr-1"><p class="enunciado-t"><b>Ejercicio 2.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Decide si <span class="math">D(A)=a_{11}a_{22}</span> y <span class="math">D(A)=a_{11}a_{22}-a_{12}a_{21}</span> son multilineales y alternadas en las columnas de una matriz <span class="math">2\times2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para la alternancia, prueba con dos columnas iguales, como <span class="math">\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Las dos son multilineales (cada término tiene un factor de cada columna). La primera no es alternada: vale <span class="math">1</span> en <span class="math">\begin{pmatrix}1&amp;1\\1&amp;1\end{pmatrix}</span>. La segunda sí: con <span class="math">\mathbf a_1=\mathbf a_2</span> resulta <span class="math">a_{11}a_{21}-a_{11}a_{21}=0</span>.</p></details><div class="ejercicio" id="c02-ejr-2"><p class="enunciado-t"><b>Ejercicio 2.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Calcula el signo de la permutación <span class="math">\sigma=(3\ 1\ 4\ 2)</span> (en una línea; es decir, <span class="math">\sigma(1)=3</span>, <span class="math">\sigma(2)=1</span>, <span class="math">\sigma(3)=4</span>, <span class="math">\sigma(4)=2</span>) contando inversiones.</p></div><details class="pista"><summary>Pista</summary><p>Cuenta los pares <span class="math">i&lt;j</span> con <span class="math">\sigma(i)&gt;\sigma(j)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Las inversiones son <span class="math">(1,2)</span> (3&gt;1), <span class="math">(1,4)</span> (3&gt;2) y <span class="math">(3,4)</span> (4&gt;2): son <span class="math">3</span>, impar, y <span class="math">\operatorname{sgn}\sigma=-1</span>.</p></details><div class="ejercicio" id="c02-ejr-3"><p class="enunciado-t"><b>Ejercicio 2.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Con la fórmula de Leibniz, calcula <span class="math">\det\begin{pmatrix}2&amp;0&amp;1\\1&amp;3&amp;2\\0&amp;1&amp;1\end{pmatrix}</span> y di cuáles de los seis términos son cero.</p></div><details class="pista"><summary>Pista</summary><p>Un término es cero si elige una casilla nula; las casillas nulas son <span class="math">(1,2)</span> y <span class="math">(3,1)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con cada <span class="math">\sigma</span> en una línea: la identidad <span class="math">(1\,2\,3)</span> da <span class="math">+2\cdot3\cdot1=6</span>; <span class="math">(1\,3\,2)</span>, la transposición de <span class="math">2</span> y <span class="math">3</span>, da <span class="math">-2\cdot2\cdot1=-4</span>; <span class="math">(3\,1\,2)</span> (que elige <span class="math">a_{13},a_{21},a_{32}</span>) da <span class="math">+1\cdot1\cdot1=1</span>. Suma: <span class="math">6-4+1=3</span>. Los otros tres, <span class="math">(2\,1\,3)</span>, <span class="math">(2\,3\,1)</span> y <span class="math">(3\,2\,1)</span>, eligen <span class="math">a_{12}=0</span> o <span class="math">a_{31}=0</span> y valen cero.</p></details><div class="ejercicio" id="c02-ejr-4"><p class="enunciado-t"><b>Ejercicio 2.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">\det\begin{pmatrix}0&amp;2\\3&amp;1\end{pmatrix}</span> usando solo las tres operaciones con columnas, anotando el efecto de cada una.</p></div><details class="pista"><summary>Pista</summary><p>Intercambia las columnas, saca factores y resta para llegar a la identidad.</p></details><details class="solucion"><summary>Solución</summary><p>Intercambiar: factor <span class="math">-1</span> y matriz <span class="math">\begin{pmatrix}2&amp;0\\1&amp;3\end{pmatrix}</span>. Dividir la columna 1 entre <span class="math">2</span> y la 2 entre <span class="math">3</span>: <span class="math">\det=-1\cdot2\cdot3\cdot\det\begin{pmatrix}1&amp;0\\\tfrac12&amp;1\end{pmatrix}</span>. Restar <span class="math">\tfrac12</span> de la segunda columna a la primera: <span class="math">I</span>, de determinante <span class="math">1</span>. Resultado: <span class="math">-6</span>.</p></details><div class="ejercicio" id="c02-ejr-5"><p class="enunciado-t"><b>Ejercicio 2.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sea <span class="math">D</span> una forma <span class="math">3</span>-lineal alternada sobre <span class="math">\mathbb R^3</span> con <span class="math">D(I)=5</span>. Calcula <span class="math">D(A_0)</span> y <span class="math">D(2A_0)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa la parte (b) del <a class="ref" href="#c02-unicidad">Teorema 2.6</a> y <span class="math">\det A_0=7</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">D(A_0)=D(I)\det A_0=5\cdot7=35</span> y <span class="math">D(2A_0)=5\det(2A_0)=5\cdot2^3\cdot7=280</span>.</p></details><div class="ejercicio" id="c02-ejr-6"><p class="enunciado-t"><b>Ejercicio 2.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Si <span class="math">A</span> es <span class="math">3\times3</span> con <span class="math">\det A=7</span>, calcula <span class="math">\det(2A)</span>, <span class="math">\det(A^{-1})</span>, <span class="math">\det(A^3)</span> y <span class="math">\det(A^{\mathsf T}A)</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa el <a class="ref" href="#c02-invertible">Corolario 2.10</a>, <span class="math">\det A^{\mathsf T}=\det A</span> y el producto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\det(2A)=8\cdot7=56</span>, <span class="math">\det A^{-1}=\tfrac17</span>, <span class="math">\det A^3=343</span> y <span class="math">\det(A^{\mathsf T}A)=49</span>.</p></details><div class="ejercicio" id="c02-ejr-7"><p class="enunciado-t"><b>Ejercicio 2.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">\det(P^{-1}AP)=\det A</span> y que si <span class="math">A</span> es una matriz ortogonal (<span class="math">A^{\mathsf T}A=I</span>), entonces <span class="math">\det A=\pm1</span>.</p></div><details class="pista"><summary>Pista</summary><p>En la segunda parte, <span class="math">\det A^{\mathsf T}=\det A</span> y el determinante del producto.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\det(P^{-1}AP)=\det P^{-1}\det A\det P=\det A</span>. Y <span class="math">1=\det I=\det(A^{\mathsf T}A)=(\det A)^2</span>, luego <span class="math">\det A=\pm1</span>.</p></details><div class="ejercicio" id="c02-ejr-8"><p class="enunciado-t"><b>Ejercicio 2.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Halla el determinante de los operadores <span class="math">X\mapsto A_1X</span> y <span class="math">X\mapsto X^{\mathsf T}</span> de <span class="math">M_2(\mathbb R)</span> y explica por qué el primero es <span class="math">(\det A_1)^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>En la base <span class="math">E_{11},E_{21},E_{12},E_{22}</span>, <span class="math">A_1X</span> actúa por separado sobre cada columna de <span class="math">X</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Para <span class="math">X\mapsto A_1X</span>, la matriz es diagonal por bloques <span class="math">\operatorname{diag}(A_1,A_1)</span> y <span class="math">\det=3\cdot3=9</span>. Para <span class="math">X\mapsto X^{\mathsf T}</span>, la matriz es la identidad con las filas <span class="math">2</span> y <span class="math">3</span> intercambiadas: <span class="math">\det=-1</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi uso de las propiedades</h3></div><div class="code-copia"><pre><code>Te paso una matriz $3\times3$ y mi cálculo de su determinante con operaciones de columna, anotando en cada paso qué propiedad usé (intercambiar, escalar, sumar un múltiplo). No me des el resultado: dime en cuál paso el factor está mal, y si algún paso cambia el determinante sin que yo lo haya anotado.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Permutaciones y signos</h3></div><div class="code-copia"><pre><code>Dame diez permutaciones de $\{1,\dots,6\}$ y yo calculo su signo de dos maneras: contando inversiones y factorizando en ciclos. Corrígeme y, cuando las dos no coincidan, ayúdame a encontrar el error. Después pídeme que explique por qué la fórmula de Leibniz tiene $n!$ términos.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Tres propiedades bastan para definir el determinante: ser lineal en cada columna, anularse cuando dos columnas coinciden y valer <span class="math">1</span> en la identidad. Existe una sola función así, y sale la fórmula de Leibniz con sus <span class="math">n!</span> términos. Como toda forma multilineal alternada es un múltiplo del determinante, el determinante del producto es el producto de los determinantes, y el determinante de un operador no depende de la base.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué tres propiedades definen el determinante?</summary><p>Multilineal en las columnas, alternada (se anula con dos columnas iguales) y <span class="math">\det I=1</span>.</p></details><details><summary>¿Qué pasa con <span class="math">D</span> al intercambiar dos columnas?</summary><p>Cambia de signo.</p></details><details><summary>¿Cuántos términos tiene la fórmula de Leibniz y qué tienen en común?</summary><p><span class="math">n!</span>; cada uno toma una casilla por fila y por columna, con el signo de la permutación.</p></details><details><summary>¿Cuál es la clave para demostrar <span class="math">\det(AB)=\det A\det B</span>?</summary><p>Que <span class="math">B\mapsto\det(AB)</span> es multilineal alternada, y esas formas son múltiplos de <span class="math">\det</span>.</p></details><details><summary>¿Por qué <span class="math">\det T</span> está bien definido?</summary><p>Porque las matrices de <span class="math">T</span> en dos bases son semejantes y <span class="math">\det(P^{-1}AP)=\det A</span>.</p></details><details><summary>¿Por qué no se calcula el determinante con la fórmula de Leibniz?</summary><p>Porque cuesta <span class="math">n!</span> términos y la eliminación solo del orden de <span class="math">n^3</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el álgebra exterior y por qué el determinante es la forma de volumen de <span class="math">\Lambda^n V</span>?<small>Pista: busca «exterior algebra determinant top exterior power».</small></li><li>¿Qué es el determinante de Vandermonde y por qué su valor distinto de cero garantiza la interpolación polinomial?<small>Pista: busca «Vandermonde determinant polynomial interpolation».</small></li><li>¿Qué es el permanente de una matriz y por qué es tan difícil de calcular, si solo difiere del determinante en los signos?<small>Pista: busca «permanent of a matrix computational complexity».</small></li><li>¿Qué dice la fórmula de Cauchy-Binet para el determinante de un producto de matrices que no son cuadradas, y qué la hace una generalización de <span class="math">\det(AB)=\det A\det B</span>?<small>Pista: busca «Cauchy-Binet formula minors».</small></li><li>¿Qué es el jacobiano de un cambio de variables y cómo aparece el determinante al integrar?<small>Pista: busca «Jacobian determinant change of variables integral».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Determinant" target="_blank" rel="noopener">Determinant <small>definición axiomática, propiedades e historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Leibniz_formula_for_determinants" target="_blank" rel="noopener">Leibniz formula for determinants <small>la fórmula y su costo, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Parity_of_a_permutation" target="_blank" rel="noopener">Parity of a permutation <small>signo, inversiones y ciclos, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Alternating_multilinear_map" target="_blank" rel="noopener">Alternating multilinear map <small>formas alternadas y su relación con el determinante, en inglés</small></a><a class="vid" href="https://www.3blue1brown.com/lessons/determinant" target="_blank" rel="noopener">The determinant, de 3Blue1Brown <small>el determinante como factor de volumen, con animaciones, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.slogdet.html" target="_blank" rel="noopener">numpy.linalg.slogdet <small>signo y logaritmo del determinante, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala2b-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const I0={u:[2,0],w:[0,2],v:[1,2]};
+  const S={u:[2,0],w:[0,2],v:[1,2]};let modo='suma',c=2,F=null,quien=null;
+  const D=(a,b)=>a[0]*b[1]-a[1]*b[0];
+  const sup=n=>String(Math.round(n*100)/100).replace(/-/g,'−').replace('.',',');
+  const par=(ctx,F,a,b,col,fa,lw,dash)=>{const pts=[[0,0],a,[a[0]+b[0],a[1]+b[1]],b];ctx.fillStyle=rgba(col,fa);trazo(ctx,F,pts,true);ctx.fill();ctx.strokeStyle=tok(col);ctx.lineWidth=lw;ctx.setLineDash(dash||[]);trazo(ctx,F,pts,true);ctx.stroke();ctx.setLineDash([]);
+    return [(a[0]+b[0])/2,(a[1]+b[1])/2];};
+  const dibujar=canvasWidget($('#ala2b-cv'),w=>w<520?1.0:0.72,(ctx,w,h)=>{
+    const u=S.u,w2=S.w,v=S.v;
+    // la ventana crece con lo dibujado: todos los vértices de los paralelogramos deben caber
+    const vs=modo==='suma'?[u,w2,v,[u[0]+w2[0],u[1]+w2[1]],[u[0]+v[0],u[1]+v[1]],[w2[0]+v[0],w2[1]+v[1]],[u[0]+w2[0]+v[0],u[1]+w2[1]+v[1]]]:[u,v,[c*u[0],c*u[1]],[c*u[0]+v[0],c*u[1]+v[1]],[u[0]+v[0],u[1]+v[1]]];
+    const H=Math.max(7,Math.ceil(1.12*Math.max(...vs.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1])*w/h)))));
+    F=frame(ctx,w,h,{x0:-H,x1:H,equal:true,etiqueta:coma});
+    const o=[F.X(0),F.Y(0)];
+    if(modo==='suma'){
+      const s=[u[0]+w2[0],u[1]+w2[1]];
+      par(ctx,F,s,v,'--c-apl',.12,3,[7,4]);par(ctx,F,u,v,'--accent',.2,2.4);par(ctx,F,w2,v,'--good',.2,2.4);
+      arrow(ctx,o[0],o[1],F.X(w2[0]),F.Y(w2[1]),tok('--good'),2.5);
+    }else{
+      par(ctx,F,[c*u[0],c*u[1]],v,'--c-apl',.12,3,[7,4]);par(ctx,F,u,v,'--accent',.2,2.4);
+    }
+    arrow(ctx,o[0],o[1],F.X(u[0]),F.Y(u[1]),tok('--accent'),2.5);arrow(ctx,o[0],o[1],F.X(v[0]),F.Y(v[1]),tok('--ink'),2.5);
+    dot(ctx,F.X(u[0]),F.Y(u[1]),tok('--warm'),7);dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),7);label(ctx,'u',F.X(u[0])+10,F.Y(u[1])-12,tok('--accent'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-12,tok('--ink'));
+    if(modo==='suma'){dot(ctx,F.X(w2[0]),F.Y(w2[1]),tok('--warm'),7);label(ctx,'u′',F.X(w2[0])+10,F.Y(w2[1])-12,tok('--good'));}
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const u=S.u,w=S.w,v=S.v,L=[];
+    $('#ala2b-c-o').textContent=sup(c);
+    if(modo==='suma'){
+      const s=[u[0]+w[0],u[1]+w[1]],d1=D(u,v),d2=D(w,v),d3=D(s,v);
+      L.push('<span class="big">D(u, v) = '+sup(d1)+',  D(u′, v) = '+sup(d2)+',  D(u + u′, v) = '+sup(d3)+'</span>');
+      L.push('<span>u + u′ = ('+sup(s[0])+', '+sup(s[1])+'):  '+sup(d1)+' + ('+sup(d2)+') = '+sup(d1+d2)+(d1+d2===d3?'  ✓ coincide con D(u + u′, v).':'  (no coincide)')+'</span>');
+      L.push('<span class="ok">Multilineal: el área de la suma es la suma de las áreas, con signo (un paralelogramo «al revés» resta).</span>');
+    }else{
+      const d1=D(u,v),cu=[c*u[0],c*u[1]];
+      L.push('<span class="big">D(u, v) = '+sup(d1)+',  D(c·u, v) = D('+'('+sup(cu[0])+', '+sup(cu[1])+'), v) = '+sup(D(cu,v))+'</span>');
+      L.push('<span>c·D(u, v) = '+sup(c)+'·'+sup(d1)+' = '+sup(c*d1)+(Math.abs(c*d1-D(cu,v))<1e-9?'  ✓ coincide.':'  (no coincide)')+'</span>');
+      L.push('<span class="ok">Al escalar una sola columna, el área escala igual: es lineal en cada columna (pero D(c·A) = c²·D(A) si se escalan las dos).</span>');
+    }
+    const d=D(u,v);
+    if(d===0)L.push('<span class="warn">u y v son paralelos (u = v, por ejemplo): el paralelogramo se aplasta en un segmento y D(u, v) = 0. Alternada: columnas dependientes dan 0.</span>');
+    ['u','w','v'].forEach(k=>[1,2].forEach(j=>{const e=$('#ala2b-'+k+'1'+j);if(document.activeElement!==e)e.value=S[k][j-1];}));
+    $('#ala2b-out').innerHTML=L.join('');dibujar();
+  }
+  const cl=x=>Math.max(-5,Math.min(5,Math.round(x)));
+  $('#ala2b-modo').addEventListener('change',e=>{modo=e.target.value;leer();});
+  $('#ala2b-c').addEventListener('input',e=>{c=+e.target.value;leer();});
+  ['u','w','v'].forEach(k=>[1,2].forEach(j=>$('#ala2b-'+k+'1'+j).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){S[k][j-1]=cl(x);leer();}})));
+  $('#ala2b-igual').addEventListener('click',()=>{S.u=S.v.slice();leer();});
+  $('#ala2b-rest').addEventListener('click',()=>{S.u=I0.u.slice();S.w=I0.w.slice();S.v=I0.v.slice();leer();});
+  const cv=$('#ala2b-cv');cv.style.touchAction='none';
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let m=99,q=null;
+    (modo==='suma'?['u','w','v']:['u','v']).forEach(k=>{const d=Math.hypot(F.X(S[k][0])-px,F.Y(S[k][1])-py);if(d<m){m=d;q=k;}});return m<=24?q:null;};
+  const mover=ev=>{const r=cv.getBoundingClientRect();S[quien]=[Math.max(-5,Math.min(5,Math.round(F.IX(ev.clientX-r.left)))),Math.max(-5,Math.min(5,Math.round(F.IY(ev.clientY-r.top))))];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala2c-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const N=5;let sem=7,p0=[],p=[],m=0,mv=0,mc=0;
+  const azar=()=>{const r=mulberry32(sem);const a=[0,1,2,3,4];for(let i=N-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const inv=q=>{let c=0;for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(q[i]>q[j])c++;return c;};
+  const ciclos=q=>{const vis=Array(N).fill(false);let c=0;for(let i=0;i<N;i++)if(!vis[i]){c++;let j=i;while(!vis[j]){vis[j]=true;j=q[j];}}return c;};
+  const reset=()=>{p=p0.slice();m=0;mv=0;mc=0;};
+  const nuevo=()=>{p0=azar();reset();};
+  const swapPos=(k,l)=>{p=p.map(x=>x===k?l:x===l?k:x);m++;};
+  const tau=()=>{const t=Array(N);p.forEach((x,i)=>{t[x]=i;});return t;};
+  let X=[],yt=0,yb=0,boton=[];
+  const dibujar=canvasWidget($('#ala2c-cv'),w=>w<520?0.9:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);const pad=40;yt=34;yb=h-60;X=[0,1,2,3,4].map(i=>pad+i*(w-2*pad)/(N-1));
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++)if(p[i]>p[j]){
+      const a=X[p[i]]-X[i],b=X[p[j]]-X[j],t=(X[j]-X[i])/(a-b);const x=X[i]+t*a,y=yt+t*(yb-yt);
+      dot(ctx,x,y,tok('--warm'),6.5);}
+    for(let i=0;i<N;i++)arrow(ctx,X[i],yt+6,X[p[i]],yb-8,rgba('--accent',.85),2.4);
+    for(let i=0;i<N;i++){dot(ctx,X[i],yt,tok('--ink'),6);dot(ctx,X[i],yb,tok('--ink'),6);
+      ctx.font='600 13px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),X[i],yt-16);ctx.fillText(String(i+1),X[i],yb+17);}
+    boton=[];
+    for(let k=0;k<N-1;k++){const cx=(X[k]+X[k+1])/2,cy=yb+40;boton.push([cx,cy]);
+      ctx.fillStyle=tok('--card');ctx.strokeStyle=tok('--accent');ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,13,0,7);ctx.fill();ctx.stroke();
+      ctx.fillStyle=tok('--accent');ctx.font='600 15px '+tok('--f-body');ctx.fillText('⇄',cx,cy+1);}
+  });
+  function leer(){
+    const c=inv(p),c0=inv(p0),L=[];
+    L.push('<span class="big">σ = ('+p.map(x=>x+1).join(' ')+'):  '+c+' cruce(s) → signo '+(c%2?'−1 (impar)':'+1 (par)')+'</span>');
+    L.push('<span>Intercambios hechos: '+m+'.  Cruces al inicio: '+c0+'.  '+c+' ≡ '+c0+' + '+m+' (mód 2): '+((c-c0-m)%2===0?'✓ cada intercambio cambió el signo':'✗')+'.</span>');
+    const k2=N-ciclos(p);
+    L.push('<span>Para llegar a la identidad desde aquí: con intercambios de vecinos hacen falta exactamente <b>'+c+'</b> paso(s); con intercambios cualesquiera, <b>'+k2+'</b> (n − número de ciclos = '+N+' − '+ciclos(p)+'). Las dos cantidades tienen la misma paridad: '+(c%2===k2%2?'<span class="ok">'+(c%2?'impares':'pares')+' las dos ✓</span>':'✗')+'</span>');
+    L.push('<span>Pasos automáticos dados: '+mv+' con vecinos, '+mc+' con intercambios cualesquiera.'+(c===0?'  <span class="ok">Llegaste a la identidad (0 cruces, signo +1): la paridad de los pasos totales ('+m+') es la de los cruces iniciales ('+c0+'), sea cual sea el camino.</span>':'')+'</span>');
+    $('#ala2c-out').innerHTML=L.join('');dibujar();
+  }
+  const sw=$('#ala2c-sw');for(let k=0;k<N-1;k++){const b=document.createElement('button');b.type='button';b.textContent='⇄ '+(k+1)+'–'+(k+2);b.setAttribute('aria-label','Intercambiar las posiciones '+(k+1)+' y '+(k+2)+' de la fila inferior');b.addEventListener('click',()=>{swapPos(k,k+1);leer();});sw.appendChild(b);}
+  $('#ala2c-otra').addEventListener('click',()=>{sem=sem%999+1;$('#ala2c-sem').value=sem;nuevo();leer();});
+  $('#ala2c-sem').addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(x>0){sem=x;nuevo();leer();}});
+  $('#ala2c-rest').addEventListener('click',()=>{reset();leer();});
+  $('#ala2c-vec').addEventListener('click',()=>{const t=tau();for(let b=0;b<N-1;b++)if(t[b]>t[b+1]){swapPos(b,b+1);mv++;break;}leer();});
+  $('#ala2c-cual').addEventListener('click',()=>{for(let i=0;i<N;i++)if(p[i]!==i){swapPos(i,p[i]);mc++;break;}leer();});
+  const cv=$('#ala2c-cv');
+  cv.addEventListener('pointerdown',ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    boton.forEach(([cx,cy],k)=>{if(Math.hypot(cx-px,cy-py)<=18){swapPos(k,k+1);leer();}});});
+  nuevo();leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala2d-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const A=[[1,1,1],[2,-1,1],[1,2,-1]];let k=0,S=[];const cam={az:0.6,el:0.35};
+  const sup=x=>x.s?x.s():String(x);
+  function pasos(){
+    const M=fm(A).map(r=>r.slice());let f=fr(1);const R=[];
+    const cop=()=>M.map(r=>r.slice());
+    const push=(txt,regla)=>R.push({M:cop(),f:f,txt,regla});
+    push('Matriz inicial: det(A) = 1·det(A).','');
+    const col=j=>'C'+(j+1);
+    for(let j=0;j<3;j++){
+      if(M[j][j].z()){let kk=-1;for(let q=j+1;q<3;q++)if(!M[j][q].z()){kk=q;break;}
+        if(kk<0){R.push({M:cop(),f:f,cero:true,txt:'En la fila '+(j+1)+' las columnas '+(j+1)+' a 3 valen 0 y las anteriores ya están limpias: esas '+(3-j)+' columna(s) viven en un espacio de dimensión '+(2-j)+'. Son linealmente dependientes: una forma alternada vale 0.',regla:'det(A) = 0'});return R;}
+        for(let i=0;i<3;i++){const t=M[i][j];M[i][j]=M[i][kk];M[i][kk]=t;}
+        f=f.mul(fr(-1));push('Intercambiar '+col(j)+' y '+col(kk)+': el determinante cambia de signo, así que det(A) = (−1)·det(nueva).','intercambiar → ×(−1)');}
+      for(let q=j+1;q<3;q++)if(!M[j][q].z()){const c=M[j][q].div(M[j][j]);
+        for(let i=0;i<3;i++)M[i][q]=M[i][q].sub(c.mul(M[i][j]));
+        push(col(q)+' ← '+col(q)+' − ('+c.s()+')·'+col(j)+': sumar un múltiplo de otra columna no cambia el determinante.','sumar un múltiplo → ×1');}
+    }
+    for(let j=0;j<3;j++){const d=M[j][j];if(d.s()==='1')continue;
+      for(let i=0;i<3;i++)M[i][j]=M[i][j].div(d);
+      f=f.mul(d);push('Dividir '+col(j)+' entre '+d.s()+': la nueva matriz tiene det/'+d.s()+', así que det(A) = '+d.s()+'·det(nueva).','escalar → ×'+d.s());}
+    for(let j=1;j>=0;j--)for(let i=j+1;i<3;i++)if(!M[i][j].z()){const c=M[i][j];
+      for(let q=0;q<3;q++)M[q][j]=M[q][j].sub(c.mul(M[q][i]));
+      push(col(j)+' ← '+col(j)+' − ('+c.s()+')·'+col(i)+': sumar un múltiplo no cambia el determinante.','sumar un múltiplo → ×1');}
+    R.push({M:cop(),f:f,fin:true,txt:'Se llegó a la identidad, y det(I) = 1. Entonces det(A) = '+f.s()+'·1.',regla:''});
+    return R;}
+  const vert=M=>{const V=[];for(let m=0;m<8;m++){const p=[0,0,0];for(let j=0;j<3;j++)if(m>>j&1)for(let i=0;i<3;i++)p[i]+=M[i][j].v();V.push(p);}return V;};
+  const dibujar=canvasWidget($('#ala2d-cv'),w=>w<520?1.0:0.78,(ctx,w,h)=>{
+    if(!S.length)return;
+    let mx=2.2;S.forEach(s=>vert(s.M).forEach(p=>p.forEach(x=>{mx=Math.max(mx,Math.abs(x));})));
+    const V=vista3d(w,h,cam,mx*1.25);ejes3d(ctx,V,Math.ceil(mx),coma);
+    const aristas=[[0,1],[0,2],[0,4],[1,3],[1,5],[2,3],[2,6],[3,7],[4,5],[4,6],[5,7],[6,7]];
+    const cubo=vert(fm([[1,0,0],[0,1,0],[0,0,1]]));
+    aristas.forEach(([a,b])=>linea3d(ctx,V,cubo[a],cubo[b],tok('--muted'),1.6,[5,4]));
+    const s=S[k],P=vert(s.M);
+    const caras=[[0,1,3,2],[4,5,7,6],[0,1,5,4],[2,3,7,6],[0,2,6,4],[1,3,7,5]].map(c=>({c,z:c.reduce((a,i)=>a+V.prof(P[i]),0)/4})).sort((a,b)=>a.z-b.z);
+    caras.forEach(({c})=>poli3d(ctx,V,c.map(i=>P[i]),rgba('--accent',.12),null));
+    aristas.forEach(([a,b])=>linea3d(ctx,V,P[a],P[b],tok('--accent'),2.2));
+    const col=['--c-apl','--good','--c-tra'];
+    for(let j=0;j<3;j++){const e=[0,1,2].map(i=>s.M[i][j].v());linea3d(ctx,V,[0,0,0],e,tok(col[j]),3.4);const q=V.P(e);ctx.fillStyle=tok(col[j]);ctx.font='600 12px '+tok('--f-body');ctx.textAlign='left';ctx.fillText('a'+(j+1),q[0]+6,q[1]-6);}
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    S=pasos();if(k>S.length-1)k=S.length-1;const s=S[k],L=[];
+    L.push('<span class="big">Paso '+k+' de '+(S.length-1)+':  det(A) = '+sup(s.f)+' · det(actual)</span>');
+    L.push('<span>Matriz actual '+mhtml(s.M)+(s.cero?'':' con volumen con signo det(actual) = '+det3(s.M).s())+'</span>');
+    L.push('<span>'+s.txt+'</span>');
+    const hist=S.slice(1,k+1).filter(x=>!x.cero&&!x.fin).map((x,i)=>'<li>'+x.txt+'</li>').join('');
+    if(hist)L.push('<ol style="margin:4px 0 0 18px;padding:0;font-size:.82rem">'+hist+'</ol>');
+    if(s.cero)L.push('<span class="warn">det(A) = 0: la matriz no es invertible. El paralelepípedo es plano.</span>');
+    else if(s.fin)L.push('<span class="ok">Valor obligado: det(A) = '+sup(s.f)+'. Con cofactores (Álgebra lineal) sale lo mismo: '+det3(fm(A)).s()+'. Las tres propiedades no dejaban otra salida.</span>');
+    ['11','12','13','21','22','23','31','32','33'].forEach((c,i)=>{const e=$('#ala2d-a'+c);if(document.activeElement!==e)e.value=A[i/3|0][i%3];});
+    $('#ala2d-out').innerHTML=L.join('');dibujar();
+  }
+  const set=p=>{for(let i=0;i<9;i++)A[i/3|0][i%3]=p[i];k=0;leer();};
+  $('#ala2d-pre').addEventListener('change',e=>set(e.target.value.split(',').map(Number)));
+  ['11','12','13','21','22','23','31','32','33'].forEach(c=>$('#ala2d-a'+c).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){A[+c[0]-1][+c[1]-1]=Math.max(-5,Math.min(5,x));k=0;leer();}}));
+  $('#ala2d-sig').addEventListener('click',()=>{k=Math.min(S.length-1,k+1);leer();});
+  $('#ala2d-ant').addEventListener('click',()=>{k=Math.max(0,k-1);leer();});
+  $('#ala2d-fin').addEventListener('click',()=>{k=S.length-1;leer();});
+  $('#ala2d-ini').addEventListener('click',()=>{k=0;leer();});
+  $('#ala2d-az').addEventListener('input',e=>{cam.az=+e.target.value/100;dibujar();});
+  girar3d($('#ala2d-cv'),cam,()=>{$('#ala2d-az').value=Math.round(Math.max(-314,Math.min(314,cam.az*100)));dibujar();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala2a-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const M=[[1,1,1],[2,-1,1],[1,2,-1]];
+  const PERM=[[0,1,2],[1,0,2],[0,2,1],[1,2,0],[2,0,1],[2,1,0]];
+  const inv=p=>{let c=0;for(let i=0;i<3;i++)for(let j=i+1;j<3;j++)if(p[i]>p[j])c++;return c;};
+  const SG=PERM.map(p=>inv(p)%2?-1:1);
+  const NOM=PERM.map(p=>'σ = ('+p.map(x=>x+1).join(' ')+')');
+  const COL=['--accent','--c-apl','--good','--warm','--c-tra','--c-enl'];
+  const on=[true,true,true,true,true,true];
+  const term=k=>{const p=PERM[k];return M[0][p[0]]*M[1][p[1]]*M[2][p[2]];};
+  const val=k=>SG[k]*term(k);
+  const sup=n=>String(n).replace(/-/g,'−');
+  const dibujar=canvasWidget($('#ala2a-cv'),w=>w<560?1.45:0.5,(ctx,w,h)=>{
+    ctx.clearRect(0,0,w,h);
+    const ancho=w>=560;
+    const gx=10,gy=10,g=ancho?Math.min(h-20,w*0.4):Math.min(w-20,h*0.5-10);
+    const cs=g/3;
+    ctx.strokeStyle=tok('--line');ctx.lineWidth=1.2;
+    for(let i=0;i<=3;i++){ctx.beginPath();ctx.moveTo(gx,gy+i*cs);ctx.lineTo(gx+g,gy+i*cs);ctx.stroke();ctx.beginPath();ctx.moveTo(gx+i*cs,gy);ctx.lineTo(gx+i*cs,gy+g);ctx.stroke();}
+    ctx.font='600 '+Math.round(cs*0.3)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){ctx.fillStyle=tok('--ink');ctx.fillText(sup(M[i][j]),gx+(j+.5)*cs,gy+(i+.5)*cs);}
+    for(let k=0;k<6;k++){if(!on[k])continue;ctx.strokeStyle=tok(COL[k]);ctx.lineWidth=2.4;
+      for(let i=0;i<3;i++){ctx.beginPath();ctx.arc(gx+(PERM[k][i]+.5)*cs,gy+(i+.5)*cs,cs*(0.2+0.045*k),0,7);ctx.stroke();}}
+    // barras
+    const bx=ancho?gx+g+30:gx,bw=ancho?w-bx-10:w-20,by=ancho?10:g+30,bh=ancho?h-20:h-g-40;
+    const T=[0,1,2,3,4,5].map(val),mx=Math.max(1,...T.map(Math.abs)),cy=by+bh/2,esc=(bh/2-14)/Math.max(mx,Math.abs(T.reduce((s,x,k)=>s+(on[k]?x:0),0)),1);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(bx,cy);ctx.lineTo(bx+bw,cy);ctx.stroke();
+    const s=bw/6;
+    for(let k=0;k<6;k++){const x=bx+k*s+s*0.2,ww=s*0.6,hh=T[k]*esc;
+      ctx.fillStyle=on[k]?rgba(COL[k],.8):rgba('--muted',.2);ctx.fillRect(x,hh>=0?cy-hh:cy,ww,Math.abs(hh)||1);
+      ctx.strokeStyle=tok(COL[k]);ctx.lineWidth=1.5;ctx.strokeRect(x,hh>=0?cy-hh:cy,ww,Math.abs(hh)||1);
+      ctx.fillStyle=tok('--muted');ctx.font='11px '+tok('--f-mono');ctx.textAlign='center';ctx.fillText(sup(T[k]),x+ww/2,hh>=0?cy-hh-9:cy-hh+11+(hh<0?0:0));}
+    const S=T.reduce((a,x,k)=>a+(on[k]?x:0),0),D=det3(fm(M)).v();
+    ctx.setLineDash([5,4]);ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(bx,cy-D*esc);ctx.lineTo(bx+bw,cy-D*esc);ctx.stroke();
+    ctx.setLineDash([]);ctx.strokeStyle=tok('--warm');ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(bx,cy-S*esc);ctx.lineTo(bx+bw,cy-S*esc);ctx.stroke();
+    ctx.font='600 11px '+tok('--f-mono');ctx.textAlign='left';ctx.fillStyle=tok('--warm');ctx.fillText('suma = '+sup(S),bx+2,cy-S*esc-8);
+    ctx.fillStyle=tok('--good');ctx.fillText('det = '+sup(D),bx+bw-70,cy-D*esc+(S===D?14:-8));
+  });
+  function leer(){
+    const L=[];
+    const D=det3(fm(M)).v();let S=0,n=0;
+    for(let k=0;k<6;k++){if(!on[k])continue;n++;const p=PERM[k];S+=val(k);
+      const fa=[0,1,2].map(i=>'a'+(i+1)+(p[i]+1)).join('·'),nu=[0,1,2].map(i=>sup(M[i][p[i]])).join('·');
+      L.push('<span>'+NOM[k]+': '+inv(p)+' inversión(es) → signo '+(SG[k]>0?'+':'−')+'; '+fa+' = '+nu.replace(/·/g,'·')+' = '+sup(term(k))+' → término <b>'+(val(k)>0?'+':'')+sup(val(k))+'</b></span>');}
+    L.unshift('<span class="big">Suma de los '+n+' término(s) encendido(s) = '+sup(S)+'   (det A = '+sup(D)+')</span>');
+    if(n===6)L.push(S===D?'<span class="ok">Con las seis permutaciones, la suma es el determinante: la fórmula de Leibniz.</span>':'<span class="warn">No coincide (no debería pasar).</span>');
+    else L.push('<span>Faltan '+(6-n)+' término(s): enciéndelos para completar la suma.</span>');
+    const nz=[0,1,2,3,4,5].filter(k=>term(k)!==0).length;
+    L.push('<span>Términos distintos de cero: '+nz+' de 6'+(nz===1?' (así pasa con una triangular: solo vive la identidad).':'.')+'</span>');
+    for(let k=0;k<6;k++){const e=$('#ala2a-s'+k);e.checked=on[k];$('#ala2a-sl'+k).textContent=NOM[k];$('#ala2a-sl'+k).style.color=tok(COL[k]);}
+    ['11','12','13','21','22','23','31','32','33'].forEach((c,i)=>{const e=$('#ala2a-a'+c);if(document.activeElement!==e)e.value=M[i/3|0][i%3];});
+    $('#ala2a-out').innerHTML=L.join('');dibujar();
+  }
+  for(let k=0;k<6;k++)$('#ala2a-s'+k).addEventListener('change',e=>{on[k]=e.target.checked;leer();});
+  $('#ala2a-todas').addEventListener('click',()=>{on.fill(true);leer();});
+  $('#ala2a-ning').addEventListener('click',()=>{on.fill(false);leer();});
+  $('#ala2a-sig').addEventListener('click',()=>{const k=on.indexOf(false);if(k>=0)on[k]=true;leer();});
+  $('#ala2a-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);for(let i=0;i<9;i++)M[i/3|0][i%3]=p[i];leer();});
+  ['11','12','13','21','22','23','31','32','33'].forEach(c=>$('#ala2a-a'+c).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){M[+c[0]-1][+c[1]-1]=Math.max(-5,Math.min(5,x));leer();}}));
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const inv2=P=>{const D=det2(P);return [[P[1][1].div(D),P[0][1].mul(fr(-1)).div(D)],[P[1][0].mul(fr(-1)).div(D),P[0][0].div(D)]];};
+  const det3=M=>M[0][0].mul(M[1][1].mul(M[2][2]).sub(M[1][2].mul(M[2][1]))).sub(M[0][1].mul(M[1][0].mul(M[2][2]).sub(M[1][2].mul(M[2][0])))).add(M[0][2].mul(M[1][0].mul(M[2][1]).sub(M[1][1].mul(M[2][0]))));
+  const mhtml=A=>'<span class="ala2e-m" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const VENT=[[0.3,0.9],[0.9,0.9],[0.9,1.5],[0.3,1.5]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  // recorte de la recta p + t d con la ventana de F
+  const recorte=(F,p,d)=>{let t0=-1e9,t1=1e9;
+    for(const [lo,hi,pc,dc] of [[F.x0,F.x1,p[0],d[0]],[F.y0,F.y1,p[1],d[1]]]){
+      if(Math.abs(dc)<1e-12){if(pc<lo-1e-9||pc>hi+1e-9)return null;}
+      else{const a=(lo-pc)/dc,b=(hi-pc)/dc;t0=Math.max(t0,Math.min(a,b));t1=Math.min(t1,Math.max(a,b));}}
+    if(t0>t1)return null;return [[p[0]+t0*d[0],p[1]+t0*d[1]],[p[0]+t1*d[0],p[1]+t1*d[1]]];};
+  // recta de nivel a x + b y = c
+  const nivel=(ctx,F,a,b,c,color,lw,dash)=>{const q=a*a+b*b;if(q<1e-12)return null;
+    const r=recorte(F,[a*c/q,b*c/q],[-b,a]);if(!r)return null;
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.setLineDash(dash||[]);ctx.beginPath();ctx.moveTo(F.X(r[0][0]),F.Y(r[0][1]));ctx.lineTo(F.X(r[1][0]),F.Y(r[1][1]));ctx.stroke();ctx.setLineDash([]);return r;};
+  const txt=(ctx,t,x,y,color,align)=>{ctx.font='600 11px '+tok('--f-mono');ctx.fillStyle=color;ctx.textAlign=align||'left';ctx.textBaseline='middle';ctx.fillText(t,x,y);};
+
+  const A=[[2,1],[1,2]],P1=[[2,1],[1,1]],P2=[[1,1],[1,-1]];let F=null,quien=null;
+  const T=([x,y])=>[A[0][0]*x+A[0][1]*y,A[1][0]*x+A[1][1]*y];
+  const cel=P=>{const b1=[P[0][0],P[1][0]],b2=[P[0][1],P[1][1]];return [[0,0],b1,[b1[0]+b2[0],b1[1]+b2[1]],b2];};
+  const dibujar=canvasWidget($('#ala2e-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    // la ventana crece con lo dibujado: las dos celdas y sus imágenes deben caber
+    const vs=[...cel(P1),...cel(P2)];vs.push(...vs.map(T));
+    const H=Math.max(9,Math.ceil(1.1*Math.max(...vs.map(p=>Math.max(Math.abs(p[0]),Math.abs(p[1])*w/h)))));
+    F=frame(ctx,w,h,{x0:-H,x1:H,equal:true,etiqueta:coma});
+    const pintar=(P,col,dash)=>{const c=cel(P),im=c.map(T);
+      ctx.fillStyle=rgba(col,.16);trazo(ctx,F,c,true);ctx.fill();ctx.strokeStyle=tok(col);ctx.lineWidth=2.2;ctx.setLineDash(dash||[]);trazo(ctx,F,c,true);ctx.stroke();
+      ctx.fillStyle=rgba('--accent',.1);trazo(ctx,F,im,true);ctx.fill();ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.4;ctx.setLineDash(dash||[]);trazo(ctx,F,im,true);ctx.stroke();ctx.setLineDash([]);};
+    pintar(P1,'--c-apl');pintar(P2,'--good',[7,4]);
+    const o=[F.X(0),F.Y(0)];
+    dot(ctx,F.X(P2[0][0]),F.Y(P2[1][0]),tok('--warm'),7);dot(ctx,F.X(P2[0][1]),F.Y(P2[1][1]),tok('--warm'),7);
+    label(ctx,'b₁',F.X(P2[0][0])+9,F.Y(P2[1][0])-11,tok('--good'));label(ctx,'b₂',F.X(P2[0][1])+9,F.Y(P2[1][1])-11,tok('--good'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function bloque(nom,P,Af){const Pf=fm(P),D=det2(Pf);
+    if(D.z())return '<span class="warn">'+nom+': los dos vectores son paralelos, no son una base.</span>';
+    const B=mmul(inv2(Pf),mmul(Af,Pf)),dB=det2(B),ar=Math.abs(D.v()),ai=Math.abs(D.v()*det2(Af).v());
+    return '<span>'+nom+':  P = '+mhtml(Pf)+'  [T] = P⁻¹ A P = '+mhtml(B)+'  det [T] = <b>'+dB.s()+'</b>.  Área de la unidad: '+ar+';  área de su imagen: '+ai+';  razón = '+(ar?String(Math.round(ai/ar*1000)/1000).replace('.',','):'—')+'.</span>';}
+  function leer(){
+    const Af=fm(A),L=[];
+    L.push('<span class="big">A = '+mhtml(Af)+'  det A = '+det2(Af).s()+'</span>');
+    L.push(bloque('Base 1',P1,Af));L.push(bloque('Base 2',P2,Af));
+    const d1=det2(mmul(inv2(fm(P1)),mmul(Af,fm(P1)))),d2=det2(mmul(inv2(fm(P2)),mmul(Af,fm(P2))));
+    if(!det2(fm(P1)).z()&&!det2(fm(P2)).z())L.push(d1.s()===d2.s()&&d1.s()===det2(Af).s()?'<span class="ok">Las dos matrices son distintas (compáralas) y el determinante es el mismo, '+d1.s()+': es un número del operador, no de la base.</span>':'<span class="warn">No coinciden (no debería pasar).</span>');
+    L.push('<span>El signo de det T '+(det2(Af).n<0?'es negativo: T invierte la orientación (la imagen queda «al revés»).':det2(Af).z()?'es cero: T aplasta el plano en una recta o un punto, el área de las imágenes es 0.':'es positivo: T conserva la orientación.')+'</span>');
+    ['11','12','21','22'].forEach((k,i)=>{const e=$('#ala2e-a'+k);if(document.activeElement!==e)e.value=A[i>>1][i&1];const q=$('#ala2e-q'+k);if(document.activeElement!==q)q.value=P2[i>>1][i&1];});
+    $('#ala2e-out').innerHTML=L.join('');dibujar();
+  }
+  const setM=(M,s)=>{const p=s.split(',').map(Number);M[0][0]=p[0];M[0][1]=p[1];M[1][0]=p[2];M[1][1]=p[3];};
+  $('#ala2e-pa').addEventListener('change',e=>{setM(A,e.target.value);leer();});
+  $('#ala2e-p1').addEventListener('change',e=>{setM(P1,e.target.value);leer();});
+  $('#ala2e-p2').addEventListener('change',e=>{setM(P2,e.target.value);leer();});
+  ['11','12','21','22'].forEach(k=>$('#ala2e-a'+k).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){A[+k[0]-1][+k[1]-1]=Math.max(-3,Math.min(3,x));leer();}}));
+  ['11','12','21','22'].forEach(k=>$('#ala2e-q'+k).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){P2[+k[0]-1][+k[1]-1]=Math.max(-4,Math.min(4,x));
+    const s=$('#ala2e-p2');const o=[...s.options].find(q=>q.value==='x');o.disabled=false;s.value='x';leer();}}));
+  const cv=$('#ala2e-cv');cv.style.touchAction='none';const cl=x=>Math.max(-4,Math.min(4,Math.round(x)));
+  const cerca=ev=>{const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;
+    const d1=Math.hypot(F.X(P2[0][0])-px,F.Y(P2[1][0])-py),d2=Math.hypot(F.X(P2[0][1])-px,F.Y(P2[1][1])-py);if(Math.min(d1,d2)>24)return null;return d1<=d2?1:2;};
+  const mover=ev=>{const r=cv.getBoundingClientRect(),x=cl(F.IX(ev.clientX-r.left)),y=cl(F.IY(ev.clientY-r.top));
+    if(quien===1){P2[0][0]=x;P2[1][0]=y;}else{P2[0][1]=x;P2[1][1]=y;}
+    const s=$('#ala2e-p2');const o=[...s.options].find(q=>q.value==='x');o.disabled=false;s.value='x';leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;quien=cerca(ev);if(quien){cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(quien)mover(ev);});
+  const fin=()=>{quien=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+</body>
+</html>

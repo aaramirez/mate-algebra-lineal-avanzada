@@ -1,0 +1,1269 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Formas bilineales · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="formas-bilineales">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 14</span><h1>Formas bilineales y la ley de inercia de Sylvester</h1><p class="lede">El producto punto toma dos vectores y devuelve un número, y es lineal en cada uno. Hay muchas más máquinas así: el trabajo de una fuerza, la energía de un sistema, la distancia en el espacio-tiempo. Este capítulo estudia todas, las llamadas formas bilineales, y pregunta qué pasa con su matriz al cambiar de base. La respuesta no es la semejanza sino otra operación, la congruencia, y su invariante es una sorpresa: por mucho que se cambie de base, la cantidad de signos positivos, negativos y nulos no cambia.</p><p class="descargas"><a href="10-formas-bilineales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Formas bilineales y su matriz en una base</h2><div class="prose"><p>Un operador lineal toma un vector y devuelve otro. Una <b>forma</b> toma dos vectores y devuelve un número; el ejemplo conocido es el producto punto <span class="math">\mathbf u\cdot\mathbf v</span>, y se pide lo mismo que a él: ser lineal si se fija uno de los dos. Aparecen formas por todas partes: el trabajo de una fuerza sobre un desplazamiento, la energía de un resorte con dos coordenadas, la covarianza entre dos variables. Y una pregunta natural las acompaña: si el mismo fenómeno se describe con otra base, ¿qué números cambian y cuáles son propios de la forma y no de la descripción? Lo mismo se preguntó con los operadores en el <a href="https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html" target="_blank" rel="noopener">capítulo 11 de Álgebra lineal</a>, donde la respuesta fue la semejanza; aquí va a ser distinta.</p></div><div class="enunciado enunciado-definicion" id="c10-bilineal"><p class="enunciado-t"><b>Definición 10.1</b> <span class="nombre">(forma bilineal y su matriz)</span></p><p>Sea <span class="math">V</span> un espacio vectorial sobre <span class="math">\mathbb K</span>. Una <b>forma bilineal</b> (<i>bilinear form</i>) es una función <span class="math">B\colon V\times V\to\mathbb K</span> lineal en cada argumento: <span class="math">B(a\mathbf u+b\mathbf u',\mathbf v)=aB(\mathbf u,\mathbf v)+bB(\mathbf u',\mathbf v)</span> y lo mismo en el segundo. Si <span class="math">\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}</span> es una base, la <b>matriz de <span class="math">B</span> en <span class="math">\mathcal B</span></b> es <span class="math">[B]_{\mathcal B}=(B(\mathbf v_i,\mathbf v_j))_{ij}</span>.</p></div><div class="enunciado enunciado-proposicion" id="c10-valor"><p class="enunciado-t"><b>Proposición 10.2</b> <span class="nombre">(valor de una forma con su matriz)</span></p><p>Para todo <span class="math">\mathbf u,\mathbf v\in V</span>, <span class="math">\;B(\mathbf u,\mathbf v)=[\mathbf u]_{\mathcal B}^{\mathsf T}\,[B]_{\mathcal B}\,[\mathbf v]_{\mathcal B}</span>. Por tanto <span class="math">B\mapsto[B]_{\mathcal B}</span> es una biyección entre las formas bilineales sobre <span class="math">V</span> y <span class="math">M_n(\mathbb K)</span> (en particular, forman un espacio de dimensión <span class="math">n^2</span>).</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-valor">Proposición 10.2</a></summary><p>Si <span class="math">\mathbf u=\sum x_i\mathbf v_i</span> y <span class="math">\mathbf v=\sum y_j\mathbf v_j</span>, la bilinealidad da <span class="math">B(\mathbf u,\mathbf v)=\sum_{i,j}x_iy_jB(\mathbf v_i,\mathbf v_j)=\mathbf x^{\mathsf T}[B]\mathbf y</span>. Una matriz <span class="math">G</span> cualquiera define la forma <span class="math">(\mathbf x,\mathbf y)\mapsto\mathbf x^{\mathsf T}G\mathbf y</span>, cuya matriz es <span class="math">G</span>; y una forma queda fijada por sus valores en los pares de la base. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-matriz"><p class="enunciado-t"><b>Ejemplo 10.3</b> <span class="nombre">(la matriz de una forma)</span></p><p>En <span class="math">\mathbb R^2</span>, <span class="math">B(\mathbf u,\mathbf v)=u_1v_1+2u_1v_2+2u_2v_1+u_2v_2</span> tiene en la base canónica la matriz <span class="math">G=\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}</span> (la «silla» del curso). En la base <span class="math">\mathcal B=\{(2,1),(1,1)\}</span> de Álgebra lineal se calcula <span class="math">B((2,1),(2,1))=4+4+4+1=13</span>, <span class="math">B((2,1),(1,1))=2+4+2+1=9</span> y <span class="math">B((1,1),(1,1))=6</span>: la matriz es <span class="math">\begin{pmatrix}13&amp;9\\9&amp;6\end{pmatrix}</span>. Otros ejemplos: el determinante <span class="math">B(\mathbf u,\mathbf v)=u_1v_2-u_2v_1</span>, de matriz <span class="math">\begin{pmatrix}0&amp;1\\-1&amp;0\end{pmatrix}</span> (la alternada del <a href="02-funcion-determinante.html">capítulo 2</a>, vista con dos vectores); y en <span class="math">C[a,b]</span>, <span class="math">B(f,g)=\int_a^b fg</span>. Un contraejemplo: <span class="math">B(\mathbf u,\mathbf v)=u_1v_1+1</span> no es bilineal, porque no se anula cuando <span class="math">\mathbf u=\mathbf 0</span>.</p></div><figure class="fig fig-esquema" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Una forma bilineal es una máquina de dos entradas. Recibe dos vectores u y v y devuelve un número B de u, v. Ejemplo con la matriz uno, dos, dos, uno: B de uno, cero y cero, uno vale dos. Si se fija v, u se manda a B de u, v es un funcional lineal, un elemento del dual; si se fija u, v se manda a B de u, v también lo es.">
+<defs><marker id="m10-d1-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">FORMA BILINEAL: DOS VECTORES ENTRAN, UN NÚMERO SALE</text>
+<rect x="30" y="70" width="110" height="60" rx="10" class="caja c-apl"/>
+<text x="85" y="94" class="t t-b" text-anchor="middle">u</text>
+<rect x="30" y="160" width="110" height="60" rx="10" class="caja c-apl"/>
+<text x="85" y="184" class="t t-b" text-anchor="middle">v</text>
+<rect x="260" y="90" width="200" height="110" rx="10" class="caja c-red"/>
+<text x="360" y="128" class="t t-b" text-anchor="middle" style="font-size:30px">B</text>
+<text x="360" y="158" class="t t-s" text-anchor="middle">forma bilineal</text>
+<text x="360" y="180" class="t t-s t-mono" text-anchor="middle">B(u, v) = uᵀ G v</text>
+<path d="M142 100 L258 125" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m10-d1-a)"/>
+<path d="M142 190 L258 165" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m10-d1-a)"/>
+<path d="M462 145 L560 145" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m10-d1-a)"/>
+<rect x="562" y="110" width="170" height="70" rx="10" class="caja c-enl"/>
+<text x="647" y="134" class="t t-b" text-anchor="middle">un número</text>
+<text x="647" y="168" class="t t-s t-mono" text-anchor="middle">B(u, v) ∈ 𝕂</text>
+<rect x="20" y="250" width="350" height="130" rx="10" class="caja c-fis"/>
+<text x="195" y="274" class="t t-b" text-anchor="middle">Lineal en el primero (v fijo)</text>
+<text x="195" y="302" class="t t-s t-mono" text-anchor="middle">B(a u + b u′, v) = a B(u, v) + b B(u′, v)</text>
+<text x="195" y="332" class="t t-s" text-anchor="middle">u ↦ B(u, v) es un funcional:</text>
+<text x="195" y="352" class="t t-s t-b" text-anchor="middle">un elemento del dual V*</text>
+<rect x="390" y="250" width="350" height="130" rx="10" class="caja c-fis"/>
+<text x="565" y="274" class="t t-b" text-anchor="middle">Lineal en el segundo (u fijo)</text>
+<text x="565" y="302" class="t t-s t-mono" text-anchor="middle">B(u, a v + b v′) = a B(u, v) + b B(u, v′)</text>
+<text x="565" y="332" class="t t-s" text-anchor="middle">v ↦ B(u, v) también es un</text>
+<text x="565" y="352" class="t t-s t-b" text-anchor="middle">funcional lineal</text>
+<text x="380" y="404" class="t t-s t-m" text-anchor="middle">Con G = (1 2 ; 2 1): B((1,0),(0,1)) = 2 y B((1,1),(1,1)) = 6.</text>
+</svg></div><figcaption><b>Una máquina de dos entradas.</b> Una forma bilineal recibe dos vectores y devuelve un escalar; si se fija uno de ellos queda un funcional lineal (un elemento del dual, <a href="01-espacio-dual.html">capítulo 1</a>) en el otro. Se muestra <span class="math">B</span> con la matriz <span class="math">G</span> del ejemplo.</figcaption></figure><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="La matriz de una forma se llena con los valores en los pares de la base. Con la base v uno igual a dos, uno y v dos igual a uno, uno, y la forma de matriz uno, dos, dos, uno en la canónica, la entrada uno uno es B de v uno, v uno igual a trece; las entradas uno dos y dos uno valen nueve y la entrada dos dos vale seis. Con la matriz, B de u, v es el producto de las coordenadas de u en fila, la matriz y las coordenadas de v en columna.">
+<defs><marker id="m10-d2-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA MATRIZ DE UNA FORMA SE LLENA CON LOS PARES DE LA BASE</text>
+<rect x="20" y="48" width="200" height="150" rx="10" class="caja c-apl"/>
+<text x="120" y="72" class="t t-b" text-anchor="middle">La base elegida</text>
+<text x="120" y="104" class="t t-mono" text-anchor="middle">v₁ = (2, 1)</text>
+<text x="120" y="130" class="t t-mono" text-anchor="middle">v₂ = (1, 1)</text>
+<text x="120" y="162" class="t t-s" text-anchor="middle">y la forma, en la canónica:</text>
+<text x="120" y="182" class="t t-s t-mono" text-anchor="middle">G = (1 2 ; 2 1)</text>
+<path d="M222 123 L262 123" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m10-d2-a)"/>
+<rect x="264" y="48" width="230" height="150" rx="10" class="caja c-red"/>
+<text x="379" y="72" class="t t-b t-mono" text-anchor="middle">[B] = (B(vᵢ, vⱼ))</text>
+<path d="M281 94 Q269 126 281 158" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M477 94 Q489 126 477 158" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="327" y="115.5" class="t t-s t-mono" text-anchor="middle">B(v₁,v₁)</text>
+<text x="431" y="115.5" class="t t-s t-mono" text-anchor="middle">B(v₁,v₂)</text>
+<text x="327" y="145.5" class="t t-s t-mono" text-anchor="middle">B(v₂,v₁)</text>
+<text x="431" y="145.5" class="t t-s t-mono" text-anchor="middle">B(v₂,v₂)</text>
+<text x="379" y="182" class="t t-s t-m" text-anchor="middle">fila i, columna j</text>
+<path d="M496 123 L536 123" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m10-d2-a)"/>
+<rect x="538" y="48" width="202" height="150" rx="10" class="caja c-enl"/>
+<text x="639" y="72" class="t t-b" text-anchor="middle">con números</text>
+<path d="M591 94 Q579 124 591 154" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M687 94 Q699 124 687 154" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="612" y="114.5" class="t t-mono" text-anchor="middle">13</text>
+<text x="666" y="114.5" class="t t-mono" text-anchor="middle">9</text>
+<text x="612" y="142.5" class="t t-mono" text-anchor="middle">9</text>
+<text x="666" y="142.5" class="t t-mono" text-anchor="middle">6</text>
+<text x="639" y="176" class="t t-s t-m" text-anchor="middle">base {(2,1), (1,1)}</text>
+<rect x="20" y="222" width="720" height="170" rx="10" class="caja"/>
+<text x="380" y="248" class="t t-b" text-anchor="middle">Con la matriz se evalúa cualquier par: B(u, v) = [u]ᵀ [B] [v]</text>
+<text x="60" y="305" class="t t-mono t-b" text-anchor="start">B(u, v) =</text>
+<path d="M166 287 Q154 300 166 313" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M234 287 Q246 300 234 313" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="180" y="304.5" class="t t-mono" text-anchor="middle">x₁</text>
+<text x="220" y="304.5" class="t t-mono" text-anchor="middle">x₂</text>
+<path d="M282 276 Q270 300 282 324" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M358 276 Q370 300 358 324" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="298" y="293.5" class="t t-mono" text-anchor="middle">13</text>
+<text x="342" y="293.5" class="t t-mono" text-anchor="middle">9</text>
+<text x="298" y="315.5" class="t t-mono" text-anchor="middle">9</text>
+<text x="342" y="315.5" class="t t-mono" text-anchor="middle">6</text>
+<path d="M408 276 Q396 300 408 324" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M432 276 Q444 300 432 324" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="420" y="293.5" class="t t-mono" text-anchor="middle">y₁</text>
+<text x="420" y="315.5" class="t t-mono" text-anchor="middle">y₂</text>
+<text x="470" y="305" class="t t-s t-mono" text-anchor="start">= 13x₁y₁ + 9x₁y₂ + 9x₂y₁ + 6x₂y₂</text>
+<text x="200" y="338" class="t t-s t-m" text-anchor="middle">[u]ᵀ</text>
+<text x="320" y="338" class="t t-s t-m" text-anchor="middle">[B]</text>
+<text x="420" y="338" class="t t-s t-m" text-anchor="middle">[v]</text>
+<text x="380" y="364" class="t t-s t-m" text-anchor="middle">Ejemplo: u = −v₁ + 5v₂ = (3, 4): coordenadas (−1, 5) en la base; con v = u, B(u, u) = 73.</text>
+<text x="380" y="382" class="t t-s t-m" text-anchor="middle">El mismo número sale evaluando B directamente con G: 3² + 4·3·4 + 4² = 73.</text>
+</svg></div><figcaption><b>La matriz se llena con los pares de la base.</b> La entrada <span class="math">(i,j)</span> es <span class="math">B(\mathbf v_i,\mathbf v_j)</span>; con la matriz, <span class="math">B(\mathbf u,\mathbf v)</span> es el producto fila por matriz por columna de las coordenadas.</figcaption></figure><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La matriz de una forma: elige B(u, v) y mira los valores en los pares de la base llenar la matriz</h3></div><p class="hint">Escribe la matriz de la forma en la base canónica y elige una base de <span class="math">\mathbb R^2</span>. El laboratorio calcula <span class="math">B(\mathbf v_i,\mathbf v_j)</span> un par a la vez y llena la matriz <span class="math">[B]_{\mathcal B}</span>; con dos vectores de coordenadas comprueba que <span class="math">B(\mathbf u,\mathbf v)=[\mathbf u]^{\mathsf T}[B][\mathbf v]</span> da lo mismo que evaluar directamente.</p><style>
+[id="10-lab-2"] .ala10b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="10-lab-2"] .ala10b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="10-lab-2"] .ala10b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-2"] .ala10b-ed input[readonly]{background:var(--paper);color:var(--muted)}
+[id="10-lab-2"] .ala10b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="10-lab-2"] .ala10b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="10-lab-2"] .ala10b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="10-lab-2"] .ala10b-par canvas{min-width:0}
+@media (max-width:640px){[id="10-lab-2"] .ala10b-par{grid-template-columns:minmax(0,1fr)}}
+[id="10-lab-2"] .readout .big{display:block}
+[id="10-lab-2"] .ala10b-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;margin:2px 0}
+[id="10-lab-2"] .ala10b-t th,[id="10-lab-2"] .ala10b-t td{padding:2px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="10-lab-2"] .ala10b-t th{color:var(--muted);font-weight:600}
+[id="10-lab-2"] .ala10b-t td:first-child,[id="10-lab-2"] .ala10b-t th:first-child{text-align:left}
+[id="10-lab-2"] .ala10b-sl{display:flex;flex-wrap:wrap;gap:6px 18px}
+[id="10-lab-2"] .ala10b-sl label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+
+</style>
+<div class="opciones">
+  <label>Forma B (matriz G en la base canónica)
+    <select id="ala10b-pre">
+      <option value="1,2,2,1" selected>la silla: u₁v₁ + 2u₁v₂ + 2u₂v₁ + u₂v₂</option>
+      <option value="1,0,0,1">producto punto: u₁v₁ + u₂v₂</option>
+      <option value="0,1,-1,0">determinante: u₁v₂ − u₂v₁</option>
+      <option value="1,0,0,-1">u₁v₁ − u₂v₂</option>
+      <option value="1,2,-1,3">no simétrica: u₁v₁ + 2u₁v₂ − u₂v₁ + 3u₂v₂</option>
+    </select></label>
+  <label>Base elegida
+    <select id="ala10b-preB">
+      <option value="2,1,1,1" selected>{(2,1),(1,1)}</option>
+      <option value="1,0,0,1">la canónica</option>
+      <option value="1,1,1,-1">{(1,1),(1,−1)}</option>
+      <option value="1,0,1,1">{(1,0),(1,1)}</option>
+    </select></label>
+</div>
+<div class="ala10b-fila">
+  <div><b>G</b> <div class="ala10b-ed" role="group" aria-label="Matriz G de la forma en la base canónica"><input type="number" step="1" min="-4" max="4" id="ala10b-g11" aria-label="g11"><input type="number" step="1" min="-4" max="4" id="ala10b-g12" aria-label="g12"><input type="number" step="1" min="-4" max="4" id="ala10b-g21" aria-label="g21"><input type="number" step="1" min="-4" max="4" id="ala10b-g22" aria-label="g22"></div></div>
+  <div><b>base (v₁, v₂ por columnas)</b> <div class="ala10b-ed" role="group" aria-label="Vectores de la base por columnas"><input type="number" step="1" min="-3" max="3" id="ala10b-p11" aria-label="v1 primera coordenada"><input type="number" step="1" min="-3" max="3" id="ala10b-p12" aria-label="v2 primera coordenada"><input type="number" step="1" min="-3" max="3" id="ala10b-p21" aria-label="v1 segunda coordenada"><input type="number" step="1" min="-3" max="3" id="ala10b-p22" aria-label="v2 segunda coordenada"></div></div>
+</div>
+<div class="btns"><button type="button" class="primary" id="ala10b-sig">Llenar la siguiente celda</button><button type="button" id="ala10b-todo">Llenar todas</button><button type="button" id="ala10b-rei">Reiniciar</button></div>
+<div class="ala10b-fila">
+  <div><b>u en la base</b> <div class="ala10b-ed" style="--nc:1" role="group" aria-label="Coordenadas de u en la base"><input type="number" step="1" min="-3" max="3" id="ala10b-u1" aria-label="u coordenada 1"><input type="number" step="1" min="-3" max="3" id="ala10b-u2" aria-label="u coordenada 2"></div></div>
+  <div><b>v en la base</b> <div class="ala10b-ed" style="--nc:1" role="group" aria-label="Coordenadas de v en la base"><input type="number" step="1" min="-3" max="3" id="ala10b-w1" aria-label="v coordenada 1"><input type="number" step="1" min="-3" max="3" id="ala10b-w2" aria-label="v coordenada 2"></div></div>
+</div>
+<canvas id="ala10b-cv" role="img" aria-label="Plano con la cuadrícula de la base elegida, los dos vectores de la base en violeta y verde, y los vectores u y v, combinaciones de ellos, en naranja y azul."></canvas>
+<p class="hint">Pulsa «Llenar la siguiente celda»: se calcula B(vᵢ, vⱼ) y se escribe en la matriz. Con la matriz completa, la lectura compara B(u, v) calculado de dos maneras.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>v₁</span><span><i style="background:var(--good)"></i>v₂</span><span><i style="background:var(--warm)"></i>u</span><span><i style="background:var(--accent)"></i>v</span></div>
+<div class="readout texto" id="ala10b-out" aria-live="polite"></div></div><div class="prose"><p>Una forma es <b>simétrica</b> si <span class="math">B(\mathbf u,\mathbf v)=B(\mathbf v,\mathbf u)</span>, y <b>antisimétrica</b> (<i>skew-symmetric</i>) si <span class="math">B(\mathbf u,\mathbf v)=-B(\mathbf v,\mathbf u)</span>. Se ve en la matriz: <span class="math">B</span> es simétrica si y solo si <span class="math">[B]=[B]^{\mathsf T}</span>, y antisimétrica si <span class="math">[B]=-[B]^{\mathsf T}</span>. Toda forma es suma de las dos, <span class="math">B=\tfrac12(B+B^{\mathsf T})+\tfrac12(B-B^{\mathsf T})</span> con <span class="math">B^{\mathsf T}(\mathbf u,\mathbf v)=B(\mathbf v,\mathbf u)</span> (la forma traspuesta), y la parte simétrica es la única que importa para <span class="math">B(\mathbf v,\mathbf v)</span>, porque la antisimétrica da <span class="math">0</span> ahí. Por eso de aquí en adelante, casi todo es simétrico.</p></div><div class="enunciado enunciado-observacion" id="c10-polarizacion"><p class="enunciado-t"><b>Observación 10.4</b> <span class="nombre">(de la forma a su cuadrado y de vuelta)</span></p><p>Para una forma simétrica <span class="math">B</span>, la función <span class="math">q(\mathbf v)=B(\mathbf v,\mathbf v)</span> (su <b>forma cuadrática</b>, <i>quadratic form</i>, tema del <a href="11-formas-cuadraticas.html">capítulo 11</a>) conserva toda la información: <span class="math">B(\mathbf u,\mathbf v)=\tfrac12\bigl(q(\mathbf u+\mathbf v)-q(\mathbf u)-q(\mathbf v)\bigr)</span>. Con <span class="math">G=\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}</span>, <span class="math">q(x,y)=x^2+4xy+y^2</span>: el coeficiente <span class="math">4</span> del término cruzado es el doble de la entrada <span class="math">2</span>. Esta identidad se usa para la diagonalización de abajo.</p></div></section>
+<section><h2>Cambio de base: matrices congruentes <span class="math">P^{\mathsf T}AP</span></h2><div class="prose"><p>¿Qué le pasa a <span class="math">[B]</span> si cambiamos de base? La matriz de un operador cambia por <span class="math">P^{-1}AP</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html" target="_blank" rel="noopener">capítulo 11 de Álgebra lineal</a>). Una forma tiene dos entradas, así que <span class="math">P</span> actúa dos veces.</p></div><div class="enunciado enunciado-teorema" id="c10-congruencia"><p class="enunciado-t"><b>Teorema 10.5</b> <span class="nombre">(cambio de base de una forma)</span></p><p>Sean <span class="math">\mathcal B</span> y <span class="math">\mathcal B'</span> dos bases de <span class="math">V</span> y <span class="math">P</span> la matriz cuyas columnas son las coordenadas de los vectores de <span class="math">\mathcal B'</span> en <span class="math">\mathcal B</span> (de modo que <span class="math">[\mathbf v]_{\mathcal B}=P[\mathbf v]_{\mathcal B'}</span>). Entonces</p><div class="math-display">[B]_{\mathcal B'}=P^{\mathsf T}\,[B]_{\mathcal B}\,P.</div></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-congruencia">Teorema 10.5</a></summary><p>Con <span class="math">A=[B]_{\mathcal B}</span>: <span class="math">B(\mathbf u,\mathbf v)=[\mathbf u]_{\mathcal B}^{\mathsf T}A[\mathbf v]_{\mathcal B}=(P[\mathbf u]_{\mathcal B'})^{\mathsf T}A\,P[\mathbf v]_{\mathcal B'}=[\mathbf u]_{\mathcal B'}^{\mathsf T}(P^{\mathsf T}AP)[\mathbf v]_{\mathcal B'}</span>. Por la unicidad de <a class="ref" href="#c10-valor">Proposición 10.2</a>, <span class="math">P^{\mathsf T}AP=[B]_{\mathcal B'}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-definicion" id="c10-congruencia-def"><p class="enunciado-t"><b>Definición 10.6</b> <span class="nombre">(matrices congruentes)</span></p><p>Dos matrices <span class="math">A,B\in M_n(\mathbb K)</span> son <b>congruentes</b> (<i>congruent</i>) si <span class="math">B=P^{\mathsf T}AP</span> con <span class="math">P</span> invertible. Es una relación de equivalencia; sus clases son las matrices de una misma forma en distintas bases.</p></div><div class="prose"><p>Se ve en el ejemplo anterior: con <span class="math">P=\begin{pmatrix}2&amp;1\\1&amp;1\end{pmatrix}</span>, <span class="math">P^{\mathsf T}GP=\begin{pmatrix}13&amp;9\\9&amp;6\end{pmatrix}</span>. La congruencia <b>no</b> es la semejanza: <span class="math">P^{\mathsf T}</span> en vez de <span class="math">P^{-1}</span>. Para una <span class="math">A</span> cualquiera, las dos coinciden (en general, solo) cuando <span class="math">P^{\mathsf T}P=I</span>, es decir, cuando <span class="math">P</span> es ortogonal: por eso el teorema espectral (<a href="09-teorema-espectral.html">capítulo 9</a>) diagonaliza una simétrica de las dos maneras a la vez. Qué se conserva:</p></div><div class="enunciado enunciado-proposicion" id="c10-invariantes"><p class="enunciado-t"><b>Proposición 10.7</b> <span class="nombre">(lo que conserva la congruencia)</span></p><p>Si <span class="math">B=P^{\mathsf T}AP</span> con <span class="math">P</span> invertible, entonces <span class="math">\operatorname{rg}B=\operatorname{rg}A</span>; <span class="math">B</span> es simétrica si y solo si lo es <span class="math">A</span>; y <span class="math">\det B=(\det P)^2\det A</span>, así que el <b>signo</b> del determinante se conserva pero no su valor. No se conservan los autovalores ni la traza.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-invariantes">Proposición 10.7</a></summary><p>Multiplicar por invertibles no cambia el rango (<a href="https://aaramirez.github.io/mate-algebra-lineal/08-rango.html" target="_blank" rel="noopener">capítulo 8 de Álgebra lineal</a>). <span class="math">B^{\mathsf T}=P^{\mathsf T}A^{\mathsf T}P</span>, que es <span class="math">B</span> exactamente cuando <span class="math">A^{\mathsf T}=A</span>. El determinante sale de <span class="math">\det(P^{\mathsf T})=\det P</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/04-determinantes.html" target="_blank" rel="noopener">capítulo 4 de Álgebra lineal</a>). Para la traza, con <span class="math">A=I</span> y <span class="math">P=\operatorname{diag}(1,2)</span> se tiene <span class="math">P^{\mathsf T}AP=\operatorname{diag}(1,4)</span>: la traza pasa de <span class="math">2</span> a <span class="math">5</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Dos descripciones del mismo punto. El punto u igual a tres, cuatro se escribe con coordenadas tres, cuatro en la base canónica y con coordenadas menos uno, cinco en la base formada por los vectores dos, uno y uno, uno. Las coordenadas se relacionan por x igual a P y. La forma toma el mismo valor, setenta y tres, en las dos descripciones, pero con distinta matriz: uno, dos, dos, uno en la canónica y trece, nueve, nueve, seis en la base nueva.">
+<defs><marker id="m10-d3-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m10-d3-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d3-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL MISMO PUNTO, DOS COORDENADAS, UNA FORMA CON DOS MATRICES</text>
+<path d="M30 378 L30 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M71.25 378 L71.25 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M112.5 378 L112.5 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M153.75 378 L153.75 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M195 378 L195 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M236.25 378 L236.25 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M277.5 378 L277.5 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M318.75 378 L318.75 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M360 378 L360 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 378 L360 378" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 336.75 L360 336.75" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 295.5 L360 295.5" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 254.25 L360 254.25" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 213 L360 213" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 171.75 L360 171.75" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 130.5 L360 130.5" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 89.25 L360 89.25" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 48 L360 48" class="ln" style="stroke:var(--line);stroke-width:.7"/>
+<path d="M30 295.5 L360 295.5" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M153.75 378 L153.75 48" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M153.75 295.5 L236.25 254.25" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#m10-d3-a)"/>
+<path d="M153.75 295.5 L195 254.25" class="ln" style="stroke:var(--accent);stroke-width:3" marker-end="url(#m10-d3-b)"/>
+<path d="M153.75 295.5 L71.25 336.75" class="ln" style="stroke:var(--c-apl);stroke-width:1.8;stroke-dasharray:5 3" marker-end="url(#m10-d3-a)"/>
+<path d="M71.25 336.75 L277.5 130.5" class="ln" style="stroke:var(--accent);stroke-width:1.8;stroke-dasharray:5 3" marker-end="url(#m10-d3-b)"/>
+<path d="M153.75 295.5 L277.5 130.5" class="ln" style="stroke:var(--warm);stroke-width:3.2" marker-end="url(#m10-d3-c)"/>
+<circle cx="277.5" cy="130.5" r="6" style="fill:var(--warm)"/>
+<text x="287.5" y="122.5" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">u = (3, 4)</text>
+<text x="246.25" y="270.25" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">p₁ = (2, 1)</text>
+<text x="187" y="246.25" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">p₂</text>
+<rect x="385" y="48" width="355" height="330" rx="10" class="caja c-red"/>
+<text x="562" y="74" class="t t-b" text-anchor="middle">Coordenadas</text>
+<text x="562" y="100" class="t t-s t-mono" text-anchor="middle">x = (3, 4)  en la base canónica</text>
+<text x="562" y="122" class="t t-s t-mono" text-anchor="middle">y = (−1, 5)  en {p₁, p₂}</text>
+<text x="562" y="148" class="t t-s t-mono t-b" text-anchor="middle">x = P y,   P = (2 1 ; 1 1)</text>
+<path d="M400 166 L725 166" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<text x="562" y="192" class="t t-b" text-anchor="middle">La forma, vista desde cada base</text>
+<text x="562" y="218" class="t t-s t-mono" text-anchor="middle">xᵀ A x = 3² + 4·3·4 + 4² = 73</text>
+<text x="562" y="240" class="t t-s t-mono" text-anchor="middle">A = (1 2 ; 2 1)</text>
+<text x="562" y="268" class="t t-s t-mono" text-anchor="middle">yᵀ (PᵀAP) y = 13 − 90 + 150 = 73</text>
+<text x="562" y="290" class="t t-s t-mono" text-anchor="middle">PᵀAP = (13 9 ; 9 6)</text>
+<text x="562" y="326" class="t t-s t-b" text-anchor="middle">El valor es el mismo; la matriz cambia</text>
+<text x="562" y="346" class="t t-s t-b" text-anchor="middle">por congruencia, PᵀAP.</text>
+</svg></div><figcaption><b>Dos descripciones del mismo punto.</b> Las coordenadas <span class="math">\mathbf x</span> (base canónica) y <span class="math">\mathbf y</span> (base nueva) se relacionan por <span class="math">\mathbf x=P\mathbf y</span>; la forma vale lo mismo en las dos, <span class="math">\mathbf x^{\mathsf T}A\mathbf x=\mathbf y^{\mathsf T}(P^{\mathsf T}AP)\mathbf y</span>, pero con distinta matriz.</figcaption></figure><figure class="fig fig-comparacion" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Semejanza frente a congruencia, con la misma matriz A igual a uno, dos, dos, uno y el mismo cambio de base P igual a dos, uno, uno, uno. A la izquierda, P inversa A P, que representa a un operador: da la matriz menos uno, cero, seis, tres, conserva los autovalores tres y menos uno, la traza dos y el determinante menos tres, y no conserva la simetría. A la derecha, P transpuesta A P, que representa a una forma: da trece, nueve, nueve, seis, conserva la simetría, el rango y los signos, un positivo y un negativo, y cambia los autovalores y la traza, que pasa a diecinueve.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">SEMEJANZA FRENTE A CONGRUENCIA (A = (1 2 ; 2 1), P = (2 1 ; 1 1))</text>
+<rect x="20" y="44" width="355" height="40" rx="8" class="caja c-red"/>
+<rect x="385" y="44" width="355" height="40" rx="8" class="caja c-apl"/>
+<text x="197" y="69" class="t t-b" text-anchor="middle">P⁻¹ A P  (semejanza: un operador)</text>
+<text x="562" y="69" class="t t-b" text-anchor="middle">Pᵀ A P  (congruencia: una forma)</text>
+<rect x="20" y="94" width="720" height="44" rx="8" class="caja"/>
+<text x="30" y="121" class="t t-s t-b" text-anchor="start">matriz resultante</text>
+<text x="310" y="121" class="t t-s t-mono" text-anchor="middle">(−1 0 ; 6 3)</text>
+<text x="600" y="121" class="t t-s t-mono" text-anchor="middle">(13 9 ; 9 6)</text>
+<path d="M480 98 L480 134" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<rect x="20" y="144" width="720" height="44" rx="8" class="caja"/>
+<text x="30" y="171" class="t t-s t-b" text-anchor="start">autovalores</text>
+<text x="310" y="171" class="t t-s" text-anchor="middle">3 y −1: se conservan</text>
+<text x="600" y="171" class="t t-s" text-anchor="middle">≈ 19,16 y −0,16: cambian</text>
+<path d="M480 148 L480 184" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="459" cy="166" r="6" style="fill:var(--good)"/>
+<circle cx="726" cy="166" r="6" style="fill:var(--warm)"/>
+<rect x="20" y="194" width="720" height="44" rx="8" class="caja"/>
+<text x="30" y="221" class="t t-s t-b" text-anchor="start">traza</text>
+<text x="310" y="221" class="t t-s" text-anchor="middle">2: se conserva</text>
+<text x="600" y="221" class="t t-s" text-anchor="middle">19: cambia</text>
+<path d="M480 198 L480 234" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="459" cy="216" r="6" style="fill:var(--good)"/>
+<circle cx="726" cy="216" r="6" style="fill:var(--warm)"/>
+<rect x="20" y="244" width="720" height="44" rx="8" class="caja"/>
+<text x="30" y="271" class="t t-s t-b" text-anchor="start">determinante</text>
+<text x="310" y="271" class="t t-s" text-anchor="middle">−3: se conserva</text>
+<text x="600" y="271" class="t t-s" text-anchor="middle">−3 (= det P² · det A)</text>
+<path d="M480 248 L480 284" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="459" cy="266" r="6" style="fill:var(--good)"/>
+<circle cx="726" cy="266" r="6" style="fill:var(--good)"/>
+<rect x="20" y="294" width="720" height="44" rx="8" class="caja"/>
+<text x="30" y="321" class="t t-s t-b" text-anchor="start">simétrica</text>
+<text x="310" y="321" class="t t-s" text-anchor="middle">no: se pierde</text>
+<text x="600" y="321" class="t t-s" text-anchor="middle">sí: se conserva</text>
+<path d="M480 298 L480 334" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="459" cy="316" r="6" style="fill:var(--warm)"/>
+<circle cx="726" cy="316" r="6" style="fill:var(--good)"/>
+<rect x="20" y="344" width="720" height="44" rx="8" class="caja"/>
+<text x="30" y="371" class="t t-s t-b" text-anchor="start">rango y signos (p, q)</text>
+<text x="310" y="371" class="t t-s" text-anchor="middle">no aplica (no es simétrica)</text>
+<text x="600" y="371" class="t t-s" text-anchor="middle">(1, 1): se conservan</text>
+<path d="M480 348 L480 384" class="ln" style="stroke:var(--line);stroke-width:1"/>
+<circle cx="459" cy="366" r="6" style="fill:var(--warm)"/>
+<circle cx="726" cy="366" r="6" style="fill:var(--good)"/>
+<text x="380" y="408" class="t t-s t-m" text-anchor="middle">Verde: se conserva.  Rojo: cambia.  En general coinciden solo si PᵀP = I (P ortogonal).</text>
+</svg></div><figcaption><b>Semejanza frente a congruencia.</b> Con los mismos <span class="math">A</span> y <span class="math">P</span>: <span class="math">P^{-1}AP</span> conserva autovalores, traza y determinante; <span class="math">P^{\mathsf T}AP</span> conserva el rango y los signos (lo que se demuestra en este capítulo) y cambia los autovalores.</figcaption></figure><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Congruencia frente a semejanza: aplica el mismo cambio de base de las dos maneras y mira qué se conserva en cada caso</h3></div><p class="hint">Elige una simétrica <span class="math">A</span> y una base (las columnas de <span class="math">P</span>). El laboratorio calcula <span class="math">P^{-1}AP</span> y <span class="math">P^{\mathsf T}AP</span> con fracciones exactas y compara traza, determinante, autovalores y signos. Con una <span class="math">P</span> ortogonal los dos resultados coinciden.</p><style>
+[id="10-lab-1"] .ala10a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="10-lab-1"] .ala10a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="10-lab-1"] .ala10a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-1"] .ala10a-ed input[readonly]{background:var(--paper);color:var(--muted)}
+[id="10-lab-1"] .ala10a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="10-lab-1"] .ala10a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .ala10a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="10-lab-1"] .ala10a-par canvas{min-width:0}
+@media (max-width:640px){[id="10-lab-1"] .ala10a-par{grid-template-columns:minmax(0,1fr)}}
+[id="10-lab-1"] .readout .big{display:block}
+[id="10-lab-1"] .ala10a-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;margin:2px 0}
+[id="10-lab-1"] .ala10a-t th,[id="10-lab-1"] .ala10a-t td{padding:2px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="10-lab-1"] .ala10a-t th{color:var(--muted);font-weight:600}
+[id="10-lab-1"] .ala10a-t td:first-child,[id="10-lab-1"] .ala10a-t th:first-child{text-align:left}
+[id="10-lab-1"] .ala10a-sl{display:flex;flex-wrap:wrap;gap:6px 18px}
+[id="10-lab-1"] .ala10a-sl label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="10-lab-1"] .ala10a-ed input{width:3.9em}
+</style>
+<div class="opciones">
+  <label>Forma (matriz simétrica A)
+    <select id="ala10a-preA">
+      <option value="1,2,1" selected>La silla (1 2 ; 2 1)</option>
+      <option value="2,1,2">A₁ = (2 1 ; 1 2)</option>
+      <option value="1,0,-1">diag(1, −1)</option>
+      <option value="1,0,1">La identidad</option>
+      <option value="2,-1,2">(2 −1 ; −1 2)</option>
+    </select></label>
+  <label>Cambio de base P (columnas = base nueva)
+    <select id="ala10a-preP">
+      <option value="2,1,1,1" selected>{(2,1),(1,1)} (la de referencia)</option>
+      <option value="1,1,0,1">{(1,0),(1,1)}</option>
+      <option value="0.6,-0.8,0.8,0.6">ortogonal: giro (0,6 −0,8 ; 0,8 0,6)</option>
+      <option value="1,0,0,2">escala {(1,0),(0,2)}</option>
+      <option value="0,1,1,0">intercambio de ejes</option>
+    </select></label>
+</div>
+<div class="ala10a-fila">
+  <div><b>A</b> <div class="ala10a-ed" role="group" aria-label="Entradas de la matriz simétrica A"><input type="number" step="1" min="-5" max="5" id="ala10a-a" aria-label="a11"><input type="number" step="1" min="-5" max="5" id="ala10a-b" aria-label="a12"><input type="number" step="1" id="ala10a-b2" aria-label="a21 (igual a a12)" readonly tabindex="-1"><input type="number" step="1" min="-5" max="5" id="ala10a-d" aria-label="a22"></div></div>
+  <div><b>P</b> <div class="ala10a-ed" role="group" aria-label="Entradas de la matriz P"><input type="number" step="0.1" min="-3" max="3" id="ala10a-p11" aria-label="p11"><input type="number" step="0.1" min="-3" max="3" id="ala10a-p12" aria-label="p12"><input type="number" step="0.1" min="-3" max="3" id="ala10a-p21" aria-label="p21"><input type="number" step="0.1" min="-3" max="3" id="ala10a-p22" aria-label="p22"></div></div>
+</div>
+<div class="ala10a-par">
+  <canvas id="ala10a-c1" role="img" aria-label="Plano de las coordenadas originales con la curva de nivel x transpuesta A x igual a uno en azul y los vectores de la base nueva, las columnas de P, en violeta y verde."></canvas>
+  <canvas id="ala10a-c2" role="img" aria-label="Plano de las coordenadas nuevas y: la misma curva vista en la base nueva, con ecuación y transpuesta, P transpuesta A P, y igual a uno."></canvas>
+</div>
+<p class="hint">A la izquierda, la forma en las coordenadas de siempre y la base nueva; a la derecha, la misma forma en las coordenadas nuevas, con matriz PᵀAP. Compara la tabla de abajo.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>la curva xᵀAx = 1 (y su versión en la base nueva)</span><span><i style="background:var(--c-apl)"></i>p₁ (primera columna de P)</span><span><i style="background:var(--good)"></i>p₂ (segunda columna de P)</span></div>
+<div class="readout texto" id="ala10a-out" aria-live="polite"></div></div></section>
+<section><h2>Formas simétricas y su diagonalización</h2><div class="prose"><p>La mejor base para una forma es la que deja la matriz diagonal, porque entonces <span class="math">B(\mathbf u,\mathbf v)=\sum d_ix_iy_i</span>. Que existe lo asegura el teorema siguiente, y su demostración es un algoritmo.</p></div><div class="enunciado enunciado-teorema" id="c10-diagonalizar"><p class="enunciado-t"><b>Teorema 10.8</b> <span class="nombre">(diagonalización de formas simétricas)</span></p><p>Sea <span class="math">B</span> una forma bilineal simétrica sobre un espacio real o complejo <span class="math">V</span> de dimensión <span class="math">n</span>. Existe una base <span class="math">\mathcal B=\{\mathbf v_1,\dots,\mathbf v_n\}</span> de <span class="math">V</span> con <span class="math">B(\mathbf v_i,\mathbf v_j)=0</span> si <span class="math">i\ne j</span>; es decir, <span class="math">[B]_{\mathcal B}</span> es diagonal. Con matrices: toda simétrica <span class="math">A</span> es congruente a una diagonal, <span class="math">P^{\mathsf T}AP=D</span>.</p></div><div class="prose"><p>La idea: se busca un vector con <span class="math">B(\mathbf v,\mathbf v)\ne0</span>, se separa su recta y se continúa con lo que es <span class="math">B</span>-perpendicular a él.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-diagonalizar">Teorema 10.8</a></summary><p>Inducción sobre <span class="math">n</span>; con <span class="math">n=1</span> cualquier base sirve. Si <span class="math">B(\mathbf v,\mathbf v)=0</span> para todo <span class="math">\mathbf v</span>, la identidad <span class="math">B(\mathbf u,\mathbf v)=\tfrac12\bigl(B(\mathbf u+\mathbf v,\mathbf u+\mathbf v)-B(\mathbf u,\mathbf u)-B(\mathbf v,\mathbf v)\bigr)</span> (que usa la simetría) da <span class="math">B=0</span>, y toda base es buena. Si no, hay <span class="math">\mathbf v_1</span> con <span class="math">B(\mathbf v_1,\mathbf v_1)\ne0</span>. Sea <span class="math">W=\{\mathbf w:B(\mathbf v_1,\mathbf w)=0\}</span>, el núcleo de un funcional no nulo (<span class="math">\mathbf w\mapsto B(\mathbf v_1,\mathbf w)</span>), de dimensión <span class="math">n-1</span> (<a class="ref" href="01-espacio-dual.html#c01-hiperplano">Definición 1.20</a>). Como <span class="math">\mathbf v_1\notin W</span>, <span class="math">V=\operatorname{gen}\{\mathbf v_1\}\oplus W</span>. La restricción de <span class="math">B</span> a <span class="math">W</span> es simétrica; por hipótesis de inducción <span class="math">W</span> tiene una base <span class="math">\mathbf v_2,\dots,\mathbf v_n</span> de vectores dos a dos <span class="math">B</span>-perpendiculares; y cada uno lo es de <span class="math">\mathbf v_1</span> por estar en <span class="math">W</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>En la práctica se hace con <b>completar cuadrados</b> (<i>completing the square</i>), el método de Lagrange (<i>Lagrange's method</i>): se escoge una variable con coeficiente cuadrático no nulo, se agrupan todos los términos donde aparece en un cuadrado perfecto y se sigue con lo que queda. Es la eliminación gaussiana, aplicada igual a filas y a columnas.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-lagrange"><p class="enunciado-t"><b>Ejemplo 10.9</b> <span class="nombre">(completar cuadrados con la forma de referencia)</span></p><p>Con <span class="math">q(x,y,z)=x^2+4xy+y^2-z^2</span>: <span class="math">x^2+4xy=(x+2y)^2-4y^2</span>, así que <span class="math">q=(x+2y)^2-3y^2-z^2</span>. Con <span class="math">y_1=x+2y</span>, <span class="math">y_2=y</span>, <span class="math">y_3=z</span> (o sea <span class="math">x=y_1-2y_2</span>) la forma es <span class="math">y_1^2-3y_2^2-y_3^2</span>, y la base es <span class="math">P=\begin{pmatrix}1&amp;-2&amp;0\\0&amp;1&amp;0\\0&amp;0&amp;1\end{pmatrix}</span>: <span class="math">P^{\mathsf T}AP=\operatorname{diag}(1,-3,-1)</span> para <span class="math">A=\begin{pmatrix}1&amp;2&amp;0\\2&amp;1&amp;0\\0&amp;0&amp;-1\end{pmatrix}</span>. Si no hay ningún término cuadrático, como en <span class="math">2xy</span>, se sustituye <span class="math">x=u+v</span>, <span class="math">y=u-v</span> para obtener <span class="math">2u^2-2v^2</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-h"><p class="enunciado-t"><b>Ejemplo 10.10</b> <span class="nombre">(el algoritmo sobre una matriz de 3×3)</span></p><p>Con <span class="math">H=\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}</span>: el pivote es <span class="math">2</span>; la fila 2 más <span class="math">\tfrac12</span> de la fila 1 (y lo mismo en las columnas) deja <span class="math">\begin{pmatrix}2&amp;0&amp;0\\0&amp;\tfrac32&amp;-1\\0&amp;-1&amp;2\end{pmatrix}</span>. El nuevo pivote es <span class="math">\tfrac32</span>; la fila 3 más <span class="math">\tfrac23</span> de la fila 2 deja <span class="math">\operatorname{diag}\bigl(2,\tfrac32,\tfrac43\bigr)</span>. Son los pivotes de siempre, y todos positivos.</p></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="El algoritmo de Lagrange para diagonalizar una forma simétrica por congruencia. Se recorre la diagonal con el índice k. Si el pivote a k k es distinto de cero, se elimina por filas y columnas a la vez. Si es cero pero otro elemento diagonal más abajo no, se intercambian. Si toda la diagonal restante es cero pero hay una entrada a k j distinta de cero, se suma la variable j a la k y aparece un cuadrado. Si toda la fila es cero, se pasa al siguiente. Al terminar la matriz es diagonal.">
+<defs><marker id="m10-d5-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m10-d5-b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker><marker id="m10-d5-c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m10-d5-d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL ALGORITMO DE LAGRANGE: COMPLETAR CUADRADOS POR FILAS Y COLUMNAS</text>
+<rect x="20" y="50" width="190" height="70" rx="10" class="caja c-red"/>
+<text x="115" y="74" class="t t-b" text-anchor="middle">Para k = 1, …, n</text>
+<text x="115" y="110" class="t t-s" text-anchor="middle">mira el pivote aₖₖ</text>
+<path d="M212 85 L252 85" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m10-d5-a)"/>
+<rect x="254" y="50" width="210" height="70" rx="10" class="caja c-enl"/>
+<text x="359" y="78" class="t t-b" text-anchor="middle">¿aₖₖ ≠ 0?</text>
+<text x="359" y="100" class="t t-s" text-anchor="middle"></text>
+<path d="M466 85 L516 85" class="ln" style="stroke:var(--good);stroke-width:2.2" marker-end="url(#m10-d5-b)"/>
+<text x="491" y="74" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="518" y="50" width="222" height="86" rx="10" class="caja c-apl"/>
+<text x="629" y="74" class="t t-b" text-anchor="middle">Eliminar</text>
+<text x="629" y="98" class="t t-s t-mono" text-anchor="middle">Fᵢ ← Fᵢ − (aᵢₖ/aₖₖ) Fₖ</text>
+<text x="629" y="116" class="t t-s" text-anchor="middle">y lo mismo en columnas</text>
+<path d="M359 122 L359 166" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#m10-d5-c)"/>
+<text x="372" y="148" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="254" y="168" width="210" height="70" rx="10" class="caja c-enl"/>
+<text x="359" y="196" class="t t-b" text-anchor="middle">¿algún aⱼⱼ ≠ 0</text>
+<text x="359" y="216" class="t t-b" text-anchor="middle">con j &gt; k?</text>
+<path d="M252 203 L196 203" class="ln" style="stroke:var(--good);stroke-width:2.2" marker-end="url(#m10-d5-b)"/>
+<text x="224" y="192" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="20" y="168" width="174" height="86" rx="10" class="caja c-fis"/>
+<text x="107" y="192" class="t t-b" text-anchor="middle">Intercambiar</text>
+<text x="107" y="214" class="t t-s" text-anchor="middle">variables k y j</text>
+<text x="107" y="234" class="t t-s" text-anchor="middle">(pivote ahora ≠ 0)</text>
+<path d="M359 240 L359 284" class="ln" style="stroke:var(--warm);stroke-width:2.2" marker-end="url(#m10-d5-c)"/>
+<text x="372" y="266" class="t t-s t-b" text-anchor="start" style="fill:var(--warm)">no</text>
+<rect x="254" y="286" width="210" height="70" rx="10" class="caja c-enl"/>
+<text x="359" y="314" class="t t-b" text-anchor="middle">¿algún aₖⱼ ≠ 0</text>
+<text x="359" y="334" class="t t-b" text-anchor="middle">con j &gt; k?</text>
+<path d="M466 321 L516 321" class="ln" style="stroke:var(--good);stroke-width:2.2" marker-end="url(#m10-d5-b)"/>
+<text x="491" y="310" class="t t-s t-b" text-anchor="middle" style="fill:var(--good)">sí</text>
+<rect x="518" y="270" width="222" height="100" rx="10" class="caja c-tra"/>
+<text x="629" y="294" class="t t-b" text-anchor="middle">Sumar</text>
+<text x="629" y="318" class="t t-s t-mono" text-anchor="middle">xₖ ← xₖ + xⱼ</text>
+<text x="629" y="338" class="t t-s" text-anchor="middle">aparece aₖₖ = 2aₖⱼ ≠ 0</text>
+<text x="629" y="356" class="t t-s" text-anchor="middle">y se vuelve a empezar</text>
+<path d="M252 321 L196 321" class="ln" style="stroke:var(--muted);stroke-width:2.2" marker-end="url(#m10-d5-d)"/>
+<text x="224" y="310" class="t t-s t-b" text-anchor="middle">no</text>
+<rect x="20" y="286" width="174" height="70" rx="10" class="caja c-red"/>
+<text x="107" y="310" class="t t-b" text-anchor="middle">Fila nula</text>
+<text x="107" y="332" class="t t-s" text-anchor="middle">pasa a k + 1</text>
+<text x="380" y="396" class="t t-s t-b" text-anchor="middle">Al terminar los n pasos: PᵀAP = D diagonal, con P el producto de todos los cambios.</text>
+</svg></div><figcaption><b>El algoritmo de Lagrange.</b> Si el pivote es no nulo: se elimina por filas y columnas a la vez. Si es nulo y otro elemento diagonal no: se intercambia. Si toda la diagonal es nula pero hay una entrada <span class="math">a_{ij}\neq0</span>: se suma la variable <span class="math">j</span> a la <span class="math">i</span> y aparece un cuadrado. Al terminar, la matriz es diagonal.</figcaption></figure><div class="prose"><p>Una observación que anuncia lo que sigue. Los autovalores de la misma <span class="math">A</span> son <span class="math">3,-1,-1</span> (el teorema espectral), mientras que la diagonal de arriba es <span class="math">1,-3,-1</span>. Los números son distintos, porque la base no es la misma, pero en los dos casos hay <b>un positivo y dos negativos</b>.</p></div><div class="lab" id="10-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Completar cuadrados: diagonaliza una forma de dos o tres variables paso a paso y mira la matriz quedar diagonal por congruencia</h3></div><p class="hint">Elige o escribe una forma simétrica y avanza un paso a la vez. En cada paso se aplica una operación a filas y columnas, se muestra la matriz como un mapa de colores y se acumula la matriz <span class="math">P</span> del cambio de base. Al final comprueba <span class="math">P^{\mathsf T}AP=D</span> y escribe la forma como suma de cuadrados.</p><style>
+[id="10-lab-3"] .ala10c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="10-lab-3"] .ala10c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="10-lab-3"] .ala10c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-3"] .ala10c-ed input[readonly]{background:var(--paper);color:var(--muted)}
+[id="10-lab-3"] .ala10c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="10-lab-3"] .ala10c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="10-lab-3"] .ala10c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="10-lab-3"] .ala10c-par canvas{min-width:0}
+@media (max-width:640px){[id="10-lab-3"] .ala10c-par{grid-template-columns:minmax(0,1fr)}}
+[id="10-lab-3"] .readout .big{display:block}
+[id="10-lab-3"] .ala10c-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;margin:2px 0}
+[id="10-lab-3"] .ala10c-t th,[id="10-lab-3"] .ala10c-t td{padding:2px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="10-lab-3"] .ala10c-t th{color:var(--muted);font-weight:600}
+[id="10-lab-3"] .ala10c-t td:first-child,[id="10-lab-3"] .ala10c-t th:first-child{text-align:left}
+[id="10-lab-3"] .ala10c-sl{display:flex;flex-wrap:wrap;gap:6px 18px}
+[id="10-lab-3"] .ala10c-sl label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+
+</style>
+<div class="opciones">
+  <label>Forma de partida
+    <select id="ala10c-pre">
+      <option value="3|1,2,0,2,1,0,0,0,-1" selected>x² + 4xy + y² − z²  (la de referencia)</option>
+      <option value="3|2,-1,0,-1,2,-1,0,-1,2">2x² − 2xy + 2y² − 2yz + 2z²  (definida positiva)</option>
+      <option value="3|0,1,0,1,0,1,0,1,0">2xy + 2yz  (sin cuadrados)</option>
+      <option value="2|0,1,1,0">2xy  (2 variables, sin cuadrados)</option>
+      <option value="2|1,2,2,1">x² + 4xy + y²</option>
+      <option value="3|1,1,0,1,1,0,0,0,0">(x + y)²  (semidefinida)</option>
+    </select></label>
+</div>
+<div class="ala10c-fila">
+  <label>Variables <select id="ala10c-n"><option value="2">2 (x, y)</option><option value="3" selected>3 (x, y, z)</option></select></label>
+  <div><b>A (simétrica)</b> <div class="ala10c-ed" id="ala10c-ed" style="--nc:3" role="group" aria-label="Entradas de la matriz simétrica A"></div></div>
+</div>
+<div class="btns"><button type="button" class="primary" id="ala10c-sig">Siguiente paso</button><button type="button" id="ala10c-ant">Paso anterior</button><button type="button" id="ala10c-todo">Hasta el final</button><button type="button" id="ala10c-rei">Reiniciar</button></div>
+<canvas id="ala10c-cv" role="img" aria-label="Mapa de colores de la matriz de la forma: azul para entradas positivas, anaranjado para negativas y sin color para ceros. Con cada paso las entradas fuera de la diagonal se apagan hasta que la matriz queda diagonal."></canvas>
+<p class="hint">Cada paso resta un múltiplo de una fila de otra y hace lo mismo con las columnas (o intercambia variables). Mira cómo se apagan las entradas fuera de la diagonal.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>entrada positiva</span><span><i style="background:var(--warm)"></i>entrada negativa</span><span><i style="background:var(--muted)"></i>cero</span></div>
+<div class="readout texto" id="ala10c-out" aria-live="polite"></div></div></section>
+<section><h2>La ley de inercia de Sylvester, con demostración</h2><div class="prose"><p>Dos bases distintas dan dos diagonales distintas. ¿Hay algo de ellas que no cambie? Sí: la <b>ley de inercia de Sylvester</b> (<i>Sylvester's law of inertia</i>), lo más importante del capítulo.</p></div><div class="enunciado enunciado-teorema" id="c10-sylvester"><p class="enunciado-t"><b>Teorema 10.11</b> <span class="nombre">(ley de inercia de Sylvester)</span></p><p>Sea <span class="math">B</span> una forma bilineal simétrica real. Si en una base <span class="math">B</span> tiene matriz diagonal con <span class="math">p</span> entradas positivas, <span class="math">q</span> negativas y <span class="math">z</span> nulas, y en otra con <span class="math">p'</span>, <span class="math">q'</span>, <span class="math">z'</span>, entonces <span class="math">p=p'</span>, <span class="math">q=q'</span> y <span class="math">z=z'</span>.</p></div><div class="prose"><p>La idea: si hubiera más positivos en una base que en otra, el subespacio de los positivos de la primera y el de los no positivos de la segunda se cortarían en un vector que sería a la vez estrictamente positivo y no positivo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-sylvester">Teorema 10.11</a></summary><p>Sean <span class="math">\mathbf v_1,\dots,\mathbf v_n</span> y <span class="math">\mathbf w_1,\dots,\mathbf w_n</span> las dos bases (<span class="math">B</span>-perpendiculares), cada una ordenada con los positivos primero, luego los negativos y al final los nulos. Supón <span class="math">p&gt;p'</span> y sea <span class="math">V_+=\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_p\}</span> (los vectores con <span class="math">B(\mathbf v_i,\mathbf v_i)&gt;0</span>) y <span class="math">W_{\le}=\operatorname{gen}\{\mathbf w_{p'+1},\dots,\mathbf w_n\}</span> (los <span class="math">\mathbf w_j</span> con <span class="math">B(\mathbf w_j,\mathbf w_j)\le0</span>). Si <span class="math">\mathbf v=\sum_{i\le p}c_i\mathbf v_i\ne\mathbf 0</span> en <span class="math">V_+</span>, entonces <span class="math">B(\mathbf v,\mathbf v)=\sum c_i^2B(\mathbf v_i,\mathbf v_i)&gt;0</span>. Si <span class="math">\mathbf w=\sum_{j&gt;p'}d_j\mathbf w_j\in W_\le</span>, <span class="math">B(\mathbf w,\mathbf w)=\sum d_j^2B(\mathbf w_j,\mathbf w_j)\le0</span>. Por la fórmula de Grassmann (<a href="https://aaramirez.github.io/mate-algebra-lineal/07-bases-y-dimension.html" target="_blank" rel="noopener">capítulo 7 de Álgebra lineal</a>), <span class="math">\dim(V_+\cap W_\le)\ge p+(n-p')-n=p-p'&gt;0</span>: existe <span class="math">\mathbf u\ne\mathbf 0</span> en la intersección, con <span class="math">B(\mathbf u,\mathbf u)&gt;0</span> y <span class="math">\le0</span> a la vez. Contradicción, así que <span class="math">p\le p'</span>; por simetría, <span class="math">p=p'</span>. Aplicando esto a <span class="math">-B</span> (que intercambia positivos y negativos) se obtiene <span class="math">q=q'</span>, y <span class="math">z=n-p-q=z'</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c10-ej-sylvester"><p class="enunciado-t"><b>Ejemplo 10.12</b> <span class="nombre">(la misma forma con dos bases)</span></p><p>Con <span class="math">q=x^2+4xy+y^2-z^2</span>: la base de completar cuadrados da <span class="math">\operatorname{diag}(1,-3,-1)</span> y la de autovectores ortonormales da <span class="math">\operatorname{diag}(3,-1,-1)</span>. Los números cambian (<span class="math">1</span> y <span class="math">3</span>, <span class="math">-3</span> y <span class="math">-1</span>), pero los signos son <span class="math">(+,-,-)</span> en ambas. Cualquier otra base diagonal tendrá exactamente un positivo y dos negativos.</p></div><figure class="fig fig-comparacion" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Sylvester: dos diagonalizaciones de la misma forma, con valores distintos y los mismos signos. A la izquierda, completar cuadrados da la diagonal uno, menos tres, menos uno. A la derecha, los autovalores dan tres, menos uno, menos uno. En las dos hay un valor positivo y dos negativos: la inercia es uno, dos, cero, aunque los números cambien.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LEY DE INERCIA: LOS NÚMEROS CAMBIAN, LOS SIGNOS NO</text>
+<rect x="20" y="44" width="345" height="320" rx="10" class="caja c-red"/>
+<text x="192" y="70" class="t t-b" text-anchor="middle">Completar cuadrados</text>
+<text x="192" y="90" class="t t-s t-m" text-anchor="middle">Pᵀ A P = diag(1, −3, −1)</text>
+<path d="M50 190 L335 190" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="80" y="164" width="52" height="26" rx="3" class="" style="fill:var(--good);fill-opacity:.85;stroke:none"/>
+<text x="106" y="156" class="t t-b t-mono" text-anchor="middle">+1</text>
+<text x="106" y="306" class="t t-s t-m" text-anchor="middle">d₁</text>
+<rect x="168" y="190" width="52" height="78" rx="3" class="" style="fill:var(--warm);fill-opacity:.85;stroke:none"/>
+<text x="194" y="288" class="t t-b t-mono" text-anchor="middle">−3</text>
+<text x="194" y="306" class="t t-s t-m" text-anchor="middle">d₂</text>
+<rect x="256" y="190" width="52" height="26" rx="3" class="" style="fill:var(--warm);fill-opacity:.85;stroke:none"/>
+<text x="282" y="236" class="t t-b t-mono" text-anchor="middle">−1</text>
+<text x="282" y="306" class="t t-s t-m" text-anchor="middle">d₃</text>
+<text x="192" y="332" class="t t-b t-mono" text-anchor="middle">(p, q, z) = (1, 2, 0)</text>
+<text x="192" y="352" class="t t-s" text-anchor="middle">rango 3, signatura −1</text>
+<rect x="395" y="44" width="345" height="320" rx="10" class="caja c-apl"/>
+<text x="567" y="70" class="t t-b" text-anchor="middle">Autovalores (base ortonormal)</text>
+<text x="567" y="90" class="t t-s t-m" text-anchor="middle">Qᵀ A Q = diag(3, −1, −1)</text>
+<path d="M425 190 L710 190" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<rect x="455" y="112" width="52" height="78" rx="3" class="" style="fill:var(--good);fill-opacity:.85;stroke:none"/>
+<text x="481" y="104" class="t t-b t-mono" text-anchor="middle">+3</text>
+<text x="481" y="306" class="t t-s t-m" text-anchor="middle">d₁</text>
+<rect x="543" y="190" width="52" height="26" rx="3" class="" style="fill:var(--warm);fill-opacity:.85;stroke:none"/>
+<text x="569" y="236" class="t t-b t-mono" text-anchor="middle">−1</text>
+<text x="569" y="306" class="t t-s t-m" text-anchor="middle">d₂</text>
+<rect x="631" y="190" width="52" height="26" rx="3" class="" style="fill:var(--warm);fill-opacity:.85;stroke:none"/>
+<text x="657" y="236" class="t t-b t-mono" text-anchor="middle">−1</text>
+<text x="657" y="306" class="t t-s t-m" text-anchor="middle">d₃</text>
+<text x="567" y="332" class="t t-b t-mono" text-anchor="middle">(p, q, z) = (1, 2, 0)</text>
+<text x="567" y="352" class="t t-s" text-anchor="middle">rango 3, signatura −1</text>
+<text x="380" y="388" class="t t-s t-b" text-anchor="middle">La forma es la misma: q = x² + 4xy + y² − z². Cambia la base, no la cuenta.</text>
+<text x="380" y="410" class="t t-s t-m" text-anchor="middle">Ninguna base diagonal puede tener otra cantidad de positivos, negativos o ceros.</text>
+</svg></div><figcaption><b>Dos bases, los mismos signos.</b> A la izquierda, la diagonal por completar cuadrados; a la derecha, la de autovalores. Los valores difieren, y las barras hacia arriba (positivas) y hacia abajo (negativas) se cuentan igual: uno y dos.</figcaption></figure><div class="lab" id="10-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sylvester: diagonaliza la misma forma con dos bases distintas y mira que los números cambian pero no la cantidad de positivos, negativos y ceros</h3></div><p class="hint">Elige una forma de tres variables. El laboratorio la diagonaliza de tres maneras (completar cuadrados empezando por <span class="math">x</span>, empezando por <span class="math">z</span>, y con autovalores) y muestra las tres diagonales y el recuento de signos, que coincide.</p><style>
+[id="10-lab-4"] .ala10d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="10-lab-4"] .ala10d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="10-lab-4"] .ala10d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-4"] .ala10d-ed input[readonly]{background:var(--paper);color:var(--muted)}
+[id="10-lab-4"] .ala10d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="10-lab-4"] .ala10d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="10-lab-4"] .ala10d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="10-lab-4"] .ala10d-par canvas{min-width:0}
+@media (max-width:640px){[id="10-lab-4"] .ala10d-par{grid-template-columns:minmax(0,1fr)}}
+[id="10-lab-4"] .readout .big{display:block}
+[id="10-lab-4"] .ala10d-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;margin:2px 0}
+[id="10-lab-4"] .ala10d-t th,[id="10-lab-4"] .ala10d-t td{padding:2px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="10-lab-4"] .ala10d-t th{color:var(--muted);font-weight:600}
+[id="10-lab-4"] .ala10d-t td:first-child,[id="10-lab-4"] .ala10d-t th:first-child{text-align:left}
+[id="10-lab-4"] .ala10d-sl{display:flex;flex-wrap:wrap;gap:6px 18px}
+[id="10-lab-4"] .ala10d-sl label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+
+</style>
+<div class="opciones">
+  <label>Forma de partida
+    <select id="ala10d-pre">
+      <option value="1,2,0,1,0,-1" selected>x² + 4xy + y² − z²</option>
+      <option value="2,-1,0,2,-1,2">definida positiva (2 −1 0 ; −1 2 −1 ; 0 −1 2)</option>
+      <option value="0,1,1,0,1,0">2xy + 2xz + 2yz (diagonal nula)</option>
+      <option value="1,1,0,1,0,0">(x + y)² (semidefinida)</option>
+      <option value="1,0,0,-2,0,-1">x² − 2y² − z²</option>
+    </select></label>
+</div>
+<div class="ala10d-fila">
+  <div><b>A (simétrica)</b> <div class="ala10d-ed" style="--nc:3" role="group" aria-label="Entradas de la matriz simétrica A"><input type="number" step="1" min="-4" max="4" id="ala10d-a11" aria-label="a11"><input type="number" step="1" min="-4" max="4" id="ala10d-a12" aria-label="a12"><input type="number" step="1" min="-4" max="4" id="ala10d-a13" aria-label="a13"><input type="number" step="1" id="ala10d-a21" aria-label="a21 (igual a a12)" readonly tabindex="-1"><input type="number" step="1" min="-4" max="4" id="ala10d-a22" aria-label="a22"><input type="number" step="1" min="-4" max="4" id="ala10d-a23" aria-label="a23"><input type="number" step="1" id="ala10d-a31" aria-label="a31 (igual a a13)" readonly tabindex="-1"><input type="number" step="1" id="ala10d-a32" aria-label="a32 (igual a a23)" readonly tabindex="-1"><input type="number" step="1" min="-4" max="4" id="ala10d-a33" aria-label="a33"></div></div>
+  <label>semilla <output id="ala10d-sem"></output></label>
+  <button type="button" id="ala10d-otra">Otra forma al azar</button>
+</div>
+<canvas id="ala10d-cv" role="img" aria-label="Gráfico de barras agrupadas con las tres diagonalizaciones de la misma forma: completar cuadrados empezando por x, empezando por z, y por autovalores. Las barras verdes son positivas, las anaranjadas negativas y las grises nulas; las tres diagonales tienen los mismos números de barras de cada color aunque las alturas cambian."></canvas>
+<p class="hint">La misma forma, tres bases distintas: las alturas (los números) cambian; cuántas barras hay hacia arriba, hacia abajo y en cero, no.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>positivo</span><span><i style="background:var(--warm)"></i>negativo</span><span><i style="background:var(--muted)"></i>cero</span></div>
+<div class="readout texto" id="ala10d-out" aria-live="polite"></div></div></section>
+<section><h2>Rango y signatura</h2><div class="enunciado enunciado-definicion" id="c10-signatura"><p class="enunciado-t"><b>Definición 10.13</b> <span class="nombre">(inercia, rango y signatura)</span></p><p>La <b>inercia</b> (<i>inertia</i>) de una forma simétrica real es la terna <span class="math">(p,q,z)</span> de Sylvester: cantidad de entradas positivas, negativas y nulas de cualquier diagonalización. El <b>rango</b> es <span class="math">r=p+q</span> y la <b>signatura</b> (<i>signature</i>) es <span class="math">s=p-q</span>. Algunos libros llaman «signatura» al par <span class="math">(p,q)</span>; aquí es la diferencia.</p></div><div class="enunciado enunciado-proposicion" id="c10-rango"><p class="enunciado-t"><b>Proposición 10.14</b> <span class="nombre">(rango y clasificación)</span></p><p><span class="math">r=p+q</span> es el rango de cualquier matriz de <span class="math">B</span>, y <span class="math">z=n-r</span> es la dimensión de su núcleo (los <span class="math">\mathbf v</span> con <span class="math">B(\mathbf v,\mathbf w)=0</span> para todo <span class="math">\mathbf w</span>). Dos simétricas reales son congruentes si y solo si tienen el mismo rango y la misma signatura, es decir, la misma inercia. Para formas bilineales simétricas complejas solo importa el rango.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c10-rango">Proposición 10.14</a></summary><p>En una base diagonalizante, la matriz es <span class="math">\operatorname{diag}(d_1,\dots,d_n)</span> con <span class="math">p+q</span> entradas no nulas, y el rango de una congruencia no cambia (<a class="ref" href="#c10-invariantes">Proposición 10.7</a>). Si dos simétricas tienen la misma inercia, cada una es congruente a <span class="math">D=\operatorname{diag}(\pm d_i)</span> y reescalando la base (<span class="math">\mathbf v_i\mapsto\mathbf v_i/\sqrt{\lvert d_i\rvert}</span>) a <span class="math">\operatorname{diag}(1,\dots,1,-1,\dots,-1,0,\dots,0)</span>, la misma para las dos; luego son congruentes entre sí. El recíproco es <a class="ref" href="#c10-sylvester">Teorema 10.11</a>. Sobre <span class="math">\mathbb C</span> se reescala con <span class="math">1/\sqrt{d_i}</span> complejo y todos los signos se vuelven <span class="math">+1</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Hay un atajo para contar: la eliminación gaussiana simétrica, la de la factorización LU (<i>lower-upper</i>, triangular inferior por superior) del <a href="https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html" target="_blank" rel="noopener">capítulo 3 de Álgebra lineal</a>. Si no hace falta intercambiar nada, <span class="math">A=LDL^{\mathsf T}</span> con <span class="math">L</span> triangular de unos, que es una congruencia (<span class="math">P=L^{-\mathsf T}</span>), y los signos de los pivotes dan la inercia.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-pivotes"><p class="enunciado-t"><b>Ejemplo 10.15</b> <span class="nombre">(los pivotes cuentan los signos)</span></p><p>La silla <span class="math">\begin{pmatrix}1&amp;2\\2&amp;1\end{pmatrix}</span> tiene pivotes <span class="math">1</span> y <span class="math">1-4=-3</span>: inercia <span class="math">(1,1,0)</span>, rango <span class="math">2</span>, signatura <span class="math">0</span> (indefinida, <i>indefinite</i>). La matriz <span class="math">H=\begin{pmatrix}2&amp;-1&amp;0\\-1&amp;2&amp;-1\\0&amp;-1&amp;2\end{pmatrix}</span> tiene pivotes <span class="math">2</span>, <span class="math">\tfrac32</span>, <span class="math">\tfrac43</span>: inercia <span class="math">(3,0,0)</span>, rango <span class="math">3</span>, signatura <span class="math">3</span> (definida positiva, <i>positive definite</i>). Y la forma <span class="math">x^2+4xy+y^2-z^2</span> da <span class="math">(1,2,0)</span>, rango <span class="math">3</span> y signatura <span class="math">-1</span>.</p></div><figure class="fig fig-mapa" id="10-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Mapa de la inercia, el rango y la signatura. De la inercia p, q, z se obtienen el rango r igual a p más q, la nulidad z igual a n menos r y la signatura s igual a p menos q. La clasificación por signos: definida positiva si q y z son cero; semidefinida positiva si q es cero y z positivo; definida negativa si p y z son cero; semidefinida negativa si p es cero y z positivo; indefinida si p y q son positivos.">
+<defs><marker id="m10-d7-a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">INERCIA, RANGO Y SIGNATURA: UN MAPA</text>
+<rect x="260" y="48" width="240" height="84" rx="10" class="caja c-red"/>
+<text x="380" y="72" class="t t-b" text-anchor="middle">Inercia (p, q, z)</text>
+<text x="380" y="94" class="t t-s" text-anchor="middle">cuenta de + , − y 0 en una diagonal</text>
+<text x="380" y="112" class="t t-s" text-anchor="middle">(no depende de la base)</text>
+<rect x="20" y="176" width="220" height="90" rx="10" class="caja c-apl"/>
+<text x="130" y="200" class="t t-b" text-anchor="middle">rango r = p + q</text>
+<text x="130" y="222" class="t t-s" text-anchor="middle">rango de cualquier matriz</text>
+<text x="130" y="240" class="t t-s" text-anchor="middle">de la forma</text>
+<rect x="270" y="176" width="220" height="90" rx="10" class="caja c-enl"/>
+<text x="380" y="200" class="t t-b" text-anchor="middle">nulidad z = n − r</text>
+<text x="380" y="222" class="t t-s" text-anchor="middle">dimensión del núcleo</text>
+<text x="380" y="240" class="t t-s" text-anchor="middle">de la forma</text>
+<rect x="520" y="176" width="220" height="90" rx="10" class="caja c-fis"/>
+<text x="630" y="200" class="t t-b" text-anchor="middle">signatura s = p − q</text>
+<text x="630" y="222" class="t t-s" text-anchor="middle">positivos menos negativos</text>
+<path d="M380 134 L130 174" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d7-a)"/>
+<path d="M380 134 L380 174" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d7-a)"/>
+<path d="M380 134 L630 174" class="ln" style="stroke:var(--accent);stroke-width:2" marker-end="url(#m10-d7-a)"/>
+<text x="380" y="296" class="t t-b" text-anchor="middle">Clasificación por la inercia (más en el capítulo 11)</text>
+<rect x="20" y="312" width="138" height="88" rx="10" class="caja c-apl"/>
+<text x="89" y="336" class="t t-b" text-anchor="middle">definida +</text>
+<text x="89" y="359" class="t t-s t-mono" text-anchor="middle">q = z = 0</text>
+<text x="89" y="378" class="t t-s t-m t-mono" text-anchor="middle">diag(1, 1)</text>
+<rect x="166" y="312" width="138" height="88" rx="10" class="caja c-enl"/>
+<text x="235" y="336" class="t t-b" text-anchor="middle">semidefinida +</text>
+<text x="235" y="359" class="t t-s t-mono" text-anchor="middle">q = 0, z &gt; 0</text>
+<text x="235" y="378" class="t t-s t-m t-mono" text-anchor="middle">diag(1, 0)</text>
+<rect x="312" y="312" width="138" height="88" rx="10" class="caja c-red"/>
+<text x="381" y="336" class="t t-b" text-anchor="middle">indefinida</text>
+<text x="381" y="359" class="t t-s t-mono" text-anchor="middle">p &gt; 0 y q &gt; 0</text>
+<text x="381" y="378" class="t t-s t-m t-mono" text-anchor="middle">diag(1, −1)</text>
+<rect x="458" y="312" width="138" height="88" rx="10" class="caja c-tra"/>
+<text x="527" y="336" class="t t-b" text-anchor="middle">semidefinida −</text>
+<text x="527" y="359" class="t t-s t-mono" text-anchor="middle">p = 0, z &gt; 0</text>
+<text x="527" y="378" class="t t-s t-m t-mono" text-anchor="middle">diag(−1, 0)</text>
+<rect x="604" y="312" width="138" height="88" rx="10" class="caja c-fis"/>
+<text x="673" y="336" class="t t-b" text-anchor="middle">definida −</text>
+<text x="673" y="359" class="t t-s t-mono" text-anchor="middle">p = z = 0</text>
+<text x="673" y="378" class="t t-s t-m t-mono" text-anchor="middle">diag(−1, −1)</text>
+</svg></div><figcaption><b>Signos, rango y signatura.</b> De la inercia <span class="math">(p,q,z)</span> salen <span class="math">r=p+q</span> y <span class="math">s=p-q</span>. Con <span class="math">z=0</span> y <span class="math">q=0</span> la forma es definida positiva; con <span class="math">z&gt;0</span> y <span class="math">q=0</span>, semidefinida; con <span class="math">p&gt;0</span> y <span class="math">q&gt;0</span>, indefinida. El criterio de los menores y la clasificación completa están en el <a href="11-formas-cuadraticas.html">capítulo 11</a>.</figcaption></figure><div class="lab" id="10-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Rango y signatura al instante: escribe una matriz simétrica y mira los pivotes de la eliminación simétrica dar su rango y su signatura</h3></div><p class="hint">Escribe una simétrica de hasta <span class="math">4\times4</span>. El laboratorio aplica la eliminación por congruencia y muestra los pivotes, la inercia <span class="math">(p,q,z)</span>, el rango y la signatura, y los compara con los signos de los autovalores calculados aparte.</p><style>
+[id="10-lab-5"] .ala10e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="10-lab-5"] .ala10e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="10-lab-5"] .ala10e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="10-lab-5"] .ala10e-ed input[readonly]{background:var(--paper);color:var(--muted)}
+[id="10-lab-5"] .ala10e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="10-lab-5"] .ala10e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="10-lab-5"] .ala10e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="10-lab-5"] .ala10e-par canvas{min-width:0}
+@media (max-width:640px){[id="10-lab-5"] .ala10e-par{grid-template-columns:minmax(0,1fr)}}
+[id="10-lab-5"] .readout .big{display:block}
+[id="10-lab-5"] .ala10e-t{border-collapse:collapse;font-family:var(--f-mono);font-size:.84rem;margin:2px 0}
+[id="10-lab-5"] .ala10e-t th,[id="10-lab-5"] .ala10e-t td{padding:2px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+[id="10-lab-5"] .ala10e-t th{color:var(--muted);font-weight:600}
+[id="10-lab-5"] .ala10e-t td:first-child,[id="10-lab-5"] .ala10e-t th:first-child{text-align:left}
+[id="10-lab-5"] .ala10e-sl{display:flex;flex-wrap:wrap;gap:6px 18px}
+[id="10-lab-5"] .ala10e-sl label{display:flex;align-items:center;gap:6px;font:600 .82rem var(--f-display);color:var(--muted)}
+
+</style>
+<div class="opciones">
+  <label>Tamaño <select id="ala10e-n"><option value="2">2 × 2</option><option value="3">3 × 3</option><option value="4" selected>4 × 4</option></select></label>
+  <label>Ejemplo
+    <select id="ala10e-pre">
+      <option value="3|1,2,0,2,1,0,0,0,-1" selected>x² + 4xy + y² − z²</option>
+      <option value="3|2,-1,0,-1,2,-1,0,-1,2">definida positiva (2 −1 0 ; −1 2 −1 ; 0 −1 2)</option>
+      <option value="2|1,2,2,1">la silla (1 2 ; 2 1)</option>
+      <option value="4|1,1,0,0,1,1,0,0,0,0,2,1,0,0,1,0">una 4×4 con rango menor que 4</option>
+      <option value="4|0,1,0,0,1,0,0,0,0,0,0,1,0,0,1,0">4×4 con diagonal nula</option>
+      <option value="3|-1,0,0,0,-2,1,0,1,-2">definida negativa</option>
+    </select></label>
+</div>
+<div class="ala10e-fila"><div><b>A (simétrica)</b> <div class="ala10e-ed" id="ala10e-ed" style="--nc:4" role="group" aria-label="Entradas de la matriz simétrica A"></div></div></div>
+<canvas id="ala10e-cv" role="img" aria-label="Fichas de colores: una ficha verde por cada pivote positivo, anaranjada por cada negativo y gris por cada cero, con la signatura marcada en una recta numérica y el rango como la cantidad de fichas de color."></canvas>
+<p class="hint">Escribe una matriz simétrica. Cada pivote de la eliminación simétrica es una ficha: verde si es positivo, anaranjada si es negativo y gris si es cero; el rango es la cantidad de fichas de color.</p>
+<div class="legend"><span><i style="background:var(--good)"></i>pivote positivo (cuenta en p)</span><span><i style="background:var(--warm)"></i>negativo (cuenta en q)</span><span><i style="background:var(--muted)"></i>cero (cuenta en z)</span></div>
+<div class="readout texto" id="ala10e-out" aria-live="polite"></div></div></section>
+<section><h2>Formas hermíticas y su diagonalización</h2><div class="prose"><p>En <span class="math">\mathbb C^n</span> la bilinealidad fracasa para medir longitudes: <span class="math">B(i\mathbf v,i\mathbf v)=-B(\mathbf v,\mathbf v)</span> y la «longitud al cuadrado» saldría negativa. Se arregla conjugando el segundo argumento, como en el producto interno (<a class="ref" href="07-producto-interno.html#c07-hermitico">Definición 7.10</a>).</p></div><div class="enunciado enunciado-definicion" id="c10-hermitica"><p class="enunciado-t"><b>Definición 10.16</b> <span class="nombre">(forma hermítica)</span></p><p>Una <b>forma hermítica</b> (<i>Hermitian form</i>) sobre un espacio complejo es una función <span class="math">H\colon V\times V\to\mathbb C</span> lineal en el primer argumento, conjugado-lineal en el segundo (<i>sesquilineal</i>) y con <span class="math">H(\mathbf v,\mathbf u)=\overline{H(\mathbf u,\mathbf v)}</span>. Su matriz se escribe <span class="math">A=(H(\mathbf v_j,\mathbf v_i))_{ij}</span> (los índices van invertidos a propósito: así <span class="math">H(\mathbf u,\mathbf v)=[\mathbf v]^*A[\mathbf u]</span> coincide con la convención <span class="math">\langle\mathbf x,\mathbf y\rangle=\mathbf y^*\mathbf x</span> del <a href="07-producto-interno.html">capítulo 7</a>, con el segundo argumento conjugado); cumple <span class="math">A=A^*</span> (es hermítica) y <span class="math">H(\mathbf v,\mathbf v)=[\mathbf v]^*A[\mathbf v]</span> es siempre un número real. Al cambiar de base, <span class="math">A\mapsto P^*AP</span>, y las matrices relacionadas así se llaman <b>congruentes</b> también en el caso complejo.</p></div><div class="prose"><p>El argumento de diagonalización sirve igual: la identidad de polarización, ahora con cuatro términos, muestra que si <span class="math">H(\mathbf v,\mathbf v)=0</span> para todo <span class="math">\mathbf v</span> entonces <span class="math">H=0</span>, y el resto de la demostración de <a class="ref" href="#c10-diagonalizar">Teorema 10.8</a> no cambia. El resultado es que <b>toda forma hermítica tiene una base en que su matriz es diagonal y real</b>, y la ley de Sylvester vale con la misma demostración (los coeficientes son <span class="math">\lvert c_i\rvert^2d_i</span>). La inercia <span class="math">(p,q,z)</span> de una hermítica se define y se conserva igual.</p></div><div class="enunciado enunciado-ejemplo" id="c10-ej-hermitica"><p class="enunciado-t"><b>Ejemplo 10.17</b> <span class="nombre">(una hermítica semidefinida)</span></p><p><span class="math">A=\begin{pmatrix}1&amp;i\\-i&amp;1\end{pmatrix}</span> es hermítica, con <span class="math">H(\mathbf x,\mathbf x)=\mathbf x^*A\mathbf x=\lvert x_1\rvert^2+\lvert x_2\rvert^2+i\,\overline{x_1}x_2-i\,\overline{x_2}x_1=\lvert x_1+i\,x_2\rvert^2\ge0</span>. Con <span class="math">y_1=x_1+ix_2</span> y <span class="math">y_2=x_2</span> queda <span class="math">\lvert y_1\rvert^2+0\cdot\lvert y_2\rvert^2</span>: inercia <span class="math">(1,0,1)</span>, rango <span class="math">1</span>. Sus autovalores son <span class="math">2</span> y <span class="math">0</span>; con una <span class="math">P</span> no unitaria los números cambiarían, pero no la inercia.</p></div><figure class="fig fig-comparacion" id="10-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Formas reales y complejas lado a lado. Bilineal simétrica: B de u, v igual a B de v, u; matriz simétrica; valor de la forma en v es x transpuesta A x; al cambiar de base A pasa a P transpuesta A P; la diagonal es real. Hermítica: H de u, v igual al conjugado de H de v, u; matriz hermítica A igual a A estrella; valor x estrella A x, siempre real; al cambiar de base A pasa a P estrella A P; la diagonal es real. En las dos se conservan el rango y la inercia por la ley de Sylvester.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">REAL Y COMPLEJA, LADO A LADO</text>
+<rect x="20" y="44" width="720" height="38" rx="8" class="caja c-red"/>
+<text x="160" y="68" class="t t-b" text-anchor="middle"></text>
+<text x="380" y="68" class="t t-b" text-anchor="middle">Bilineal simétrica (real)</text>
+<text x="620" y="68" class="t t-b" text-anchor="middle">Hermítica (compleja)</text>
+<rect x="20" y="92" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="115" class="t t-s t-b" text-anchor="start">simetría</text>
+<text x="380" y="115" class="t t-s t-mono" text-anchor="middle">B(u, v) = B(v, u)</text>
+<text x="620" y="115" class="t t-s t-mono" text-anchor="middle">H(u, v) = conj H(v, u)</text>
+<rect x="20" y="134" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="157" class="t t-s t-b" text-anchor="start">lineal en</text>
+<text x="380" y="157" class="t t-s t-mono" text-anchor="middle">los dos argumentos</text>
+<text x="620" y="157" class="t t-s t-mono" text-anchor="middle">el primero; conjugada en el segundo</text>
+<rect x="20" y="176" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="199" class="t t-s t-b" text-anchor="start">matriz</text>
+<text x="380" y="199" class="t t-s t-mono" text-anchor="middle">A = Aᵀ</text>
+<text x="620" y="199" class="t t-s t-mono" text-anchor="middle">A = A*</text>
+<rect x="20" y="218" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="241" class="t t-s t-b" text-anchor="start">valor en v</text>
+<text x="380" y="241" class="t t-s t-mono" text-anchor="middle">B(v, v) = xᵀ A x</text>
+<text x="620" y="241" class="t t-s t-mono" text-anchor="middle">H(v, v) = x* A x, siempre real</text>
+<rect x="20" y="260" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="283" class="t t-s t-b" text-anchor="start">cambio de base</text>
+<text x="380" y="283" class="t t-s t-mono" text-anchor="middle">A → Pᵀ A P</text>
+<text x="620" y="283" class="t t-s t-mono" text-anchor="middle">A → P* A P</text>
+<rect x="20" y="302" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="325" class="t t-s t-b" text-anchor="start">diagonalizable</text>
+<text x="380" y="325" class="t t-s t-mono" text-anchor="middle">A = D, real</text>
+<text x="620" y="325" class="t t-s t-mono" text-anchor="middle">A = D, real</text>
+<rect x="20" y="344" width="720" height="37" rx="6" class="caja"/>
+<text x="30" y="367" class="t t-s t-b" text-anchor="start">se conserva</text>
+<text x="380" y="367" class="t t-s t-mono" text-anchor="middle">rango e inercia (p, q, z)</text>
+<text x="620" y="367" class="t t-s t-mono" text-anchor="middle">rango e inercia (p, q, z)</text>
+<text x="380" y="408" class="t t-s t-m" text-anchor="middle">La conjugación es lo que hace que H(v, v) sea real y pueda llamarse «longitud al cuadrado».</text>
+</svg></div><figcaption><b>Real y compleja lado a lado.</b> Bilineal simétrica y hermítica: cómo se escribe la forma, cómo es su matriz, cómo cambia con la base y qué se conserva (rango e inercia en ambas).</figcaption></figure><figure class="fig fig-esquema" id="10-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Línea de tiempo. Mil setecientos cincuenta y nueve: Lagrange reduce las formas cuadráticas a sumas de cuadrados completando cuadrados. Mil ochocientos cincuenta y dos: Sylvester enuncia la ley de inercia. Mil ochocientos cincuenta y cinco: Hermite introduce las formas y matrices hermíticas. Mil novecientos ocho: Minkowski presenta el espacio-tiempo con una forma de signatura no definida. Hoy: la factorización L D L transpuesta está en las bibliotecas numéricas.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">QUIÉN FUE QUIÉN: DE LAGRANGE A LA RELATIVIDAD</text>
+<path d="M40 210 L720 210" class="ln" style="stroke:var(--muted);stroke-width:3"/>
+<circle cx="75" cy="210" r="9" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<rect x="10" y="60" width="130" height="124" rx="8" class="caja c-red"/>
+<path d="M75 184 L75 201" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="75" y="84" class="t t-b t-mono" text-anchor="middle" style="font-size:15px">1759</text>
+<text x="75" y="104" class="t t-s t-b" text-anchor="middle">Lagrange</text>
+<text x="75" y="128" class="t t-s" text-anchor="middle">completa cuadrados:</text>
+<text x="75" y="146" class="t t-s" text-anchor="middle">forma cuadrática =</text>
+<text x="75" y="164" class="t t-s t-m" text-anchor="middle">suma de cuadrados</text>
+<circle cx="225" cy="210" r="9" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<rect x="160" y="240" width="130" height="124" rx="8" class="caja c-apl"/>
+<path d="M225 240 L225 219" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="225" y="264" class="t t-b t-mono" text-anchor="middle" style="font-size:15px">1852</text>
+<text x="225" y="284" class="t t-s t-b" text-anchor="middle">Sylvester</text>
+<text x="225" y="308" class="t t-s" text-anchor="middle">enuncia la ley</text>
+<text x="225" y="326" class="t t-s" text-anchor="middle">de inercia</text>
+<text x="225" y="344" class="t t-s t-m" text-anchor="middle">(+, − y ceros)</text>
+<circle cx="375" cy="210" r="9" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<rect x="310" y="60" width="130" height="124" rx="8" class="caja c-enl"/>
+<path d="M375 184 L375 201" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="375" y="84" class="t t-b t-mono" text-anchor="middle" style="font-size:15px">1855</text>
+<text x="375" y="104" class="t t-s t-b" text-anchor="middle">Hermite</text>
+<text x="375" y="128" class="t t-s" text-anchor="middle">introduce las formas</text>
+<text x="375" y="146" class="t t-s" text-anchor="middle">y matrices hermíticas</text>
+<text x="375" y="164" class="t t-s t-m" text-anchor="middle">(autovalores reales)</text>
+<circle cx="525" cy="210" r="9" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<rect x="460" y="240" width="130" height="124" rx="8" class="caja c-fis"/>
+<path d="M525 240 L525 219" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="525" y="264" class="t t-b t-mono" text-anchor="middle" style="font-size:15px">1908</text>
+<text x="525" y="284" class="t t-s t-b" text-anchor="middle">Minkowski</text>
+<text x="525" y="308" class="t t-s" text-anchor="middle">el espacio-tiempo:</text>
+<text x="525" y="326" class="t t-s" text-anchor="middle">una forma de inercia</text>
+<text x="525" y="344" class="t t-s t-m" text-anchor="middle">(1, 3, 0)</text>
+<circle cx="675" cy="210" r="9" style="fill:var(--accent);stroke:var(--card);stroke-width:2"/>
+<rect x="610" y="60" width="130" height="124" rx="8" class="caja c-tra"/>
+<path d="M675 184 L675 201" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<text x="675" y="84" class="t t-b t-mono" text-anchor="middle" style="font-size:15px">hoy</text>
+<text x="675" y="104" class="t t-s t-b" text-anchor="middle">LDLᵀ</text>
+<text x="675" y="128" class="t t-s" text-anchor="middle">factorización en</text>
+<text x="675" y="146" class="t t-s" text-anchor="middle">SciPy</text>
+<text x="675" y="164" class="t t-s t-m" text-anchor="middle">(scipy.linalg.ldl)</text>
+</svg></div><figcaption><b>Quién fue quién.</b> De Lagrange (1759) a la relatividad: completar cuadrados, la ley de Sylvester (1852), las formas de Hermite (1855) y la métrica de Minkowski (1908).</figcaption></figure><div class="ml"><b>En la práctica</b><p><b>El espacio-tiempo de la relatividad especial.</b> La distancia que conservan los observadores en la relatividad especial no es la euclidiana sino la forma <span class="math">\eta(\mathbf x,\mathbf x)=c^2t^2-x^2-y^2-z^2</span>, la métrica de Minkowski (1908), que en <span class="math">\mathbb R^4</span> tiene inercia <span class="math">(1,3,0)</span> y signatura <span class="math">-2</span>. Por la ley de Sylvester ningún cambio de base la convierte en la suma de cuatro cuadrados, y la diferencia entre intervalos de tipo tiempo y de tipo espacio es la que da el signo de <span class="math">\eta(\mathbf x,\mathbf x)</span> para cualquier observador. Las transformaciones de Lorentz son las matrices <span class="math">\Lambda</span> con <span class="math">\Lambda^{\mathsf T}\eta\Lambda=\eta</span>, es decir, los cambios de base que conservan <span class="math">\eta</span>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>La inercia no cambia con la base</h3></div><p>Vas a comprobar con NumPy que, al cambiar de base con matrices <span class="math">P</span> al azar, los autovalores de <span class="math">P^{\mathsf T}AP</span> cambian pero la cantidad de positivos y negativos no, y que con <span class="math">P^{-1}AP</span> pasa lo contrario. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan la carpeta <code>algebra-lineal-avanzada</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>inercia.py</code> dentro de la carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Ley de inercia de Sylvester con NumPy.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python inercia.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">np.set_printoptions(precision=3, suppress=True)</span>
+<span class="ln">rng = np.random.default_rng(2026)</span>
+<span class="ln"></span>
+<span class="ln">A = np.array([[1, 2, 0], [2, 1, 0], [0, 0, -1]], dtype=float)  # x^2 + 4xy + y^2 - z^2</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">def inercia(M, tol=1e-9):</span>
+<span class="ln">    """(positivos, negativos, nulos) según los autovalores de la simétrica M."""</span>
+<span class="ln">    w = np.linalg.eigvalsh(M)</span>
+<span class="ln">    return int((w &gt; tol).sum()), int((w &lt; -tol).sum()), int((abs(w) &lt;= tol).sum())</span>
+<span class="ln"></span>
+<span class="ln"></span>
+<span class="ln">print("A: autovalores", np.linalg.eigvalsh(A), "inercia", inercia(A))</span>
+<span class="ln">for k in range(4):</span>
+<span class="ln">    P = rng.integers(-3, 4, size=(3, 3)).astype(float)</span>
+<span class="ln">    while abs(np.linalg.det(P)) &lt; 0.5:  # que P sea invertible</span>
+<span class="ln">        P = rng.integers(-3, 4, size=(3, 3)).astype(float)</span>
+<span class="ln">    C = P.T @ A @ P  # congruencia</span>
+<span class="ln">    S = np.linalg.inv(P) @ A @ P  # semejanza</span>
+<span class="ln">    print(f"\nP{k + 1}: det = {np.linalg.det(P):.0f}")</span>
+<span class="ln">    print("  P^T A P: autovalores", np.linalg.eigvalsh(C), "inercia", inercia(C))</span>
+<span class="ln">    print("  P^-1 A P: autovalores", np.sort(np.linalg.eigvals(S).real))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 28 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python inercia.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 inercia.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue (los números de <span class="math">P</span> salen del generador aleatorio con semilla <code>2026</code>, así que en otra versión de NumPy pueden cambiar):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">A: autovalores [-1. -1.  3.] inercia (1, 2, 0)</span>
+<span class="ln"></span>
+<span class="ln">P1: det = 12</span>
+<span class="ln">  P^T A P: autovalores [-8.583 -1.478 34.061] inercia (1, 2, 0)</span>
+<span class="ln">  P^-1 A P: autovalores [-1. -1.  3.]</span>
+<span class="ln"></span>
+<span class="ln">P2: det = 11</span>
+<span class="ln">  P^T A P: autovalores [-7.08  -0.967 53.047] inercia (1, 2, 0)</span>
+<span class="ln">  P^-1 A P: autovalores [-1. -1.  3.]</span>
+<span class="ln"></span>
+<span class="ln">P3: det = -2</span>
+<span class="ln">  P^T A P: autovalores [-34.088  -4.      0.088] inercia (1, 2, 0)</span>
+<span class="ln">  P^-1 A P: autovalores [-1. -1.  3.]</span>
+<span class="ln"></span>
+<span class="ln">P4: det = -7</span>
+<span class="ln">  P^T A P: autovalores [-12.306  -0.791  15.097] inercia (1, 2, 0)</span>
+<span class="ln">  P^-1 A P: autovalores [-1. -1.  3.]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> los autovalores de <span class="math">P^{\mathsf T}AP</span> cambian con cada <span class="math">P</span> (de <span class="math">-8{,}583</span> a <span class="math">-34{,}088</span>), pero siempre hay un positivo y dos negativos, la inercia <span class="math">(1,2,0)</span> de <span class="math">A</span>: es la ley de Sylvester. En cambio los autovalores de <span class="math">P^{-1}AP</span> son siempre <span class="math">3,-1,-1</span>, los de <span class="math">A</span>: la semejanza conserva los autovalores y la congruencia, los signos. Con <span class="math">P_3</span> aparece un autovalor casi nulo (<span class="math">0{,}088</span>), pero sigue siendo positivo: como <span class="math">P_3</span> es invertible, el rango no baja.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c10-ejr-1"><p class="enunciado-t"><b>Ejercicio 10.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe la matriz en la base canónica de <span class="math">B(\mathbf u,\mathbf v)=u_1v_1+2u_1v_2-u_2v_1+3u_2v_2</span> y su parte simétrica y su parte antisimétrica.</p></div><details class="pista"><summary>Pista</summary><p>La entrada <span class="math">(i,j)</span> es el coeficiente de <span class="math">u_iv_j</span>. La parte simétrica es <span class="math">\tfrac12(G+G^{\mathsf T})</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">G=\begin{pmatrix}1&amp;2\\-1&amp;3\end{pmatrix}</span>. Parte simétrica: <span class="math">\begin{pmatrix}1&amp;\tfrac12\\\tfrac12&amp;3\end{pmatrix}</span>; antisimétrica: <span class="math">\begin{pmatrix}0&amp;\tfrac32\\-\tfrac32&amp;0\end{pmatrix}</span>. La suma devuelve <span class="math">G</span>.</p></details><div class="ejercicio" id="c10-ejr-2"><p class="enunciado-t"><b>Ejercicio 10.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Halla la matriz del producto punto de <span class="math">\mathbb R^2</span> en la base <span class="math">\{(1,1),(1,-1)\}</span>.</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\mathbf v_i\cdot\mathbf v_j</span> para los cuatro pares, o <span class="math">P^{\mathsf T}IP</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">(1,1)\cdot(1,1)=2</span>, <span class="math">(1,1)\cdot(1,-1)=0</span>, <span class="math">(1,-1)\cdot(1,-1)=2</span>: la matriz es <span class="math">\begin{pmatrix}2&amp;0\\0&amp;2\end{pmatrix}</span>. La base es ortogonal, pero no ortonormal.</p></details><div class="ejercicio" id="c10-ejr-3"><p class="enunciado-t"><b>Ejercicio 10.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Completa cuadrados en <span class="math">q=x^2+2xy+3y^2+2yz+z^2</span>, da la base <span class="math">P</span> y la inercia.</p></div><details class="pista"><summary>Pista</summary><p>Agrupa los términos con <span class="math">x</span>, luego los que quedan con <span class="math">y</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">q=(x+y)^2+2y^2+2yz+z^2=(x+y)^2+2\bigl(y+\tfrac z2\bigr)^2+\tfrac12z^2</span>. Con <span class="math">y_1=x+y</span>, <span class="math">y_2=y+\tfrac z2</span>, <span class="math">y_3=z</span> queda <span class="math">y_1^2+2y_2^2+\tfrac12y_3^2</span>: inercia <span class="math">(3,0,0)</span>, definida positiva, rango <span class="math">3</span>.</p></details><div class="ejercicio" id="c10-ejr-4"><p class="enunciado-t"><b>Ejercicio 10.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Diagonaliza <span class="math">q=xy+yz</span> en <span class="math">\mathbb R^3</span> y da su inercia.</p></div><details class="pista"><summary>Pista</summary><p>Ninguna variable tiene cuadrado. Escribe <span class="math">q=y(x+z)</span> y usa <span class="math">ab=\tfrac14\bigl((a+b)^2-(a-b)^2\bigr)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">a=y</span> y <span class="math">b=x+z</span>: <span class="math">q=\tfrac14(y+x+z)^2-\tfrac14(y-x-z)^2</span>. Hay dos cuadrados independientes (uno positivo, uno negativo) y la tercera variable no aparece: inercia <span class="math">(1,1,1)</span>, rango <span class="math">2</span>, signatura <span class="math">0</span>. Los autovalores de su matriz son <span class="math">\tfrac{\sqrt2}2,\ -\tfrac{\sqrt2}2,\ 0</span>.</p></details><div class="ejercicio" id="c10-ejr-5"><p class="enunciado-t"><b>Ejercicio 10.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Prueba que <span class="math">I_2</span> y <span class="math">\operatorname{diag}(1,4)</span> son congruentes pero no semejantes.</p></div><details class="pista"><summary>Pista</summary><p>Busca una <span class="math">P</span> diagonal. Para la semejanza, compara los autovalores.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">P=\operatorname{diag}(1,2)</span>: <span class="math">P^{\mathsf T}IP=\operatorname{diag}(1,4)</span>. No son semejantes: los autovalores de <span class="math">I_2</span> son <span class="math">1,1</span> y los de <span class="math">\operatorname{diag}(1,4)</span> son <span class="math">1,4</span> (y <span class="math">P^{-1}I_2P=I_2</span> para todo <span class="math">P</span>, así que <span class="math">I_2</span> solo es semejante a sí misma).</p></details><div class="ejercicio" id="c10-ejr-6"><p class="enunciado-t"><b>Ejercicio 10.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>¿Son congruentes <span class="math">\begin{pmatrix}1&amp;0\\0&amp;-1\end{pmatrix}</span> y <span class="math">\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}</span>? ¿Y la primera con <span class="math">I_2</span>?</p></div><details class="pista"><summary>Pista</summary><p>Compara la inercia. Para la primera pareja, busca <span class="math">\mathbf p_1,\mathbf p_2</span> con <span class="math">B(\mathbf p_i,\mathbf p_i)=0</span> y <span class="math">B(\mathbf p_1,\mathbf p_2)=1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>La segunda tiene autovalores <span class="math">1</span> y <span class="math">-1</span>: inercia <span class="math">(1,1,0)</span>, igual que la primera; son congruentes. Con <span class="math">\mathbf p_1=(1,1)</span> y <span class="math">\mathbf p_2=(\tfrac12,-\tfrac12)</span>: <span class="math">B(\mathbf p_1,\mathbf p_1)=1-1=0</span>, <span class="math">B(\mathbf p_2,\mathbf p_2)=\tfrac14-\tfrac14=0</span>, <span class="math">B(\mathbf p_1,\mathbf p_2)=\tfrac12+\tfrac12=1</span>, es decir, <span class="math">P=\begin{pmatrix}1&amp;\tfrac12\\1&amp;-\tfrac12\end{pmatrix}</span>. Con <span class="math">I_2</span> (inercia <span class="math">(2,0,0)</span>) no son congruentes, por <a class="ref" href="#c10-sylvester">Teorema 10.11</a>.</p></details><div class="ejercicio" id="c10-ejr-7"><p class="enunciado-t"><b>Ejercicio 10.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">B</span> simétrica real con <span class="math">p</span> positivos en una diagonalización. Prueba que si <span class="math">W</span> es un subespacio con <span class="math">B(\mathbf w,\mathbf w)&gt;0</span> para todo <span class="math">\mathbf w\neq\mathbf 0</span> de <span class="math">W</span>, entonces <span class="math">\dim W\le p</span>.</p></div><details class="pista"><summary>Pista</summary><p>Si <span class="math">\dim W&gt;p</span>, corta <span class="math">W</span> con el subespacio generado por los vectores no positivos de una base diagonalizante, de dimensión <span class="math">n-p</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Sea <span class="math">N=\operatorname{gen}\{\mathbf w_{p+1},\dots,\mathbf w_n\}</span> con <span class="math">B(\mathbf w,\mathbf w)\le0</span> para todo <span class="math">\mathbf w\in N</span> (como en la demostración de <a class="ref" href="#c10-sylvester">Teorema 10.11</a>). Si <span class="math">\dim W&gt;p</span>, entonces <span class="math">\dim(W\cap N)\ge\dim W+(n-p)-n&gt;0</span> y hay <span class="math">\mathbf u\ne\mathbf 0</span> en <span class="math">W\cap N</span> con <span class="math">B(\mathbf u,\mathbf u)&gt;0</span> y <span class="math">\le0</span>: absurdo. Luego <span class="math">\dim W\le p</span>.</p></details><div class="ejercicio" id="c10-ejr-8"><p class="enunciado-t"><b>Ejercicio 10.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Diagonaliza por congruencia la matriz hermítica <span class="math">A=\begin{pmatrix}1&amp;i\\-i&amp;0\end{pmatrix}</span> y da su inercia.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">H(\mathbf x,\mathbf x)=\mathbf x^*A\mathbf x=\lvert x_1\rvert^2+i\,\overline{x_1}x_2-i\,\overline{x_2}x_1</span>. Completa el módulo al cuadrado de <span class="math">x_1+ix_2</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\lvert x_1+ix_2\rvert^2=\lvert x_1\rvert^2+\lvert x_2\rvert^2+i\,\overline{x_1}x_2-i\,\overline{x_2}x_1</span>, así que <span class="math">H(\mathbf x,\mathbf x)=\lvert x_1+ix_2\rvert^2-\lvert x_2\rvert^2</span>. Con <span class="math">y_1=x_1+ix_2</span>, <span class="math">y_2=x_2</span> (o sea <span class="math">x_1=y_1-iy_2</span>, <span class="math">P=\begin{pmatrix}1&amp;-i\\0&amp;1\end{pmatrix}</span>) se obtiene <span class="math">P^*AP=\operatorname{diag}(1,-1)</span>: inercia <span class="math">(1,1,0)</span>. Se confirma con el determinante: <span class="math">0\cdot1-i\cdot(-i)=-1&lt;0</span>, un positivo y un negativo.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi diagonalización</h3></div><div class="code-copia"><pre><code>Te paso una matriz simétrica de $3\times3$ y la diagonal que obtuve completando cuadrados, junto con la $P$. No me des la respuesta: comprueba que $P^{\mathsf T}AP$ da mi diagonal, dime qué inercia sale y si mi $P$ es invertible, y dime en qué paso del método de Lagrange se rompería si un pivote fuera cero.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Congruente o semejante</h3></div><div class="code-copia"><pre><code>Dame seis parejas de matrices simétricas $2\times2$. Para cada una te digo si son congruentes, semejantes, las dos cosas o ninguna, y tú me pides que justifique con la inercia y los autovalores antes de corregirme.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Una forma bilineal tiene una matriz en cada base, y al cambiar de base esa matriz cambia por congruencia, <span class="math">P^{\mathsf T}AP</span>, no por semejanza. Se puede diagonalizar completando cuadrados, y aunque la diagonal depende de la base, el número de positivos, negativos y ceros no depende: es la inercia de Sylvester, y con ella el rango y la signatura clasifican las formas simétricas reales.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo se calcula <span class="math">B(\mathbf u,\mathbf v)</span> con la matriz de <span class="math">B</span> en una base?</summary><p>Como <span class="math">[\mathbf u]^{\mathsf T}[B][\mathbf v]</span>: coordenadas de <span class="math">\mathbf u</span> en fila, matriz y coordenadas de <span class="math">\mathbf v</span> en columna.</p></details><details><summary>Si <span class="math">[B]_{\mathcal B}=A</span>, ¿cuál es la matriz en una base nueva con matriz de cambio <span class="math">P</span>?</summary><p><span class="math">P^{\mathsf T}AP</span> (congruencia); en cambio, la de un operador es <span class="math">P^{-1}AP</span> (semejanza).</p></details><details><summary>¿Cuándo coinciden congruencia y semejanza?</summary><p>Cuando <span class="math">P</span> es ortogonal, porque entonces <span class="math">P^{\mathsf T}=P^{-1}</span>.</p></details><details><summary>¿Qué afirma la ley de inercia de Sylvester?</summary><p>Que el número de entradas positivas, negativas y nulas de una diagonalización de una forma simétrica real no depende de la base escogida.</p></details><details><summary>¿Qué son el rango y la signatura?</summary><p><span class="math">r=p+q</span> y <span class="math">s=p-q</span>, con <span class="math">p</span> y <span class="math">q</span> las cantidades de positivos y negativos; con <span class="math">z=n-r</span> clasifican las formas simétricas reales salvo congruencia.</p></details><details><summary>¿Qué cambia en una forma hermítica respecto de una bilineal?</summary><p>Se conjuga el segundo argumento, la matriz es hermítica y su diagonal es real; la ley de Sylvester sigue valiendo.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una forma bilineal no degenerada y qué relación tiene con el isomorfismo <span class="math">V\to V^*</span>?<small>Pista: busca «nondegenerate bilinear form musical isomorphism».</small></li><li>¿Qué es un grupo ortogonal <span class="math">O(p,q)</span> y cómo se relaciona con las transformaciones de Lorentz?<small>Pista: busca «indefinite orthogonal group O(p,q) Lorentz group».</small></li><li>¿Por qué la identidad de polarización divide entre <span class="math">2</span> y qué pasa con las formas simétricas en un cuerpo de característica <span class="math">2</span>?<small>Pista: busca «symmetric bilinear form characteristic 2 polarization».</small></li><li>El texto factoriza <span class="math">A=LDL^{\mathsf T}</span> «si no hace falta intercambiar nada»: ¿qué pasa con <span class="math">\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}</span>, y qué son los pivotes de bloque <span class="math">2\times2</span> de la factorización de Bunch-Kaufman?<small>Pista: busca «Bunch-Kaufman pivoting symmetric indefinite factorization».</small></li><li>¿Qué son las formas simplécticas (antisimétricas no degenerables) y dónde se usan?<small>Pista: busca «symplectic form Hamiltonian mechanics».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Bilinear_form" target="_blank" rel="noopener">Bilinear form <small>definición, matriz y cambio de base, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Sylvester%27s_law_of_inertia" target="_blank" rel="noopener">Sylvester's law of inertia <small>enunciado y demostración, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Matrix_congruence" target="_blank" rel="noopener">Congruence (matrices) <small>la relación de congruencia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Minkowski_space" target="_blank" rel="noopener">Minkowski space <small>la forma de signatura no definida de la relatividad, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.ldl.html" target="_blank" rel="noopener"><code>scipy.linalg.ldl</code> <small>la factorización <span class="math">LDL^{\mathsf T}</span> de matrices simétricas, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const num2=x=>{const r=Math.round(x*100)/100;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    sg(){return Math.sign(this.n);}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const frd=x=>fr(Math.round(x*10),10);
+  const cp=A=>A.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const mtr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const minv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));
+    for(let c=0;c<n;c++){let p=-1;for(let r=c;r<n;r++)if(!M[r][c].z()){p=r;break;}if(p<0)return null;[M[c],M[p]]=[M[p],M[c]];
+      const pv=M[c][c];M[c]=M[c].map(x=>x.div(pv));
+      for(let r=0;r<n;r++)if(r!==c&&!M[r][c].z()){const f=M[r][c];M[r]=M[r].map((x,j)=>x.sub(f.mul(M[c][j])));}}
+    return M.map(r=>r.slice(n));};
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mdec=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+num(x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  /* simétrica 2x2 [[a,b],[b,d]]: autovalores (l1>=l2) y autovectores unitarios ortogonales */
+  const eig2=(a,b,d)=>{const m=(a+d)/2,r=Math.hypot((a-d)/2,b);const th=r<1e-12?0:0.5*Math.atan2(2*b,a-d);
+    return {l1:m+r,l2:m-r,r,v1:[Math.cos(th),Math.sin(th)],v2:[-Math.sin(th),Math.cos(th)],m,D:(a-d)*(a-d)+4*b*b};};
+  /* curva de nivel x^T A x = 1 (A = [[a,b],[b,d]]) por coordenadas polares */
+  const nivel=(ctx,F,a,b,d,col,lw,relleno)=>{const N=900,R=9;F.clip();ctx.beginPath();let pen=false;
+    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N,c=Math.cos(t),s=Math.sin(t),q=a*c*c+2*b*c*s+d*s*s;
+      if(q>1e-3&&1/Math.sqrt(q)<R){const r=1/Math.sqrt(q);const px=F.X(r*c),py=F.Y(r*s);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}else pen=false;}
+    if(relleno){ctx.closePath();ctx.fillStyle=relleno;ctx.fill();}
+    ctx.strokeStyle=col;ctx.lineWidth=lw||2.5;ctx.setLineDash([]);ctx.stroke();ctx.restore();};
+  /* congruencia por pasos (Lagrange): A0 = matriz simétrica de Fr. Devuelve pasos, D (diagonal) y P con P^T A0 P = D */
+  const lagrange=A0=>{const n=A0.length;let A=cp(A0),P=ident(n);const nm=['x','y','z','w'];const S=[{A:cp(A),P:cp(P),t:'Matriz de partida.'}];
+    const colop=(i,j,c)=>{for(let r=0;r<n;r++){A[r][i]=A[r][i].add(c.mul(A[r][j]));P[r][i]=P[r][i].add(c.mul(P[r][j]));}
+      for(let q=0;q<n;q++)A[i][q]=A[i][q].add(c.mul(A[j][q]));};
+    const swap=(i,j)=>{for(let r=0;r<n;r++){[A[r][i],A[r][j]]=[A[r][j],A[r][i]];[P[r][i],P[r][j]]=[P[r][j],P[r][i]];}[A[i],A[j]]=[A[j],A[i]];};
+    for(let k=0;k<n;k++){
+      if(A[k][k].z()){let j=-1;for(let t=k+1;t<n;t++)if(!A[t][t].z()){j=t;break;}
+        if(j>=0){swap(k,j);S.push({A:cp(A),P:cp(P),t:'El pivote a'+(k+1)+(k+1)+' es 0 y a'+(j+1)+(j+1)+' no: se intercambian las variables '+nm[k]+' y '+nm[j]+'.'});}
+        else{let t2=-1;for(let t=k+1;t<n;t++)if(!A[k][t].z()){t2=t;break;}
+          if(t2>=0){colop(k,t2,fr(1));S.push({A:cp(A),P:cp(P),t:'Toda la diagonal restante es 0: se suma la variable '+nm[t2]+' a '+nm[k]+' (columna y fila) y aparece un pivote no nulo.'});}
+          else continue;}}
+      for(let i=k+1;i<n;i++)if(!A[i][k].z()){const m=A[i][k].div(A[k][k]).neg();colop(i,k,m);
+        S.push({A:cp(A),P:cp(P),t:'Se elimina la entrada ('+(i+1)+','+(k+1)+'): fila '+(i+1)+' '+(m.sg()<0?'−':'+')+' '+(m.v()===1||m.v()===-1?'':new Fr(Math.abs(m.n),m.d).s()+'·')+'fila '+(k+1)+', y lo mismo en las columnas.'});}}
+    return {S,D:A.map((r,i)=>r[i]),P,A};};
+  /* eigenvalores de una simétrica (Jacobi), decimales, de mayor a menor */
+  const jacobi=A0=>{const n=A0.length;const A=A0.map(r=>r.slice());
+    for(let it=0;it<200;it++){let p=0,q=1,mx=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>mx){mx=Math.abs(A[i][j]);p=i;q=j;}
+      if(mx<1e-13)break;const th=(A[q][q]-A[p][p])/(2*A[p][q]);const t=(th<0?-1:1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const x=A[k][p],y=A[k][q];A[k][p]=c*x-s*y;A[k][q]=s*x+c*y;}
+      for(let k=0;k<n;k++){const x=A[p][k],y=A[q][k];A[p][k]=c*x-s*y;A[q][k]=s*x+c*y;}}
+    return A.map((r,i)=>r[i]).sort((a,b)=>b-a);};
+  const cuenta=(vals,tol)=>{let p=0,q=0,z=0;vals.forEach(v=>{if(v>tol)p++;else if(v<-tol)q++;else z++;});return [p,q,z];};
+  const NM=['x','y','z','w'];
+  const lin=(fila)=>{let s='';fila.forEach((c,k)=>{if(c.z())return;const a=new Fr(Math.abs(c.n),c.d);s+=(s===''?(c.sg()<0?'−':''):(c.sg()<0?' − ':' + '))+((a.n===1&&a.d===1)?'':a.s()+'·')+NM[k];});return s||'0';};
+
+  const G=[[1,2],[2,1]],P=[[2,1],[1,1]],cu=[-1,5],cw=[1,1];let k=0;
+  const col=j=>[P[0][j],P[1][j]];
+  const B=(u,v)=>u[0]*(G[0][0]*v[0]+G[0][1]*v[1])+u[1]*(G[1][0]*v[0]+G[1][1]*v[1]);
+  const orden=[[0,0],[0,1],[1,0],[1,1]];
+  const dibujar=canvasWidget($('#ala10b-cv'),w=>w<520?1.0:0.7,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-8,x1:8,equal:true,sx:2,etiqueta:coma});
+    F.clip();ctx.strokeStyle=rgba('--muted',.4);ctx.lineWidth=1;
+    for(let t=-12;t<=12;t++){trazo(ctx,F,[[t*P[0][0]-30*P[0][1],t*P[1][0]-30*P[1][1]],[t*P[0][0]+30*P[0][1],t*P[1][0]+30*P[1][1]]],false);ctx.stroke();
+      trazo(ctx,F,[[t*P[0][1]-30*P[0][0],t*P[1][1]-30*P[1][0]],[t*P[0][1]+30*P[0][0],t*P[1][1]+30*P[1][0]]],false);ctx.stroke();}
+    ctx.restore();
+    const o=[F.X(0),F.Y(0)],v1=col(0),v2=col(1);
+    const U=[cu[0]*v1[0]+cu[1]*v2[0],cu[0]*v1[1]+cu[1]*v2[1]],W=[cw[0]*v1[0]+cw[1]*v2[0],cw[0]*v1[1]+cw[1]*v2[1]];
+    arrow(ctx,o[0],o[1],F.X(v1[0]),F.Y(v1[1]),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(v2[0]),F.Y(v2[1]),tok('--good'),3);
+    arrow(ctx,o[0],o[1],F.X(U[0]),F.Y(U[1]),tok('--warm'),2.6);arrow(ctx,o[0],o[1],F.X(W[0]),F.Y(W[1]),tok('--accent'),2.6);
+    label(ctx,'v₁',F.X(v1[0])+8,F.Y(v1[1])-10,tok('--c-apl'));label(ctx,'v₂',F.X(v2[0])+8,F.Y(v2[1])-10,tok('--good'));
+    label(ctx,'u',F.X(U[0])+8,F.Y(U[1])-10,tok('--warm'));label(ctx,'v',F.X(W[0])+8,F.Y(W[1])-10,tok('--accent'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const L=[],dp=P[0][0]*P[1][1]-P[0][1]*P[1][0];
+    if(dp===0){$('#ala10b-out').innerHTML='<span class="warn">Los dos vectores son dependientes (det = 0): no forman una base. Cambia sus coordenadas.</span>';dibujar();return;}
+    const v1=col(0),v2=col(1);
+    const M=[[null,null],[null,null]];for(let t=0;t<k;t++){const [i,j]=orden[t];M[i][j]=B(col(i),col(j));}
+    const cel=(i,j)=>M[i][j]===null?'?':String(M[i][j]).replace('-','−');
+    L.push('<span class="big">[B] = '+mhtml('ala10b-m',[[cel(0,0),cel(0,1)],[cel(1,0),cel(1,1)]])+'   (entrada (i, j) = B(vᵢ, vⱼ))</span>');
+    if(k>0){const [i,j]=orden[k-1],a=col(i),b=col(j);
+      L.push('<span>Última celda: B(v'+(i+1)+', v'+(j+1)+') = ('+a[0]+', '+a[1]+')·G·('+b[0]+', '+b[1]+')ᵀ = '+a[0]+'·('+G[0][0]+'·'+b[0]+' + '+G[0][1]+'·'+b[1]+') + '+a[1]+'·('+G[1][0]+'·'+b[0]+' + '+G[1][1]+'·'+b[1]+') = '+M[i][j]+'.</span>');}
+    else L.push('<span>La matriz está vacía: pulsa «Llenar la siguiente celda».</span>');
+    const U=[cu[0]*v1[0]+cu[1]*v2[0],cu[0]*v1[1]+cu[1]*v2[1]],W=[cw[0]*v1[0]+cw[1]*v2[0],cw[0]*v1[1]+cw[1]*v2[1]];
+    L.push('<span>u = '+cu[0]+'·v₁ + '+cu[1]+'·v₂ = ('+U[0]+', '+U[1]+'); v = '+cw[0]+'·v₁ + '+cw[1]+'·v₂ = ('+W[0]+', '+W[1]+') en la base canónica.</span>');
+    const dir=B(U,W);
+    L.push('<span>Evaluando directamente con G: B(u, v) = '+dir+'.</span>');
+    if(k===4){const via=cu[0]*(M[0][0]*cw[0]+M[0][1]*cw[1])+cu[1]*(M[1][0]*cw[0]+M[1][1]*cw[1]);
+      L.push('<span class="'+(via===dir?'ok':'warn')+'">Con la matriz: [u]ᵀ[B][v] = ('+cu[0]+', '+cu[1]+')·[B]·('+cw[0]+', '+cw[1]+')ᵀ = '+via+(via===dir?': coincide.':': no coincide.')+'</span>');
+      const sim=M[0][1]===M[1][0];L.push('<span>La matriz '+(sim?'es simétrica: la forma es simétrica':'no es simétrica: la forma no es simétrica')+' (la simetría no depende de la base).</span>');}
+    else L.push('<span class="warn">Completa las cuatro celdas para comparar con [u]ᵀ[B][v].</span>');
+    const set=(id,v)=>{const el=$('#ala10b-'+id);if(document.activeElement!==el)el.value=v;};
+    set('g11',G[0][0]);set('g12',G[0][1]);set('g21',G[1][0]);set('g22',G[1][1]);set('p11',P[0][0]);set('p12',P[0][1]);set('p21',P[1][0]);set('p22',P[1][1]);set('u1',cu[0]);set('u2',cu[1]);set('w1',cw[0]);set('w2',cw[1]);
+    $('#ala10b-out').innerHTML=L.join('');dibujar();
+  }
+  const lim=(v,m)=>Math.max(-m,Math.min(m,v));
+  [['g11',G,0,0,4],['g12',G,0,1,4],['g21',G,1,0,4],['g22',G,1,1,4],['p11',P,0,0,3],['p12',P,0,1,3],['p21',P,1,0,3],['p22',P,1,1,3]].forEach(([id,M,i,j,m])=>$('#ala10b-'+id).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){M[i][j]=lim(v,m);k=0;leer();}}));
+  [['u1',cu,0],['u2',cu,1],['w1',cw,0],['w2',cw,1]].forEach(([id,M,i])=>$('#ala10b-'+id).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){M[i]=lim(v,3);leer();}}));
+  $('#ala10b-pre').addEventListener('change',()=>{const q=$('#ala10b-pre').value.split(',').map(Number);G[0][0]=q[0];G[0][1]=q[1];G[1][0]=q[2];G[1][1]=q[3];k=0;leer();});
+  $('#ala10b-preB').addEventListener('change',()=>{const q=$('#ala10b-preB').value.split(',').map(Number);P[0][0]=q[0];P[0][1]=q[1];P[1][0]=q[2];P[1][1]=q[3];k=0;leer();});
+  $('#ala10b-sig').addEventListener('click',()=>{if(k<4)k++;leer();});
+  $('#ala10b-todo').addEventListener('click',()=>{k=4;leer();});
+  $('#ala10b-rei').addEventListener('click',()=>{k=0;leer();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const num2=x=>{const r=Math.round(x*100)/100;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    sg(){return Math.sign(this.n);}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const frd=x=>fr(Math.round(x*10),10);
+  const cp=A=>A.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const mtr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const minv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));
+    for(let c=0;c<n;c++){let p=-1;for(let r=c;r<n;r++)if(!M[r][c].z()){p=r;break;}if(p<0)return null;[M[c],M[p]]=[M[p],M[c]];
+      const pv=M[c][c];M[c]=M[c].map(x=>x.div(pv));
+      for(let r=0;r<n;r++)if(r!==c&&!M[r][c].z()){const f=M[r][c];M[r]=M[r].map((x,j)=>x.sub(f.mul(M[c][j])));}}
+    return M.map(r=>r.slice(n));};
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mdec=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+num(x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  /* simétrica 2x2 [[a,b],[b,d]]: autovalores (l1>=l2) y autovectores unitarios ortogonales */
+  const eig2=(a,b,d)=>{const m=(a+d)/2,r=Math.hypot((a-d)/2,b);const th=r<1e-12?0:0.5*Math.atan2(2*b,a-d);
+    return {l1:m+r,l2:m-r,r,v1:[Math.cos(th),Math.sin(th)],v2:[-Math.sin(th),Math.cos(th)],m,D:(a-d)*(a-d)+4*b*b};};
+  /* curva de nivel x^T A x = 1 (A = [[a,b],[b,d]]) por coordenadas polares */
+  const nivel=(ctx,F,a,b,d,col,lw,relleno)=>{const N=900,R=9;F.clip();ctx.beginPath();let pen=false;
+    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N,c=Math.cos(t),s=Math.sin(t),q=a*c*c+2*b*c*s+d*s*s;
+      if(q>1e-3&&1/Math.sqrt(q)<R){const r=1/Math.sqrt(q);const px=F.X(r*c),py=F.Y(r*s);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}else pen=false;}
+    if(relleno){ctx.closePath();ctx.fillStyle=relleno;ctx.fill();}
+    ctx.strokeStyle=col;ctx.lineWidth=lw||2.5;ctx.setLineDash([]);ctx.stroke();ctx.restore();};
+  /* congruencia por pasos (Lagrange): A0 = matriz simétrica de Fr. Devuelve pasos, D (diagonal) y P con P^T A0 P = D */
+  const lagrange=A0=>{const n=A0.length;let A=cp(A0),P=ident(n);const nm=['x','y','z','w'];const S=[{A:cp(A),P:cp(P),t:'Matriz de partida.'}];
+    const colop=(i,j,c)=>{for(let r=0;r<n;r++){A[r][i]=A[r][i].add(c.mul(A[r][j]));P[r][i]=P[r][i].add(c.mul(P[r][j]));}
+      for(let q=0;q<n;q++)A[i][q]=A[i][q].add(c.mul(A[j][q]));};
+    const swap=(i,j)=>{for(let r=0;r<n;r++){[A[r][i],A[r][j]]=[A[r][j],A[r][i]];[P[r][i],P[r][j]]=[P[r][j],P[r][i]];}[A[i],A[j]]=[A[j],A[i]];};
+    for(let k=0;k<n;k++){
+      if(A[k][k].z()){let j=-1;for(let t=k+1;t<n;t++)if(!A[t][t].z()){j=t;break;}
+        if(j>=0){swap(k,j);S.push({A:cp(A),P:cp(P),t:'El pivote a'+(k+1)+(k+1)+' es 0 y a'+(j+1)+(j+1)+' no: se intercambian las variables '+nm[k]+' y '+nm[j]+'.'});}
+        else{let t2=-1;for(let t=k+1;t<n;t++)if(!A[k][t].z()){t2=t;break;}
+          if(t2>=0){colop(k,t2,fr(1));S.push({A:cp(A),P:cp(P),t:'Toda la diagonal restante es 0: se suma la variable '+nm[t2]+' a '+nm[k]+' (columna y fila) y aparece un pivote no nulo.'});}
+          else continue;}}
+      for(let i=k+1;i<n;i++)if(!A[i][k].z()){const m=A[i][k].div(A[k][k]).neg();colop(i,k,m);
+        S.push({A:cp(A),P:cp(P),t:'Se elimina la entrada ('+(i+1)+','+(k+1)+'): fila '+(i+1)+' '+(m.sg()<0?'−':'+')+' '+(m.v()===1||m.v()===-1?'':new Fr(Math.abs(m.n),m.d).s()+'·')+'fila '+(k+1)+', y lo mismo en las columnas.'});}}
+    return {S,D:A.map((r,i)=>r[i]),P,A};};
+  /* eigenvalores de una simétrica (Jacobi), decimales, de mayor a menor */
+  const jacobi=A0=>{const n=A0.length;const A=A0.map(r=>r.slice());
+    for(let it=0;it<200;it++){let p=0,q=1,mx=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>mx){mx=Math.abs(A[i][j]);p=i;q=j;}
+      if(mx<1e-13)break;const th=(A[q][q]-A[p][p])/(2*A[p][q]);const t=(th<0?-1:1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const x=A[k][p],y=A[k][q];A[k][p]=c*x-s*y;A[k][q]=s*x+c*y;}
+      for(let k=0;k<n;k++){const x=A[p][k],y=A[q][k];A[p][k]=c*x-s*y;A[q][k]=s*x+c*y;}}
+    return A.map((r,i)=>r[i]).sort((a,b)=>b-a);};
+  const cuenta=(vals,tol)=>{let p=0,q=0,z=0;vals.forEach(v=>{if(v>tol)p++;else if(v<-tol)q++;else z++;});return [p,q,z];};
+  const NM=['x','y','z','w'];
+  const lin=(fila)=>{let s='';fila.forEach((c,k)=>{if(c.z())return;const a=new Fr(Math.abs(c.n),c.d);s+=(s===''?(c.sg()<0?'−':''):(c.sg()<0?' − ':' + '))+((a.n===1&&a.d===1)?'':a.s()+'·')+NM[k];});return s||'0';};
+
+  const A={a:1,b:2,d:1},P=[[2,1],[1,1]];
+  const pf=()=>P.map(r=>r.map(frd));
+  const Cm=()=>{const p=pf();return mmul(mtr(p),mmul(fm([[A.a,A.b],[A.b,A.d]]),p));};
+  const dib1=canvasWidget($('#ala10a-c1'),w=>w<520?1.0:0.9,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-3,x1:3,equal:true,etiqueta:coma});
+    // base nueva: cuadrícula oblicua
+    F.clip();ctx.strokeStyle=rgba('--muted',.35);ctx.lineWidth=1;
+    for(let k=-6;k<=6;k++){trazo(ctx,F,[[k*P[0][0]-9*P[0][1],k*P[1][0]-9*P[1][1]],[k*P[0][0]+9*P[0][1],k*P[1][0]+9*P[1][1]]],false);ctx.stroke();
+      trazo(ctx,F,[[k*P[0][1]-9*P[0][0],k*P[1][1]-9*P[1][0]],[k*P[0][1]+9*P[0][0],k*P[1][1]+9*P[1][0]]],false);ctx.stroke();}
+    ctx.restore();
+    const e=eig2(A.a,A.b,A.d);nivel(ctx,F,A.a,A.b,A.d,tok('--accent'),3,e.l2>1e-9?rgba('--accent',.12):null);
+    const o=[F.X(0),F.Y(0)];
+    arrow(ctx,o[0],o[1],F.X(P[0][0]),F.Y(P[1][0]),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(P[0][1]),F.Y(P[1][1]),tok('--good'),3);
+    label(ctx,'p₁',F.X(P[0][0])+8,F.Y(P[1][0])-10,tok('--c-apl'));label(ctx,'p₂',F.X(P[0][1])+8,F.Y(P[1][1])-10,tok('--good'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const dib2=canvasWidget($('#ala10a-c2'),w=>w<520?1.0:0.9,(ctx,w,h)=>{
+    const F=frame(ctx,w,h,{x0:-3,x1:3,equal:true,etiqueta:coma});
+    const C=Cm().map(r=>r.map(x=>x.v()));const e=eig2(C[0][0],(C[0][1]+C[1][0])/2,C[1][1]);
+    nivel(ctx,F,C[0][0],(C[0][1]+C[1][0])/2,C[1][1],tok('--accent'),3,e.l2>1e-9?rgba('--accent',.12):null);
+    const o=[F.X(0),F.Y(0)];arrow(ctx,o[0],o[1],F.X(1),F.Y(0),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(0),F.Y(1),tok('--good'),3);
+    label(ctx,'e₁′ = p₁',F.X(1)+6,F.Y(0)-12,tok('--c-apl'));label(ctx,'e₂′ = p₂',F.X(0)+8,F.Y(1)-6,tok('--good'));dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const ev2=(a,b,c,d)=>{const tr=a+d,dt=a*d-b*c,D=tr*tr-4*dt;if(D<-1e-9)return null;const s=Math.sqrt(Math.max(D,0));return [(tr+s)/2,(tr-s)/2];};
+  const rk=M=>M.every(r=>r.every(x=>x.z()))?0:(det2(M).z()?1:2);
+    function leer(){
+    const L=[],Af=fm([[A.a,A.b],[A.b,A.d]]),p=pf(),dp=det2(p);
+    if(dp.z()){$('#ala10a-out').innerHTML='<span class="warn">P no es invertible (det P = 0): no define una base. Cambia sus entradas.</span>';dib1();dib2();return;}
+    const S=mmul(minv(p),mmul(Af,p)),C=mmul(mtr(p),mmul(Af,p));
+    const tr=M=>M[0][0].add(M[1][1]),dt=M=>det2(M);
+    const eA=ev2(A.a,A.b,A.b,A.d),eS=ev2(...S.flat().map(x=>x.v())),eC=ev2(...C.flat().map(x=>x.v()));
+    const f=(a)=>a?a.map(num).join(' y '):'—';
+    const same=(x,y)=>x&&y&&Math.abs(x[0]-y[0])<1e-9&&Math.abs(x[1]-y[1])<1e-9;
+    const sm=C[0][1].sub(C[1][0]).z(),smS=S[0][1].sub(S[1][0]).z();
+    const ca=cuenta(eA,1e-9),cc=cuenta(eC,1e-9);
+    L.push('<span class="big">P⁻¹AP = '+mhtml('ala10a-m',S)+'   PᵀAP = '+mhtml('ala10a-m',C)+'</span>');
+    const cv=(txt,ok)=>'<td class="'+(ok?'ok':'warn')+'">'+txt+'</td>';
+    let t='<table class="ala10a-t"><tr><th></th><th>A</th><th>P⁻¹AP</th><th>PᵀAP</th></tr>';
+    t+='<tr><td>traza</td><td>'+tr(Af).s()+'</td>'+cv(tr(S).s(),tr(S).sub(tr(Af)).z())+cv(tr(C).s(),tr(C).sub(tr(Af)).z())+'</tr>';
+    t+='<tr><td>determinante</td><td>'+dt(Af).s()+'</td>'+cv(dt(S).s(),dt(S).sub(dt(Af)).z())+cv(dt(C).s(),dt(C).sub(dt(Af)).z())+'</tr>';
+    t+='<tr><td>autovalores</td><td>'+f(eA)+'</td>'+cv(f(eS),same(eA,eS))+cv(f(eC),same(eA,eC))+'</tr>';
+    t+='<tr><td>simétrica</td><td>sí</td>'+cv(smS?'sí':'no',smS)+cv(sm?'sí':'no',sm)+'</tr>';
+    t+='<tr><td>rango</td><td>'+rk(Af)+'</td>'+cv(rk(S),rk(S)===rk(Af))+cv(rk(C),rk(C)===rk(Af))+'</tr>';
+    t+='<tr><td>(positivos, negativos)</td><td>('+ca[0]+', '+ca[1]+')</td><td>—</td>'+cv('('+cc[0]+', '+cc[1]+')',ca[0]===cc[0]&&ca[1]===cc[1])+'</tr></table>';
+    L.push('<span>Verde: igual que en A. Naranja: distinto.</span>');
+    L.push('<span>'+t+'</span>');
+    L.push('<span>det(PᵀAP) = (det P)²·det A = '+dp.mul(dp).s()+' · '+dt(Af).s()+' = '+dt(C).s()+'.</span>');
+    const ort=mmul(mtr(p),p);const esO=ort[0][0].sub(fr(1)).z()&&ort[1][1].sub(fr(1)).z()&&ort[0][1].z();
+    if(esO)L.push('<span class="ok">P es ortogonal (PᵀP = I): Pᵀ = P⁻¹, así que congruencia y semejanza dan la misma matriz.</span>');
+    else L.push('<span>Con P no ortogonal, P⁻¹AP y PᵀAP son matrices distintas: la primera describe un operador y la segunda una forma.</span>');
+    ['a','b','d'].forEach(k=>{const el=$('#ala10a-'+k);if(document.activeElement!==el)el.value=A[k];});$('#ala10a-b2').value=A.b;
+    [['p11',0,0],['p12',0,1],['p21',1,0],['p22',1,1]].forEach(([k,i,j])=>{const el=$('#ala10a-'+k);if(document.activeElement!==el)el.value=P[i][j];});
+    $('#ala10a-out').innerHTML=L.join('');dib1();dib2();
+  }
+  ['a','b','d'].forEach(k=>$('#ala10a-'+k).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){A[k]=Math.max(-5,Math.min(5,v));leer();}}));
+  [['p11',0,0],['p12',0,1],['p21',1,0],['p22',1,1]].forEach(([k,i,j])=>$('#ala10a-'+k).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(Number.isFinite(v)){P[i][j]=Math.max(-3,Math.min(3,Math.round(v*10)/10));leer();}}));
+  $('#ala10a-preA').addEventListener('change',()=>{const q=$('#ala10a-preA').value.split(',').map(Number);A.a=q[0];A.b=q[1];A.d=q[2];leer();});
+  $('#ala10a-preP').addEventListener('change',()=>{const q=$('#ala10a-preP').value.split(',').map(Number);P[0][0]=q[0];P[0][1]=q[1];P[1][0]=q[2];P[1][1]=q[3];leer();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const num2=x=>{const r=Math.round(x*100)/100;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    sg(){return Math.sign(this.n);}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const frd=x=>fr(Math.round(x*10),10);
+  const cp=A=>A.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const mtr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const minv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));
+    for(let c=0;c<n;c++){let p=-1;for(let r=c;r<n;r++)if(!M[r][c].z()){p=r;break;}if(p<0)return null;[M[c],M[p]]=[M[p],M[c]];
+      const pv=M[c][c];M[c]=M[c].map(x=>x.div(pv));
+      for(let r=0;r<n;r++)if(r!==c&&!M[r][c].z()){const f=M[r][c];M[r]=M[r].map((x,j)=>x.sub(f.mul(M[c][j])));}}
+    return M.map(r=>r.slice(n));};
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mdec=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+num(x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  /* simétrica 2x2 [[a,b],[b,d]]: autovalores (l1>=l2) y autovectores unitarios ortogonales */
+  const eig2=(a,b,d)=>{const m=(a+d)/2,r=Math.hypot((a-d)/2,b);const th=r<1e-12?0:0.5*Math.atan2(2*b,a-d);
+    return {l1:m+r,l2:m-r,r,v1:[Math.cos(th),Math.sin(th)],v2:[-Math.sin(th),Math.cos(th)],m,D:(a-d)*(a-d)+4*b*b};};
+  /* curva de nivel x^T A x = 1 (A = [[a,b],[b,d]]) por coordenadas polares */
+  const nivel=(ctx,F,a,b,d,col,lw,relleno)=>{const N=900,R=9;F.clip();ctx.beginPath();let pen=false;
+    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N,c=Math.cos(t),s=Math.sin(t),q=a*c*c+2*b*c*s+d*s*s;
+      if(q>1e-3&&1/Math.sqrt(q)<R){const r=1/Math.sqrt(q);const px=F.X(r*c),py=F.Y(r*s);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}else pen=false;}
+    if(relleno){ctx.closePath();ctx.fillStyle=relleno;ctx.fill();}
+    ctx.strokeStyle=col;ctx.lineWidth=lw||2.5;ctx.setLineDash([]);ctx.stroke();ctx.restore();};
+  /* congruencia por pasos (Lagrange): A0 = matriz simétrica de Fr. Devuelve pasos, D (diagonal) y P con P^T A0 P = D */
+  const lagrange=A0=>{const n=A0.length;let A=cp(A0),P=ident(n);const nm=['x','y','z','w'];const S=[{A:cp(A),P:cp(P),t:'Matriz de partida.'}];
+    const colop=(i,j,c)=>{for(let r=0;r<n;r++){A[r][i]=A[r][i].add(c.mul(A[r][j]));P[r][i]=P[r][i].add(c.mul(P[r][j]));}
+      for(let q=0;q<n;q++)A[i][q]=A[i][q].add(c.mul(A[j][q]));};
+    const swap=(i,j)=>{for(let r=0;r<n;r++){[A[r][i],A[r][j]]=[A[r][j],A[r][i]];[P[r][i],P[r][j]]=[P[r][j],P[r][i]];}[A[i],A[j]]=[A[j],A[i]];};
+    for(let k=0;k<n;k++){
+      if(A[k][k].z()){let j=-1;for(let t=k+1;t<n;t++)if(!A[t][t].z()){j=t;break;}
+        if(j>=0){swap(k,j);S.push({A:cp(A),P:cp(P),t:'El pivote a'+(k+1)+(k+1)+' es 0 y a'+(j+1)+(j+1)+' no: se intercambian las variables '+nm[k]+' y '+nm[j]+'.'});}
+        else{let t2=-1;for(let t=k+1;t<n;t++)if(!A[k][t].z()){t2=t;break;}
+          if(t2>=0){colop(k,t2,fr(1));S.push({A:cp(A),P:cp(P),t:'Toda la diagonal restante es 0: se suma la variable '+nm[t2]+' a '+nm[k]+' (columna y fila) y aparece un pivote no nulo.'});}
+          else continue;}}
+      for(let i=k+1;i<n;i++)if(!A[i][k].z()){const m=A[i][k].div(A[k][k]).neg();colop(i,k,m);
+        S.push({A:cp(A),P:cp(P),t:'Se elimina la entrada ('+(i+1)+','+(k+1)+'): fila '+(i+1)+' '+(m.sg()<0?'−':'+')+' '+(m.v()===1||m.v()===-1?'':new Fr(Math.abs(m.n),m.d).s()+'·')+'fila '+(k+1)+', y lo mismo en las columnas.'});}}
+    return {S,D:A.map((r,i)=>r[i]),P,A};};
+  /* eigenvalores de una simétrica (Jacobi), decimales, de mayor a menor */
+  const jacobi=A0=>{const n=A0.length;const A=A0.map(r=>r.slice());
+    for(let it=0;it<200;it++){let p=0,q=1,mx=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>mx){mx=Math.abs(A[i][j]);p=i;q=j;}
+      if(mx<1e-13)break;const th=(A[q][q]-A[p][p])/(2*A[p][q]);const t=(th<0?-1:1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const x=A[k][p],y=A[k][q];A[k][p]=c*x-s*y;A[k][q]=s*x+c*y;}
+      for(let k=0;k<n;k++){const x=A[p][k],y=A[q][k];A[p][k]=c*x-s*y;A[q][k]=s*x+c*y;}}
+    return A.map((r,i)=>r[i]).sort((a,b)=>b-a);};
+  const cuenta=(vals,tol)=>{let p=0,q=0,z=0;vals.forEach(v=>{if(v>tol)p++;else if(v<-tol)q++;else z++;});return [p,q,z];};
+  const NM=['x','y','z','w'];
+  const lin=(fila)=>{let s='';fila.forEach((c,k)=>{if(c.z())return;const a=new Fr(Math.abs(c.n),c.d);s+=(s===''?(c.sg()<0?'−':''):(c.sg()<0?' − ':' + '))+((a.n===1&&a.d===1)?'':a.s()+'·')+NM[k];});return s||'0';};
+
+  let n=3,A=[[1,2,0],[2,1,0],[0,0,-1]],R=null,st=0;
+  const ed=$('#ala10c-ed');
+  function armar(){ed.innerHTML='';ed.style.setProperty('--nc',n);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const inp=document.createElement('input');inp.type='number';inp.step=1;inp.min=-4;inp.max=4;inp.id='ala10c-e'+i+j;inp.setAttribute('aria-label','a'+(i+1)+(j+1)+(j<i?' (igual a a'+(j+1)+(i+1)+')':''));
+      if(j<i){inp.readOnly=true;inp.tabIndex=-1;}else inp.addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){A[i][j]=A[j][i]=Math.max(-4,Math.min(4,v));st=0;leer();}});
+      ed.appendChild(inp);}}
+  const dibujar=canvasWidget($('#ala10c-cv'),w=>w<520?0.8:0.5,(ctx,w,h)=>{
+    if(!R)return;const M=R.S[st].A,c=Math.min((w-24)/n,(h-16)/n,84),x0=(w-c*n)/2,y0=(h-c*n)/2;
+    let mx=0;M.forEach(r=>r.forEach(x=>mx=Math.max(mx,Math.abs(x.v()))));mx=mx||1;
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const v=M[i][j];const a=Math.abs(v.v())/mx;
+      if(!v.z()){ctx.fillStyle=rgba(v.sg()>0?'--accent':'--warm',.15+.6*a);ctx.fillRect(x0+j*c+2,y0+i*c+2,c-4,c-4);}
+      ctx.strokeStyle=i===j?tok('--ink'):tok('--line');ctx.lineWidth=i===j?2:1;ctx.strokeRect(x0+j*c+2,y0+i*c+2,c-4,c-4);
+      ctx.fillStyle=tok('--ink');ctx.font='600 '+Math.max(12,Math.min(18,c/3.4))+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(v.s(),x0+j*c+c/2,y0+i*c+c/2);}
+  });
+  const qtxt=(M)=>{let s='';for(let i=0;i<n;i++)for(let j=i;j<n;j++){const c=i===j?M[i][j]:M[i][j].mul(fr(2));if(c.z())continue;const a=new Fr(Math.abs(c.n),c.d);
+      s+=(s===''?(c.sg()<0?'−':''):(c.sg()<0?' − ':' + '))+((a.n===1&&a.d===1)?'':a.s())+NM[i]+(i===j?'²':NM[j]);}return s||'0';};
+  function leer(){
+    R=lagrange(fm(A));const T=R.S.length-1;st=Math.min(st,T);const s=R.S[st],L=[];
+    L.push('<span class="big">q = '+qtxt(fm(A))+'</span>');
+    L.push('<span>Paso '+st+' de '+T+': '+s.t+'</span>');
+    L.push('<span>A actual = '+mhtml('ala10c-m',s.A)+'   P acumulada = '+mhtml('ala10c-m',s.P)+'</span>');
+    if(st===T){const D=R.D,P=R.P,chk=mmul(mtr(P),mmul(fm(A),P));const ok=chk.every((r,i)=>r.every((x,j)=>x.sub(i===j?D[i]:fr(0)).z()));
+      const Pi=minv(P);
+      L.push('<span class="ok">Listo: PᵀAP = D = diag('+D.map(x=>x.s()).join(', ')+')'+(ok?' (comprobado multiplicando PᵀAP)':'')+'.</span>');
+      let sq=[];for(let i=0;i<n;i++){if(D[i].z())continue;const f=lin(Pi[i]);const a=D[i];sq.push((a.sg()<0?'−':'')+((Math.abs(a.n)===1&&a.d===1)?'':new Fr(Math.abs(a.n),a.d).s()+'·')+'('+f+')²');}
+      L.push('<span>Como suma de cuadrados: q = '+(sq.join(' + ').replace(/\+ −/g,'− ')||'0')+'.</span>');
+      const c=cuenta(D.map(x=>x.v()),1e-12);L.push('<span>Signos de la diagonal: '+c[0]+' positivo'+(c[0]===1?'':'s')+', '+c[1]+' negativo'+(c[1]===1?'':'s')+', '+c[2]+' nulo'+(c[2]===1?'':'s')+'. Inercia (p, q, z) = ('+c.join(', ')+').</span>');}
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const el=$('#ala10c-e'+i+j);if(el&&document.activeElement!==el)el.value=A[i][j].v?A[i][j].v():A[i][j];}
+    $('#ala10c-out').innerHTML=L.join('');dibujar();
+  }
+  function fijar(nn,vals){n=nn;$('#ala10c-n').value=n;A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>vals[i*n+j]));armar();st=0;leer();}
+  $('#ala10c-n').addEventListener('change',e=>{const m=parseInt(e.target.value,10);const old=A;A=Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>(old[i]&&old[i][j]!==undefined)?old[i][j]:0));n=m;armar();st=0;leer();});
+  $('#ala10c-pre').addEventListener('change',()=>{const [m,v]=$('#ala10c-pre').value.split('|');fijar(+m,v.split(',').map(Number));});
+  $('#ala10c-sig').addEventListener('click',()=>{st=Math.min(st+1,R.S.length-1);leer();});
+  $('#ala10c-ant').addEventListener('click',()=>{st=Math.max(st-1,0);leer();});
+  $('#ala10c-todo').addEventListener('click',()=>{st=R.S.length-1;leer();});
+  $('#ala10c-rei').addEventListener('click',()=>{st=0;leer();});
+  armar();leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const num2=x=>{const r=Math.round(x*100)/100;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    sg(){return Math.sign(this.n);}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const frd=x=>fr(Math.round(x*10),10);
+  const cp=A=>A.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const mtr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const minv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));
+    for(let c=0;c<n;c++){let p=-1;for(let r=c;r<n;r++)if(!M[r][c].z()){p=r;break;}if(p<0)return null;[M[c],M[p]]=[M[p],M[c]];
+      const pv=M[c][c];M[c]=M[c].map(x=>x.div(pv));
+      for(let r=0;r<n;r++)if(r!==c&&!M[r][c].z()){const f=M[r][c];M[r]=M[r].map((x,j)=>x.sub(f.mul(M[c][j])));}}
+    return M.map(r=>r.slice(n));};
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mdec=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+num(x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  /* simétrica 2x2 [[a,b],[b,d]]: autovalores (l1>=l2) y autovectores unitarios ortogonales */
+  const eig2=(a,b,d)=>{const m=(a+d)/2,r=Math.hypot((a-d)/2,b);const th=r<1e-12?0:0.5*Math.atan2(2*b,a-d);
+    return {l1:m+r,l2:m-r,r,v1:[Math.cos(th),Math.sin(th)],v2:[-Math.sin(th),Math.cos(th)],m,D:(a-d)*(a-d)+4*b*b};};
+  /* curva de nivel x^T A x = 1 (A = [[a,b],[b,d]]) por coordenadas polares */
+  const nivel=(ctx,F,a,b,d,col,lw,relleno)=>{const N=900,R=9;F.clip();ctx.beginPath();let pen=false;
+    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N,c=Math.cos(t),s=Math.sin(t),q=a*c*c+2*b*c*s+d*s*s;
+      if(q>1e-3&&1/Math.sqrt(q)<R){const r=1/Math.sqrt(q);const px=F.X(r*c),py=F.Y(r*s);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}else pen=false;}
+    if(relleno){ctx.closePath();ctx.fillStyle=relleno;ctx.fill();}
+    ctx.strokeStyle=col;ctx.lineWidth=lw||2.5;ctx.setLineDash([]);ctx.stroke();ctx.restore();};
+  /* congruencia por pasos (Lagrange): A0 = matriz simétrica de Fr. Devuelve pasos, D (diagonal) y P con P^T A0 P = D */
+  const lagrange=A0=>{const n=A0.length;let A=cp(A0),P=ident(n);const nm=['x','y','z','w'];const S=[{A:cp(A),P:cp(P),t:'Matriz de partida.'}];
+    const colop=(i,j,c)=>{for(let r=0;r<n;r++){A[r][i]=A[r][i].add(c.mul(A[r][j]));P[r][i]=P[r][i].add(c.mul(P[r][j]));}
+      for(let q=0;q<n;q++)A[i][q]=A[i][q].add(c.mul(A[j][q]));};
+    const swap=(i,j)=>{for(let r=0;r<n;r++){[A[r][i],A[r][j]]=[A[r][j],A[r][i]];[P[r][i],P[r][j]]=[P[r][j],P[r][i]];}[A[i],A[j]]=[A[j],A[i]];};
+    for(let k=0;k<n;k++){
+      if(A[k][k].z()){let j=-1;for(let t=k+1;t<n;t++)if(!A[t][t].z()){j=t;break;}
+        if(j>=0){swap(k,j);S.push({A:cp(A),P:cp(P),t:'El pivote a'+(k+1)+(k+1)+' es 0 y a'+(j+1)+(j+1)+' no: se intercambian las variables '+nm[k]+' y '+nm[j]+'.'});}
+        else{let t2=-1;for(let t=k+1;t<n;t++)if(!A[k][t].z()){t2=t;break;}
+          if(t2>=0){colop(k,t2,fr(1));S.push({A:cp(A),P:cp(P),t:'Toda la diagonal restante es 0: se suma la variable '+nm[t2]+' a '+nm[k]+' (columna y fila) y aparece un pivote no nulo.'});}
+          else continue;}}
+      for(let i=k+1;i<n;i++)if(!A[i][k].z()){const m=A[i][k].div(A[k][k]).neg();colop(i,k,m);
+        S.push({A:cp(A),P:cp(P),t:'Se elimina la entrada ('+(i+1)+','+(k+1)+'): fila '+(i+1)+' '+(m.sg()<0?'−':'+')+' '+(m.v()===1||m.v()===-1?'':new Fr(Math.abs(m.n),m.d).s()+'·')+'fila '+(k+1)+', y lo mismo en las columnas.'});}}
+    return {S,D:A.map((r,i)=>r[i]),P,A};};
+  /* eigenvalores de una simétrica (Jacobi), decimales, de mayor a menor */
+  const jacobi=A0=>{const n=A0.length;const A=A0.map(r=>r.slice());
+    for(let it=0;it<200;it++){let p=0,q=1,mx=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>mx){mx=Math.abs(A[i][j]);p=i;q=j;}
+      if(mx<1e-13)break;const th=(A[q][q]-A[p][p])/(2*A[p][q]);const t=(th<0?-1:1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const x=A[k][p],y=A[k][q];A[k][p]=c*x-s*y;A[k][q]=s*x+c*y;}
+      for(let k=0;k<n;k++){const x=A[p][k],y=A[q][k];A[p][k]=c*x-s*y;A[q][k]=s*x+c*y;}}
+    return A.map((r,i)=>r[i]).sort((a,b)=>b-a);};
+  const cuenta=(vals,tol)=>{let p=0,q=0,z=0;vals.forEach(v=>{if(v>tol)p++;else if(v<-tol)q++;else z++;});return [p,q,z];};
+  const NM=['x','y','z','w'];
+  const lin=(fila)=>{let s='';fila.forEach((c,k)=>{if(c.z())return;const a=new Fr(Math.abs(c.n),c.d);s+=(s===''?(c.sg()<0?'−':''):(c.sg()<0?' − ':' + '))+((a.n===1&&a.d===1)?'':a.s()+'·')+NM[k];});return s||'0';};
+
+  const A=[[1,2,0],[2,1,0],[0,0,-1]];let semilla=2026;
+  const ks=[['a11',0,0],['a12',0,1],['a13',0,2],['a22',1,1],['a23',1,2],['a33',2,2]];
+  let RES=null;
+  const dibujar=canvasWidget($('#ala10d-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    if(!RES)return;const mx=Math.max(1,Math.abs(RES.mx),Math.abs(RES.mn)),top=22,bot=h-30,y0=(top+bot)/2,sc=(bot-top)/2/mx*0.9,gw=(w-20)/3;
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.3;ctx.beginPath();ctx.moveTo(10,y0);ctx.lineTo(w-10,y0);ctx.stroke();
+    RES.m.forEach((m,g)=>{const x0=10+g*gw;
+      m.d.forEach((v,i)=>{const bw=gw/4.2,bx=x0+gw*0.1+i*(bw+gw*0.05),yv=y0-v*sc;
+        ctx.fillStyle=Math.abs(v)<1e-9?tok('--muted'):(v>0?tok('--good'):tok('--warm'));
+        ctx.fillRect(bx,Math.min(y0,yv),bw,Math.max(2,Math.abs(yv-y0)));
+        ctx.fillStyle=tok('--ink');ctx.font='600 12px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline=v>=0?'bottom':'top';ctx.fillText(num(v),bx+bw/2,v>=0?yv-3:yv+3);});
+      ctx.fillStyle=tok('--muted');ctx.font='600 12px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='bottom';ctx.fillText(m.nombre,x0+gw/2,h-6);
+      if(g>0){ctx.strokeStyle=tok('--line');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x0,8);ctx.lineTo(x0,h-8);ctx.stroke();}});
+  });
+  const perm=[2,1,0];
+  function calcular(){
+    const Af=fm(A);const R1=lagrange(Af);
+    const Pm=perm.map(i=>perm.map(j=>Af[i][j]));const R2=lagrange(Pm);
+    // P2 en las variables originales: P_B = Π P'  (Π = permutación)
+    const PB=perm.map((i,r)=>R2.P[perm.indexOf(r)]);
+    const PBf=Array.from({length:3},(_,r)=>Array.from({length:3},(_,c)=>R2.P[perm.indexOf(r)][c]));
+    const ev=jacobi(A);
+    const c1=R1.P,chk1=mmul(mtr(c1),mmul(Af,c1)),chk2=mmul(mtr(PBf),mmul(Af,PBf));
+    const dg=(M)=>M.every((r,i)=>r.every((x,j)=>i===j||x.z()));
+    RES={m:[{nombre:'cuadrados desde x',d:R1.D.map(x=>x.v()),f:R1.D,ok:dg(chk1)&&chk1.every((r,i)=>r[i].sub(R1.D[i]).z()),P:c1},
+            {nombre:'cuadrados desde z',d:R2.D.map(x=>x.v()),f:R2.D,ok:dg(chk2)&&chk2.every((r,i)=>r[i].sub(R2.D[i]).z()),P:PBf},
+            {nombre:'autovalores',d:ev,f:null,ok:true,P:null}]};
+    const all=RES.m.flatMap(m=>m.d);RES.mn=Math.min(...all);RES.mx=Math.max(...all);
+  }
+  function leer(){
+    calcular();const L=[];
+    L.push('<span class="big">q = '+(()=>{let s='';const nm=['x','y','z'];for(let i=0;i<3;i++)for(let j=i;j<3;j++){const c=i===j?A[i][j]:2*A[i][j];if(!c)continue;s+=(s===''?(c<0?'−':''):(c<0?' − ':' + '))+(Math.abs(c)===1?'':Math.abs(c))+nm[i]+(i===j?'²':nm[j]);}return s||'0';})()+'</span>');
+    let t='<table class="ala10d-t"><tr><th>base</th><th>diagonal</th><th>positivos</th><th>negativos</th><th>ceros</th></tr>';
+    const cs=[];
+    RES.m.forEach(m=>{const c=cuenta(m.d,1e-9);cs.push(c);t+='<tr><td>'+m.nombre+'</td><td>diag('+(m.f?m.f.map(x=>x.s()).join(', '):m.d.map(num).join(', '))+')</td><td>'+c[0]+'</td><td>'+c[1]+'</td><td>'+c[2]+'</td></tr>';});
+    t+='</table>';L.push('<span>'+t+'</span>');
+    const igual=cs.every(c=>c.join()===cs[0].join());
+    L.push('<span class="'+(igual?'ok':'warn')+'">'+(igual?'Las tres diagonales tienen la misma inercia (p, q, z) = ('+cs[0].join(', ')+'): rango '+(cs[0][0]+cs[0][1])+', signatura '+String(cs[0][0]-cs[0][1]).replace('-','−')+'. Es la ley de Sylvester.':'Las inercias no coinciden: revisa el cálculo.')+'</span>');
+    L.push('<span>Comprobado multiplicando: PᵀAP = D '+(RES.m[0].ok&&RES.m[1].ok?'para las dos bases racionales.':'falló.')+' Los autovalores vienen de la rotación de Jacobi (decimales con tres cifras).</span>');
+    ks.forEach(([id,i,j])=>{const el=$('#ala10d-'+id);if(document.activeElement!==el)el.value=A[i][j];});
+    $('#ala10d-a21').value=A[0][1];$('#ala10d-a31').value=A[0][2];$('#ala10d-a32').value=A[1][2];$('#ala10d-sem').textContent=semilla;
+    $('#ala10d-out').innerHTML=L.join('');dibujar();
+  }
+  ks.forEach(([id,i,j])=>$('#ala10d-'+id).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){A[i][j]=A[j][i]=Math.max(-4,Math.min(4,v));leer();}}));
+  const poner=v=>{const [a,b,c,d,e,f]=v;A[0]=[a,b,c];A[1]=[b,d,e];A[2]=[c,e,f];};
+  $('#ala10d-pre').addEventListener('change',()=>{poner($('#ala10d-pre').value.split(',').map(Number));leer();});
+  $('#ala10d-otra').addEventListener('click',()=>{semilla++;const r=mulberry32(semilla);const v=Array.from({length:6},()=>Math.floor(r()*7)-3);poner(v);leer();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const num=x=>{const r=Math.round(x*1000)/1000;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const num2=x=>{const r=Math.round(x*100)/100;return String(Object.is(r,-0)||r===0?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    neg(){return new Fr(-this.n,this.d);}
+    z(){return this.n===0;}
+    sg(){return Math.sign(this.n);}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const frd=x=>fr(Math.round(x*10),10);
+  const cp=A=>A.map(r=>r.slice());
+  const ident=n=>Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>fr(i===j?1:0)));
+  const mmul=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s.add(A[i][k].mul(B[k][j])),fr(0))));
+  const mtr=A=>A[0].map((_,j)=>A.map(r=>r[j]));
+  const fm=A=>A.map(r=>r.map(x=>fr(x)));
+  const minv=A=>{const n=A.length;const M=A.map((r,i)=>r.concat(ident(n)[i]));
+    for(let c=0;c<n;c++){let p=-1;for(let r=c;r<n;r++)if(!M[r][c].z()){p=r;break;}if(p<0)return null;[M[c],M[p]]=[M[p],M[c]];
+      const pv=M[c][c];M[c]=M[c].map(x=>x.div(pv));
+      for(let r=0;r<n;r++)if(r!==c&&!M[r][c].z()){const f=M[r][c];M[r]=M[r].map((x,j)=>x.sub(f.mul(M[c][j])));}}
+    return M.map(r=>r.slice(n));};
+  const det2=P=>P[0][0].mul(P[1][1]).sub(P[0][1].mul(P[1][0]));
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const mdec=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+num(x)+'</span>').join('')).join('')+'</span>';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const CASA=[[0,0],[2,0],[2,2],[1,3],[0,2]];
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  /* simétrica 2x2 [[a,b],[b,d]]: autovalores (l1>=l2) y autovectores unitarios ortogonales */
+  const eig2=(a,b,d)=>{const m=(a+d)/2,r=Math.hypot((a-d)/2,b);const th=r<1e-12?0:0.5*Math.atan2(2*b,a-d);
+    return {l1:m+r,l2:m-r,r,v1:[Math.cos(th),Math.sin(th)],v2:[-Math.sin(th),Math.cos(th)],m,D:(a-d)*(a-d)+4*b*b};};
+  /* curva de nivel x^T A x = 1 (A = [[a,b],[b,d]]) por coordenadas polares */
+  const nivel=(ctx,F,a,b,d,col,lw,relleno)=>{const N=900,R=9;F.clip();ctx.beginPath();let pen=false;
+    for(let i=0;i<=N;i++){const t=2*Math.PI*i/N,c=Math.cos(t),s=Math.sin(t),q=a*c*c+2*b*c*s+d*s*s;
+      if(q>1e-3&&1/Math.sqrt(q)<R){const r=1/Math.sqrt(q);const px=F.X(r*c),py=F.Y(r*s);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}else pen=false;}
+    if(relleno){ctx.closePath();ctx.fillStyle=relleno;ctx.fill();}
+    ctx.strokeStyle=col;ctx.lineWidth=lw||2.5;ctx.setLineDash([]);ctx.stroke();ctx.restore();};
+  /* congruencia por pasos (Lagrange): A0 = matriz simétrica de Fr. Devuelve pasos, D (diagonal) y P con P^T A0 P = D */
+  const lagrange=A0=>{const n=A0.length;let A=cp(A0),P=ident(n);const nm=['x','y','z','w'];const S=[{A:cp(A),P:cp(P),t:'Matriz de partida.'}];
+    const colop=(i,j,c)=>{for(let r=0;r<n;r++){A[r][i]=A[r][i].add(c.mul(A[r][j]));P[r][i]=P[r][i].add(c.mul(P[r][j]));}
+      for(let q=0;q<n;q++)A[i][q]=A[i][q].add(c.mul(A[j][q]));};
+    const swap=(i,j)=>{for(let r=0;r<n;r++){[A[r][i],A[r][j]]=[A[r][j],A[r][i]];[P[r][i],P[r][j]]=[P[r][j],P[r][i]];}[A[i],A[j]]=[A[j],A[i]];};
+    for(let k=0;k<n;k++){
+      if(A[k][k].z()){let j=-1;for(let t=k+1;t<n;t++)if(!A[t][t].z()){j=t;break;}
+        if(j>=0){swap(k,j);S.push({A:cp(A),P:cp(P),t:'El pivote a'+(k+1)+(k+1)+' es 0 y a'+(j+1)+(j+1)+' no: se intercambian las variables '+nm[k]+' y '+nm[j]+'.'});}
+        else{let t2=-1;for(let t=k+1;t<n;t++)if(!A[k][t].z()){t2=t;break;}
+          if(t2>=0){colop(k,t2,fr(1));S.push({A:cp(A),P:cp(P),t:'Toda la diagonal restante es 0: se suma la variable '+nm[t2]+' a '+nm[k]+' (columna y fila) y aparece un pivote no nulo.'});}
+          else continue;}}
+      for(let i=k+1;i<n;i++)if(!A[i][k].z()){const m=A[i][k].div(A[k][k]).neg();colop(i,k,m);
+        S.push({A:cp(A),P:cp(P),t:'Se elimina la entrada ('+(i+1)+','+(k+1)+'): fila '+(i+1)+' '+(m.sg()<0?'−':'+')+' '+(m.v()===1||m.v()===-1?'':new Fr(Math.abs(m.n),m.d).s()+'·')+'fila '+(k+1)+', y lo mismo en las columnas.'});}}
+    return {S,D:A.map((r,i)=>r[i]),P,A};};
+  /* eigenvalores de una simétrica (Jacobi), decimales, de mayor a menor */
+  const jacobi=A0=>{const n=A0.length;const A=A0.map(r=>r.slice());
+    for(let it=0;it<200;it++){let p=0,q=1,mx=0;for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(A[i][j])>mx){mx=Math.abs(A[i][j]);p=i;q=j;}
+      if(mx<1e-13)break;const th=(A[q][q]-A[p][p])/(2*A[p][q]);const t=(th<0?-1:1)/(Math.abs(th)+Math.sqrt(th*th+1));const c=1/Math.sqrt(t*t+1),s=t*c;
+      for(let k=0;k<n;k++){const x=A[k][p],y=A[k][q];A[k][p]=c*x-s*y;A[k][q]=s*x+c*y;}
+      for(let k=0;k<n;k++){const x=A[p][k],y=A[q][k];A[p][k]=c*x-s*y;A[q][k]=s*x+c*y;}}
+    return A.map((r,i)=>r[i]).sort((a,b)=>b-a);};
+  const cuenta=(vals,tol)=>{let p=0,q=0,z=0;vals.forEach(v=>{if(v>tol)p++;else if(v<-tol)q++;else z++;});return [p,q,z];};
+  const NM=['x','y','z','w'];
+  const lin=(fila)=>{let s='';fila.forEach((c,k)=>{if(c.z())return;const a=new Fr(Math.abs(c.n),c.d);s+=(s===''?(c.sg()<0?'−':''):(c.sg()<0?' − ':' + '))+((a.n===1&&a.d===1)?'':a.s()+'·')+NM[k];});return s||'0';};
+
+  let n=4,A=[[1,1,0,0],[1,1,0,0],[0,0,2,1],[0,0,1,0]],R=null;
+  const ed=$('#ala10e-ed');
+  function armar(){ed.innerHTML='';ed.style.setProperty('--nc',n);
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const inp=document.createElement('input');inp.type='number';inp.step=1;inp.min=-5;inp.max=5;inp.id='ala10e-e'+i+j;inp.setAttribute('aria-label','a'+(i+1)+(j+1)+(j<i?' (igual a a'+(j+1)+(i+1)+')':''));
+      if(j<i){inp.readOnly=true;inp.tabIndex=-1;}else inp.addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){A[i][j]=A[j][i]=Math.max(-5,Math.min(5,v));leer();}});
+      ed.appendChild(inp);}}
+  const dibujar=canvasWidget($('#ala10e-cv'),w=>w<520?0.5:0.3,(ctx,w,h)=>{
+    if(!R)return;const D=R.D.map(x=>x.sg()),m=D.length,c=Math.min(52,(w-30)/m-8);const x0=(w-m*(c+8)+8)/2;
+    D.forEach((s,i)=>{const col=s>0?'--good':s<0?'--warm':'--muted';ctx.fillStyle=s===0?rgba('--muted',.35):tok(col);ctx.fillRect(x0+i*(c+8),12,c,c);
+      ctx.fillStyle=s===0?tok('--ink'):'#fff';ctx.font='700 '+Math.round(c/3)+'px '+tok('--f-mono');ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(R.D[i].s(),x0+i*(c+8)+c/2,12+c/2);});
+    const y=c+46,x1=24,x2=w-24,mid=(x1+x2)/2,sc=(x2-x1)/2/Math.max(m,1);
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x1,y);ctx.lineTo(x2,y);ctx.stroke();
+    for(let k=-m;k<=m;k++){ctx.beginPath();ctx.moveTo(mid+k*sc,y-4);ctx.lineTo(mid+k*sc,y+4);ctx.stroke();}
+    ctx.fillStyle=tok('--muted');ctx.font='600 11px '+tok('--f-body');ctx.textAlign='center';ctx.textBaseline='top';ctx.fillText('signatura s = p − q',mid,y+10);
+    const s=R.p-R.q;dot(ctx,mid+s*sc,y,tok('--accent'),8);ctx.fillStyle=tok('--accent');ctx.font='700 13px '+tok('--f-mono');ctx.textBaseline='bottom';ctx.fillText(String(s).replace('-','−'),mid+s*sc,y-10);
+  });
+  function leer(){
+    R=lagrange(fm(A));const D=R.D,c=cuenta(D.map(x=>x.v()),1e-12);R.p=c[0];R.q=c[1];R.z=c[2];
+    const ev=jacobi(A),ce=cuenta(ev,1e-9);const L=[];
+    L.push('<span class="big">pivotes: '+D.map(x=>x.s()).join(',  ')+'</span>');
+    L.push('<span>Inercia (p, q, z) = ('+c.join(', ')+'). Rango r = p + q = '+(c[0]+c[1])+'. Signatura s = p − q = '+String(c[0]-c[1]).replace('-','−')+'. Nulidad z = n − r = '+c[2]+'.</span>');
+    const cls=c[1]===0&&c[2]===0?'definida positiva':(c[0]===0&&c[2]===0?'definida negativa':(c[1]===0?'semidefinida positiva':(c[0]===0?'semidefinida negativa':'indefinida')));
+    L.push('<span class="ok">La forma es '+cls+'.</span>');
+    L.push('<span class="'+(ce.join()===c.join()?'ok':'warn')+'">Control con los autovalores ('+ev.map(num).join(', ')+'): '+ce[0]+' positivos, '+ce[1]+' negativos, '+ce[2]+' nulos'+(ce.join()===c.join()?': coincide.':': no coincide.')+'</span>');
+    if(R.S.length>1)L.push('<span>La eliminación hizo '+(R.S.length-1)+' operación'+(R.S.length===2?'':'es')+' sobre filas y columnas (con intercambios o sumas cuando un pivote era 0).</span>');
+    for(let i=0;i<n;i++)for(let j=0;j<n;j++){const el=$('#ala10e-e'+i+j);if(el&&document.activeElement!==el)el.value=A[i][j];}
+    $('#ala10e-out').innerHTML=L.join('');dibujar();
+  }
+  function fijar(nn,vals){n=nn;$('#ala10e-n').value=n;A=Array.from({length:n},(_,i)=>Array.from({length:n},(_,j)=>vals[i*n+j]));armar();leer();}
+  $('#ala10e-n').addEventListener('change',e=>{const m=parseInt(e.target.value,10);const old=A;A=Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>(old[i]&&old[i][j]!==undefined)?old[i][j]:0));n=m;armar();leer();});
+  $('#ala10e-pre').addEventListener('change',()=>{const [m,v]=$('#ala10e-pre').value.split('|');fijar(+m,v.split(',').map(Number));});
+  armar();fijar(3,[1,2,0,2,1,0,0,0,-1]);
+
+})();
+</script>
+</body>
+</html>

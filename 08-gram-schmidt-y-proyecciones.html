@@ -1,0 +1,1433 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Gram-Schmidt y proyecciones · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="gram-schmidt-y-proyecciones">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 14</span><h1>Gram-Schmidt, proyecciones y mejor aproximación</h1><p class="lede">Para decir dónde está un punto en una ciudad con calles torcidas hay que resolver un sistema de ecuaciones; en una cuadrícula de calles perpendiculares basta con medir cuántas cuadras hacia el norte y cuántas hacia el este. Las bases ortonormales son esa cuadrícula en cualquier espacio con producto interno. Este capítulo enseña a fabricarlas (Gram-Schmidt), muestra la factorización QR que sale de ahí y usa la misma idea para proyectar un vector sobre un subespacio: la sombra que deja caer es el punto del subespacio más cercano. De esa frase cuelga todo el método de mínimos cuadrados.</p><p class="descargas"><a href="08-gram-schmidt-y-proyecciones.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Bases ortonormales y coordenadas con productos internos</h2><div class="prose"><p>En el <a href="07-producto-interno.html">capítulo 7</a> apareció la ortogonalidad. Ahora se le saca partido: si además de perpendiculares los vectores de una base miden 1, escribir cualquier vector en esa base cuesta un producto interno por coordenada. Es la diferencia entre ubicarse en una ciudad de calles torcidas, donde hay que resolver un sistema, y en una cuadrícula, donde se mide.</p></div><div class="enunciado enunciado-definicion" id="c08-def-ortonormal"><p class="enunciado-t"><b>Definición 8.1</b> <span class="nombre">(conjunto y base ortonormal)</span></p><p>Un conjunto <span class="math">\{\mathbf q_1,\dots,\mathbf q_k\}</span> de un espacio con producto interno es <b>ortonormal</b> (<i>orthonormal</i>) si <span class="math">\langle\mathbf q_i,\mathbf q_j\rangle=\delta_{ij}</span>: vectores de norma 1 y perpendiculares de dos en dos. Una <b>base ortonormal</b> (<i>orthonormal basis</i>) es una base que además es ortonormal.</p></div><div class="prose"><p>Por la <a class="ref" href="07-producto-interno.html#c07-independientes">Proposición 7.8</a>, un conjunto ortonormal es siempre linealmente independiente; si tiene tantos vectores como la dimensión, es una base. La base canónica de <span class="math">\mathbb R^n</span> lo es, y también <span class="math">\{\tfrac1{\sqrt2}(1,1),\tfrac1{\sqrt2}(1,-1)\}</span> y <span class="math">\{(\tfrac35,\tfrac45),(-\tfrac45,\tfrac35)\}</span>. En <span class="math">C[-\pi,\pi]</span> lo es, aunque con infinitos vectores, el sistema <span class="math">\tfrac1{\sqrt{2\pi}},\ \tfrac{\cos nx}{\sqrt\pi},\ \tfrac{\operatorname{sen}nx}{\sqrt\pi}</span> de las series de Fourier.</p></div><div class="enunciado enunciado-proposicion" id="c08-ortonormal"><p class="enunciado-t"><b>Proposición 8.2</b> <span class="nombre">(coeficientes de Fourier)</span></p><p>Si <span class="math">\{\mathbf q_1,\dots,\mathbf q_n\}</span> es una base ortonormal de <span class="math">V</span>, para todo <span class="math">\mathbf v,\mathbf u\in V</span>:</p><div class="math-display">\mathbf v=\sum_{i=1}^n\langle\mathbf v,\mathbf q_i\rangle\,\mathbf q_i,\qquad\langle\mathbf u,\mathbf v\rangle=\sum_i\langle\mathbf u,\mathbf q_i\rangle\overline{\langle\mathbf v,\mathbf q_i\rangle},\qquad\lVert\mathbf v\rVert^2=\sum_i|\langle\mathbf v,\mathbf q_i\rangle|^2.</div><p>Los números <span class="math">\langle\mathbf v,\mathbf q_i\rangle</span> son las coordenadas de <span class="math">\mathbf v</span>, llamadas <b>coeficientes de Fourier</b> (<i>Fourier coefficients</i>) respecto de la base.</p></div><div class="prose"><p>La idea: escribir <span class="math">\mathbf v</span> con coeficientes desconocidos y tomar el producto interno con cada <span class="math">\mathbf q_j</span>, que hace desaparecer a todos menos uno.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-ortonormal">Proposición 8.2</a></summary><p>Sea <span class="math">\mathbf v=\sum_ic_i\mathbf q_i</span> (existe porque es base). Entonces <span class="math">\langle\mathbf v,\mathbf q_j\rangle=\sum_ic_i\langle\mathbf q_i,\mathbf q_j\rangle=c_j</span>. Para el producto, se expande <span class="math">\langle\sum_ic_i\mathbf q_i,\sum_jd_j\mathbf q_j\rangle=\sum_{i}c_i\bar d_i</span> con <span class="math">c_i=\langle\mathbf u,\mathbf q_i\rangle</span> y <span class="math">d_i=\langle\mathbf v,\mathbf q_i\rangle</span>; la tercera fórmula es la segunda con <span class="math">\mathbf u=\mathbf v</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-coordenadas"><p class="enunciado-t"><b>Ejemplo 8.3</b> <span class="nombre">(el vector (3, 4))</span></p><p>Con <span class="math">\mathbf q_1=\tfrac1{\sqrt2}(1,1)</span> y <span class="math">\mathbf q_2=\tfrac1{\sqrt2}(1,-1)</span>: <span class="math">\langle\mathbf v,\mathbf q_1\rangle=\tfrac7{\sqrt2}\approx4{,}950</span> y <span class="math">\langle\mathbf v,\mathbf q_2\rangle=-\tfrac1{\sqrt2}\approx-0{,}707</span>, y se comprueba <span class="math">\tfrac{49}2+\tfrac12=25=\lVert\mathbf v\rVert^2</span>. Sin ortonormalidad habría que resolver el sistema que da <span class="math">[\mathbf v]_{\mathcal B}=P^{-1}\mathbf v</span> (<a href="https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html" target="_blank" rel="noopener">capítulo 11 de Álgebra lineal</a>); aquí, con <span class="math">Q</span> de columnas ortonormales, es <span class="math">[\mathbf v]_{\mathcal B}=Q^{\mathsf T}\mathbf v</span>: la inversa es la transpuesta (<a href="https://aaramirez.github.io/mate-algebra-lineal/03-inversa-y-matrices-elementales.html" target="_blank" rel="noopener">capítulo 3 de Álgebra lineal</a>).</p></div><figure class="fig fig-esquema" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 320" role="img" aria-label="Coordenadas con productos internos. En el plano, la base ortonormal q uno igual a uno, uno sobre raíz de 2 y q dos igual a uno, menos uno sobre raíz de 2. El vector v igual a tres, cuatro se descompone como la suma de su componente sobre q uno, de longitud 7 sobre raíz de 2, aproximadamente 4,950, más su componente sobre q dos, de longitud menos 1 sobre raíz de 2, aproximadamente menos 0,707. Cada coeficiente es un producto interno, sin resolver ningún sistema.">
+<defs><marker id="m08-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08-d1-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08-d1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EN UNA BASE ORTONORMAL, CADA COORDENADA ES UN PRODUCTO INTERNO</text>
+<path d="M80 270 L280 270" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M90 280 L90 40" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M73.0 287.0 L266.8 93.19999999999999" class="ln" style="stroke:var(--c-apl);stroke-width:1.2;stroke-dasharray:4 4;"/>
+<path d="M49.2 229.2 L130.8 310.8" class="ln" style="stroke:var(--good);stroke-width:1.2;stroke-dasharray:4 4;"/>
+<path d="M90 270 L192 134" class="ln" style="stroke:var(--accent);stroke-width:3.2;" marker-end="url(#m08-d1-accent)"/>
+<path d="M90 270 L209.0 151.0" class="ln" style="stroke:var(--c-apl);stroke-width:2.6;" marker-end="url(#m08-d1-c-apl)"/>
+<path d="M209.0 151.0 L192 134" class="ln" style="stroke:var(--good);stroke-width:2.6;" marker-end="url(#m08-d1-good)"/>
+<path d="M90 270 L114.0414 245.9586" class="ln" style="stroke:var(--c-apl);stroke-width:3.4;" marker-end="url(#m08-d1-c-apl)"/>
+<path d="M90 270 L114.0414 294.0414" class="ln" style="stroke:var(--good);stroke-width:3.4;" marker-end="url(#m08-d1-good)"/>
+<text x="192.0" y="123.80000000000001" class="t t-s t-mono t-b" text-anchor="middle" style="fill:var(--accent)">v = (3, 4)</text>
+<text x="215.8" y="167.2" class="t t-s" text-anchor="start" style="fill:var(--good)">⟨v,q₂⟩q₂</text>
+<text x="138.2" y="253.4" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">q₁</text>
+<text x="120.6" y="291.0" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">q₂</text>
+<text x="172.8" y="223.4" class="t t-s" text-anchor="start" style="fill:var(--c-apl)">⟨v,q₁⟩q₁</text>
+<rect x="330" y="50" width="290" height="232" rx="10" class="caja c-red"/>
+<text x="345" y="78" class="t t-s t-mono" text-anchor="start">q₁ = (1, 1)/√2,   q₂ = (1, −1)/√2</text>
+<text x="345" y="108" class="t t-s t-mono t-b" text-anchor="start">v = ⟨v, q₁⟩ q₁ + ⟨v, q₂⟩ q₂</text>
+<text x="345" y="138" class="t t-s t-mono" text-anchor="start">⟨v, q₁⟩ = (3 + 4)/√2 = 7/√2 ≈ 4,950</text>
+<text x="345" y="160" class="t t-s t-mono" text-anchor="start">⟨v, q₂⟩ = (3 − 4)/√2 = −1/√2 ≈ −0,707</text>
+<text x="345" y="196" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">Comprobación: ‖v‖² = 25 = 49/2 + 1/2</text>
+<text x="345" y="226" class="t t-s t-m" text-anchor="start">Con una base cualquiera hay que resolver</text>
+<text x="345" y="244" class="t t-s t-m" text-anchor="start">un sistema; aquí basta un producto por vector.</text>
+</svg></div><figcaption><b>Coordenadas sin resolver nada.</b> En la base ortonormal <span class="math">\{\mathbf q_1,\mathbf q_2\}</span>, <span class="math">\mathbf v=(3,4)</span> se descompone en sus componentes sobre cada eje, y cada coeficiente es un producto interno.</figcaption></figure><div class="lab" id="08-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Coordenadas gratis: en una base ortonormal, mira cada coordenada como un producto interno y compáralo con resolver un sistema en una base cualquiera</h3></div><p class="hint">Elige una base del plano y arrastra <span class="math">\mathbf v</span>. La lectura calcula, con fracciones exactas, las coordenadas resolviendo el sistema <span class="math">P\mathbf c=\mathbf v</span> y también con los cocientes <span class="math">\langle\mathbf v,\mathbf b_i\rangle/\langle\mathbf b_i,\mathbf b_i\rangle</span>. Solo coinciden si la base es ortogonal, y son simplemente <span class="math">\langle\mathbf v,\mathbf q_i\rangle</span> si además es ortonormal.</p><style>
+[id="08-lab-3"] .ala8c-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="08-lab-3"] .ala8c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="08-lab-3"] .ala8c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-3"] .ala8c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="08-lab-3"] .ala8c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-3"] .ala8c-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="08-lab-3"] .ala8c-par canvas{min-width:0}
+@media (max-width:640px){[id="08-lab-3"] .ala8c-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-3"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Base {b₁, b₂}
+    <select id="ala8c-base">
+      <option value="1,0,0,1" selected>Canónica (ortonormal)</option>
+      <option value="3/5,4/5,-4/5,3/5">Ortonormal (3/5, 4/5), (−4/5, 3/5)</option>
+      <option value="5/13,12/13,-12/13,5/13">Ortonormal (5/13, 12/13), (−12/13, 5/13)</option>
+      <option value="1,1,1,-1">Ortogonal sin normalizar (1, 1), (1, −1)</option>
+      <option value="2,1,1,1">Oblicua (2, 1), (1, 1)</option>
+    </select></label>
+  <label>v = (v₁, v₂)
+    <span><input type="number" step="1" min="-4" max="4" value="3" id="ala8c-v0" aria-label="v1" style="width:3.2em"> <input type="number" step="1" min="-4" max="4" value="4" id="ala8c-v1" aria-label="v2" style="width:3.2em"></span></label>
+</div>
+<canvas id="ala8c-cv" role="img" aria-label="Plano con los dos vectores de la base, v con un punto naranja arrastrable, el paralelogramo que descompone v como c uno por b uno más c dos por b dos en guiones verdes, y las proyecciones perpendiculares de v sobre cada eje en guiones grises. Cuando la base es ortogonal los dos dibujos coinciden."></canvas>
+<p class="hint">Arrastra el punto naranja (v, coordenadas enteras) o escribe sus entradas. Los guiones verdes son la descomposición v = c₁b₁ + c₂b₂ (resolver el sistema); los grises, la caída perpendicular de v sobre cada eje.</p>
+<div class="legend"><span><i style="background:var(--c-apl)"></i>b₁</span><span><i style="background:var(--good)"></i>b₂ y la descomposición c₁b₁ + c₂b₂</span><span><i style="background:var(--accent)"></i>v</span><span><i style="background:var(--muted)"></i>la proyección perpendicular de v sobre cada eje</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala8c-out" aria-live="polite"></div></div></section>
+<section><h2>El proceso de Gram-Schmidt</h2><div class="prose"><p>¿Cómo se consigue una base así? Se parte de una base cualquiera y se la endereza vector por vector. La idea es la del <a href="07-producto-interno.html">capítulo 7</a>: al vector nuevo se le resta su sombra sobre lo que ya se construyó, y lo que queda es perpendicular a todo eso.</p></div><div class="enunciado enunciado-teorema" id="c08-gram-schmidt"><p class="enunciado-t"><b>Teorema 8.4</b> <span class="nombre">(Gram-Schmidt)</span></p><p>Sean <span class="math">\mathbf v_1,\dots,\mathbf v_k</span> linealmente independientes en un espacio con producto interno. Los vectores</p><div class="math-display">\mathbf u_1=\mathbf v_1,\qquad\mathbf u_j=\mathbf v_j-\sum_{i&lt;j}\frac{\langle\mathbf v_j,\mathbf u_i\rangle}{\langle\mathbf u_i,\mathbf u_i\rangle}\,\mathbf u_i,\qquad\mathbf q_j=\frac{\mathbf u_j}{\lVert\mathbf u_j\rVert}</div><p>están bien definidos, <span class="math">\{\mathbf q_1,\dots,\mathbf q_k\}</span> es ortonormal y <span class="math">\operatorname{gen}\{\mathbf q_1,\dots,\mathbf q_j\}=\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_j\}</span> para todo <span class="math">j</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-gram-schmidt">Teorema 8.4</a></summary><p>Por inducción sobre <span class="math">j</span>, suponiendo que <span class="math">\mathbf u_1,\dots,\mathbf u_{j-1}</span> son no nulos, perpendiculares de dos en dos y generan lo mismo que <span class="math">\mathbf v_1,\dots,\mathbf v_{j-1}</span>. Por construcción <span class="math">\mathbf u_j=\mathbf v_j-(\text{combinación de }\mathbf u_1,\dots,\mathbf u_{j-1})</span>, que está en <span class="math">\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_j\}</span>. Si fuera <span class="math">\mathbf u_j=\mathbf 0</span>, <span class="math">\mathbf v_j</span> estaría en <span class="math">\operatorname{gen}\{\mathbf u_1,\dots,\mathbf u_{j-1}\}=\operatorname{gen}\{\mathbf v_1,\dots,\mathbf v_{j-1}\}</span>, contra la independencia; así <span class="math">\mathbf u_j\neq\mathbf 0</span> y se puede dividir por su norma. Para <span class="math">m&lt;j</span>, como <span class="math">\langle\mathbf u_i,\mathbf u_m\rangle=0</span> si <span class="math">i\neq m</span>,</p><div class="math-display">\langle\mathbf u_j,\mathbf u_m\rangle=\langle\mathbf v_j,\mathbf u_m\rangle-\frac{\langle\mathbf v_j,\mathbf u_m\rangle}{\langle\mathbf u_m,\mathbf u_m\rangle}\langle\mathbf u_m,\mathbf u_m\rangle=0.</div><p>Por último, <span class="math">\mathbf v_j=\mathbf u_j+(\text{combinación de los anteriores})</span> da la inclusión contraria de los generados, y los generados coinciden. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-flujo" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 420" role="img" aria-label="Diagrama de flujo del proceso de Gram-Schmidt. Entrada: vectores v uno a v k linealmente independientes. Para cada j de 1 a k: se resta a v j su proyección sobre los q ya construidos, u j igual a v j menos la suma de producto interno de v j con q i por q i, para i menor que j. Si u j es cero, v j era combinación de los anteriores y los vectores eran dependientes: se detiene. Si no, q j es u j dividido por su norma. Al terminar la salida es la base ortonormal q uno a q k, con el mismo generado en cada paso.">
+<defs><marker id="m08-d2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker><marker id="m08-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL PROCESO DE GRAM-SCHMIDT</text>
+<rect x="180" y="44" width="280" height="44" rx="10" class="caja c-enl"/>
+<text x="320" y="71" class="t t-s t-b" text-anchor="middle">entrada: v₁, …, v_k independientes</text>
+<path d="M320 90 L320 112" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m08-d2-muted)"/>
+<rect x="180" y="114" width="280" height="44" rx="10" class="caja"/>
+<text x="320" y="141" class="t t-s t-b" text-anchor="middle">j = 1, 2, …, k  (en orden)</text>
+<path d="M320 160 L320 182" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m08-d2-muted)"/>
+<rect x="130" y="184" width="380" height="66" rx="10" class="caja c-apl"/>
+<text x="320" y="208" class="t t-s t-b" text-anchor="middle">restar lo que ya está cubierto</text>
+<text x="320" y="234" class="t t-s t-mono" text-anchor="middle">u_j = v_j − Σ_{i&lt;j} ⟨v_j, q_i⟩ q_i</text>
+<path d="M320 252 L320 274" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m08-d2-muted)"/>
+<path d="M320 276 L420 306 L320 336 L220 306 Z" style="fill:var(--c-tra-s);stroke:var(--c-tra);stroke-width:1.6;"/>
+<text x="320" y="310" class="t t-s t-b" text-anchor="middle">¿u_j = 0?</text>
+<path d="M420 306 L520 306" class="ln" style="stroke:var(--warm);stroke-width:1.8;" marker-end="url(#m08-d2-warm)"/>
+<rect x="522" y="280" width="108" height="52" rx="10" class="caja" style="stroke:var(--warm)"/>
+<text x="576" y="301" class="t t-s" text-anchor="middle">v_j dependiente:</text>
+<text x="576" y="317" class="t t-s" text-anchor="middle">parar</text>
+<text x="470" y="298" class="t t-s t-b" text-anchor="middle" style="fill:var(--warm)">sí</text>
+<path d="M320 338 L320 362" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m08-d2-muted)"/>
+<text x="332" y="354" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">no</text>
+<rect x="150" y="364" width="340" height="44" rx="10" class="caja c-red"/>
+<text x="320" y="392" class="t t-s t-mono t-b" text-anchor="middle">q_j = u_j / ‖u_j‖  (norma 1)</text>
+<path d="M150 386 L90 386 L90 136 L178 136" style="fill:none;stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;" marker-end="url(#m08-d2-muted)"/>
+<text x="84" y="260" class="t t-s t-m" text-anchor="end">siguiente j</text>
+<text x="630" y="60" class="t t-s t-m" text-anchor="end">al final: gen{q₁..q_j} = gen{v₁..v_j}</text>
+</svg></div><figcaption><b>El algoritmo.</b> Para cada vector se resta lo que ya está cubierto, se comprueba que no quede cero y se normaliza.</figcaption></figure><figure class="fig fig-esquema" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 320" role="img" aria-label="Un paso de Gram-Schmidt en el plano. Con v uno igual a tres, uno y v dos igual a dos, dos. La proyección de v dos sobre la recta de v uno es 0,8 por v uno, que es 2,4; 0,8. Se resta: u dos igual a menos 0,4; 1,2. Este u dos es perpendicular a v uno: el producto interno vale menos 1,2 más 1,2, cero. Normalizando se obtienen q uno y q dos, perpendiculares y de longitud 1.">
+<defs><marker id="m08-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker><marker id="m08-d3-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker><marker id="m08-d3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--warm)"/></marker><marker id="m08-d3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--good)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UN PASO DE GRAM-SCHMIDT: RESTAR LA PROYECCIÓN</text>
+<path d="M60 270 L320 270" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M70 280 L70 60" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<path d="M70 270 L256 208" class="ln" style="stroke:var(--accent);stroke-width:3;" marker-end="url(#m08-d3-accent)"/>
+<path d="M70 270 L194 146" class="ln" style="stroke:var(--c-apl);stroke-width:3;" marker-end="url(#m08-d3-c-apl)"/>
+<path d="M70 270 L218.79999999999998 220.4" class="ln" style="stroke:var(--warm);stroke-width:2.2;" marker-end="url(#m08-d3-warm)"/>
+<path d="M218.79999999999998 220.4 L194 146" class="ln" style="stroke:var(--muted);stroke-width:1.6;stroke-dasharray:5 4;"/>
+<path d="M70 270 L45.2 195.60000000000002" class="ln" style="stroke:var(--good);stroke-width:3.2;" marker-end="url(#m08-d3-good)"/>
+<path d="M209.29999999999998 217.20000000000002 L206.1 207.70000000000002 L215.6 210.9" style="fill:none;stroke:var(--muted);stroke-width:1.2;"/>
+<text x="226.0" y="194.0" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--accent)">v₁ = (3, 1)</text>
+<text x="200" y="140" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--c-apl)">v₂ = (2, 2)</text>
+<text x="188.79999999999998" y="254.4" class="t t-s t-mono" text-anchor="start" style="fill:var(--warm)">0,8·v₁ = (2,4; 0,8)</text>
+<text x="53.2" y="189.60000000000002" class="t t-s t-mono t-b" text-anchor="start" style="fill:var(--good)">u₂ = (−0,4; 1,2)</text>
+<rect x="360" y="50" width="260" height="220" rx="10" class="caja"/>
+<text x="374" y="80" class="t t-s t-mono" text-anchor="start">1. q₁ = v₁ / ‖v₁‖ = (3, 1)/√10</text>
+<text x="374" y="106" class="t t-s t-mono" text-anchor="start">2. c = ⟨v₂, v₁⟩ / ⟨v₁, v₁⟩</text>
+<text x="374" y="132" class="t t-s t-mono" text-anchor="start">     = 8 / 10 = 0,8</text>
+<text x="374" y="158" class="t t-s t-mono" text-anchor="start">3. u₂ = v₂ − 0,8·v₁</text>
+<text x="374" y="184" class="t t-s t-mono" text-anchor="start">     = (−0,4; 1,2)</text>
+<text x="374" y="210" class="t t-s t-mono" text-anchor="start">4. ⟨u₂, v₁⟩ = −1,2 + 1,2 = 0</text>
+<text x="374" y="236" class="t t-s t-mono" text-anchor="start">5. q₂ = u₂ / ‖u₂‖</text>
+</svg></div><figcaption><b>Un paso en el plano.</b> Con <span class="math">\mathbf v_1=(3,1)</span> y <span class="math">\mathbf v_2=(2,2)</span>, la sombra de <span class="math">\mathbf v_2</span> sobre <span class="math">\mathbf v_1</span> es <span class="math">0{,}8\,\mathbf v_1</span>; al restarla queda <span class="math">\mathbf u_2=(-0{,}4;\,1{,}2)</span>, perpendicular a <span class="math">\mathbf v_1</span>.</figcaption></figure><div class="prose"><p>El resultado deja en evidencia una consecuencia sencilla: si <span class="math">\mathbf v_1,\dots,\mathbf v_k</span> ya empiezan siendo ortonormales, el proceso no los toca. Por eso todo espacio de dimensión finita tiene bases ortonormales, y cualquier conjunto ortonormal se completa hasta una (se completa a una base cualquiera y se aplica Gram-Schmidt).</p></div><div class="enunciado enunciado-corolario" id="c08-base-ortonormal"><p class="enunciado-t"><b>Corolario 8.5</b> <span class="nombre">(existencia de bases ortonormales)</span></p><p>Todo espacio con producto interno de dimensión finita tiene una base ortonormal, y todo conjunto ortonormal se extiende a una.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-gs"><p class="enunciado-t"><b>Ejemplo 8.6</b> <span class="nombre">(el ejemplo de tres vectores)</span></p><p>Con <span class="math">\mathbf v_1=(1,1,0)</span>, <span class="math">\mathbf v_2=(1,0,1)</span>, <span class="math">\mathbf v_3=(0,1,1)</span>: <span class="math">\mathbf u_1=(1,1,0)</span>; <span class="math">\mathbf u_2=\mathbf v_2-\tfrac12\mathbf u_1=(\tfrac12,-\tfrac12,1)</span>, con <span class="math">\lVert\mathbf u_2\rVert^2=\tfrac32</span>; y <span class="math">\mathbf u_3=\mathbf v_3-\tfrac12\mathbf u_1-\tfrac13\mathbf u_2=(-\tfrac23,\tfrac23,\tfrac23)</span>, con <span class="math">\lVert\mathbf u_3\rVert^2=\tfrac43</span>. Normalizando, <span class="math">\mathbf q_1=\tfrac1{\sqrt2}(1,1,0)</span>, <span class="math">\mathbf q_2=\tfrac1{\sqrt6}(1,-1,2)</span> y <span class="math">\mathbf q_3=\tfrac1{\sqrt3}(-1,1,1)</span>.</p></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 360" role="img" aria-label="Gram-Schmidt en el ejemplo del curso con tres vectores de R tres: v uno igual a uno, uno, cero; v dos igual a uno, cero, uno; v tres igual a cero, uno, uno. Paso uno: u uno igual a v uno, norma al cuadrado 2, q uno igual a uno, uno, cero sobre raíz de 2. Paso dos: coeficiente un medio, u dos igual a un medio, menos un medio, uno, norma al cuadrado 3 sobre 2, q dos igual a uno, menos uno, dos sobre raíz de 6. Paso tres: coeficientes un medio y un tercio, u tres igual a menos dos tercios, dos tercios, dos tercios, norma al cuadrado 4 sobre 3, q tres igual a menos uno, uno, uno sobre raíz de 3.">
+<defs><marker id="m08-d4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">GRAM-SCHMIDT PASO A PASO: v₁ = (1,1,0), v₂ = (1,0,1), v₃ = (0,1,1)</text>
+<rect x="20" y="46" width="100" height="82" rx="10" class="caja c-enl"/>
+<text x="70" y="93" class="t t-b" text-anchor="middle">paso 1</text>
+<rect x="130" y="46" width="490" height="82" rx="10" class="caja"/>
+<text x="145" y="72" class="t t-s t-mono" text-anchor="start">u₁ = v₁ = (1, 1, 0)</text>
+<text x="145" y="94" class="t t-s t-mono" text-anchor="start">‖u₁‖² = 2</text>
+<text x="145" y="116" class="t t-s t-mono" text-anchor="start">q₁ = (1, 1, 0)/√2</text>
+<path d="M70 130 L70 140" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m08-d4-muted)"/>
+<rect x="20" y="142" width="100" height="82" rx="10" class="caja c-apl"/>
+<text x="70" y="189" class="t t-b" text-anchor="middle">paso 2</text>
+<rect x="130" y="142" width="490" height="82" rx="10" class="caja"/>
+<text x="145" y="168" class="t t-s t-mono" text-anchor="start">c = ⟨v₂, u₁⟩/‖u₁‖² = 1/2</text>
+<text x="145" y="190" class="t t-s t-mono" text-anchor="start">u₂ = v₂ − ½u₁ = (½, −½, 1)</text>
+<text x="145" y="212" class="t t-s t-mono" text-anchor="start">‖u₂‖² = 3/2,  q₂ = (1, −1, 2)/√6</text>
+<path d="M70 226 L70 236" class="ln" style="stroke:var(--muted);stroke-width:1.8;" marker-end="url(#m08-d4-muted)"/>
+<rect x="20" y="238" width="100" height="82" rx="10" class="caja c-tra"/>
+<text x="70" y="285" class="t t-b" text-anchor="middle">paso 3</text>
+<rect x="130" y="238" width="490" height="82" rx="10" class="caja"/>
+<text x="145" y="264" class="t t-s t-mono" text-anchor="start">c₁ = ⟨v₃,u₁⟩/2 = ½,  c₂ = ⟨v₃,u₂⟩/(3/2) = ⅓</text>
+<text x="145" y="286" class="t t-s t-mono" text-anchor="start">u₃ = v₃ − ½u₁ − ⅓u₂ = (−⅔, ⅔, ⅔)</text>
+<text x="145" y="308" class="t t-s t-mono" text-anchor="start">‖u₃‖² = 4/3,  q₃ = (−1, 1, 1)/√3</text>
+<text x="320" y="346" class="t t-s t-m" text-anchor="middle">Comprobación:  u₁·u₂ = ½ − ½ = 0,  u₁·u₃ = −⅔ + ⅔ = 0,  u₂·u₃ = −⅓ − ⅓ + ⅔ = 0.</text>
+</svg></div><figcaption><b>Los tres pasos con números.</b> Cada <span class="math">\mathbf u_j</span> se obtiene restando de <span class="math">\mathbf v_j</span> las sombras sobre los anteriores; los productos internos por pares dan cero.</figcaption></figure><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Gram-Schmidt paso a paso: arrastra tres vectores en R³ y mira cada resta de proyecciones dejarlos perpendiculares</h3></div><p class="hint">Arrastra las puntas de <span class="math">\mathbf v_1,\mathbf v_2,\mathbf v_3</span> (coordenadas enteras) o escribe las columnas. «Siguiente paso» construye <span class="math">\mathbf u_1</span>, <span class="math">\mathbf u_2</span>, <span class="math">\mathbf u_3</span> de uno en uno: en cada paso se dibujan en guiones las sombras que se restan y, al final, el plano generado por los dos primeros. La lectura da cada <span class="math">\mathbf u_j</span> con fracciones exactas y comprueba que los productos por pares son cero.</p><style>
+[id="08-lab-1"] .ala8a-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="08-lab-1"] .ala8a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="08-lab-1"] .ala8a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-1"] .ala8a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="08-lab-1"] .ala8a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-1"] .ala8a-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="08-lab-1"] .ala8a-par canvas{min-width:0}
+@media (max-width:640px){[id="08-lab-1"] .ala8a-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-1"] .readout .big{display:block}
+</style>
+<div class="ala8a-fila">
+  <div><b>V = (v₁ v₂ v₃), columnas</b> <div class="ala8a-ed" style="--nc:3" role="group" aria-label="Matriz con los tres vectores como columnas"><input type="number" step="1" min="-4" max="4" value="1" id="ala8a-m00" aria-label="Matriz con los tres vectores como columnas fila 1 columna 1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8a-m01" aria-label="Matriz con los tres vectores como columnas fila 1 columna 2"><input type="number" step="1" min="-4" max="4" value="0" id="ala8a-m02" aria-label="Matriz con los tres vectores como columnas fila 1 columna 3"><input type="number" step="1" min="-4" max="4" value="1" id="ala8a-m10" aria-label="Matriz con los tres vectores como columnas fila 2 columna 1"><input type="number" step="1" min="-4" max="4" value="0" id="ala8a-m11" aria-label="Matriz con los tres vectores como columnas fila 2 columna 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8a-m12" aria-label="Matriz con los tres vectores como columnas fila 2 columna 3"><input type="number" step="1" min="-4" max="4" value="0" id="ala8a-m20" aria-label="Matriz con los tres vectores como columnas fila 3 columna 1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8a-m21" aria-label="Matriz con los tres vectores como columnas fila 3 columna 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8a-m22" aria-label="Matriz con los tres vectores como columnas fila 3 columna 3"></div></div>
+  <div class="btns"><button type="button" id="ala8a-ant">◀ Anterior</button><button type="button" class="primary" id="ala8a-sig">Siguiente paso ▶</button><button type="button" id="ala8a-todo">Todo</button></div>
+</div>
+<div class="ala8a-fila"><div class="opciones"><label>Girar la vista <input type="range" id="ala8a-az" min="-6.3" max="6.3" step="0.05" value="0.6" aria-label="Girar la vista"></label></div></div>
+<canvas id="ala8a-cv" role="img" aria-label="Espacio de tres dimensiones con los ejes, los tres vectores originales en guiones grises con un punto naranja arrastrable en cada punta, y los vectores ortogonalizados u uno, u dos y u tres como flechas de colores. En cada paso se muestran en guiones las proyecciones que se restan y, en el tercero, el plano generado por u uno y u dos."></canvas>
+<p class="hint">Arrastra los puntos naranjas (las puntas de v₁, v₂, v₃; coordenadas enteras) o escribe las columnas. Arrastrar en el vacío gira la vista. «Siguiente paso» construye u₁, u₂, u₃ de uno en uno.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>los vectores originales y las proyecciones que se restan</span><span><i style="background:var(--accent)"></i>u₁</span><span><i style="background:var(--c-apl)"></i>u₂</span><span><i style="background:var(--good)"></i>u₃</span><span><i style="background:var(--warm)"></i>lo que arrastras</span></div>
+<div class="readout texto" id="ala8a-out" aria-live="polite"></div></div><div class="prose"><p>Lo que sale depende del orden en que se presenten los vectores: los <span class="math">\mathbf u_j</span> miran la parte de <span class="math">\mathbf v_j</span> que los anteriores no alcanzan. Con los mismos tres vectores en el orden <span class="math">(0,1,1),(1,0,1),(1,1,0)</span> se obtienen <span class="math">\mathbf q_1=\tfrac1{\sqrt2}(0,1,1)</span>, <span class="math">\mathbf q_2=\tfrac1{\sqrt6}(2,-1,1)</span> y <span class="math">\mathbf q_3=\tfrac1{\sqrt3}(1,1,-1)</span>: otra base ortonormal del mismo espacio. Lo único que no depende de la elección es el espacio generado en cada paso; y, fijado el orden, la base ortonormal con <span class="math">\langle\mathbf v_j,\mathbf q_j\rangle&gt;0</span> es única, lo que prueba la unicidad de la factorización QR en la sección siguiente.</p></div><div class="lab" id="08-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El orden importa: ortogonaliza los mismos vectores en dos órdenes y compara las bases que salen</h3></div><p class="hint">Elige un ejemplo (o escribe tus vectores) y dos órdenes. El espacio dibuja las dos bases ortonormales, una con flechas continuas y otra con discontinuas, y la lectura calcula el producto interno entre las dos: una matriz ortogonal que es la identidad solo si salió la misma base.</p><style>
+[id="08-lab-4"] .ala8d-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="08-lab-4"] .ala8d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="08-lab-4"] .ala8d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-4"] .ala8d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="08-lab-4"] .ala8d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-4"] .ala8d-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="08-lab-4"] .ala8d-par canvas{min-width:0}
+@media (max-width:640px){[id="08-lab-4"] .ala8d-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-4"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Ejemplo
+    <select id="ala8d-pre">
+      <option value="1,1,0,1,0,1,0,1,1" selected>El del capítulo: (1,1,0), (1,0,1), (0,1,1)</option>
+      <option value="1,0,0,2,1,0,3,2,1">Triangular: (1,0,0), (2,1,0), (3,2,1)</option>
+      <option value="1,2,2,2,1,-2,0,1,1">(1,2,2), (2,1,−2), (0,1,1)</option>
+    </select></label>
+  <label>Orden A <select id="ala8d-oa"><option value="0,1,2" selected>(v₁, v₂, v₃)</option><option value="0,2,1">(v₁, v₃, v₂)</option><option value="1,0,2">(v₂, v₁, v₃)</option><option value="1,2,0">(v₂, v₃, v₁)</option><option value="2,0,1">(v₃, v₁, v₂)</option><option value="2,1,0">(v₃, v₂, v₁)</option></select></label>
+  <label>Orden B <select id="ala8d-ob"><option value="0,1,2">(v₁, v₂, v₃)</option><option value="0,2,1">(v₁, v₃, v₂)</option><option value="1,0,2">(v₂, v₁, v₃)</option><option value="1,2,0">(v₂, v₃, v₁)</option><option value="2,0,1">(v₃, v₁, v₂)</option><option value="2,1,0" selected>(v₃, v₂, v₁)</option></select></label>
+</div>
+<div class="ala8d-fila">
+  <div><b>V = (v₁ v₂ v₃), columnas</b> <div class="ala8d-ed" style="--nc:3" role="group" aria-label="Matriz con los tres vectores como columnas"><input type="number" step="1" min="-4" max="4" value="1" id="ala8d-m00" aria-label="Matriz con los tres vectores como columnas fila 1 columna 1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8d-m01" aria-label="Matriz con los tres vectores como columnas fila 1 columna 2"><input type="number" step="1" min="-4" max="4" value="0" id="ala8d-m02" aria-label="Matriz con los tres vectores como columnas fila 1 columna 3"><input type="number" step="1" min="-4" max="4" value="1" id="ala8d-m10" aria-label="Matriz con los tres vectores como columnas fila 2 columna 1"><input type="number" step="1" min="-4" max="4" value="0" id="ala8d-m11" aria-label="Matriz con los tres vectores como columnas fila 2 columna 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8d-m12" aria-label="Matriz con los tres vectores como columnas fila 2 columna 3"><input type="number" step="1" min="-4" max="4" value="0" id="ala8d-m20" aria-label="Matriz con los tres vectores como columnas fila 3 columna 1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8d-m21" aria-label="Matriz con los tres vectores como columnas fila 3 columna 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8d-m22" aria-label="Matriz con los tres vectores como columnas fila 3 columna 3"></div></div>
+  <div class="opciones"><label>Girar la vista <input type="range" id="ala8d-az" min="-6.3" max="6.3" step="0.05" value="0.6" aria-label="Girar la vista"></label></div>
+</div>
+<canvas id="ala8d-cv" role="img" aria-label="Espacio de tres dimensiones con los tres vectores originales en guiones grises, la base ortonormal que sale del orden A como tres flechas continuas de colores con las etiquetas A uno, A dos y A tres, y la que sale del orden B como tres flechas discontinuas con las etiquetas B uno, B dos y B tres."></canvas>
+<p class="hint">Escribe los vectores (columnas) o elige un ejemplo, y elige dos órdenes. Las flechas continuas son la base ortonormal del orden A; las discontinuas, la del orden B (longitud 1). Arrastrar en el vacío gira la vista.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>los vectores v₁, v₂, v₃</span><span><i style="background:var(--accent)"></i>primer vector de la base</span><span><i style="background:var(--c-apl)"></i>segundo</span><span><i style="background:var(--good)"></i>tercero</span></div>
+<div class="readout texto" id="ala8d-out" aria-live="polite"></div></div></section>
+<section><h2>La factorización QR</h2><div class="prose"><p>Si se registra, columna por columna, cómo cada <span class="math">\mathbf a_j</span> se escribe en la base <span class="math">\mathbf q_1,\dots,\mathbf q_j</span> que construyó Gram-Schmidt, aparece una factorización de matrices. Los coeficientes son los productos internos, y quedan en una matriz triangular.</p></div><div class="enunciado enunciado-teorema" id="c08-qr"><p class="enunciado-t"><b>Teorema 8.7</b> <span class="nombre">(factorización QR)</span></p><p>Sea <span class="math">A\in M_{m\times n}(\mathbb R)</span> con columnas linealmente independientes. Entonces existe una única factorización <span class="math">A=QR</span> con <span class="math">Q\in M_{m\times n}(\mathbb R)</span> de columnas ortonormales (<span class="math">Q^{\mathsf T}Q=I_n</span>) y <span class="math">R\in M_n(\mathbb R)</span> triangular superior con diagonal positiva.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-qr">Teorema 8.7</a></summary><p>Existencia. Sean <span class="math">\mathbf q_1,\dots,\mathbf q_n</span> los vectores de Gram-Schmidt de las columnas <span class="math">\mathbf a_1,\dots,\mathbf a_n</span>. Como <span class="math">\mathbf a_j=\mathbf u_j+\sum_{i&lt;j}\langle\mathbf a_j,\mathbf q_i\rangle\mathbf q_i</span> y <span class="math">\mathbf u_j=\lVert\mathbf u_j\rVert\mathbf q_j</span>, se tiene <span class="math">\mathbf a_j=\sum_{i\le j}r_{ij}\mathbf q_i</span> con <span class="math">r_{ij}=\langle\mathbf a_j,\mathbf q_i\rangle</span> para <span class="math">i&lt;j</span> y <span class="math">r_{jj}=\lVert\mathbf u_j\rVert&gt;0</span>. Eso dice, columna por columna, que <span class="math">A=QR</span> con <span class="math">R=(r_{ij})</span> triangular superior y <span class="math">r_{ij}=0</span> si <span class="math">i&gt;j</span>.</p><p>Unicidad. Si <span class="math">QR=Q'R'</span>, entonces <span class="math">R^{\mathsf T}R=A^{\mathsf T}A=R'^{\mathsf T}R'</span>. Sea <span class="math">M=R'R^{-1}</span>, triangular superior con diagonal positiva. Se calcula <span class="math">M^{\mathsf T}M=R^{-\mathsf T}R'^{\mathsf T}R'R^{-1}=R^{-\mathsf T}R^{\mathsf T}RR^{-1}=I</span>, así que <span class="math">M^{-1}=M^{\mathsf T}</span> es a la vez triangular superior (inversa de una) e inferior (transpuesta de una): es diagonal, con entradas <span class="math">\pm1</span> y positivas, o sea <span class="math">M=I</span>. Luego <span class="math">R'=R</span> y <span class="math">Q'=AR'^{-1}=Q</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c08-ej-qr"><p class="enunciado-t"><b>Ejemplo 8.8</b> <span class="nombre">(la QR del ejemplo)</span></p><p>Para <span class="math">A=\begin{pmatrix}1&amp;1&amp;0\\1&amp;0&amp;1\\0&amp;1&amp;1\end{pmatrix}</span>, con los <span class="math">\mathbf q_j</span> de arriba, <span class="math">R=\begin{pmatrix}\sqrt2&amp;\tfrac{\sqrt2}2&amp;\tfrac{\sqrt2}2\\0&amp;\tfrac{\sqrt6}2&amp;\tfrac{\sqrt6}6\\0&amp;0&amp;\tfrac{2\sqrt3}3\end{pmatrix}</span>. El producto de la diagonal es <span class="math">\sqrt2\cdot\tfrac{\sqrt6}2\cdot\tfrac{2\sqrt3}3=2=|\det A|</span>: el volumen del paralelepípedo es el producto de las alturas que fue midiendo Gram-Schmidt.</p></div><figure class="fig fig-esquema" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 360" role="img" aria-label="La factorización QR del ejemplo. A, con columnas uno, uno, cero; uno, cero, uno; cero, uno, uno, es igual a Q por R. Q tiene como columnas los q: raíz de 2 sobre 2, raíz de 2 sobre 2, 0; raíz de 6 sobre 6, menos raíz de 6 sobre 6, raíz de 6 sobre 3; menos raíz de 3 sobre 3, raíz de 3 sobre 3, raíz de 3 sobre 3. R es triangular superior con diagonal positiva: raíz de 2, raíz de 6 sobre 2, 2 raíz de 3 sobre 3, y encima de la diagonal los productos internos de cada columna de A con los q anteriores.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">QR: LAS COLUMNAS DE A, ESCRITAS EN LA BASE ORTONORMAL</text>
+<text x="70" y="172" class="t t-b" text-anchor="middle" style="font-size:18px">A</text>
+<path d="M29.0 70 Q21.0 110.0 29.0 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M111.0 70 Q119.0 110.0 111.0 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="40.0" y="91.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="70.0" y="91.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="100.0" y="91.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="40.0" y="115.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="70.0" y="115.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="100.0" y="115.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="40.0" y="139.5" class="t t-mono" text-anchor="middle">0</text>
+<text x="70.0" y="139.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="100.0" y="139.5" class="t t-mono" text-anchor="middle">1</text>
+<text x="128" y="112" class="t t-b" text-anchor="middle" style="font-size:18px">=</text>
+<text x="290" y="172" class="t t-b" text-anchor="middle" style="font-size:18px">Q</text>
+<path d="M201.0 70 Q193.0 110.0 201.0 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M379.0 70 Q387.0 110.0 379.0 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="228.0" y="91.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√2/2</text>
+<text x="290.0" y="91.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√6/6</text>
+<text x="352.0" y="91.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">−√3/3</text>
+<text x="228.0" y="115.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√2/2</text>
+<text x="290.0" y="115.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">−√6/6</text>
+<text x="352.0" y="115.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√3/3</text>
+<text x="228.0" y="139.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">0</text>
+<text x="290.0" y="139.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√6/3</text>
+<text x="352.0" y="139.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√3/3</text>
+<text x="414" y="112" class="t t-b" text-anchor="middle" style="font-size:18px">·</text>
+<text x="530" y="172" class="t t-b" text-anchor="middle" style="font-size:18px">R</text>
+<path d="M441.0 70 Q433.0 110.0 441.0 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M619.0 70 Q627.0 110.0 619.0 150" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="468.0" y="91.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√2</text>
+<text x="530.0" y="91.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√2/2</text>
+<text x="592.0" y="91.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√2/2</text>
+<text x="468.0" y="115.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">0</text>
+<text x="530.0" y="115.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√6/2</text>
+<text x="592.0" y="115.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">√6/6</text>
+<text x="468.0" y="139.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">0</text>
+<text x="530.0" y="139.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">0</text>
+<text x="592.0" y="139.5" class="t t-mono" text-anchor="middle" style="font-size:11.5px">2√3/3</text>
+<rect x="20" y="188" width="600" height="150" rx="10" class="caja c-red"/>
+<text x="40" y="214" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">columnas de Q = q₁, q₂, q₃ (de Gram-Schmidt)</text>
+<text x="40" y="238" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">a₁ = r₁₁ q₁                     con r₁₁ = ‖u₁‖ = √2</text>
+<text x="40" y="262" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">a₂ = r₁₂ q₁ + r₂₂ q₂           con r₁₂ = ⟨a₂, q₁⟩ = √2/2,  r₂₂ = ‖u₂‖ = √6/2</text>
+<text x="40" y="286" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">a₃ = r₁₃ q₁ + r₂₃ q₂ + r₃₃ q₃   con r₁₃ = √2/2,  r₂₃ = √6/6,  r₃₃ = ‖u₃‖ = 2√3/3</text>
+<text x="40" y="326" class="t t-s t-m" text-anchor="start">R es triangular superior porque a_j solo usa q₁..q_j; su diagonal es positiva porque ‖u_j‖ &gt; 0.</text>
+</svg></div><figcaption><b>QR del ejemplo.</b> <span class="math">A=QR</span>: cada columna de <span class="math">A</span> se lee en la base de las <span class="math">\mathbf q_j</span> y sus coeficientes llenan una columna de <span class="math">R</span>, triangular porque <span class="math">\mathbf a_j</span> solo usa <span class="math">\mathbf q_1,\dots,\mathbf q_j</span>.</figcaption></figure><div class="lab" id="08-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>QR a la vista: aplica Gram-Schmidt a las columnas de A y mira los coeficientes guardarse en R, triangular superior</h3></div><p class="hint">Elige o escribe una matriz <span class="math">A</span> de <span class="math">3\times3</span> y procesa sus columnas una a una. Cada paso añade una columna a <span class="math">Q</span> y llena una columna de <span class="math">R</span> con <span class="math">r_{ij}=\langle\mathbf a_j,\mathbf q_i\rangle</span> y <span class="math">r_{jj}=\lVert\mathbf u_j\rVert</span>; la lectura comprueba <span class="math">QR=A</span> y <span class="math">Q^{\mathsf T}Q=I</span>. Con columnas dependientes el laboratorio avisa por qué falla.</p><style>
+[id="08-lab-5"] .ala8e-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="08-lab-5"] .ala8e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="08-lab-5"] .ala8e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-5"] .ala8e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="08-lab-5"] .ala8e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-5"] .ala8e-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="08-lab-5"] .ala8e-par canvas{min-width:0}
+@media (max-width:640px){[id="08-lab-5"] .ala8e-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-5"] .readout .big{display:block}
+[id="08-lab-5"] .ala8e-m span.nv{color:var(--muted);opacity:.55}[id="08-lab-5"] .ala8e-m span.nw{background:var(--accent-soft,rgba(64,100,220,.15));border-radius:4px}
+</style>
+<div class="opciones">
+  <label>Ejemplo
+    <select id="ala8e-pre">
+      <option value="1,1,0,1,0,1,0,1,1" selected>El del capítulo: (1,1,0), (1,0,1), (0,1,1)</option>
+      <option value="1,0,0,2,1,0,3,2,1">Triangular: (1,0,0), (2,1,0), (3,2,1)</option>
+      <option value="1,2,2,2,1,-2,0,1,1">(1,2,2), (2,1,−2), (0,1,1)</option>
+      <option value="1,0,1,2,0,2,0,1,1">Dependiente: la columna 2 es el doble de la 1</option>
+    </select></label>
+</div>
+<div class="ala8e-fila">
+  <div><b>A</b> <div class="ala8e-ed" style="--nc:3" role="group" aria-label="Matriz A, con las columnas a₁, a₂, a₃"><input type="number" step="1" min="-4" max="4" value="1" id="ala8e-m00" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 1 columna 1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8e-m01" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 1 columna 2"><input type="number" step="1" min="-4" max="4" value="0" id="ala8e-m02" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 1 columna 3"><input type="number" step="1" min="-4" max="4" value="1" id="ala8e-m10" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 2 columna 1"><input type="number" step="1" min="-4" max="4" value="0" id="ala8e-m11" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 2 columna 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8e-m12" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 2 columna 3"><input type="number" step="1" min="-4" max="4" value="0" id="ala8e-m20" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 3 columna 1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8e-m21" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 3 columna 2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8e-m22" aria-label="Matriz A, con las columnas a₁, a₂, a₃ fila 3 columna 3"></div></div>
+  <div class="btns"><button type="button" id="ala8e-rei">Reiniciar</button><button type="button" class="primary" id="ala8e-sig">Siguiente columna ▶</button><button type="button" id="ala8e-todo">Todo</button></div>
+  <div class="opciones"><label>Girar la vista <input type="range" id="ala8e-az" min="-6.3" max="6.3" step="0.05" value="0.6" aria-label="Girar la vista"></label></div>
+</div>
+<canvas id="ala8e-cv" role="img" aria-label="Espacio de tres dimensiones con las tres columnas de A en guiones grises y, a medida que se avanza, los vectores unitarios q uno, q dos y q tres que produce Gram-Schmidt como flechas de colores."></canvas>
+<div class="readout texto" id="ala8e-out" aria-live="polite"></div>
+<p class="hint">Cada pulsación procesa una columna de A: Gram-Schmidt da la columna de Q y los productos ⟨a<sub>j</sub>, q<sub>i</sub>⟩ y ‖u<sub>j</sub>‖ llenan la columna de R. Edita A o elige un ejemplo; arrastrar en el vacío gira la vista.</p>
+<div class="legend"><span><i style="background:var(--muted)"></i>las columnas de A</span><span><i style="background:var(--accent)"></i>q₁</span><span><i style="background:var(--c-apl)"></i>q₂</span><span><i style="background:var(--good)"></i>q₃</span></div></div><div class="prose"><p>La factorización sirve para resolver sistemas sin invertir nada: si <span class="math">A</span> es cuadrada e invertible, <span class="math">A\mathbf x=\mathbf b</span> equivale a <span class="math">R\mathbf x=Q^{\mathsf T}\mathbf b</span>, que se resuelve hacia atrás porque <span class="math">R</span> es triangular. Y cuando <span class="math">A</span> es alta (más ecuaciones que incógnitas, sin solución exacta), la misma igualdad dará la mejor solución aproximada en el <a href="13-pseudoinversas-y-minimos-cuadrados.html">capítulo 13</a>.</p></div></section>
+<section><h2>Complemento ortogonal</h2><div class="prose"><p>Cada subespacio <span class="math">W</span> tiene un compañero natural: todo lo que es perpendicular a <span class="math">W</span>. En <span class="math">\mathbb R^3</span>, el compañero de un plano por el origen es la recta normal, y el de una recta es el plano perpendicular.</p></div><div class="enunciado enunciado-definicion" id="c08-complemento"><p class="enunciado-t"><b>Definición 8.9</b> <span class="nombre">(complemento ortogonal)</span></p><p>El <b>complemento ortogonal</b> (<i>orthogonal complement</i>) de un subespacio <span class="math">W</span> de un espacio con producto interno es <span class="math">W^\perp=\{\mathbf v:\langle\mathbf v,\mathbf w\rangle=0\ \text{para todo }\mathbf w\in W\}</span>.</p></div><div class="prose"><p>Es un subespacio, porque el producto es lineal. Si <span class="math">\mathbf w_1,\dots,\mathbf w_k</span> generan <span class="math">W</span>, basta pedir <span class="math">\langle\mathbf v,\mathbf w_i\rangle=0</span> para <span class="math">i=1,\dots,k</span>.</p></div><div class="enunciado enunciado-teorema" id="c08-descomposicion"><p class="enunciado-t"><b>Teorema 8.10</b> <span class="nombre">(un espacio es un subespacio más su complemento)</span></p><p>Si <span class="math">V</span> tiene dimensión finita y <span class="math">W</span> es un subespacio, entonces <span class="math">V=W\oplus W^\perp</span>. En particular <span class="math">\dim W^\perp=\dim V-\dim W</span> y <span class="math">(W^\perp)^\perp=W</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-descomposicion">Teorema 8.10</a></summary><p>Sea <span class="math">\mathbf q_1,\dots,\mathbf q_k</span> una base ortonormal de <span class="math">W</span>, completada a una base ortonormal <span class="math">\mathbf q_1,\dots,\mathbf q_n</span> de <span class="math">V</span> (corolario anterior). Se afirma <span class="math">W^\perp=\operatorname{gen}\{\mathbf q_{k+1},\dots,\mathbf q_n\}</span>. La inclusión <span class="math">\supseteq</span> es clara. Y si <span class="math">\mathbf v\in W^\perp</span>, sus coeficientes <span class="math">\langle\mathbf v,\mathbf q_i\rangle</span> valen <span class="math">0</span> para <span class="math">i\le k</span> y, por la <a class="ref" href="#c08-ortonormal">Proposición 8.2</a>, <span class="math">\mathbf v</span> queda en el generado de los otros. Entonces <span class="math">V=W\oplus W^\perp</span> y las dimensiones suman <span class="math">n</span>. Por último, <span class="math">W\subseteq(W^\perp)^\perp</span>, y ambos tienen dimensión <span class="math">n-(n-k)=k</span>, así que son iguales. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Para matrices, el complemento se calcula resolviendo un sistema. El producto <span class="math">A^{\mathsf T}\mathbf x</span> es la lista de productos internos de <span class="math">\mathbf x</span> con las columnas de <span class="math">A</span>.</p></div><div class="enunciado enunciado-proposicion" id="c08-subespacios"><p class="enunciado-t"><b>Proposición 8.11</b> <span class="nombre">(los cuatro subespacios)</span></p><p>Para <span class="math">A\in M_{m\times n}(\mathbb R)</span>: <span class="math">\operatorname{Col}(A)^\perp=\operatorname{Nu}(A^{\mathsf T})</span> y <span class="math">\operatorname{Fil}(A)^\perp=\operatorname{Nu}(A)</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-subespacios">Proposición 8.11</a></summary><p><span class="math">\mathbf x\in\operatorname{Nu}(A^{\mathsf T})</span> si y solo si cada entrada de <span class="math">A^{\mathsf T}\mathbf x</span>, que es <span class="math">\langle\text{columna}_i,\mathbf x\rangle</span>, es cero, es decir, si <span class="math">\mathbf x</span> es perpendicular a todas las columnas, o sea a <span class="math">\operatorname{Col}(A)</span>. La segunda igualdad es la primera aplicada a <span class="math">A^{\mathsf T}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Por esto <span class="math">\mathbb R^n=\operatorname{Fil}(A)\oplus\operatorname{Nu}(A)</span> y <span class="math">\mathbb R^m=\operatorname{Col}(A)\oplus\operatorname{Nu}(A^{\mathsf T})</span>: es el teorema del rango del <a href="https://aaramirez.github.io/mate-algebra-lineal/08-rango.html" target="_blank" rel="noopener">capítulo 8 de Álgebra lineal</a>, ahora con los dos pedazos perpendiculares. Para <span class="math">A=\begin{pmatrix}1&amp;2\\2&amp;4\\3&amp;6\end{pmatrix}</span>, de rango 1, <span class="math">\operatorname{Col}(A)=\operatorname{gen}\{(1,2,3)\}</span> y <span class="math">\operatorname{Col}(A)^\perp=\operatorname{Nu}(A^{\mathsf T})=\operatorname{gen}\{(-2,1,0),(-3,0,1)\}</span>, de dimensión <span class="math">3-1=2</span>.</p><p>El complemento ortogonal <span class="math">W^\perp</span> no es el anulador <span class="math">W^0</span> del <a href="01-espacio-dual.html">capítulo 1</a> (aquel vive en el dual, este en <span class="math">V</span>), pero el producto interno los identifica: la correspondencia <span class="math">\mathbf v\mapsto\langle\cdot,\mathbf v\rangle</span> lleva <span class="math">W^\perp</span> exactamente sobre <span class="math">W^0</span>. Por eso, en un espacio con producto interno, un funcional que se anula en <span class="math">W</span> «es» un vector perpendicular a <span class="math">W</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="El complemento ortogonal. A la izquierda, en R tres, un plano W que pasa por el origen y la recta W perpendicular, perpendicular a todo el plano: las dimensiones suman 3. A la derecha, los hechos: W y su complemento solo comparten el cero; el complemento del complemento es W; el espacio columna de A tiene como complemento el núcleo de A transpuesta, y el espacio fila tiene como complemento el núcleo de A. Ejemplo: para A con columnas uno, dos, tres y dos, cuatro, seis, de rango 1, el espacio columna es la recta de uno, dos, tres y su complemento es el plano de dimensión 2 generado por menos dos, uno, cero y menos tres, cero, uno.">
+<defs><marker id="m08-d6-c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">EL COMPLEMENTO ORTOGONAL: W Y W⊥ SE COMPLETAN</text>
+<path d="M40 230 L200 230 L260 150 L100 150 Z" style="fill:var(--accent);stroke:var(--accent);stroke-width:2.4;fill-opacity:0.16;"/>
+<path d="M150 190 L150 70" class="ln" style="stroke:var(--c-apl);stroke-width:3.2;" marker-end="url(#m08-d6-c-apl)"/>
+<path d="M150 190 L150 270" class="ln" style="stroke:var(--c-apl);stroke-width:3.2;stroke-dasharray:5 4;"/>
+<circle cx="150" cy="190" r="3.5" style="fill:var(--ink)"/>
+<path d="M150 178 L162 178 L162 190" style="fill:none;stroke:var(--muted);stroke-width:1.3;"/>
+<text x="272" y="190" class="t t-s t-b" text-anchor="start" style="fill:var(--accent)">W  (dim 2)</text>
+<text x="166" y="66" class="t t-s t-b" text-anchor="start" style="fill:var(--c-apl)">W⊥  (dim 1)</text>
+<text x="150" y="300" class="t t-s t-mono" text-anchor="middle">dim W + dim W⊥ = dim V = 3</text>
+<rect x="340" y="44" width="280" height="264" rx="10" class="caja"/>
+<text x="354" y="74" class="t t-s t-mono" text-anchor="start">V = W ⊕ W⊥</text>
+<text x="354" y="98" class="t t-s t-mono" text-anchor="start">W ∩ W⊥ = {0}</text>
+<text x="354" y="122" class="t t-s t-mono" text-anchor="start">(W⊥)⊥ = W</text>
+<text x="354" y="146" class="t t-s t-mono" text-anchor="start">Col(A)⊥ = Nu(Aᵀ)</text>
+<text x="354" y="170" class="t t-s t-mono" text-anchor="start">Fil(A)⊥ = Nu(A)</text>
+<text x="354" y="208" class="t t-s t-mono t-b" text-anchor="start">A = (1 2 ; 2 4 ; 3 6), rango 1:</text>
+<text x="354" y="232" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">Col(A) = gen{(1, 2, 3)}</text>
+<text x="354" y="254" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">Col(A)⊥ = gen{(−2, 1, 0), (−3, 0, 1)}</text>
+<text x="354" y="276" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">= Nu(Aᵀ), de dimensión 3 − 1 = 2</text>
+</svg></div><figcaption><b>El plano y su recta.</b> En <span class="math">\mathbb R^3</span>, <span class="math">\dim W+\dim W^\perp=3</span>; las igualdades de la derecha son las que usa todo el capítulo.</figcaption></figure><div class="lab" id="08-lab-6"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Complemento ortogonal: gira un plano en R³ y mira la recta perpendicular seguirlo</h3></div><p class="hint">Gira el plano con dos deslizadores (la dirección de su normal). La recta <span class="math">W^\perp</span> siempre es la normal; la lectura comprueba que es perpendicular a una base ortonormal de <span class="math">W</span> y descompone un punto <span class="math">\mathbf b</span> como <span class="math">\mathbf p+\mathbf q</span> con <span class="math">\mathbf p\in W</span> y <span class="math">\mathbf q\in W^\perp</span>. El botón fija el plano <span class="math">x+y+z=0</span>.</p><style>
+[id="08-lab-6"] .ala8f-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="08-lab-6"] .ala8f-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="08-lab-6"] .ala8f-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-6"] .ala8f-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="08-lab-6"] .ala8f-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-6"] .ala8f-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="08-lab-6"] .ala8f-par canvas{min-width:0}
+@media (max-width:640px){[id="08-lab-6"] .ala8f-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-6"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>giro del plano, θ (grados) <input type="range" id="ala8f-th" min="0" max="360" step="any" value="45" aria-label="Ángulo azimutal de la normal, en grados"> <output id="ala8f-th-o"></output></label>
+  <label>inclinación, φ (grados) <input type="range" id="ala8f-ph" min="0" max="180" step="any" value="54.7356" aria-label="Inclinación de la normal respecto del eje z, en grados"> <output id="ala8f-ph-o"></output></label>
+  <div class="btns"><button type="button" id="ala8f-pre">Plano x + y + z = 0</button></div>
+</div>
+<div class="ala8f-fila">
+  <div><b>b</b> <div class="ala8f-ed" style="--nc:3" role="group" aria-label="Punto b"><input type="number" step="1" min="-6" max="6" value="1" id="ala8f-b0" aria-label="b1"><input type="number" step="1" min="-6" max="6" value="2" id="ala8f-b1" aria-label="b2"><input type="number" step="1" min="-6" max="6" value="6" id="ala8f-b2" aria-label="b3"></div></div>
+  <div class="opciones"><label>Girar la vista <input type="range" id="ala8f-az" min="-6.3" max="6.3" step="0.05" value="0.6" aria-label="Girar la vista"></label></div>
+</div>
+<canvas id="ala8f-cv" role="img" aria-label="Espacio de tres dimensiones con un plano W que pasa por el origen en azul y la recta perpendicular W-perp en verde atravesándolo. Un punto b se descompone en su proyección p sobre el plano y su componente q sobre la recta. Al girar el plano con los deslizadores la recta lo sigue manteniéndose perpendicular."></canvas>
+<p class="hint">Gira el plano con θ (la dirección de su normal alrededor del eje z) y φ (su inclinación). La recta W⊥ es siempre la normal. Arrastrar en el vacío también gira la vista, pero no el plano.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el plano W</span><span><i style="background:var(--c-apl)"></i>la recta W⊥ (la normal)</span><span><i style="background:var(--warm)"></i>b</span><span><i style="background:var(--good)"></i>p = P_W b, en W</span></div>
+<div class="readout texto" id="ala8f-out" aria-live="polite"></div></div></section>
+<section><h2>Proyección ortogonal sobre un subespacio y su matriz</h2><div class="prose"><p>Por el <a class="ref" href="#c08-descomposicion">Teorema 8.10</a>, cada <span class="math">\mathbf v\in V</span> se escribe de una sola manera como <span class="math">\mathbf v=\mathbf p+\mathbf r</span> con <span class="math">\mathbf p\in W</span> y <span class="math">\mathbf r\in W^\perp</span>. Es lo que se llama la sombra de <span class="math">\mathbf v</span> sobre <span class="math">W</span>.</p></div><div class="enunciado enunciado-definicion" id="c08-proyeccion"><p class="enunciado-t"><b>Definición 8.12</b> <span class="nombre">(proyección ortogonal)</span></p><p>La <b>proyección ortogonal</b> (<i>orthogonal projection</i>) de <span class="math">\mathbf v</span> sobre <span class="math">W</span> es el vector <span class="math">P_W\mathbf v=\mathbf p\in W</span> de la descomposición <span class="math">\mathbf v=\mathbf p+\mathbf r</span>, <span class="math">\mathbf r\in W^\perp</span>. La aplicación <span class="math">P_W</span> es lineal. Si <span class="math">\mathbf q_1,\dots,\mathbf q_k</span> es una base ortonormal de <span class="math">W</span>, entonces <span class="math">P_W\mathbf v=\sum_i\langle\mathbf v,\mathbf q_i\rangle\mathbf q_i</span>, y su matriz es <span class="math">QQ^{\mathsf T}</span> con <span class="math">Q=(\mathbf q_1\ \cdots\ \mathbf q_k)</span>.</p></div><div class="prose"><p>La fórmula con la base ortonormal sale de la <a class="ref" href="#c08-ortonormal">Proposición 8.2</a>: <span class="math">\mathbf r</span> es perpendicular a cada <span class="math">\mathbf q_i</span>, así que los coeficientes de <span class="math">\mathbf p</span> son los de <span class="math">\mathbf v</span>. Si en cambio se tiene una base cualquiera de <span class="math">W</span>, hay una fórmula directa, sin pasar por Gram-Schmidt.</p></div><div class="enunciado enunciado-teorema" id="c08-proyeccion-matriz"><p class="enunciado-t"><b>Teorema 8.13</b> <span class="nombre">(la matriz de la proyección)</span></p><p>Sea <span class="math">A\in M_{m\times k}(\mathbb R)</span> cuyas columnas son una base de <span class="math">W\subseteq\mathbb R^m</span>. Entonces <span class="math">A^{\mathsf T}A</span> es invertible y la matriz de <span class="math">P_W</span> es <span class="math">P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-proyeccion-matriz">Teorema 8.13</a></summary><p>Si <span class="math">A^{\mathsf T}A\mathbf x=\mathbf 0</span>, entonces <span class="math">\lVert A\mathbf x\rVert^2=\mathbf x^{\mathsf T}A^{\mathsf T}A\mathbf x=0</span>, así que <span class="math">A\mathbf x=\mathbf 0</span> y <span class="math">\mathbf x=\mathbf 0</span> por la independencia: <span class="math">A^{\mathsf T}A</span> es invertible. Ahora <span class="math">\mathbf p=P_W\mathbf b</span> es de la forma <span class="math">A\hat{\mathbf x}</span> y <span class="math">\mathbf b-A\hat{\mathbf x}\perp W</span> significa <span class="math">A^{\mathsf T}(\mathbf b-A\hat{\mathbf x})=\mathbf 0</span> (perpendicular a cada columna), o sea <span class="math">A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b</span>, de donde <span class="math">\hat{\mathbf x}=(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf b</span> y <span class="math">\mathbf p=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}\mathbf b</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>La ecuación <span class="math">A^{\mathsf T}A\hat{\mathbf x}=A^{\mathsf T}\mathbf b</span> es la de las ecuaciones normales, el centro del <a href="13-pseudoinversas-y-minimos-cuadrados.html">capítulo 13</a>. En <span class="math">\mathbb C^m</span> se cambia <span class="math">^{\mathsf T}</span> por <span class="math">^*</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c08-ej-plano"><p class="enunciado-t"><b>Ejemplo 8.14</b> <span class="nombre">(el plano x + y + z = 0)</span></p><p>Una base del plano es <span class="math">(1,-1,0),(0,1,-1)</span>; con ellas, <span class="math">A^{\mathsf T}A=\begin{pmatrix}2&amp;-1\\-1&amp;2\end{pmatrix}</span>, cuya inversa es <span class="math">\tfrac13\begin{pmatrix}2&amp;1\\1&amp;2\end{pmatrix}</span>, y</p><div class="math-display">P_W=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}=\tfrac13\begin{pmatrix}2&amp;-1&amp;-1\\-1&amp;2&amp;-1\\-1&amp;-1&amp;2\end{pmatrix}=I-\tfrac13\mathbf 1\mathbf 1^{\mathsf T}.</div><p>La última forma tiene sentido: <span class="math">W^\perp=\operatorname{gen}\{\mathbf 1\}</span> y <span class="math">\mathbf 1\mathbf 1^{\mathsf T}/3</span> proyecta sobre <span class="math">W^\perp</span>. El punto <span class="math">\mathbf b=(1,2,6)</span> va a <span class="math">P_W\mathbf b=(-2,-1,3)</span>, y lo que se resta, <span class="math">(3,3,3)</span>, es múltiplo de <span class="math">\mathbf 1</span>.</p></div><figure class="fig fig-esquema" id="08-diagrama-7"><div class="lienzo"><svg viewBox="0 0 640 340" role="img" aria-label="La proyección ortogonal y la mejor aproximación. Un punto b fuera del subespacio W, su proyección p sobre W y el residuo b menos p, perpendicular a W. Cualquier otro punto w de W queda más lejos: el triángulo b, p, w es rectángulo en p y por Pitágoras la distancia de b a w al cuadrado es la distancia de b a p al cuadrado más la de p a w al cuadrado. Con el plano x más y más z igual a cero y b igual a uno, dos, seis, p es menos dos, menos uno, tres, el residuo es tres, tres, tres con norma al cuadrado 27, y con w igual a menos tres, cero, tres la distancia al cuadrado es 29, que es 27 más 2.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LA PROYECCIÓN ES EL PUNTO MÁS CERCANO</text>
+<path d="M30 250 L330 250 L390 200 L90 200 Z" style="fill:var(--accent);stroke:var(--accent);stroke-width:2;fill-opacity:0.14;"/>
+<text x="60" y="240" class="t t-b" text-anchor="middle" style="fill:var(--accent)">W</text>
+<circle cx="210" cy="225" r="5" style="fill:var(--good)"/>
+<circle cx="120" cy="225" r="5" style="fill:var(--c-apl)"/>
+<circle cx="210" cy="80" r="5" style="fill:var(--warm)"/>
+<path d="M210 80 L210 222" class="ln" style="stroke:var(--muted);stroke-width:2.4;stroke-dasharray:5 4;"/>
+<path d="M210 80 L123 223" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;stroke-dasharray:3 3;"/>
+<path d="M210 225 L123 225" class="ln" style="stroke:var(--c-apl);stroke-width:2.2;"/>
+<path d="M210 213 L198 213 L198 225" style="fill:none;stroke:var(--muted);stroke-width:1.3;"/>
+<text x="218" y="72" class="t t-b" text-anchor="start" style="fill:var(--warm)">b</text>
+<text x="218" y="238" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">p = P_W b</text>
+<text x="110" y="246" class="t t-s t-b" text-anchor="end" style="fill:var(--c-apl)">w</text>
+<text x="220" y="150" class="t t-s" text-anchor="start">b − p ⊥ W</text>
+<text x="140" y="144" class="t t-s" text-anchor="end" style="fill:var(--c-apl)">‖b − w‖</text>
+<rect x="400" y="50" width="220" height="260" rx="10" class="caja c-red"/>
+<text x="410" y="76" class="t t-s t-b" text-anchor="start">Pitágoras en el triángulo b, p, w:</text>
+<text x="410" y="102" class="t t-s t-mono" text-anchor="start" style="font-size:10px">‖b − w‖² = ‖b − p‖² + ‖p − w‖²</text>
+<text x="410" y="124" class="t t-s t-mono" text-anchor="start">       ≥ ‖b − p‖²</text>
+<text x="410" y="154" class="t t-s t-b" text-anchor="start">Plano x + y + z = 0:</text>
+<text x="410" y="178" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">b = (1, 2, 6)</text>
+<text x="410" y="200" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">p = (−2, −1, 3)</text>
+<text x="410" y="222" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">b − p = (3, 3, 3), ‖·‖² = 27</text>
+<text x="410" y="244" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">w = (−3, 0, 3)</text>
+<text x="410" y="266" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">‖b − w‖² = 29 = 27 + 2</text>
+<text x="410" y="296" class="t t-s t-b" text-anchor="start" style="fill:var(--good)">distancia mínima 3√3 ≈ 5,196</text>
+</svg></div><figcaption><b>La proyección y el punto más cercano.</b> <span class="math">\mathbf b=\mathbf p+(\mathbf b-\mathbf p)</span> con <span class="math">\mathbf p\in W</span> y el residuo perpendicular a <span class="math">W</span>. Cualquier otro punto <span class="math">\mathbf w</span> de <span class="math">W</span> queda más lejos, por Pitágoras.</figcaption></figure><div class="prose"><p>Los datos del curso son un ejemplo más. Restar la media a una columna es proyectar: <span class="math">\mathbf x_c=\mathbf x-\bar x\mathbf 1</span> es la proyección de <span class="math">\mathbf x</span> sobre <span class="math">\mathbf 1^\perp</span>, con matriz <span class="math">I-\tfrac1n\mathbf 1\mathbf 1^{\mathsf T}</span> (la que se usó en el <a href="07-producto-interno.html">capítulo 7</a> para centrar). Para <span class="math">\mathbf x=(10,4,8,2,6)</span>, <span class="math">\bar x=6</span> y se obtiene <span class="math">(4,-2,2,-4,0)</span>.</p></div></section>
+<section><h2>El teorema de la mejor aproximación</h2><div class="prose"><p>Aquí está la razón por la que las proyecciones importan: el punto de <span class="math">W</span> más parecido a <span class="math">\mathbf b</span> es su sombra. «Más parecido» quiere decir «a menor distancia», y la demostración es un solo uso de Pitágoras.</p></div><div class="enunciado enunciado-teorema" id="c08-mejor-aproximacion"><p class="enunciado-t"><b>Teorema 8.15</b> <span class="nombre">(la mejor aproximación)</span></p><p>Sea <span class="math">W</span> un subespacio de dimensión finita de un espacio con producto interno y <span class="math">\mathbf b\in V</span>, con <span class="math">\mathbf p=P_W\mathbf b</span>. Para todo <span class="math">\mathbf w\in W</span>, <span class="math">\lVert\mathbf b-\mathbf w\rVert\ge\lVert\mathbf b-\mathbf p\rVert</span>, con igualdad si y solo si <span class="math">\mathbf w=\mathbf p</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-mejor-aproximacion">Teorema 8.15</a></summary><p>Se escribe <span class="math">\mathbf b-\mathbf w=(\mathbf b-\mathbf p)+(\mathbf p-\mathbf w)</span>. El primer sumando es perpendicular a <span class="math">W</span> y el segundo está en <span class="math">W</span>, así que por Pitágoras (<a class="ref" href="07-producto-interno.html#c07-pitagoras">Teorema 7.9</a>)</p><div class="math-display">\lVert\mathbf b-\mathbf w\rVert^2=\lVert\mathbf b-\mathbf p\rVert^2+\lVert\mathbf p-\mathbf w\rVert^2\ge\lVert\mathbf b-\mathbf p\rVert^2.</div><p>La igualdad ocurre exactamente si <span class="math">\lVert\mathbf p-\mathbf w\rVert=0</span>, es decir, <span class="math">\mathbf w=\mathbf p</span>. (Si <span class="math">V</span> tiene dimensión infinita, <span class="math">\mathbf p</span> se define igual, como <span class="math">\sum\langle\mathbf b,\mathbf q_i\rangle\mathbf q_i</span> con una base ortonormal de <span class="math">W</span>, y <span class="math">\mathbf b-\mathbf p</span> es perpendicular a cada <span class="math">\mathbf q_i</span>, es decir, a <span class="math">W</span>.) <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Con el plano de antes, la distancia mínima de <span class="math">\mathbf b=(1,2,6)</span> a <span class="math">W</span> es <span class="math">\lVert(3,3,3)\rVert=3\sqrt3\approx5{,}196</span>, y para <span class="math">\mathbf w=(-3,0,3)\in W</span>, <span class="math">\lVert\mathbf b-\mathbf w\rVert^2=29=27+2</span>, justo lo que predice Pitágoras. Con funciones pasa igual. La mejor aproximación de <span class="math">f(x)=x</span> en <span class="math">C[-\pi,\pi]</span> por múltiplos de <span class="math">\operatorname{sen}</span> tiene coeficiente <span class="math">\langle x,\operatorname{sen}\rangle/\langle\operatorname{sen},\operatorname{sen}\rangle=2\pi/\pi=2</span>, es decir, <span class="math">2\operatorname{sen}x</span>, con error cuadrático <span class="math">\tfrac{2\pi^3}3-4\pi\approx8{,}10</span>. Añadir <span class="math">\operatorname{sen}2x</span> (ortogonal a <span class="math">\operatorname{sen}</span>) agrega el término <span class="math">-\operatorname{sen}2x</span>, y así se van armando las series de Fourier del <a href="14-espacios-de-hilbert.html">capítulo 14</a>.</p></div><figure class="fig fig-esquema" id="08-diagrama-9"><div class="lienzo"><svg viewBox="0 0 640 280" role="img" aria-label="Una línea de tiempo. 1805: Legendre publica el método de mínimos cuadrados. 1809: Gauss lo publica con su teoría del movimiento de los cuerpos celestes y afirma usarlo desde 1795. 1883: Gram escribe sobre la ortogonalización al ajustar funciones por mínimos cuadrados. 1907: Erhard Schmidt formaliza el proceso para funciones, en la teoría de ecuaciones integrales. 1958: Householder propone las reflexiones para triangularizar matrices, la base de la factorización QR numérica de hoy.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE MÍNIMOS CUADRADOS A LA FACTORIZACIÓN QR</text>
+<path d="M40 140 L600 140" class="ln" style="stroke:var(--muted);stroke-width:2.4;"/>
+<circle cx="70" cy="140" r="6" style="fill:var(--accent)"/>
+<path d="M70 134 L70 100" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<rect x="8" y="44" width="124" height="56" rx="8" class="caja c-enl"/>
+<text x="70" y="64" class="t t-s t-b" text-anchor="middle">1805 · Legendre</text>
+<text x="70" y="80" class="t t-s" text-anchor="middle" style="font-size:10px">publica el método de</text>
+<text x="70" y="92" class="t t-s" text-anchor="middle" style="font-size:10px">mínimos cuadrados</text>
+<circle cx="190" cy="140" r="6" style="fill:var(--accent)"/>
+<path d="M190 146 L190 180" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<rect x="128" y="180" width="124" height="56" rx="8" class="caja c-enl"/>
+<text x="190" y="200" class="t t-s t-b" text-anchor="middle">1809 · Gauss</text>
+<text x="190" y="216" class="t t-s" text-anchor="middle" style="font-size:10px">lo publica y dice usarlo</text>
+<text x="190" y="228" class="t t-s" text-anchor="middle" style="font-size:10px">desde 1795</text>
+<circle cx="320" cy="140" r="6" style="fill:var(--accent)"/>
+<path d="M320 134 L320 100" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<rect x="258" y="44" width="124" height="56" rx="8" class="caja c-apl"/>
+<text x="320" y="64" class="t t-s t-b" text-anchor="middle">1883 · Gram</text>
+<text x="320" y="80" class="t t-s" text-anchor="middle" style="font-size:10px">ortogonaliza al ajustar</text>
+<text x="320" y="92" class="t t-s" text-anchor="middle" style="font-size:10px">funciones</text>
+<circle cx="450" cy="140" r="6" style="fill:var(--accent)"/>
+<path d="M450 146 L450 180" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<rect x="388" y="180" width="124" height="56" rx="8" class="caja c-apl"/>
+<text x="450" y="200" class="t t-s t-b" text-anchor="middle">1907 · Schmidt</text>
+<text x="450" y="216" class="t t-s" text-anchor="middle" style="font-size:10px">el proceso para funciones</text>
+<text x="450" y="228" class="t t-s" text-anchor="middle" style="font-size:10px">(ecuaciones integrales)</text>
+<circle cx="570" cy="140" r="6" style="fill:var(--accent)"/>
+<path d="M570 134 L570 100" class="ln" style="stroke:var(--muted);stroke-width:1.2;"/>
+<rect x="508" y="44" width="124" height="56" rx="8" class="caja c-red"/>
+<text x="570" y="64" class="t t-s t-b" text-anchor="middle">1958 · Householder</text>
+<text x="570" y="80" class="t t-s" text-anchor="middle" style="font-size:10px">reflexiones: la QR</text>
+<text x="570" y="92" class="t t-s" text-anchor="middle" style="font-size:10px">numérica de hoy</text>
+</svg></div><figcaption><b>Una línea de tiempo.</b> Mínimos cuadrados (Legendre, Gauss), ortogonalización (Gram, Schmidt) y la implementación numérica moderna (Householder).</figcaption></figure><div class="prose"><p>La historia es la de un solo problema visto de dos lados. Legendre publicó el método de mínimos cuadrados en 1805 y Gauss en 1809, que dijo usarlo desde 1795. Jørgen Gram describió la ortogonalización en 1883 al ajustar funciones, y Erhard Schmidt la formalizó en 1907 para ecuaciones integrales. En 1958 Alston Householder propuso las reflexiones con que hoy se calcula QR en la práctica.</p></div><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El punto más cercano: mueve un punto y mira su proyección sobre un plano y la distancia mínima</h3></div><p class="hint">Elige un plano por su normal y arrastra el punto <span class="math">\mathbf b</span>. El laboratorio dibuja la proyección <span class="math">\mathbf p</span> y el residuo, y calcula con fracciones exactas <span class="math">\mathbf p</span> y <span class="math">\lVert\mathbf b-\mathbf p\rVert^2</span>. Un segundo punto <span class="math">\mathbf w</span> del plano, que mueves con <span class="math">s</span> y <span class="math">t</span>, muestra que <span class="math">\lVert\mathbf b-\mathbf w\rVert^2=\lVert\mathbf b-\mathbf p\rVert^2+s^2+t^2</span>.</p><style>
+[id="08-lab-2"] .ala8b-m{display:inline-grid;gap:1px 12px;padding:1px 9px;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:8px;vertical-align:middle;text-align:right;margin:0 4px;line-height:1.4;font-family:var(--f-mono);font-size:.92rem}
+[id="08-lab-2"] .ala8b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="08-lab-2"] .ala8b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="08-lab-2"] .ala8b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="08-lab-2"] .ala8b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="08-lab-2"] .ala8b-par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start}
+[id="08-lab-2"] .ala8b-par canvas{min-width:0}
+@media (max-width:640px){[id="08-lab-2"] .ala8b-par{grid-template-columns:minmax(0,1fr)}}
+[id="08-lab-2"] .readout .big{display:block}
+</style>
+<div class="opciones">
+  <label>Plano W = {x : n·x = 0}
+    <select id="ala8b-pre">
+      <option value="1,1,1" selected>x + y + z = 0  (n = (1, 1, 1))</option>
+      <option value="0,0,1">z = 0, el plano xy  (n = (0, 0, 1))</option>
+      <option value="1,-1,0">x − y = 0  (n = (1, −1, 0))</option>
+      <option value="1,2,-1">x + 2y − z = 0  (n = (1, 2, −1))</option>
+    </select></label>
+</div>
+<div class="ala8b-fila">
+  <div><b>n</b> <div class="ala8b-ed" style="--nc:3" role="group" aria-label="Vector normal n del plano"><input type="number" step="1" min="-4" max="4" value="1" id="ala8b-n0" aria-label="n1"><input type="number" step="1" min="-4" max="4" value="1" id="ala8b-n1" aria-label="n2"><input type="number" step="1" min="-4" max="4" value="1" id="ala8b-n2" aria-label="n3"></div></div>
+  <div><b>b</b> <div class="ala8b-ed" style="--nc:3" role="group" aria-label="Punto b"><input type="number" step="1" min="-6" max="6" value="1" id="ala8b-b0" aria-label="b1"><input type="number" step="1" min="-6" max="6" value="2" id="ala8b-b1" aria-label="b2"><input type="number" step="1" min="-6" max="6" value="6" id="ala8b-b2" aria-label="b3"></div></div>
+</div>
+<div class="opciones">
+  <label>otro punto w del plano: s <input type="range" id="ala8b-s" min="-4" max="4" step="0.5" value="1" aria-label="s, desplazamiento de w en la primera dirección del plano"> <output id="ala8b-s-o"></output></label>
+  <label>t <input type="range" id="ala8b-t" min="-4" max="4" step="0.5" value="0" aria-label="t, desplazamiento de w en la segunda dirección del plano"> <output id="ala8b-t-o"></output></label>
+  <div class="btns"><button type="button" id="ala8b-wp">Poner w en la proyección</button></div>
+  <div class="opciones"><label>Girar la vista <input type="range" id="ala8b-az" min="-6.3" max="6.3" step="0.05" value="0.6" aria-label="Girar la vista"></label></div>
+</div>
+<canvas id="ala8b-cv" role="img" aria-label="Espacio de tres dimensiones con un plano que pasa por el origen, un punto naranja b arrastrable fuera del plano, su proyección ortogonal p en verde sobre el plano con un segmento de guiones entre los dos, y otro punto w del plano en azul con otro segmento hasta b que siempre es más largo."></canvas>
+<p class="hint">Arrastra el punto naranja b (coordenadas enteras) o escribe sus entradas; arrastrar en el vacío gira la vista. Mueve w por el plano con s y t: nunca queda más cerca de b que la proyección p.</p>
+<div class="legend"><span><i style="background:var(--accent)"></i>el plano W</span><span><i style="background:var(--warm)"></i>b, lo que arrastras</span><span><i style="background:var(--good)"></i>p, la proyección de b sobre W</span><span><i style="background:var(--c-apl)"></i>w, otro punto de W</span><span><i style="background:var(--muted)"></i>el residuo b − p</span></div>
+<div class="readout texto" id="ala8b-out" aria-live="polite"></div></div></section>
+<section><h2>Matrices de proyección: simétricas e idempotentes</h2><div class="prose"><p>¿Cuándo una matriz cuadrada es una proyección ortogonal? Una proyección repetida no cambia nada (la sombra de la sombra es la sombra), y la ortogonalidad añade una simetría. Esas dos propiedades, y solo ellas, la caracterizan. Las idempotentes (<span class="math">P^2=P</span>) se vieron en el <a href="https://aaramirez.github.io/mate-algebra-lineal/02-algebra-de-matrices.html" target="_blank" rel="noopener">capítulo 2 de Álgebra lineal</a>.</p></div><div class="enunciado enunciado-teorema" id="c08-proyeccion-simetrica"><p class="enunciado-t"><b>Teorema 8.16</b> <span class="nombre">(proyección si y solo si simétrica e idempotente)</span></p><p>Una matriz <span class="math">P\in M_n(\mathbb R)</span> es la proyección ortogonal sobre <span class="math">\operatorname{Col}(P)</span> si y solo si <span class="math">P^2=P</span> y <span class="math">P^{\mathsf T}=P</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c08-proyeccion-simetrica">Teorema 8.16</a></summary><p>(<span class="math">\Rightarrow</span>) Con <span class="math">P=QQ^{\mathsf T}</span> y <span class="math">Q^{\mathsf T}Q=I</span>: <span class="math">P^{\mathsf T}=P</span> y <span class="math">P^2=Q(Q^{\mathsf T}Q)Q^{\mathsf T}=P</span>. (<span class="math">\Leftarrow</span>) Sea <span class="math">W=\operatorname{Col}(P)</span>. Si <span class="math">\mathbf x=P\mathbf y\in W</span>, <span class="math">P\mathbf x=P^2\mathbf y=\mathbf x</span>. Para cualquier <span class="math">\mathbf v</span> y <span class="math">\mathbf x=P\mathbf y\in W</span>: <span class="math">\langle\mathbf v-P\mathbf v,P\mathbf y\rangle=\mathbf y^{\mathsf T}P^{\mathsf T}(\mathbf v-P\mathbf v)=\mathbf y^{\mathsf T}(P\mathbf v-P^2\mathbf v)=0</span>. Así <span class="math">\mathbf v=P\mathbf v+(\mathbf v-P\mathbf v)</span> con <span class="math">P\mathbf v\in W</span> y el resto en <span class="math">W^\perp</span>: <span class="math">P\mathbf v=P_W\mathbf v</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>De aquí salen más propiedades. La matriz <span class="math">I-P</span> también es simétrica e idempotente, y proyecta sobre <span class="math">W^\perp</span>. La traza es la dimensión: <span class="math">\operatorname{tr}P=\operatorname{tr}(QQ^{\mathsf T})=\operatorname{tr}(Q^{\mathsf T}Q)=k</span>. Y <span class="math">\lVert P\mathbf v\rVert\le\lVert\mathbf v\rVert</span>, porque <span class="math">\mathbf v=P\mathbf v+(I-P)\mathbf v</span> es una suma de perpendiculares. Que la simetría hace falta lo muestra <span class="math">P'=\begin{pmatrix}1&amp;-1\\0&amp;0\end{pmatrix}</span>: cumple <span class="math">P'^2=P'</span> y proyecta sobre el eje <span class="math">x</span>, pero siguiendo la dirección <span class="math">(1,1)</span> (lleva <span class="math">(2,1)</span> a <span class="math">(1,0)</span>), no la perpendicular; <span class="math">P'^{\mathsf T}\neq P'</span>.</p></div><figure class="fig fig-comparacion" id="08-diagrama-8"><div class="lienzo"><svg viewBox="0 0 640 360" role="img" aria-label="Proyecciones ortogonales y oblicuas. Dos matrices idempotentes sobre la recta del eje x: P igual a uno, cero, cero, cero proyecta el punto 2, 1 al punto 2, 0 por una perpendicular, y es simétrica; P prima igual a uno, menos uno, cero, cero proyecta el mismo punto al punto 1, 0 siguiendo la dirección uno, uno, y es idempotente pero no simétrica. A la derecha, el criterio: una matriz es la proyección ortogonal sobre su espacio columna si y solo si P al cuadrado es P y P transpuesta es P; entonces I menos P proyecta sobre el complemento, y la traza de P es la dimensión del subespacio.">
+<defs></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">IDEMPOTENTE: PROYECCIÓN; IDEMPOTENTE Y SIMÉTRICA: PROYECCIÓN ORTOGONAL</text>
+<path d="M40 220 L260 220" class="ln" style="stroke:var(--accent);stroke-width:3;"/>
+<path d="M50 230 L50 100" class="ln" style="stroke:var(--muted);stroke-width:1;"/>
+<text x="262" y="208" class="t t-s t-b" text-anchor="end" style="fill:var(--accent)">W = eje x</text>
+<circle cx="170" cy="160" r="5" style="fill:var(--warm)"/>
+<text x="178" y="152" class="t t-s t-mono" text-anchor="start">b = (2, 1)</text>
+<path d="M170 160 L170 220" class="ln" style="stroke:var(--good);stroke-width:2.4;stroke-dasharray:5 4;"/>
+<circle cx="170" cy="220" r="4.5" style="fill:var(--good)"/>
+<text x="176" y="238" class="t t-s t-mono" text-anchor="start" style="fill:var(--good)">Pb = (2, 0)</text>
+<path d="M170 160 L110 220" class="ln" style="stroke:var(--c-apl);stroke-width:2.4;stroke-dasharray:5 4;"/>
+<circle cx="110" cy="220" r="4.5" style="fill:var(--c-apl)"/>
+<text x="106" y="254" class="t t-s t-mono" text-anchor="middle" style="fill:var(--c-apl)">P′b = (1, 0)</text>
+<text x="40" y="290" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px;fill:var(--good)">P  = (1 0 ; 0 0):  ortogonal, simétrica</text>
+<text x="40" y="310" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px;fill:var(--c-apl)">P′ = (1 −1 ; 0 0): oblicua, no simétrica</text>
+<rect x="340" y="50" width="280" height="280" rx="10" class="caja c-red"/>
+<text x="354" y="76" class="t t-s t-b" text-anchor="start">Para una matriz real P n×n:</text>
+<text x="354" y="102" class="t t-s t-mono" text-anchor="start">P² = P  y  Pᵀ = P</text>
+<text x="354" y="124" class="t t-s t-mono" text-anchor="start">       ⇔</text>
+<text x="354" y="146" class="t t-s t-mono" text-anchor="start">P es la proyección ortogonal</text>
+<text x="354" y="168" class="t t-s t-mono" text-anchor="start">sobre Col(P)</text>
+<text x="354" y="204" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">I − P proyecta sobre Col(P)⊥</text>
+<text x="354" y="226" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">tr P = rg P = dim Col(P)</text>
+<text x="354" y="248" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">autovalores: solo 0 y 1</text>
+<text x="354" y="270" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">P′² = P′ pero P′ᵀ ≠ P′:</text>
+<text x="354" y="292" class="t t-s t-mono" text-anchor="start" style="font-size:10.5px">proyecta, pero no ortogonalmente</text>
+</svg></div><figcaption><b>Ortogonal frente a oblicua.</b> Las dos son idempotentes sobre el mismo eje; solo la simétrica deja el residuo perpendicular.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Proyecciones y QR con NumPy</h3></div><p>Vas a construir la matriz de proyección sobre el plano <span class="math">x+y+z=0</span> con la fórmula <span class="math">P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}</span>, a comprobar que es simétrica e idempotente, y a obtener lo mismo con la <span class="math">Q</span> de <code>np.linalg.qr</code>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal-avanzada</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>proyecciones.py</code> dentro de <code>algebra-lineal-avanzada</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Matriz de proyección sobre el plano x + y + z = 0, con la fórmula y con QR.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python proyecciones.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln"></span>
+<span class="ln">np.set_printoptions(precision=4, suppress=True)</span>
+<span class="ln"></span>
+<span class="ln">A = np.array([[1, 0], [-1, 1], [0, -1]], dtype=float)  # columnas: una base del plano</span>
+<span class="ln">b = np.array([1, 2, 6], dtype=float)</span>
+<span class="ln"></span>
+<span class="ln">P = A @ np.linalg.inv(A.T @ A) @ A.T</span>
+<span class="ln">print("P =\n", P)</span>
+<span class="ln">print("P @ P = P:", np.allclose(P @ P, P), "  P.T = P:", np.allclose(P.T, P))</span>
+<span class="ln">print("traza de P (la dimensión del plano):", round(np.trace(P), 6))</span>
+<span class="ln">print("P @ b =", P @ b, "  distancia de b al plano:", round(np.linalg.norm(b - P @ b), 6))</span>
+<span class="ln"></span>
+<span class="ln">Q, R = np.linalg.qr(A)</span>
+<span class="ln">print("Q =\n", Q)</span>
+<span class="ln">print("R =\n", R)</span>
+<span class="ln">print("Q @ Q.T = P:", np.allclose(Q @ Q.T, P))</span>
+<span class="ln">print("Q.T @ Q = I:", np.allclose(Q.T @ Q, np.eye(2)), "  Q @ R = A:", np.allclose(Q @ R, A))</span>
+<span class="ln"></span>
+<span class="ln"># Una idempotente que NO es simétrica: proyecta, pero no ortogonalmente</span>
+<span class="ln">Pp = np.array([[1, -1], [0, 0]], dtype=float)</span>
+<span class="ln">print("Pp @ Pp = Pp:", np.allclose(Pp @ Pp, Pp), "  Pp.T = Pp:", np.allclose(Pp.T, Pp))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 26 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python proyecciones.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 proyecciones.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">P =</span>
+<span class="ln"> [[ 0.6667 -0.3333 -0.3333]</span>
+<span class="ln"> [-0.3333  0.6667 -0.3333]</span>
+<span class="ln"> [-0.3333 -0.3333  0.6667]]</span>
+<span class="ln">P @ P = P: True   P.T = P: True</span>
+<span class="ln">traza de P (la dimensión del plano): 2.0</span>
+<span class="ln">P @ b = [-2. -1.  3.]   distancia de b al plano: 5.196152</span>
+<span class="ln">Q =</span>
+<span class="ln"> [[-0.7071 -0.4082]</span>
+<span class="ln"> [ 0.7071 -0.4082]</span>
+<span class="ln"> [-0.      0.8165]]</span>
+<span class="ln">R =</span>
+<span class="ln"> [[-1.4142  0.7071]</span>
+<span class="ln"> [ 0.     -1.2247]]</span>
+<span class="ln">Q @ Q.T = P: True</span>
+<span class="ln">Q.T @ Q = I: True   Q @ R = A: True</span>
+<span class="ln">Pp @ Pp = Pp: True   Pp.T = Pp: False</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <code>P @ P = P</code> y <code>P.T = P</code> dan <code>True</code> (idempotente y simétrica), la traza es 2, la dimensión del plano, y <span class="math">P\mathbf b=(-2,-1,3)</span> con distancia <span class="math">5{,}196=3\sqrt3</span>, como en el ejemplo. <code>Q @ Q.T</code> da la misma <span class="math">P</span>: la <span class="math">Q</span> de la factorización lleva una base ortonormal del plano. Fíjate en que <code>R</code> tiene la diagonal negativa: NumPy no exige diagonal positiva, y su <span class="math">Q</span> difiere de la de Gram-Schmidt en el signo de las columnas; la matriz <span class="math">QQ^{\mathsf T}</span> es la misma. La última línea muestra una proyección oblicua: idempotente, no simétrica.</p></div><div class="ml"><b>En la práctica</b><p><b>QR en la práctica: Householder frente a Gram-Schmidt.</b> <code>numpy.linalg.qr</code> no usa Gram-Schmidt: llama a LAPACK, que calcula la factorización con reflexiones de Householder (la rutina <code>geqrf</code>). La razón es la estabilidad numérica. En aritmética de computador, el Gram-Schmidt clásico pierde la ortogonalidad cuando las columnas son casi paralelas, porque resta números casi iguales y arrastra el error; al calcularlo con la matriz de Hilbert de <span class="math">8\times8</span> (columnas casi paralelas) el <span class="math">Q</span> clásico no cumple <span class="math">Q^{\mathsf T}Q\approx I</span> ni de lejos, el Gram-Schmidt modificado (que resta las sombras una por una sobre el vector ya reducido) lo cumple con un error del orden de <span class="math">10^{-7}</span>, y Householder del orden de <span class="math">10^{-15}</span>. Por eso las bibliotecas de álgebra lineal usan reflexiones, y Gram-Schmidt queda para entender el método, para pocas columnas bien separadas y para el trabajo con funciones. La factorización QR resuelve mínimos cuadrados sin formar <span class="math">A^{\mathsf T}A</span> (cuyo mal condicionamiento es el cuadrado del de <span class="math">A</span>), lo que se verá en el <a href="13-pseudoinversas-y-minimos-cuadrados.html">capítulo 13</a>, y es también la base del algoritmo QR para calcular autovalores.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c08-ejr-1"><p class="enunciado-t"><b>Ejercicio 8.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Con la base ortonormal <span class="math">\mathbf q_1=(\tfrac35,\tfrac45)</span>, <span class="math">\mathbf q_2=(-\tfrac45,\tfrac35)</span>, halla las coordenadas de <span class="math">\mathbf v=(2,-1)</span> y comprueba <span class="math">\lVert\mathbf v\rVert^2=\sum\langle\mathbf v,\mathbf q_i\rangle^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Cada coordenada es un producto interno: <span class="math">\langle\mathbf v,\mathbf q_i\rangle</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\langle\mathbf v,\mathbf q_1\rangle=\tfrac65-\tfrac45=\tfrac25</span> y <span class="math">\langle\mathbf v,\mathbf q_2\rangle=-\tfrac85-\tfrac35=-\tfrac{11}5</span>. Entonces <span class="math">\tfrac4{25}+\tfrac{121}{25}=5=\lVert\mathbf v\rVert^2</span>.</p></details><div class="ejercicio" id="c08-ejr-2"><p class="enunciado-t"><b>Ejercicio 8.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Aplica Gram-Schmidt a <span class="math">\mathbf v_1=(1,1)</span> y <span class="math">\mathbf v_2=(1,0)</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">\mathbf u_2=\mathbf v_2-\frac{\langle\mathbf v_2,\mathbf u_1\rangle}{\langle\mathbf u_1,\mathbf u_1\rangle}\mathbf u_1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mathbf u_1=(1,1)</span>, <span class="math">\mathbf u_2=(1,0)-\tfrac12(1,1)=(\tfrac12,-\tfrac12)</span>. Normalizando, <span class="math">\mathbf q_1=\tfrac1{\sqrt2}(1,1)</span> y <span class="math">\mathbf q_2=\tfrac1{\sqrt2}(1,-1)</span>.</p></details><div class="ejercicio" id="c08-ejr-3"><p class="enunciado-t"><b>Ejercicio 8.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Ortogonaliza <span class="math">(1,1,1),(0,1,1),(0,0,1)</span> y halla <span class="math">\mathbf q_3</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los coeficientes son <span class="math">\frac{\langle\mathbf v_j,\mathbf u_i\rangle}{\lVert\mathbf u_i\rVert^2}</span>; <span class="math">\lVert\mathbf u_2\rVert^2=\tfrac23</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\mathbf u_1=(1,1,1)</span>; <span class="math">\mathbf u_2=(0,1,1)-\tfrac23(1,1,1)=(-\tfrac23,\tfrac13,\tfrac13)</span>; <span class="math">\mathbf u_3=(0,0,1)-\tfrac13\mathbf u_1-\tfrac12\mathbf u_2=(0,-\tfrac12,\tfrac12)</span>, con <span class="math">\lVert\mathbf u_3\rVert^2=\tfrac12</span>. Así <span class="math">\mathbf q_3=\tfrac1{\sqrt2}(0,-1,1)</span>.</p></details><div class="ejercicio" id="c08-ejr-4"><p class="enunciado-t"><b>Ejercicio 8.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla la factorización QR de <span class="math">A=\begin{pmatrix}1&amp;1\\1&amp;0\\0&amp;1\end{pmatrix}</span> (solo <span class="math">R</span>).</p></div><details class="pista"><summary>Pista</summary><p>Las columnas son <span class="math">(1,1,0)</span> y <span class="math">(1,0,1)</span>, las dos primeras del ejemplo del capítulo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">r_{11}=\lVert\mathbf a_1\rVert=\sqrt2</span>, <span class="math">r_{12}=\langle\mathbf a_2,\mathbf q_1\rangle=\tfrac1{\sqrt2}</span> y <span class="math">r_{22}=\lVert\mathbf u_2\rVert=\sqrt{3/2}=\tfrac{\sqrt6}2</span>: <span class="math">R=\begin{pmatrix}\sqrt2&amp;\tfrac{\sqrt2}2\\0&amp;\tfrac{\sqrt6}2\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c08-ejr-5"><p class="enunciado-t"><b>Ejercicio 8.5</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla una base de <span class="math">W^\perp</span> para <span class="math">W=\operatorname{gen}\{(1,1,0),(0,1,1)\}\subseteq\mathbb R^3</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">W^\perp=\operatorname{Nu}(A^{\mathsf T})</span> con <span class="math">A</span> de columnas los generadores del plano.</p></details><details class="solucion"><summary>Solución</summary><p>Se resuelve <span class="math">x+y=0</span>, <span class="math">y+z=0</span>: <span class="math">\mathbf x=(1,-1,1)</span> genera el núcleo. Comprobación: <span class="math">\langle(1,-1,1),(1,1,0)\rangle=0</span> y <span class="math">\langle(1,-1,1),(0,1,1)\rangle=-1+1=0</span>. Dimensión <span class="math">1=3-2</span>.</p></details><div class="ejercicio" id="c08-ejr-6"><p class="enunciado-t"><b>Ejercicio 8.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>En <span class="math">C[0,1]</span> con <span class="math">\langle f,g\rangle=\int_0^1fg</span>, halla la mejor aproximación de <span class="math">f(x)=x^2</span> por una función constante.</p></div><details class="pista"><summary>Pista</summary><p>Proyecta sobre <span class="math">W=\operatorname{gen}\{1\}</span>, con <span class="math">\lVert1\rVert=1</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P_W f=\langle f,1\rangle\,1=\int_0^1x^2dx=\tfrac13</span>. La mejor constante es el valor medio de <span class="math">f</span>, y el error cuadrático es <span class="math">\lVert x^2\rVert^2-\tfrac19=\tfrac15-\tfrac19=\tfrac4{45}</span>.</p></details><div class="ejercicio" id="c08-ejr-7"><p class="enunciado-t"><b>Ejercicio 8.7</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Si <span class="math">P^2=P</span> y <span class="math">P^{\mathsf T}=P</span>, demuestra que <span class="math">\langle P\mathbf v,\mathbf v\rangle=\lVert P\mathbf v\rVert^2</span> y que <span class="math">\lVert P\mathbf v\rVert\le\lVert\mathbf v\rVert</span>.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">\langle P\mathbf v,\mathbf v\rangle=\langle P^2\mathbf v,\mathbf v\rangle</span> y pasa un <span class="math">P</span> al otro lado con la simetría.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">\langle P\mathbf v,\mathbf v\rangle=\langle P(P\mathbf v),\mathbf v\rangle=\langle P\mathbf v,P^{\mathsf T}\mathbf v\rangle=\langle P\mathbf v,P\mathbf v\rangle</span>. Además <span class="math">P\mathbf v\perp(I-P)\mathbf v</span> (porque <span class="math">\langle P\mathbf v,(I-P)\mathbf v\rangle=\langle\mathbf v,P(I-P)\mathbf v\rangle=0</span>) y por Pitágoras <span class="math">\lVert\mathbf v\rVert^2=\lVert P\mathbf v\rVert^2+\lVert(I-P)\mathbf v\rVert^2\ge\lVert P\mathbf v\rVert^2</span>.</p></details><div class="ejercicio" id="c08-ejr-8"><p class="enunciado-t"><b>Ejercicio 8.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sean <span class="math">\mathbf q_1,\dots,\mathbf q_k</span> ortonormales (no necesariamente una base). Demuestra la versión finita de la desigualdad de Bessel (que en el <a href="14-espacios-de-hilbert.html">capítulo 14</a> será una serie): <span class="math">\sum_{i=1}^k|\langle\mathbf v,\mathbf q_i\rangle|^2\le\lVert\mathbf v\rVert^2</span>.</p></div><details class="pista"><summary>Pista</summary><p>Sea <span class="math">W=\operatorname{gen}\{\mathbf q_1,\dots,\mathbf q_k\}</span> y usa Pitágoras con <span class="math">P_W\mathbf v</span> y <span class="math">\mathbf v-P_W\mathbf v</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">P_W\mathbf v=\sum\langle\mathbf v,\mathbf q_i\rangle\mathbf q_i</span> tiene norma al cuadrado <span class="math">\sum|\langle\mathbf v,\mathbf q_i\rangle|^2</span> (la fórmula de la <a class="ref" href="#c08-ortonormal">Proposición 8.2</a> en <span class="math">W</span>). Como <span class="math">\mathbf v-P_W\mathbf v\perp P_W\mathbf v</span>, Pitágoras da <span class="math">\lVert\mathbf v\rVert^2=\lVert P_W\mathbf v\rVert^2+\lVert\mathbf v-P_W\mathbf v\rVert^2\ge\lVert P_W\mathbf v\rVert^2</span>. La igualdad vale justo cuando <span class="math">\mathbf v\in W</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Gram-Schmidt clásico y modificado</h3></div><div class="code-copia"><pre><code>Quiero comparar el Gram-Schmidt clásico, el modificado y `numpy.linalg.qr` con la matriz de Hilbert de 8×8. Escribe el código en Python con NumPy y guíame para medir $\lVert Q^{\mathsf T}Q-I\rVert$ en cada caso. Después explícame, sin dar la respuesta de golpe, por qué restar las sombras sobre el vector ya reducido ayuda, y por qué Householder es aún más estable.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Revisar mi proyección</h3></div><div class="code-copia"><pre><code>Voy a proyectar el vector $\mathbf b$ sobre el subespacio generado por las columnas de $A$ con $P=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}$. Te paso mi $A$ y mi resultado. Sin darme el número final, pídeme que compruebe que $P^2=P$, que $P^{\mathsf T}=P$ y que $\mathbf b-P\mathbf b$ es perpendicular a cada columna de $A$, y dime qué error probable explica cada comprobación que falle.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>La mejor aproximación desde un subespacio es la proyección ortogonal: el error queda perpendicular. Con una base ortonormal (que Gram-Schmidt fabrica, y que da <span class="math">A=QR</span>) la proyección es <span class="math">\sum\langle\mathbf v,\mathbf q_i\rangle\mathbf q_i</span>, con matriz <span class="math">QQ^{\mathsf T}=A(A^{\mathsf T}A)^{-1}A^{\mathsf T}</span>, y las matrices de proyección ortogonal son exactamente las simétricas e idempotentes. Todo se apoya en Pitágoras y en que <span class="math">V=W\oplus W^\perp</span>.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo se calcula la coordenada <span class="math">i</span> de <span class="math">\mathbf v</span> en una base ortonormal?</summary><p>Como el producto interno <span class="math">\langle\mathbf v,\mathbf q_i\rangle</span>, sin resolver ningún sistema.</p></details><details><summary>¿Qué se le resta a <span class="math">\mathbf v_j</span> en el paso <span class="math">j</span> de Gram-Schmidt?</summary><p>Sus proyecciones sobre <span class="math">\mathbf u_1,\dots,\mathbf u_{j-1}</span>; lo que queda es perpendicular a todos ellos.</p></details><details><summary>¿Cómo son <span class="math">Q</span> y <span class="math">R</span> en <span class="math">A=QR</span>?</summary><p><span class="math">Q</span> tiene columnas ortonormales y <span class="math">R</span> es triangular superior con diagonal positiva.</p></details><details><summary>¿Cuál es el complemento ortogonal de <span class="math">\operatorname{Col}(A)</span>?</summary><p><span class="math">\operatorname{Nu}(A^{\mathsf T})</span>.</p></details><details><summary>¿Por qué la proyección es el punto más cercano?</summary><p>Porque para cualquier otro <span class="math">\mathbf w\in W</span>, <span class="math">\lVert\mathbf b-\mathbf w\rVert^2=\lVert\mathbf b-\mathbf p\rVert^2+\lVert\mathbf p-\mathbf w\rVert^2</span> (Pitágoras).</p></details><details><summary>¿Qué dos propiedades caracterizan una matriz de proyección ortogonal?</summary><p><span class="math">P^2=P</span> (idempotente) y <span class="math">P^{\mathsf T}=P</span> (simétrica).</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una reflexión de Householder y cómo se usa para triangularizar una matriz sin Gram-Schmidt?<small>Pista: busca «Householder reflection QR decomposition».</small></li><li>¿Qué es la reortogonalización y por qué, según la regla «twice is enough», una segunda pasada de Gram-Schmidt basta para conservar la ortogonalidad?<small>Pista: busca «Gram-Schmidt reorthogonalization twice is enough».</small></li><li>¿Qué dice el teorema de representación de Riesz y cómo identifica los funcionales con vectores?<small>Pista: busca «Riesz representation theorem finite-dimensional».</small></li><li>¿Qué es la matriz sombrero (<i>hat matrix</i>) de una regresión y qué indica su diagonal?<small>Pista: busca «hat matrix leverage projection regression».</small></li><li>¿Qué es la factorización QR con pivoteo de columnas y cómo revela el rango numérico de una matriz?<small>Pista: busca «column pivoted QR rank revealing».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Gram%E2%80%93Schmidt_process" target="_blank" rel="noopener">Gram–Schmidt process <small>el proceso, su versión modificada y su historia, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/QR_decomposition" target="_blank" rel="noopener">QR decomposition <small>las formas de calcular QR (Gram-Schmidt, Householder, Givens), en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Projection_(linear_algebra)" target="_blank" rel="noopener">Projection (linear algebra) <small>proyecciones ortogonales y oblicuas, en inglés</small></a><a class="vid" href="https://numpy.org/doc/stable/reference/generated/numpy.linalg.qr.html" target="_blank" rel="noopener">numpy.linalg.qr <small>la función de la práctica, en inglés</small></a><a class="vid" href="https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/" target="_blank" rel="noopener">MIT 18.06 Linear Algebra <small>las clases de Gilbert Strang sobre proyecciones y Gram-Schmidt, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+
+  const par=s=>{const p=s.split('/');return p.length===2?fr(+p[0],+p[1]):fr(+p[0]);};
+  let B=[[fr(1),fr(0)],[fr(0),fr(1)]],v=[3,4],F=null;   // B[j] = b_j
+  const ipf=(a,b)=>a[0].mul(b[0]).add(a[1].mul(b[1]));
+  const dibujar=canvasWidget($('#ala8c-cv'),w=>w<520?1.0:0.8,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-5,x1:5,equal:true,etiqueta:coma});
+    const b1=B[0].map(x=>x.v()),b2=B[1].map(x=>x.v()),o=[F.X(0),F.Y(0)];
+    const D=b1[0]*b2[1]-b1[1]*b2[0];
+    ctx.setLineDash([5,4]);ctx.lineWidth=1.4;
+    const Fv=[fr(v[0]),fr(v[1])],n1=ipf(B[0],B[0]),n2_=ipf(B[1],B[1]);
+    [[0,n1],[1,n2_]].forEach(([j,nn])=>{const c=ipf(Fv,B[j]).div(nn).v(),f=[c*B[j][0].v(),c*B[j][1].v()];
+      ctx.strokeStyle=tok('--muted');ctx.beginPath();ctx.moveTo(F.X(v[0]),F.Y(v[1]));ctx.lineTo(F.X(f[0]),F.Y(f[1]));ctx.stroke();dot(ctx,F.X(f[0]),F.Y(f[1]),tok('--muted'),3.5);});
+    if(Math.abs(D)>1e-9){const c1=(v[0]*b2[1]-v[1]*b2[0])/D,c2=(b1[0]*v[1]-b1[1]*v[0])/D;
+      ctx.strokeStyle=tok('--good');ctx.lineWidth=1.8;ctx.beginPath();ctx.moveTo(F.X(c1*b1[0]),F.Y(c1*b1[1]));ctx.lineTo(F.X(v[0]),F.Y(v[1]));ctx.moveTo(F.X(c2*b2[0]),F.Y(c2*b2[1]));ctx.lineTo(F.X(v[0]),F.Y(v[1]));ctx.stroke();}
+    ctx.setLineDash([]);
+    arrow(ctx,o[0],o[1],F.X(b1[0]),F.Y(b1[1]),tok('--c-apl'),3);arrow(ctx,o[0],o[1],F.X(b2[0]),F.Y(b2[1]),tok('--good'),3);
+    arrow(ctx,o[0],o[1],F.X(v[0]),F.Y(v[1]),tok('--accent'),3);
+    dot(ctx,F.X(v[0]),F.Y(v[1]),tok('--warm'),7);
+    label(ctx,'b₁',F.X(b1[0])+8,F.Y(b1[1])-10,tok('--c-apl'));label(ctx,'b₂',F.X(b2[0])+8,F.Y(b2[1])-10,tok('--good'));label(ctx,'v',F.X(v[0])+10,F.Y(v[1])-12,tok('--accent'));
+    dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  const cl=x=>Math.max(-4,Math.min(4,Math.round(x)));
+  function leer(){
+    const L=[],Fv=[fr(v[0]),fr(v[1])],n1=ipf(B[0],B[0]),n2_=ipf(B[1],B[1]),g=ipf(B[0],B[1]);
+    const D=B[0][0].mul(B[1][1]).sub(B[0][1].mul(B[1][0]));
+    const sx=(a)=>'('+a.map(x=>x.s()).join(', ')+')';
+    L.push('<span class="big">b₁ = '+sx(B[0])+', b₂ = '+sx(B[1])+', v = ('+v.join(', ').replace(/-/g,'−')+')</span>');
+    // resolver el sistema (Cramer exacto)
+    const c1=Fv[0].mul(B[1][1]).sub(Fv[1].mul(B[1][0])).div(D),c2=B[0][0].mul(Fv[1]).sub(B[0][1].mul(Fv[0])).div(D);
+    L.push('<span>Resolviendo el sistema <b>P c = v</b> (P tiene por columnas b₁ y b₂, det P = '+D.s()+'): c = ('+c1.s()+', '+c2.s()+').</span>');
+    const p1=ipf(Fv,B[0]).div(n1),p2=ipf(Fv,B[1]).div(n2_);
+    L.push('<span>Con productos internos, ⟨v, b<sub>i</sub>⟩ / ‖b<sub>i</sub>‖²: ('+ipf(Fv,B[0]).s()+' / '+n1.s()+', '+ipf(Fv,B[1]).s()+' / '+n2_.s()+') = ('+p1.s()+', '+p2.s()+').</span>');
+    if(g.z()){
+      L.push('<span class="ok">⟨b₁, b₂⟩ = 0: la base es ortogonal y las dos listas coinciden. '+(n1.cmp(fr(1))===0&&n2_.cmp(fr(1))===0?'Además ‖b₁‖ = ‖b₂‖ = 1: las coordenadas son simplemente c<sub>i</sub> = ⟨v, b<sub>i</sub>⟩ = '+ipf(Fv,B[0]).s()+' y '+ipf(Fv,B[1]).s()+'.':'Para que sean c<sub>i</sub> = ⟨v, b<sub>i</sub>⟩ hace falta además que las normas valgan 1.')+'</span>');
+    }else L.push('<span class="warn">⟨b₁, b₂⟩ = '+g.s()+' ≠ 0: la base no es ortogonal y los productos internos <b>no</b> dan las coordenadas ('+p1.s()+', '+p2.s()+') frente a ('+c1.s()+', '+c2.s()+'): hay que resolver el sistema.</span>');
+    $('#ala8c-v0').value=v[0];$('#ala8c-v1').value=v[1];
+    $('#ala8c-out').innerHTML=L.join('');dibujar();
+  }
+  $('#ala8c-base').addEventListener('change',e=>{const p=e.target.value.split(',').map(par);B=[[p[0],p[1]],[p[2],p[3]]];leer();});
+  ['0','1'].forEach(i=>$('#ala8c-v'+i).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){v[+i]=cl(x);leer();}}));
+  const cv=$('#ala8c-cv');cv.style.touchAction='none';let q=false;
+  const mover=ev=>{const r=cv.getBoundingClientRect();v=[cl(F.IX(ev.clientX-r.left)),cl(F.IY(ev.clientY-r.top))];leer();};
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const r=cv.getBoundingClientRect();if(Math.hypot(F.X(v[0])-(ev.clientX-r.left),F.Y(v[1])-(ev.clientY-r.top))<26){q=true;cv.setPointerCapture(ev.pointerId);mover(ev);}});
+  cv.addEventListener('pointermove',ev=>{if(q)mover(ev);});
+  const fin=()=>{q=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const cam={az:0.6,el:0.35};
+  const fv=a=>a.map(x=>fr(x));
+  const fdot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+  const fsc=(c,a)=>a.map(x=>x.mul(c));
+  const fsub=(a,b)=>a.map((x,i)=>x.sub(b[i]));
+  const fvs=a=>'('+a.map(x=>x.s()).join(', ')+')';
+  const dv=a=>'('+a.map(x=>n3(x)).join('; ')+')';
+  const d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const ncr=a=>Math.sqrt(d3(a,a));
+  const cru=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit3=a=>{const k=ncr(a)||1;return a.map(x=>x/k);};
+  function gsF(vs){const U=[],C=[],N=[];vs.forEach(v=>{let u=v.slice();const cj=[];U.forEach((ui,i)=>{if(N[i].z()){cj.push(F0);return;}const c=fdot(v,ui).div(N[i]);cj.push(c);u=fsub(u,fsc(c,ui));});U.push(u);C.push(cj);N.push(fdot(u,u));});return {U,C,N};}
+  const qd=(u,n)=>{const k=1/Math.sqrt(n.v());return u.map(x=>x.v()*k);};
+  const flecha=(ctx,V,A,B,col,lw)=>{const a=V.P(A),b=V.P(B);arrow(ctx,a[0],a[1],b[0],b[1],col,lw);};
+  const etq=(ctx,V,P,txt,col,dx,dy)=>{const q=V.P(P);label(ctx,txt,q[0]+(dx===undefined?9:dx),q[1]+(dy===undefined?-11:dy),col);};
+  const baseDe=n=>{const nh=unit3(n);const ax=Math.abs(nh[0])<=Math.abs(nh[1])&&Math.abs(nh[0])<=Math.abs(nh[2])?[1,0,0]:(Math.abs(nh[1])<=Math.abs(nh[2])?[0,1,0]:[0,0,1]);const e1=unit3(cru(nh,ax)),e2=cru(nh,e1);return [e1,e2];};
+  const cl3=(x,L)=>Math.max(-L,Math.min(L,Math.round(x)));
+  function arrastrar(cv,getPts,setPt,getV,lim){
+    let q=-1;cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',ev=>{const V=getV();if(!V)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=-1,bd=24;
+      getPts().forEach((p,i)=>{const s=V.P(p),d=Math.hypot(s[0]-px,s[1]-py);if(d<bd){bd=d;b=i;}});q=b;if(q>=0)cv.setPointerCapture(ev.pointerId);});
+    cv.addEventListener('pointermove',ev=>{if(q<0)return;const V=getV(),r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,p=getPts()[q];
+      const Q=V.IP(px,py,V.d,d3(V.d,p));if(!Q)return;setPt(q,Q.map(x=>cl3(x,lim)));});
+    const fin=()=>{q=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return ()=>q>=0;
+  }
+
+  let vs=[[1,1,0],[1,0,1],[0,1,1]],st=1,Vl=null;
+  const COL=['--accent','--c-apl','--good'];
+  const dibujar=canvasWidget($('#ala8a-cv'),w=>w<520?1.0:0.7,(ctx,w,h)=>{
+    const V=vista3d(w,h,cam,5);Vl=V;ctx.clearRect(0,0,w,h);ejes3d(ctx,V,4,coma);
+    const g=gsF(vs.map(fv)),U=g.U.map(u=>u.map(x=>x.v()));
+    const k=st-1;
+    if(st>=3&&!g.N[0].z()&&!g.N[1].z()){const a=unit3(U[0]),b=unit3(U[1]),L=4.6;poli3d(ctx,V,[[1,1],[1,-1],[-1,-1],[-1,1]].map(([s,t])=>[L*(s*a[0]+t*b[0]),L*(s*a[1]+t*b[1]),L*(s*a[2]+t*b[2])]),rgba('--accent',.1),rgba('--accent',.5),1.2);}
+    else if(st===2&&!g.N[0].z()){const a=unit3(U[0]);linea3d(ctx,V,a.map(x=>-5*x),a.map(x=>5*x),rgba('--accent',.5),1.5,[5,4]);}
+    vs.forEach((v,j)=>{linea3d(ctx,V,[0,0,0],v,tok('--muted'),1.6,[6,5]);});
+    if(k>=1&&!g.N[k].z()){let P0=[0,0,0];g.C[k].forEach((c,i)=>{const P1=P0.map((x,t)=>x+c.v()*U[i][t]);linea3d(ctx,V,P0,P1,tok('--muted'),2,[3,3]);P0=P1;});linea3d(ctx,V,P0,vs[k],tok('--muted'),1.4,[2,3]);}
+    for(let j=0;j<st;j++){if(g.N[j].z())continue;flecha(ctx,V,[0,0,0],U[j],tok(COL[j]),3.2);etq(ctx,V,U[j],'u'+'₁₂₃'[j],tok(COL[j]));}
+    vs.forEach((v,j)=>{const q=V.P(v);dot(ctx,q[0],q[1],tok('--warm'),7);etq(ctx,V,v,'v'+'₁₂₃'[j],tok('--muted'),9,12);});
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const g=gsF(vs.map(fv)),L=[];
+    L.push('<span class="big">Paso '+st+' de 3'+(st===0?' (solo los originales)':'')+'</span>');
+    for(let j=0;j<st;j++){
+      if(g.N[j].z()){L.push('<span class="warn">u'+'₁₂₃'[j]+' = 0: v'+'₁₂₃'[j]+' es combinación lineal de los anteriores. Los vectores son linealmente dependientes y Gram-Schmidt se detiene.</span>');continue;}
+      let f='u'+'₁₂₃'[j]+' = v'+'₁₂₃'[j];g.C[j].forEach((c,i)=>{if(!c.z())f+=' − ('+c.s()+')·u'+'₁₂₃'[i];});
+      L.push('<span>'+f+' = <b>'+fvs(g.U[j])+'</b>,  ‖u'+'₁₂₃'[j]+'‖² = '+g.N[j].s()+',  q'+'₁₂₃'[j]+' ≈ '+dv(qd(g.U[j],g.N[j]))+'.</span>');
+    }
+    if(st>=2){const pr=[];for(let i=0;i<st;i++)for(let j=i+1;j<st;j++)pr.push('⟨u'+'₁₂₃'[i]+', u'+'₁₂₃'[j]+'⟩ = '+fdot(g.U[i],g.U[j]).s());L.push('<span class="ok">'+pr.join(';  ')+' (perpendiculares de dos en dos).</span>');}
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){const e=$('#ala8a-m'+i+j);if(document.activeElement!==e)e.value=vs[j][i];}
+    $('#ala8a-out').innerHTML=L.join('');dibujar();
+  }
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)$('#ala8a-m'+i+j).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){vs[j][i]=cl3(v,4);leer();}});
+  $('#ala8a-sig').addEventListener('click',()=>{st=Math.min(3,st+1);leer();});
+  $('#ala8a-ant').addEventListener('click',()=>{st=Math.max(0,st-1);leer();});
+  $('#ala8a-todo').addEventListener('click',()=>{st=3;leer();});
+  const az=$('#ala8a-az');az.addEventListener('input',()=>{cam.az=+az.value;dibujar();});
+  const cv=$('#ala8a-cv');
+  const oc=arrastrar(cv,()=>vs,(i,p)=>{vs[i]=p;leer();},()=>Vl,4);
+  girar3d(cv,cam,()=>{az.value=Math.max(-6.3,Math.min(6.3,cam.az));dibujar();},oc);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const cam={az:0.6,el:0.35};
+  const fv=a=>a.map(x=>fr(x));
+  const fdot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+  const fsc=(c,a)=>a.map(x=>x.mul(c));
+  const fsub=(a,b)=>a.map((x,i)=>x.sub(b[i]));
+  const fvs=a=>'('+a.map(x=>x.s()).join(', ')+')';
+  const dv=a=>'('+a.map(x=>n3(x)).join('; ')+')';
+  const d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const ncr=a=>Math.sqrt(d3(a,a));
+  const cru=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit3=a=>{const k=ncr(a)||1;return a.map(x=>x/k);};
+  function gsF(vs){const U=[],C=[],N=[];vs.forEach(v=>{let u=v.slice();const cj=[];U.forEach((ui,i)=>{if(N[i].z()){cj.push(F0);return;}const c=fdot(v,ui).div(N[i]);cj.push(c);u=fsub(u,fsc(c,ui));});U.push(u);C.push(cj);N.push(fdot(u,u));});return {U,C,N};}
+  const qd=(u,n)=>{const k=1/Math.sqrt(n.v());return u.map(x=>x.v()*k);};
+  const flecha=(ctx,V,A,B,col,lw)=>{const a=V.P(A),b=V.P(B);arrow(ctx,a[0],a[1],b[0],b[1],col,lw);};
+  const etq=(ctx,V,P,txt,col,dx,dy)=>{const q=V.P(P);label(ctx,txt,q[0]+(dx===undefined?9:dx),q[1]+(dy===undefined?-11:dy),col);};
+  const baseDe=n=>{const nh=unit3(n);const ax=Math.abs(nh[0])<=Math.abs(nh[1])&&Math.abs(nh[0])<=Math.abs(nh[2])?[1,0,0]:(Math.abs(nh[1])<=Math.abs(nh[2])?[0,1,0]:[0,0,1]);const e1=unit3(cru(nh,ax)),e2=cru(nh,e1);return [e1,e2];};
+  const cl3=(x,L)=>Math.max(-L,Math.min(L,Math.round(x)));
+  function arrastrar(cv,getPts,setPt,getV,lim){
+    let q=-1;cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',ev=>{const V=getV();if(!V)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=-1,bd=24;
+      getPts().forEach((p,i)=>{const s=V.P(p),d=Math.hypot(s[0]-px,s[1]-py);if(d<bd){bd=d;b=i;}});q=b;if(q>=0)cv.setPointerCapture(ev.pointerId);});
+    cv.addEventListener('pointermove',ev=>{if(q<0)return;const V=getV(),r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,p=getPts()[q];
+      const Q=V.IP(px,py,V.d,d3(V.d,p));if(!Q)return;setPt(q,Q.map(x=>cl3(x,lim)));});
+    const fin=()=>{q=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return ()=>q>=0;
+  }
+
+  let M=[[1,1,0],[1,0,1],[0,1,1]],oa=[0,1,2],ob=[2,1,0];
+  const COL=['--accent','--c-apl','--good'];
+  const cols=()=>[0,1,2].map(j=>[M[0][j],M[1][j],M[2][j]]);
+  function bases(){const vs=cols();return [oa,ob].map(o=>{const g=gsF(o.map(i=>fv(vs[i])));return {g,Q:g.U.map((u,i)=>g.N[i].z()?null:qd(u,g.N[i]))};});}
+  const dibujar=canvasWidget($('#ala8d-cv'),w=>w<520?1.0:0.7,(ctx,w,h)=>{
+    const V=vista3d(w,h,cam,4);ctx.clearRect(0,0,w,h);ejes3d(ctx,V,3,coma);
+    const vs=cols(),bb=bases();
+    vs.forEach((v,j)=>{linea3d(ctx,V,[0,0,0],v,tok('--muted'),1.6,[6,5]);etq(ctx,V,v,'v'+'₁₂₃'[j],tok('--muted'),8,12);});
+    bb.forEach((b,k)=>b.Q.forEach((q,i)=>{if(!q)return;
+      if(k===0)flecha(ctx,V,[0,0,0],q,tok(COL[i]),3.6);
+      else{linea3d(ctx,V,[0,0,0],q,tok(COL[i]),3,[4,3]);const sp=V.P(q);dot(ctx,sp[0],sp[1],tok(COL[i]),4.5);}
+      etq(ctx,V,q,(k===0?'A':'B')+(i+1),tok(COL[i]),8,k===0?-10:14);}));
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const bb=bases(),L=[],nm=o=>'('+o.map(i=>'v'+'₁₂₃'[i]).join(', ')+')';
+    L.push('<span class="big">Orden A = '+nm(oa)+'  y  orden B = '+nm(ob)+'</span>');
+    [['A',oa,bb[0]],['B',ob,bb[1]]].forEach(([k,o,b])=>{
+      const dep=b.g.N.findIndex(n=>n.z());
+      if(dep>=0){L.push('<span class="warn">Orden '+k+': el vector '+(dep+1)+'.º de la lista es combinación de los anteriores: dependientes.</span>');return;}
+      L.push('<span>Orden '+k+': q₁ ≈ '+dv(b.Q[0])+', q₂ ≈ '+dv(b.Q[1])+', q₃ ≈ '+dv(b.Q[2])+'  (‖u‖² = '+b.g.N.map(n=>n.s()).join(', ')+').</span>');});
+    if(bb.every(b=>b.g.N.every(n=>!n.z()))){
+      const rows=[0,1,2].map(i=>[0,1,2].map(j=>d3(bb[0].Q[i],bb[1].Q[j])));
+      const mm=rows.map(r=>'<span>'+r.map(x=>n3(x)).join('</span><span>')+'</span>').join('');
+      L.push('<span>Producto interno entre las dos bases, ⟨A<sub>i</sub>, B<sub>j</sub>⟩: <span class="ala8d-m" style="grid-template-columns:repeat(3,auto)">'+rows.map(r=>r.map(x=>'<span>'+n3(x)+'</span>').join('')).join('')+'</span></span>');
+      const igual=rows.every((r,i)=>r.every((x,j)=>Math.abs(x-(i===j?1:0))<1e-9));
+      L.push(igual?'<span class="ok">Salen las mismas bases (la matriz es la identidad).</span>':'<span class="ok">Son bases ortonormales distintas del mismo espacio: la matriz de arriba es ortogonal pero no es la identidad. El orden importa.</span>');
+    }
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){const e=$('#ala8d-m'+i+j);if(document.activeElement!==e)e.value=M[i][j];}
+    $('#ala8d-out').innerHTML=L.join('');dibujar();
+  }
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)$('#ala8d-m'+i+j).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){M[i][j]=cl3(x,4);leer();}});
+  $('#ala8d-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);M=[[p[0],p[3],p[6]],[p[1],p[4],p[7]],[p[2],p[5],p[8]]];leer();});
+  $('#ala8d-oa').addEventListener('change',e=>{oa=e.target.value.split(',').map(Number);leer();});
+  $('#ala8d-ob').addEventListener('change',e=>{ob=e.target.value.split(',').map(Number);leer();});
+  const az=$('#ala8d-az');az.addEventListener('input',()=>{cam.az=+az.value;dibujar();});
+  girar3d($('#ala8d-cv'),cam,()=>{az.value=Math.max(-6.3,Math.min(6.3,cam.az));dibujar();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const cam={az:0.6,el:0.35};
+  const fv=a=>a.map(x=>fr(x));
+  const fdot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+  const fsc=(c,a)=>a.map(x=>x.mul(c));
+  const fsub=(a,b)=>a.map((x,i)=>x.sub(b[i]));
+  const fvs=a=>'('+a.map(x=>x.s()).join(', ')+')';
+  const dv=a=>'('+a.map(x=>n3(x)).join('; ')+')';
+  const d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const ncr=a=>Math.sqrt(d3(a,a));
+  const cru=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit3=a=>{const k=ncr(a)||1;return a.map(x=>x/k);};
+  function gsF(vs){const U=[],C=[],N=[];vs.forEach(v=>{let u=v.slice();const cj=[];U.forEach((ui,i)=>{if(N[i].z()){cj.push(F0);return;}const c=fdot(v,ui).div(N[i]);cj.push(c);u=fsub(u,fsc(c,ui));});U.push(u);C.push(cj);N.push(fdot(u,u));});return {U,C,N};}
+  const qd=(u,n)=>{const k=1/Math.sqrt(n.v());return u.map(x=>x.v()*k);};
+  const flecha=(ctx,V,A,B,col,lw)=>{const a=V.P(A),b=V.P(B);arrow(ctx,a[0],a[1],b[0],b[1],col,lw);};
+  const etq=(ctx,V,P,txt,col,dx,dy)=>{const q=V.P(P);label(ctx,txt,q[0]+(dx===undefined?9:dx),q[1]+(dy===undefined?-11:dy),col);};
+  const baseDe=n=>{const nh=unit3(n);const ax=Math.abs(nh[0])<=Math.abs(nh[1])&&Math.abs(nh[0])<=Math.abs(nh[2])?[1,0,0]:(Math.abs(nh[1])<=Math.abs(nh[2])?[0,1,0]:[0,0,1]);const e1=unit3(cru(nh,ax)),e2=cru(nh,e1);return [e1,e2];};
+  const cl3=(x,L)=>Math.max(-L,Math.min(L,Math.round(x)));
+  function arrastrar(cv,getPts,setPt,getV,lim){
+    let q=-1;cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',ev=>{const V=getV();if(!V)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=-1,bd=24;
+      getPts().forEach((p,i)=>{const s=V.P(p),d=Math.hypot(s[0]-px,s[1]-py);if(d<bd){bd=d;b=i;}});q=b;if(q>=0)cv.setPointerCapture(ev.pointerId);});
+    cv.addEventListener('pointermove',ev=>{if(q<0)return;const V=getV(),r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,p=getPts()[q];
+      const Q=V.IP(px,py,V.d,d3(V.d,p));if(!Q)return;setPt(q,Q.map(x=>cl3(x,lim)));});
+    const fin=()=>{q=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return ()=>q>=0;
+  }
+
+  let M=[[1,1,0],[1,0,1],[0,1,1]],st=1,Vl=null;
+  const COL=['--accent','--c-apl','--good'];
+  const cols=()=>[0,1,2].map(j=>[M[0][j],M[1][j],M[2][j]]);
+  const dibujar=canvasWidget($('#ala8e-cv'),w=>w<520?1.0:0.7,(ctx,w,h)=>{
+    const V=vista3d(w,h,cam,3.8);Vl=V;ctx.clearRect(0,0,w,h);ejes3d(ctx,V,3,coma);
+    const vs=cols(),g=gsF(vs.map(fv));
+    vs.forEach((v,j)=>{linea3d(ctx,V,[0,0,0],v,tok('--muted'),1.6,[6,5]);etq(ctx,V,v,'a'+'₁₂₃'[j],tok('--muted'),8,12);});
+    for(let j=0;j<st;j++){if(g.N[j].z())continue;const q=qd(g.U[j],g.N[j]);flecha(ctx,V,[0,0,0],q,tok(COL[j]),3.6);etq(ctx,V,q,'q'+'₁₂₃'[j],tok(COL[j]));}
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const vs=cols(),g=gsF(vs.map(fv)),L=[];
+    const Q=[0,1,2].map(j=>(j<st&&!g.N[j].z())?qd(g.U[j],g.N[j]):null);
+    const R=[0,1,2].map(i=>[0,1,2].map(j=>{if(j>=st||i>j)return null;if(g.N[j].z())return null;
+      if(i===j)return Math.sqrt(g.N[j].v());const qi=Q[i];return qi?d3(vs[j],qi):null;}));
+    const dep=[0,1,2].find(j=>j<st&&g.N[j].z());
+    const cel=(x,j)=>'<span class="'+(j===st-1?'nw':'')+(x===null?' nv':'')+'">'+(x===null?'·':n3(x))+'</span>';
+    const gm=(rows,cl)=>'<span class="ala8e-m" style="grid-template-columns:repeat(3,auto)">'+rows.map(r=>r.map((x,j)=>cel(x,j)).join('')).join('')+'</span>';
+    const Qm=[0,1,2].map(i=>[0,1,2].map(j=>Q[j]?Q[j][i]:null));
+    const Rm=R.map((r,i)=>r.map((x,j)=>(j<st&&i>j&&!g.N[j].z())?0:x));
+    L.push('<span class="big">Columnas procesadas: '+st+' de 3</span>');
+    L.push('<span>Q = '+gm(Qm)+'   R = '+gm(Rm)+'</span>');
+    if(dep!==undefined)L.push('<span class="warn">La columna a'+'₁₂₃'[dep]+' es combinación lineal de las anteriores: u'+'₁₂₃'[dep]+' = 0, no hay q'+'₁₂₃'[dep]+' y R no tendría diagonal positiva. La factorización QR con Q de columnas ortonormales pide columnas independientes.</span>');
+    if(st>0&&st>=1){
+      const j=st-1;
+      if(!g.N[j].z()){
+        const trm=[];for(let i=0;i<j;i++)trm.push('r'+'₁₂₃'[i]+'₁₂₃'[j]+' = ⟨a'+'₁₂₃'[j]+', q'+'₁₂₃'[i]+'⟩ ≈ '+n3(R[i][j]));
+        trm.push('r'+'₁₂₃'[j]+'₁₂₃'[j]+' = ‖u'+'₁₂₃'[j]+'‖ = √('+g.N[j].s()+') ≈ '+n3(R[j][j]));
+        L.push('<span>Columna '+(j+1)+': '+trm.join(';  ')+'.  Es decir, a'+'₁₂₃'[j]+' = '+Array.from({length:j+1},(_,i)=>n3(R[i][j])+'·q'+'₁₂₃'[i]).join(' + ')+'.</span>');}
+    }
+    if(st>0&&dep===undefined){
+      let err=0;for(let j=0;j<st;j++)for(let i=0;i<3;i++){let s=0;for(let k=0;k<=j;k++)s+=Q[k][i]*R[k][j];err=Math.max(err,Math.abs(s-vs[j][i]));}
+      let ort=0;for(let a=0;a<st;a++)for(let b=0;b<st;b++)ort=Math.max(ort,Math.abs(d3(Q[a],Q[b])-(a===b?1:0)));
+      L.push('<span class="ok">Comprobación con las '+st+' primeras columnas: máx |QR − A| = '+n3(err)+' y máx |QᵀQ − I| = '+n3(ort)+' (cero, salvo redondeo). R es triangular superior: bajo la diagonal solo hay ceros.</span>');}
+    for(let i=0;i<3;i++)for(let j=0;j<3;j++){const e=$('#ala8e-m'+i+j);if(document.activeElement!==e)e.value=M[i][j];}
+    $('#ala8e-out').innerHTML=L.join('');dibujar();
+  }
+  for(let i=0;i<3;i++)for(let j=0;j<3;j++)$('#ala8e-m'+i+j).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){M[i][j]=cl3(x,4);leer();}});
+  $('#ala8e-pre').addEventListener('change',e=>{const p=e.target.value.split(',').map(Number);M=[[p[0],p[3],p[6]],[p[1],p[4],p[7]],[p[2],p[5],p[8]]];leer();});
+  $('#ala8e-sig').addEventListener('click',()=>{st=Math.min(3,st+1);leer();});
+  $('#ala8e-rei').addEventListener('click',()=>{st=0;leer();});
+  $('#ala8e-todo').addEventListener('click',()=>{st=3;leer();});
+  const az=$('#ala8e-az');az.addEventListener('input',()=>{cam.az=+az.value;dibujar();});
+  girar3d($('#ala8e-cv'),cam,()=>{az.value=Math.max(-6.3,Math.min(6.3,cam.az));dibujar();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const cam={az:0.6,el:0.35};
+  const fv=a=>a.map(x=>fr(x));
+  const fdot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+  const fsc=(c,a)=>a.map(x=>x.mul(c));
+  const fsub=(a,b)=>a.map((x,i)=>x.sub(b[i]));
+  const fvs=a=>'('+a.map(x=>x.s()).join(', ')+')';
+  const dv=a=>'('+a.map(x=>n3(x)).join('; ')+')';
+  const d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const ncr=a=>Math.sqrt(d3(a,a));
+  const cru=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit3=a=>{const k=ncr(a)||1;return a.map(x=>x/k);};
+  function gsF(vs){const U=[],C=[],N=[];vs.forEach(v=>{let u=v.slice();const cj=[];U.forEach((ui,i)=>{if(N[i].z()){cj.push(F0);return;}const c=fdot(v,ui).div(N[i]);cj.push(c);u=fsub(u,fsc(c,ui));});U.push(u);C.push(cj);N.push(fdot(u,u));});return {U,C,N};}
+  const qd=(u,n)=>{const k=1/Math.sqrt(n.v());return u.map(x=>x.v()*k);};
+  const flecha=(ctx,V,A,B,col,lw)=>{const a=V.P(A),b=V.P(B);arrow(ctx,a[0],a[1],b[0],b[1],col,lw);};
+  const etq=(ctx,V,P,txt,col,dx,dy)=>{const q=V.P(P);label(ctx,txt,q[0]+(dx===undefined?9:dx),q[1]+(dy===undefined?-11:dy),col);};
+  const baseDe=n=>{const nh=unit3(n);const ax=Math.abs(nh[0])<=Math.abs(nh[1])&&Math.abs(nh[0])<=Math.abs(nh[2])?[1,0,0]:(Math.abs(nh[1])<=Math.abs(nh[2])?[0,1,0]:[0,0,1]);const e1=unit3(cru(nh,ax)),e2=cru(nh,e1);return [e1,e2];};
+  const cl3=(x,L)=>Math.max(-L,Math.min(L,Math.round(x)));
+  function arrastrar(cv,getPts,setPt,getV,lim){
+    let q=-1;cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',ev=>{const V=getV();if(!V)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=-1,bd=24;
+      getPts().forEach((p,i)=>{const s=V.P(p),d=Math.hypot(s[0]-px,s[1]-py);if(d<bd){bd=d;b=i;}});q=b;if(q>=0)cv.setPointerCapture(ev.pointerId);});
+    cv.addEventListener('pointermove',ev=>{if(q<0)return;const V=getV(),r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,p=getPts()[q];
+      const Q=V.IP(px,py,V.d,d3(V.d,p));if(!Q)return;setPt(q,Q.map(x=>cl3(x,lim)));});
+    const fin=()=>{q=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return ()=>q>=0;
+  }
+
+  let th=45,ph=Math.acos(1/Math.sqrt(3))*180/Math.PI,b=[1,2,6];
+  const nrm=()=>{const t=th*Math.PI/180,p=ph*Math.PI/180;return [Math.sin(p)*Math.cos(t),Math.sin(p)*Math.sin(t),Math.cos(p)];};
+  const dibujar=canvasWidget($('#ala8f-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+    const V=vista3d(w,h,cam,7);ctx.clearRect(0,0,w,h);ejes3d(ctx,V,6,coma);
+    const n=nrm(),[e1,e2]=baseDe(n),L=4.6;
+    poli3d(ctx,V,[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,c])=>[L*(a*e1[0]+c*e2[0]),L*(a*e1[1]+c*e2[1]),L*(a*e1[2]+c*e2[2])]),rgba('--accent',.14),rgba('--accent',.6),1.5);
+    linea3d(ctx,V,n.map(x=>-6.5*x),n.map(x=>6.5*x),tok('--c-apl'),3);
+    const sp=V.P(n.map(x=>6.5*x));label(ctx,'W⊥',sp[0]+8,sp[1]-8,tok('--c-apl'));
+    const k=d3(b,n),q=n.map(x=>k*x),p=b.map((x,i)=>x-q[i]);
+    linea3d(ctx,V,b,p,tok('--muted'),1.8,[5,4]);linea3d(ctx,V,[0,0,0],p,tok('--good'),2.4,[]);
+    const spp=V.P(p);dot(ctx,spp[0],spp[1],tok('--good'),6);etq(ctx,V,p,'p',tok('--good'),9,14);
+    const sb=V.P(b);dot(ctx,sb[0],sb[1],tok('--warm'),7);etq(ctx,V,b,'b',tok('--warm'));
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const n=nrm(),[e1,e2]=baseDe(n),L=[],k=d3(b,n),q=n.map(x=>k*x),p=b.map((x,i)=>x-q[i]);
+    L.push('<span class="big">W⊥ = gen{n},  n ≈ '+dv(n)+'  (unitario)</span>');
+    L.push('<span>Base ortonormal de W: e₁ ≈ '+dv(e1)+', e₂ ≈ '+dv(e2)+'.  ⟨e₁, n⟩ = '+n3(d3(e1,n))+', ⟨e₂, n⟩ = '+n3(d3(e2,n))+' (cero): la recta es perpendicular a todo el plano.</span>');
+    L.push('<span class="ok">dim W + dim W⊥ = 2 + 1 = 3 = dim ℝ³.</span>');
+    L.push('<span>b = p + q con p = P_W b ≈ '+dv(p)+' ∈ W y q = ⟨b, n⟩n ≈ '+dv(q)+' ∈ W⊥.  Pitágoras: ‖p‖² + ‖q‖² ≈ '+n3(d3(p,p))+' + '+n3(d3(q,q))+' = '+n3(d3(p,p)+d3(q,q))+' = ‖b‖² = '+d3(b,b)+'.</span>');
+    $('#ala8f-th-o').textContent=n2(th)+'°';$('#ala8f-ph-o').textContent=n2(ph)+'°';
+    ['0','1','2'].forEach(i=>{const e=$('#ala8f-b'+i);if(document.activeElement!==e)e.value=b[+i];});
+    $('#ala8f-out').innerHTML=L.join('');dibujar();
+  }
+  $('#ala8f-th').addEventListener('input',e=>{th=+e.target.value;leer();});
+  $('#ala8f-ph').addEventListener('input',e=>{ph=+e.target.value;leer();});
+  $('#ala8f-pre').addEventListener('click',()=>{th=45;ph=Math.acos(1/Math.sqrt(3))*180/Math.PI;$('#ala8f-th').value=th;$('#ala8f-ph').value=ph;leer();});
+  ['0','1','2'].forEach(i=>$('#ala8f-b'+i).addEventListener('input',e=>{const x=parseInt(e.target.value,10);if(Number.isFinite(x)){b[+i]=cl3(x,6);leer();}}));
+  const az=$('#ala8f-az');az.addEventListener('input',()=>{cam.az=+az.value;dibujar();});
+  girar3d($('#ala8f-cv'),cam,()=>{az.value=Math.max(-6.3,Math.min(6.3,cam.az));dibujar();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const n2=v=>{const r=Math.round(v*100)/100;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const n3=v=>{const r=Math.round(v*1000)/1000;return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    cmp(o){return this.n*o.d-o.n*this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const F0=fr(0);
+  const trazo=(ctx,F,pts,cerrar)=>{ctx.beginPath();pts.forEach(([x,y],i)=>i?ctx.lineTo(F.X(x),F.Y(y)):ctx.moveTo(F.X(x),F.Y(y)));if(cerrar)ctx.closePath();};
+  const mhtml=(cls,A)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map(r=>r.map(x=>'<span>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+// Vista 3D común del curso «Geometría» (mate-geometria).
+// Se copia TAL CUAL dentro del <script> de cada laboratorio que dibuja en el espacio
+// (no hay dependencias externas). z hacia arriba; proyección ortográfica.
+//
+// Uso:
+//   const cam={az:0.6,el:0.35};               // radianes: giro alrededor de z e inclinación
+//   const V=vista3d(w,h,cam,5);              // 5 = radio visible en unidades
+//   const [px,py]=V.P([x,y,z]);              // punto de la pantalla
+//   V.prof([x,y,z])                          // profundidad: mayor = más cerca del lector
+//   ejes3d(ctx,V,4,coma)                     // ejes x, y, z de −4 a 4 con marcas
+//   linea3d(ctx,V,A,B,color,grosor,guiones)
+//   poli3d(ctx,V,[A,B,C,...],relleno,borde)  // polígono plano (relleno con alfa: usa Lab.hexRgb)
+//   malla3d(ctx,V,(u,v)=>[x,y,z],[u0,u1],[v0,v1],nu,nv,color,grosor)  // superficie en alambre
+//   girar3d(canvas,cam,redibujar,()=>arrastrandoAlgoMas) // arrastrar en vacío gira la vista
+//
+// Las superficies se dibujan en alambre (sin relleno) o con caras ordenadas por profundidad
+// (caras3d), nunca con un relleno opaco sin ordenar.
+function vista3d(w,h,cam,radio){
+  const s=Math.min(w,h)/(2*radio)*0.92,cx=w/2,cy=h/2;
+  const ca=Math.cos(cam.az),sa=Math.sin(cam.az),ce=Math.cos(cam.el),se=Math.sin(cam.el);
+  // d: hacia el lector; r: derecha de la pantalla; u: arriba de la pantalla
+  const d=[ce*ca,ce*sa,se],r=[-sa,ca,0],u=[-se*ca,-se*sa,ce];
+  const dot3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  return {s,cx,cy,d,r,u,
+    P:p=>[cx+s*dot3(p,r),cy-s*dot3(p,u)],
+    prof:p=>dot3(p,d),
+    // inversa sobre un plano: el punto del plano {X : n·X = k} bajo el píxel (px,py), o null
+    IP:(px,py,n,k)=>{const a=(px-cx)/s,b=(cy-py)/s;const q=[a*r[0]+b*u[0],a*r[1]+b*u[1],a*r[2]+b*u[2]];
+      const nd=dot3(n,d);if(Math.abs(nd)<1e-6)return null;const t=(k-dot3(n,q))/nd;return [q[0]+t*d[0],q[1]+t*d[1],q[2]+t*d[2]];}};
+}
+function linea3d(ctx,V,A,B,color,lw,dash){
+  const a=V.P(A),b=V.P(B);ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||2;ctx.setLineDash(dash||[]);
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();ctx.restore();
+}
+function poli3d(ctx,V,pts,fill,stroke,lw){
+  ctx.save();ctx.beginPath();pts.forEach((p,i)=>{const q=V.P(p);i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);});ctx.closePath();
+  if(fill){ctx.fillStyle=fill;ctx.fill();}if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=lw||1.5;ctx.setLineDash([]);ctx.stroke();}ctx.restore();
+}
+function ejes3d(ctx,V,L,et){
+  const tok=window.Lab.tok;const m=tok('--muted');
+  ctx.save();ctx.font='11px '+tok('--f-mono');ctx.fillStyle=m;ctx.textAlign='center';ctx.textBaseline='middle';
+  [[1,0,0,'x'],[0,1,0,'y'],[0,0,1,'z']].forEach(([a,b,c,n])=>{
+    linea3d(ctx,V,[-a*L,-b*L,-c*L],[a*L,b*L,c*L],m,1.2);
+    const f=V.P([a*(L+0.45),b*(L+0.45),c*(L+0.45)]);ctx.font='600 13px '+tok('--f-body');ctx.fillText(n,f[0],f[1]);ctx.font='11px '+tok('--f-mono');
+    if(et)for(let k=-L;k<=L;k++){if(!k)continue;const p=V.P([a*k,b*k,c*k]);ctx.beginPath();ctx.arc(p[0],p[1],1.6,0,7);ctx.fill();
+      if(k===L||k===-L){const q=V.P([a*k+0.0,b*k+0.0,c*k+0.0]);ctx.fillText(et(k),q[0]+(n==='z'?14:0),q[1]+(n==='z'?0:12));}}
+  });ctx.restore();
+}
+function malla3d(ctx,V,f,ur,vr,nu,nv,color,lw){
+  ctx.save();ctx.strokeStyle=color;ctx.lineWidth=lw||1;ctx.setLineDash([]);
+  const traza=(fijo,esU)=>{ctx.beginPath();let pen=false;const N=60;
+    for(let i=0;i<=N;i++){const t=(esU?vr[0]+(vr[1]-vr[0])*i/N:ur[0]+(ur[1]-ur[0])*i/N);
+      const p=esU?f(fijo,t):f(t,fijo);if(!p||!p.every(Number.isFinite)){pen=false;continue;}const q=V.P(p);pen?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]);pen=true;}ctx.stroke();};
+  for(let i=0;i<=nu;i++)traza(ur[0]+(ur[1]-ur[0])*i/nu,true);
+  for(let j=0;j<=nv;j++)traza(vr[0]+(vr[1]-vr[0])*j/nv,false);
+  ctx.restore();
+}
+// caras3d: superficie con caras rellenas, ordenadas de atrás hacia adelante (algoritmo del pintor).
+// rgb: [r,g,b]; alfa: 0..1. La cara se aclara según su orientación para que se lea el volumen.
+function caras3d(ctx,V,f,ur,vr,nu,nv,rgb,alfa,borde){
+  const Q=[];
+  for(let i=0;i<nu;i++)for(let j=0;j<nv;j++){
+    const u0=ur[0]+(ur[1]-ur[0])*i/nu,u1=ur[0]+(ur[1]-ur[0])*(i+1)/nu,v0=vr[0]+(vr[1]-vr[0])*j/nv,v1=vr[0]+(vr[1]-vr[0])*(j+1)/nv;
+    const c=[f(u0,v0),f(u1,v0),f(u1,v1),f(u0,v1)];if(c.some(p=>!p||!p.every(Number.isFinite)))continue;
+    const z=c.reduce((s,p)=>s+V.prof(p),0)/4;
+    const a=[c[1][0]-c[0][0],c[1][1]-c[0][1],c[1][2]-c[0][2]],b=[c[3][0]-c[0][0],c[3][1]-c[0][1],c[3][2]-c[0][2]];
+    const n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],nn=Math.hypot(...n)||1;
+    const luz=Math.abs((n[0]*V.d[0]+n[1]*V.d[1]+n[2]*V.d[2])/nn);
+    Q.push([z,c,luz]);}
+  Q.sort((p,q)=>p[0]-q[0]);
+  Q.forEach(([,c,luz])=>{const k=0.55+0.45*luz;poli3d(ctx,V,c,'rgba('+rgb.map(x=>Math.round(x*k)).join(',')+','+alfa+')',borde||null,0.6);});
+}
+// Arrastrar en una zona vacía gira la vista (horizontal: az; vertical: el, entre −85° y 85°).
+// ocupado(): devuelve true si el puntero está arrastrando otra cosa (un punto), para no girar a la vez.
+function girar3d(cv,cam,redibujar,ocupado){
+  let ini=null;cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(ocupado&&ocupado())return;ini=[ev.clientX,ev.clientY,cam.az,cam.el];cv.setPointerCapture(ev.pointerId);});
+  cv.addEventListener('pointermove',ev=>{if(!ini)return;cam.az=ini[2]-(ev.clientX-ini[0])*0.01;
+    cam.el=Math.max(-1.48,Math.min(1.48,ini[3]+(ev.clientY-ini[1])*0.01));redibujar();});
+  const fin=()=>{ini=null;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+}
+
+  const cam={az:0.6,el:0.35};
+  const fv=a=>a.map(x=>fr(x));
+  const fdot=(a,b)=>a.reduce((s,x,i)=>s.add(x.mul(b[i])),F0);
+  const fsc=(c,a)=>a.map(x=>x.mul(c));
+  const fsub=(a,b)=>a.map((x,i)=>x.sub(b[i]));
+  const fvs=a=>'('+a.map(x=>x.s()).join(', ')+')';
+  const dv=a=>'('+a.map(x=>n3(x)).join('; ')+')';
+  const d3=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2];
+  const ncr=a=>Math.sqrt(d3(a,a));
+  const cru=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
+  const unit3=a=>{const k=ncr(a)||1;return a.map(x=>x/k);};
+  function gsF(vs){const U=[],C=[],N=[];vs.forEach(v=>{let u=v.slice();const cj=[];U.forEach((ui,i)=>{if(N[i].z()){cj.push(F0);return;}const c=fdot(v,ui).div(N[i]);cj.push(c);u=fsub(u,fsc(c,ui));});U.push(u);C.push(cj);N.push(fdot(u,u));});return {U,C,N};}
+  const qd=(u,n)=>{const k=1/Math.sqrt(n.v());return u.map(x=>x.v()*k);};
+  const flecha=(ctx,V,A,B,col,lw)=>{const a=V.P(A),b=V.P(B);arrow(ctx,a[0],a[1],b[0],b[1],col,lw);};
+  const etq=(ctx,V,P,txt,col,dx,dy)=>{const q=V.P(P);label(ctx,txt,q[0]+(dx===undefined?9:dx),q[1]+(dy===undefined?-11:dy),col);};
+  const baseDe=n=>{const nh=unit3(n);const ax=Math.abs(nh[0])<=Math.abs(nh[1])&&Math.abs(nh[0])<=Math.abs(nh[2])?[1,0,0]:(Math.abs(nh[1])<=Math.abs(nh[2])?[0,1,0]:[0,0,1]);const e1=unit3(cru(nh,ax)),e2=cru(nh,e1);return [e1,e2];};
+  const cl3=(x,L)=>Math.max(-L,Math.min(L,Math.round(x)));
+  function arrastrar(cv,getPts,setPt,getV,lim){
+    let q=-1;cv.style.touchAction='none';
+    cv.addEventListener('pointerdown',ev=>{const V=getV();if(!V)return;const r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top;let b=-1,bd=24;
+      getPts().forEach((p,i)=>{const s=V.P(p),d=Math.hypot(s[0]-px,s[1]-py);if(d<bd){bd=d;b=i;}});q=b;if(q>=0)cv.setPointerCapture(ev.pointerId);});
+    cv.addEventListener('pointermove',ev=>{if(q<0)return;const V=getV(),r=cv.getBoundingClientRect(),px=ev.clientX-r.left,py=ev.clientY-r.top,p=getPts()[q];
+      const Q=V.IP(px,py,V.d,d3(V.d,p));if(!Q)return;setPt(q,Q.map(x=>cl3(x,lim)));});
+    const fin=()=>{q=-1;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+    return ()=>q>=0;
+  }
+
+  let n=[1,1,1],b=[1,2,6],s=1,t=0,Vl=null;
+  const dibujar=canvasWidget($('#ala8b-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+    const V=vista3d(w,h,cam,7);Vl=V;ctx.clearRect(0,0,w,h);ejes3d(ctx,V,6,coma);
+    if(!d3(n,n))return;
+    const [e1,e2]=baseDe(n),L=4.6;
+    poli3d(ctx,V,[[1,1],[1,-1],[-1,-1],[-1,1]].map(([a,c])=>[L*(a*e1[0]+c*e2[0]),L*(a*e1[1]+c*e2[1]),L*(a*e1[2]+c*e2[2])]),rgba('--accent',.13),rgba('--accent',.6),1.5);
+    const k=d3(n,b)/d3(n,n),p=b.map((x,i)=>x-k*n[i]),ww=p.map((x,i)=>x+s*e1[i]+t*e2[i]);
+    linea3d(ctx,V,b,p,tok('--muted'),2,[5,4]);linea3d(ctx,V,b,ww,rgba('--c-apl',.8),1.8,[]);linea3d(ctx,V,p,ww,rgba('--c-apl',.5),1.4,[3,3]);
+    [[p,'--good','p'],[ww,'--c-apl','w']].forEach(([q,c,nm])=>{const sp=V.P(q);dot(ctx,sp[0],sp[1],tok(c),6);etq(ctx,V,q,nm,tok(c),9,14);});
+    const sb=V.P(b);dot(ctx,sb[0],sb[1],tok('--warm'),7);etq(ctx,V,b,'b',tok('--warm'));
+    const o=V.P([0,0,0]);dot(ctx,o[0],o[1],tok('--ink'),3.5);
+  });
+  function leer(){
+    const L=[];
+    if(!d3(n,n)){L.push('<span class="warn">n = 0 no define un plano. Elige un vector normal distinto de cero.</span>');}
+    else{
+      const nf=fv(n),bf=fv(b),nb=fdot(nf,bf),nn=fdot(nf,nf),k=nb.div(nn),p=bf.map((x,i)=>x.sub(k.mul(nf[i]))),r=bf.map((x,i)=>x.sub(p[i]));
+      const d2=nb.mul(nb).div(nn),sf=fr(Math.round(2*s),2),tf=fr(Math.round(2*t),2),w2=sf.mul(sf).add(tf.mul(tf));
+      L.push('<span class="big">Plano n·x = 0 con n = '+fvs(nf)+';  b = '+fvs(bf)+'</span>');
+      L.push('<span>p = b − (n·b / n·n) n = <b>'+fvs(p)+'</b>  (n·b = '+nb.s()+', n·n = '+nn.s()+').  Residuo b − p = '+fvs(r)+', paralelo a n.</span>');
+      L.push('<span>Distancia mínima: ‖b − p‖² = '+d2.s()+'  (‖b − p‖ ≈ '+n3(Math.sqrt(d2.v()))+').</span>');
+      L.push('<span>Otro punto: w = p + s·e₁ + t·e₂ con s = '+sf.s()+', t = '+tf.s()+' (e₁, e₂ ortonormales en W): ‖b − w‖² = ‖b − p‖² + s² + t² = '+d2.s()+' + '+w2.s()+' = <b>'+d2.add(w2).s()+'</b>.</span>');
+      L.push(w2.z()?'<span class="ok">w = p: ahí se alcanza la distancia mínima.</span>':'<span>w está más lejos de b que p, por Pitágoras: ‖b − w‖² ≥ ‖b − p‖², y solo se iguala con w = p.</span>');
+    }
+    ['0','1','2'].forEach(i=>{const e=$('#ala8b-n'+i);if(document.activeElement!==e)e.value=n[+i];const f=$('#ala8b-b'+i);if(document.activeElement!==f)f.value=b[+i];});
+    $('#ala8b-s-o').textContent=n2(s);$('#ala8b-t-o').textContent=n2(t);
+    $('#ala8b-out').innerHTML=L.join('');dibujar();
+  }
+  ['0','1','2'].forEach(i=>{$('#ala8b-n'+i).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){n[+i]=cl3(v,4);leer();}});
+    $('#ala8b-b'+i).addEventListener('input',e=>{const v=parseInt(e.target.value,10);if(Number.isFinite(v)){b[+i]=cl3(v,6);leer();}});});
+  $('#ala8b-pre').addEventListener('change',e=>{n=e.target.value.split(',').map(Number);leer();});
+  $('#ala8b-s').addEventListener('input',e=>{s=+e.target.value;leer();});$('#ala8b-t').addEventListener('input',e=>{t=+e.target.value;leer();});
+  $('#ala8b-wp').addEventListener('click',()=>{s=0;t=0;$('#ala8b-s').value=0;$('#ala8b-t').value=0;leer();});
+  const az=$('#ala8b-az');az.addEventListener('input',()=>{cam.az=+az.value;dibujar();});
+  const cv=$('#ala8b-cv');
+  const oc=arrastrar(cv,()=>[b],(i,p)=>{b=p;leer();},()=>Vl,6);
+  girar3d(cv,cam,()=>{az.value=Math.max(-6.3,Math.min(6.3,cam.az));dibujar();},oc);
+  leer();
+
+})();
+</script>
+</body>
+</html>

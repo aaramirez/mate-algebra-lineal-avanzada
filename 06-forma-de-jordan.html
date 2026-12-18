@@ -1,0 +1,1338 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Forma de Jordan · Álgebra lineal avanzada · Álgebra lineal avanzada</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="La estructura de los operadores lineales y la geometría del producto interno: espacio dual, la función determinante, valores propios, Cayley-Hamilton y forma de Jordan, Gram-Schmidt y proyecciones, teorema espectral, formas bilineales y cuadráticas, valores singulares, pseudoinversas, mínimos cuadrados y una primera mirada a los espacios de Hilbert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css" integrity="sha384-nB0miv6/jRmo5UMMR1wu3Gz6NLsoTkbqJghGIsx//Rlm+ZU03BU6SQNC66uf4l5+" crossorigin="anonymous" referrerpolicy="no-referrer">
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js" integrity="sha384-7zkQWkzuo3B5mTepMUcHkMB5jZaolc2xDwL6VFqjFALcbeS9Ggm/Yr2r3Dy4lfFg" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="forma-de-jordan">
+<header class="topbar"><a class="brand" href="index.html">Álgebra lineal <b>avanzada</b></a><span class="eyebrow">Curso visual e interactivo · Matemática</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 14</span><h1>La forma canónica de Jordan</h1><p class="lede">Algunas matrices no se pueden diagonalizar, como la cizalla, pero casi: basta un uno de más justo encima de la diagonal. La forma de Jordan dice que ese «casi» es todo lo que hace falta: sobre los complejos, toda matriz es semejante a una formada por bloques con un autovalor en la diagonal y unos encima. Con ella se leen de un vistazo las multiplicidades, se calculan potencias y exponenciales, y se decide si dos matrices son la misma transformación en bases distintas.</p><p class="descargas"><a href="06-forma-de-jordan.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<p class="aviso-curado" role="note">El material de Matemática está en proceso de curado: puede tener errores.</p>
+<section><h2>Forma de Jordan de un operador nilpotente</h2><div class="prose"><p>El <a href="05-descomposicion-prima.html">capítulo 5</a> partió el espacio en piezas donde el operador es <span class="math">\lambda I+N</span>, con <span class="math">N</span> nilpotente, y estudió las cadenas <span class="math">\mathbf v,N\mathbf v,\dots</span> que <span class="math">N</span> apaga. Falta lo más importante: que esas cadenas siempre alcanzan para armar una base. Con eso el nilpotente queda completamente ordenado.</p></div><div class="enunciado enunciado-teorema" id="c06-jordan-nilpotente"><p class="enunciado-t"><b>Teorema 6.1</b> <span class="nombre">(Jordan de un nilpotente)</span></p><p>Sea <span class="math">N</span> un operador nilpotente en un espacio <span class="math">V</span> de dimensión finita. Existen cadenas de <span class="math">N</span> cuya unión es una base de <span class="math">V</span>. En esa base, ordenada de la cola a la cabeza en cada cadena, la matriz de <span class="math">N</span> es una suma directa de matrices <span class="math">J_{k}(0)</span>, de <span class="math">k\times k</span> con unos justo encima de la diagonal y ceros en el resto, con <span class="math">k_1\ge k_2\ge\cdots\ge k_r</span> las longitudes de las cadenas y <span class="math">k_1+\cdots+k_r=\dim V</span>.</p></div><div class="prose"><p>La idea: se aplica la hipótesis de inducción a la imagen de <span class="math">N</span>, que es más chica; cada cadena de la imagen se alarga un paso hacia atrás, y lo que falta se completa con vectores del núcleo.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-jordan-nilpotente">Teorema 6.1</a></summary><p>Inducción sobre <span class="math">n=\dim V</span>. Si <span class="math">N=O</span>, cualquier base son <span class="math">n</span> cadenas de longitud <span class="math">1</span> (y <span class="math">n=0</span> es vacío). Si no, <span class="math">N</span> no es invertible (un nilpotente tiene autovalor <span class="math">0</span>), así que <span class="math">U=\operatorname{Im}N</span> tiene dimensión menor que <span class="math">n</span>, es <span class="math">N</span>-invariante y <span class="math">N|_U</span> es nilpotente. Por hipótesis, <span class="math">U</span> tiene una base formada por cadenas <span class="math">\mathbf u_i,N\mathbf u_i,\dots,N^{k_i-1}\mathbf u_i</span> (<span class="math">i=1,\dots,r</span>, con <span class="math">N^{k_i}\mathbf u_i=\mathbf 0</span>). Como <span class="math">\mathbf u_i\in\operatorname{Im}N</span>, se elige <span class="math">\mathbf v_i</span> con <span class="math">N\mathbf v_i=\mathbf u_i</span>: la cadena <span class="math">\mathbf v_i,\mathbf u_i,\dots,N^{k_i-1}\mathbf u_i</span> tiene longitud <span class="math">k_i+1</span> y su cola <span class="math">N^{k_i-1}\mathbf u_i</span> está en <span class="math">\ker N</span>. Esas <span class="math">r</span> colas son independientes (son parte de una base de <span class="math">U</span>): se completan con vectores <span class="math">\mathbf z_1,\dots,\mathbf z_s</span> hasta una base de <span class="math">\ker N</span>, cadenas de longitud <span class="math">1</span>. Todas las cadenas juntas son independientes por <a class="ref" href="05-descomposicion-prima.html#c05-cadenas-independientes">Proposición 5.15</a>, porque sus colas forman una base de <span class="math">\ker N</span>. Y son suficientes: su número es <span class="math">\sum(k_i+1)+s=\dim U+(r+s)=\dim\operatorname{Im}N+\dim\ker N=n</span> (teorema de la dimensión, <a href="https://aaramirez.github.io/mate-algebra-lineal/10-transformaciones-lineales.html" target="_blank" rel="noopener">capítulo 10 de Álgebra lineal</a>). Para el orden y la matriz, ver la observación de <a class="ref" href="05-descomposicion-prima.html#c05-cadena">Definición 5.13</a>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c06-ej-nilpotente"><p class="enunciado-t"><b>Ejemplo 6.2</b> <span class="nombre">(el nilpotente 4×4 del capítulo 5)</span></p><p>Con <span class="math">N=\begin{pmatrix}0&amp;1&amp;0&amp;0\\0&amp;0&amp;1&amp;-1\\0&amp;0&amp;0&amp;0\\0&amp;0&amp;0&amp;0\end{pmatrix}</span>, la imagen es <span class="math">U=\operatorname{gen}\{\mathbf e_1,\mathbf e_2\}</span> y <span class="math">N|_U</span> tiene la cadena <span class="math">\mathbf e_2\to\mathbf e_1\to\mathbf 0</span>. Como <span class="math">N\mathbf e_3=\mathbf e_2</span>, la cadena se alarga a <span class="math">\mathbf e_3,\mathbf e_2,\mathbf e_1</span>, con cola <span class="math">\mathbf e_1\in\ker N</span>. El núcleo es <span class="math">\operatorname{gen}\{\mathbf e_1,\mathbf e_3+\mathbf e_4\}</span>, así que se completa con <span class="math">\mathbf z=\mathbf e_3+\mathbf e_4</span>. La matriz de <span class="math">N</span> en la base <span class="math">(\mathbf e_1,\mathbf e_2,\mathbf e_3,\mathbf e_3+\mathbf e_4)</span> es <span class="math">J_3(0)\oplus J_1(0)</span>: bloques de tamaños <span class="math">3</span> y <span class="math">1</span>.</p></div><div class="prose"><p>El mismo método sirve para la derivada en <span class="math">\mathcal P_3</span>: una sola cadena <span class="math">x^3\to3x^2\to6x\to6\to0</span>, un solo bloque <span class="math">J_4(0)</span>.</p></div></section>
+<section><h2>Bloques de Jordan y la forma canónica general</h2><div class="enunciado enunciado-definicion" id="c06-jordan"><p class="enunciado-t"><b>Definición 6.3</b> <span class="nombre">(bloque y forma de Jordan)</span></p><p>El <b>bloque de Jordan</b> (<i>Jordan block</i>) de tamaño <span class="math">k</span> y autovalor <span class="math">\lambda</span> es la matriz <span class="math">k\times k</span></p><div class="math-display">J_k(\lambda)=\lambda I_k+N_k=\begin{pmatrix}\lambda&amp;1&amp;&amp;\\&amp;\lambda&amp;\ddots&amp;\\&amp;&amp;\ddots&amp;1\\&amp;&amp;&amp;\lambda\end{pmatrix},</div><p>con <span class="math">\lambda</span> en la diagonal, <span class="math">1</span> justo encima y <span class="math">0</span> en el resto, donde <span class="math">N_k=J_k(0)</span>. Una <b>matriz de Jordan</b> o <b>forma de Jordan</b> (<i>Jordan normal form</i>) es una suma directa de bloques, <span class="math">J=J_{k_1}(\lambda_1)\oplus\cdots\oplus J_{k_r}(\lambda_r)</span>, donde los <span class="math">\lambda_i</span> no tienen por qué ser distintos.</p></div><div class="prose"><p>Son de Jordan la cizalla <span class="math">S_h=J_2(1)</span>, cualquier matriz diagonal (todos los bloques de tamaño <span class="math">1</span>) y <span class="math">J=J_2(2)\oplus J_1(2)\oplus J_1(3)</span>. No lo es <span class="math">\begin{pmatrix}2&amp;0\\1&amp;2\end{pmatrix}</span>, con el <span class="math">1</span> debajo de la diagonal, aunque es semejante a <span class="math">J_2(2)</span> (ejercicio 7).</p></div><figure class="fig fig-esquema" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 760 400" role="img" aria-label="Anatomía de los bloques de Jordan. Cuatro matrices: J uno de lambda, de uno por uno, solo lambda; J dos, de dos por dos, con lambda en la diagonal y un uno encima; J tres, de tres por tres, con unos en la diagonal superior; J cuatro, de cuatro por cuatro. Todo el resto son ceros. Cada bloque es lambda por la identidad más un nilpotente de índice igual a su tamaño, y tiene un solo autovector independiente.">
+<defs><marker id="m06-d1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">BLOQUES DE JORDAN J_k(λ): λ EN LA DIAGONAL, 1 ARRIBA, 0 EN EL RESTO</text>
+<path d="M77.0 84 Q70.0 99.0 77.0 114" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M123.0 84 Q130.0 99.0 123.0 114" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="100.0" y="105.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="100" y="64" class="t t-b t-mono t-s" text-anchor="middle">J₁(λ)</text>
+<text x="100" y="136" class="t t-xs t-m" text-anchor="middle">1×1</text>
+<rect x="241.0" y="85" width="40" height="28" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M196.0 84 Q189.0 114.0 196.0 144" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M284.0 84 Q291.0 114.0 284.0 144" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="219.0" y="105.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="261.0" y="105.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="219.0" y="135.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="261.0" y="135.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="240" y="64" class="t t-b t-mono t-s" text-anchor="middle">J₂(λ)</text>
+<text x="240" y="166" class="t t-xs t-m" text-anchor="middle">2×2</text>
+<rect x="400.0" y="85" width="40" height="28" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="442.0" y="115" width="40" height="28" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M355.0 84 Q348.0 129.0 355.0 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M485.0 84 Q492.0 129.0 485.0 174" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="378.0" y="105.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="420.0" y="105.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="462.0" y="105.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="378.0" y="135.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="420.0" y="135.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="462.0" y="135.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="378.0" y="165.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="420.0" y="165.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="462.0" y="165.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="420" y="64" class="t t-b t-mono t-s" text-anchor="middle">J₃(λ)</text>
+<text x="420" y="196" class="t t-xs t-m" text-anchor="middle">3×3</text>
+<rect x="599.0" y="85" width="40" height="28" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="641.0" y="115" width="40" height="28" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="683.0" y="145" width="40" height="28" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<path d="M554.0 84 Q547.0 144.0 554.0 204" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M726.0 84 Q733.0 144.0 726.0 204" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="577.0" y="105.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="619.0" y="105.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="661.0" y="105.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="703.0" y="105.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="577.0" y="135.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="619.0" y="135.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="661.0" y="135.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="703.0" y="135.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="577.0" y="165.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="619.0" y="165.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="661.0" y="165.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="703.0" y="165.0" class="t t-mono t-b" text-anchor="middle">1</text>
+<text x="577.0" y="195.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="619.0" y="195.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="661.0" y="195.0" class="t t-mono" text-anchor="middle">0</text>
+<text x="703.0" y="195.0" class="t t-mono" text-anchor="middle">λ</text>
+<text x="640" y="64" class="t t-b t-mono t-s" text-anchor="middle">J₄(λ)</text>
+<text x="640" y="226" class="t t-xs t-m" text-anchor="middle">4×4</text>
+<rect x="40" y="250" width="330" height="110" rx="10" class="caja c-red"/>
+<text x="205" y="278" class="t t-b t-mono" text-anchor="middle">J_k(λ) = λI + N_k</text>
+<text x="205" y="302" class="t t-s" text-anchor="middle">N_k tiene unos justo encima de la diagonal</text>
+<text x="205" y="322" class="t t-s" text-anchor="middle">N_kᵏ = O  y  N_kᵏ⁻¹ ≠ O: índice k</text>
+<text x="205" y="342" class="t t-xs t-m" text-anchor="middle">(es la matriz de una cadena de longitud k)</text>
+<rect x="390" y="250" width="330" height="110" rx="10" class="caja c-enl"/>
+<text x="555" y="278" class="t t-b" text-anchor="middle">Un solo autovalor, un solo autovector</text>
+<text x="555" y="302" class="t t-s t-mono" text-anchor="middle">ker (J − λI) = gen{e₁}: dimensión 1</text>
+<text x="555" y="322" class="t t-s t-mono" text-anchor="middle">m_a(λ) = k  y  m_g(λ) = 1</text>
+<text x="555" y="342" class="t t-xs t-m" text-anchor="middle">solo el bloque 1×1 es diagonalizable</text>
+</svg></div><figcaption><b>Los bloques.</b> <span class="math">J_k(\lambda)</span> para <span class="math">k=1,\dots,4</span>: <span class="math">\lambda</span> en la diagonal, unos arriba y ceros en el resto.</figcaption></figure><div class="enunciado enunciado-teorema" id="c06-existencia"><p class="enunciado-t"><b>Teorema 6.4</b> <span class="nombre">(existencia de la forma de Jordan)</span></p><p>Sea <span class="math">T\colon V\to V</span> un operador en un espacio de dimensión finita cuyo polinomio característico es producto de factores lineales (siempre ocurre si <span class="math">\mathbb K=\mathbb C</span>). Existe una base de <span class="math">V</span>, llamada <b>base de Jordan</b>, en la que <span class="math">[T]</span> es una matriz de Jordan. Matricialmente: toda <span class="math">A\in M_n(\mathbb C)</span> es semejante a una matriz de Jordan, <span class="math">A=PJP^{-1}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-existencia">Teorema 6.4</a></summary><p>Por <a class="ref" href="05-descomposicion-prima.html#c05-prima">Teorema 5.3</a>, <span class="math">V=W_1\oplus\cdots\oplus W_k</span> con <span class="math">W_i=\ker(T-\lambda_iI)^{e_i}</span>, y en cada <span class="math">W_i</span> el operador es <span class="math">T|_{W_i}=\lambda_iI+N_i</span> con <span class="math">N_i=(T-\lambda_iI)|_{W_i}</span> nilpotente (su potencia <span class="math">e_i</span> es <span class="math">O</span>). Por <a class="ref" href="#c06-jordan-nilpotente">Teorema 6.1</a>, <span class="math">W_i</span> tiene una base en la que <span class="math">N_i</span> es una suma directa de bloques <span class="math">J_k(0)</span>; en esa base, <span class="math">\lambda_iI+N_i</span> es la suma directa de los bloques <span class="math">\lambda_iI_k+J_k(0)=J_k(\lambda_i)</span>. La unión de las bases de los <span class="math">W_i</span> es una base de <span class="math">V</span> (<a class="ref" href="05-descomposicion-prima.html#c05-bloques">Teorema 5.1</a>) en la que <span class="math">[T]</span> es de Jordan. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-esquema" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="De una cadena a un bloque. Una cadena de longitud tres para el autovalor dos: v, A menos dos I por v, A menos dos I al cuadrado por v, y luego cero. Se escriben como w tres, w dos y w uno. Entonces A por w uno es dos w uno, A por w dos es dos w dos más w uno, y A por w tres es dos w tres más w dos. Las columnas de la matriz de A en la base w uno, w dos, w tres son entonces las de un bloque de Jordan de tamaño tres con autovalor dos.">
+<defs><marker id="m06-d2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">UNA CADENA DE LONGITUD 3 ES UN BLOQUE J₃(2)</text>
+<rect x="30" y="54" width="140" height="62" rx="10" class="caja c-apl"/>
+<text x="100" y="82" class="t t-b t-mono t-s" text-anchor="middle">v</text>
+<text x="100" y="102" class="t t-xs" text-anchor="middle">cabeza = w₃</text>
+<path d="M172 85 L206 85" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d2-accent)"/>
+<text x="189" y="76" class="t t-xs t-mono" text-anchor="middle">A−2I</text>
+<rect x="210" y="54" width="140" height="62" rx="10" class="caja c-red"/>
+<text x="280" y="82" class="t t-b t-mono t-s" text-anchor="middle">(A − 2I)v</text>
+<text x="280" y="102" class="t t-xs" text-anchor="middle">w₂</text>
+<path d="M352 85 L386 85" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d2-accent)"/>
+<text x="369" y="76" class="t t-xs t-mono" text-anchor="middle">A−2I</text>
+<rect x="390" y="54" width="140" height="62" rx="10" class="caja c-red"/>
+<text x="460" y="82" class="t t-b t-mono t-s" text-anchor="middle">(A − 2I)²v</text>
+<text x="460" y="102" class="t t-xs" text-anchor="middle">w₁</text>
+<path d="M532 85 L606 85" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d2-accent)"/>
+<text x="569" y="76" class="t t-xs t-mono" text-anchor="middle">A−2I</text>
+<rect x="610" y="54" width="100" height="62" rx="30" class="caja c-enl"/>
+<text x="660" y="91" class="t t-b t-mono" text-anchor="middle">0</text>
+<text x="40" y="152" class="t t-s t-b" text-anchor="start">Cómo actúa A (ya que A = 2I + (A − 2I)):</text>
+<text x="60" y="184" class="t t-mono" text-anchor="start">A w₁ = 2 w₁</text>
+<text x="60" y="214" class="t t-mono" text-anchor="start">A w₂ = 2 w₂ + w₁</text>
+<text x="60" y="244" class="t t-mono" text-anchor="start">A w₃ = 2 w₃ + w₂</text>
+<text x="60" y="284" class="t t-xs t-m" text-anchor="start">cada columna de la matriz es el resultado</text>
+<text x="60" y="300" class="t t-xs t-m" text-anchor="start">escrito en la base (w₁, w₂, w₃)</text>
+<path d="M330 214 L420 214" class="ln" style="stroke:var(--accent);stroke-width:2.4" marker-end="url(#m06-d2-accent)"/>
+<text x="450" y="150" class="t t-s t-mono t-m" text-anchor="start">w₁   w₂   w₃</text>
+<rect x="469.0" y="161" width="46" height="30" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="517.0" y="193" width="46" height="30" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="565.0" y="225" width="46" height="30" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="517.0" y="161" width="46" height="30" rx="4" style="fill:var(--good-soft);stroke:none"/>
+<rect x="565.0" y="193" width="46" height="30" rx="4" style="fill:var(--good-soft);stroke:none"/>
+<path d="M466.0 160 Q459.0 208.0 466.0 256" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M614.0 160 Q621.0 208.0 614.0 256" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="492.0" y="182.4" class="t t-mono" text-anchor="middle">2</text>
+<text x="540.0" y="182.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="588.0" y="182.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="492.0" y="214.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="540.0" y="214.4" class="t t-mono" text-anchor="middle">2</text>
+<text x="588.0" y="214.4" class="t t-mono" text-anchor="middle">1</text>
+<text x="492.0" y="246.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="540.0" y="246.4" class="t t-mono" text-anchor="middle">0</text>
+<text x="588.0" y="246.4" class="t t-mono" text-anchor="middle">2</text>
+<text x="540" y="278" class="t t-b t-mono" text-anchor="middle">[A] = J₃(2)</text>
+<rect x="40" y="330" width="680" height="80" rx="10" class="caja c-enl"/>
+<text x="380" y="358" class="t t-s t-b" text-anchor="middle">Una cadena de longitud k para λ da un bloque J_k(λ): el autovector está al final,</text>
+<text x="380" y="380" class="t t-s" text-anchor="middle">y cada vector anterior se manda a «λ veces él mismo más el siguiente».</text>
+<text x="380" y="398" class="t t-xs t-m" text-anchor="middle">La base de Jordan es la unión de las cadenas, de cola a cabeza.</text>
+</svg></div><figcaption><b>De cadena a bloque.</b> Una cadena de longitud 3 para <span class="math">\lambda=2</span>: <span class="math">A</span> actúa como «<span class="math">2</span> por el vector más el siguiente», y esas columnas arman <span class="math">J_3(2)</span>.</figcaption></figure><div class="prose"><p>Los bloques se leen: dicen todo lo que se aprendió de las multiplicidades.</p></div><div class="enunciado enunciado-proposicion" id="c06-lectura"><p class="enunciado-t"><b>Proposición 6.5</b> <span class="nombre">(qué dicen los bloques)</span></p><p>Sea <span class="math">A=PJP^{-1}</span> con <span class="math">J</span> de Jordan y <span class="math">\lambda</span> un autovalor. Entonces: (i) el número de bloques de autovalor <span class="math">\lambda</span> es <span class="math">m_g(\lambda)</span>; (ii) la suma de sus tamaños es <span class="math">m_a(\lambda)</span>; (iii) el tamaño del mayor es el exponente de <span class="math">(x-\lambda)</span> en el polinomio minimal. En particular, <span class="math">A</span> es diagonalizable si y solo si todos los bloques miden <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-lectura">Proposición 6.5</a></summary><p>Como <span class="math">A</span> y <span class="math">J</span> son semejantes, tienen el mismo característico, el mismo minimal y la misma <span class="math">m_g</span>, y se trabaja con <span class="math">J</span>. (ii): el característico de <span class="math">J_k(\mu)</span> es <span class="math">(\mu-\lambda)^k</span>, y el de <span class="math">J</span> es el producto (<a class="ref" href="05-descomposicion-prima.html#c05-bloques">Teorema 5.1</a>). (iii): <span class="math">J_k(\lambda)-\lambda I=N_k</span> tiene índice <span class="math">k</span>, luego el minimal de <span class="math">J_k(\lambda)</span> es <span class="math">(x-\lambda)^k</span>, y el de <span class="math">J</span> es el mínimo común múltiplo. (i): <span class="math">\ker(J-\lambda I)</span> es la suma de los núcleos por bloque. En un bloque de autovalor <span class="math">\lambda</span> es <span class="math">\ker N_k=\operatorname{gen}\{\mathbf e_1\}</span>, de dimensión <span class="math">1</span>; en un bloque de autovalor <span class="math">\mu\ne\lambda</span>, la matriz <span class="math">J_k(\mu)-\lambda I</span> es triangular con <span class="math">\mu-\lambda\ne0</span> en la diagonal, invertible, de núcleo <span class="math">\{\mathbf 0\}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-mapa" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="La forma de Jordan de la matriz del curso, J dos de dos, suma directa J uno de dos, suma directa J uno de tres, con sus bloques coloreados. A la derecha, qué dicen los bloques: para cada autovalor, el número de bloques es la multiplicidad geométrica, la suma de sus tamaños es la multiplicidad algebraica, y el tamaño del mayor es el exponente del factor en el polinomio minimal. Para el autovalor dos: dos bloques, suma tres, mayor dos. Para el tres: un bloque, suma uno, mayor uno.">
+<defs><marker id="m06-d3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CÓMO SE LEE LA FORMA DE JORDAN</text>
+<rect x="55.0" y="91" width="46" height="32" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="103.0" y="91" width="46" height="32" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="55.0" y="125" width="46" height="32" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="103.0" y="125" width="46" height="32" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="151.0" y="159" width="46" height="32" rx="4" style="fill:var(--good-soft);stroke:none"/>
+<rect x="199.0" y="193" width="46" height="32" rx="4" style="fill:var(--c-apl-s);stroke:none"/>
+<path d="M52.0 90 Q45.0 158.0 52.0 226" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M248.0 90 Q255.0 158.0 248.0 226" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="78.0" y="113.8" class="t t-mono" text-anchor="middle">2</text>
+<text x="126.0" y="113.8" class="t t-mono" text-anchor="middle">1</text>
+<text x="174.0" y="113.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="222.0" y="113.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="78.0" y="147.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="126.0" y="147.8" class="t t-mono" text-anchor="middle">2</text>
+<text x="174.0" y="147.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="222.0" y="147.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="78.0" y="181.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="126.0" y="181.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="174.0" y="181.8" class="t t-mono" text-anchor="middle">2</text>
+<text x="222.0" y="181.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="78.0" y="215.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="126.0" y="215.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="174.0" y="215.8" class="t t-mono" text-anchor="middle">0</text>
+<text x="222.0" y="215.8" class="t t-mono" text-anchor="middle">3</text>
+<text x="150" y="66" class="t t-b t-mono t-s" text-anchor="middle">J = J₂(2) ⊕ J₁(2) ⊕ J₁(3)</text>
+<text x="150" y="248" class="t t-xs t-m" text-anchor="middle">la matriz A_J del curso</text>
+<rect x="330" y="50" width="400" height="104" rx="10" class="caja c-red"/>
+<text x="530" y="76" class="t t-b" text-anchor="middle">para cada autovalor λ</text>
+<text x="530" y="100" class="t t-s t-mono" text-anchor="middle">n.º de bloques = m_g(λ) = dim ker (A − λI)</text>
+<text x="530" y="122" class="t t-s t-mono" text-anchor="middle">suma de tamaños = m_a(λ), multiplicidad algebraica</text>
+<text x="530" y="144" class="t t-s t-mono" text-anchor="middle">tamaño del mayor = exponente de (x − λ) en el minimal</text>
+<rect x="330" y="170" width="196" height="100" rx="10" class="caja c-enl"/>
+<text x="428" y="194" class="t t-b" text-anchor="middle">λ = 2</text>
+<text x="428" y="216" class="t t-s t-mono" text-anchor="middle">2 bloques (2, 1)</text>
+<text x="428" y="236" class="t t-s t-mono" text-anchor="middle">m_g = 2,  m_a = 3</text>
+<text x="428" y="256" class="t t-s t-mono" text-anchor="middle">exponente 2</text>
+<rect x="534" y="170" width="196" height="100" rx="10" class="caja c-apl"/>
+<text x="632" y="194" class="t t-b" text-anchor="middle">λ = 3</text>
+<text x="632" y="216" class="t t-s t-mono" text-anchor="middle">1 bloque (1)</text>
+<text x="632" y="236" class="t t-s t-mono" text-anchor="middle">m_g = 1,  m_a = 1</text>
+<text x="632" y="256" class="t t-s t-mono" text-anchor="middle">exponente 1</text>
+<rect x="60" y="300" width="640" height="84" rx="10" class="caja c-fis"/>
+<text x="380" y="328" class="t t-b t-mono t-s" text-anchor="middle">Característico: (λ − 2)³(λ − 3)      Minimal: (x − 2)²(x − 3)</text>
+<text x="380" y="352" class="t t-s" text-anchor="middle">No es diagonalizable porque el bloque J₂(2) mide más que 1: el minimal repite el factor (x − 2).</text>
+<text x="380" y="372" class="t t-xs t-m" text-anchor="middle">Si todos los bloques midieran 1, J sería diagonal.</text>
+</svg></div><figcaption><b>Lectura de <span class="math">J</span>.</b> Para <span class="math">A_J</span>: el autovalor 2 tiene dos bloques (tamaños 2 y 1), el 3 tiene uno; el minimal repite el factor <span class="math">(x-2)</span> porque hay un bloque mayor que 1.</figcaption></figure><div class="enunciado enunciado-ejemplo" id="c06-ej-aj"><p class="enunciado-t"><b>Ejemplo 6.6</b> <span class="nombre">(la forma de Jordan de A_J)</span></p><p>Con <span class="math">P_J=\begin{pmatrix}1&amp;1&amp;0&amp;0\\0&amp;1&amp;1&amp;0\\0&amp;0&amp;1&amp;1\\0&amp;0&amp;0&amp;1\end{pmatrix}</span> se verifica <span class="math">A_JP_J=P_JJ</span> con <span class="math">J=J_2(2)\oplus J_1(2)\oplus J_1(3)</span>, es decir, <span class="math">A_J=P_JJP_J^{-1}</span>: las columnas de <span class="math">P_J</span> son la cadena <span class="math">(A_J-2I)\mathbf c_2=\mathbf c_1</span>, el autovector <span class="math">\mathbf c_3</span> de autovalor <span class="math">2</span> y el <span class="math">\mathbf c_4</span> de autovalor <span class="math">3</span>. El característico es <span class="math">(\lambda-2)^3(\lambda-3)</span> y el minimal <span class="math">(x-2)^2(x-3)</span>, que es lo que dice <a class="ref" href="#c06-lectura">Proposición 6.5</a>.</p></div></section>
+<section><h2>Unicidad: los tamaños de los bloques se leen en los rangos de (A − λI)ᵏ</h2><div class="prose"><p>La base de Jordan no es única (se pueden elegir otras cabezas), pero la matriz <span class="math">J</span> sí, salvo el orden de los bloques. La razón: los tamaños se pueden <i>medir</i> con rangos.</p></div><div class="enunciado enunciado-teorema" id="c06-unicidad"><p class="enunciado-t"><b>Teorema 6.7</b> <span class="nombre">(unicidad de la forma de Jordan)</span></p><p>Sea <span class="math">A\in M_n(\mathbb C)</span> semejante a una matriz de Jordan <span class="math">J</span>, y sean <span class="math">\lambda</span> un autovalor y <span class="math">r_k=\operatorname{rg}(A-\lambda I)^k</span> (con <span class="math">r_0=n</span>). Entonces el número de bloques <span class="math">J_s(\lambda)</span> de <span class="math">J</span> con <span class="math">s\ge k</span> es <span class="math">r_{k-1}-r_k</span>, y el número de bloques de tamaño exactamente <span class="math">k</span> es <span class="math">r_{k-1}-2r_k+r_{k+1}</span>. Por tanto, la forma de Jordan de <span class="math">A</span> es única salvo el orden de los bloques.</p></div><div class="prose"><p>La idea: <span class="math">(J_s(\lambda)-\lambda I)^k=N_s^k</span> pierde exactamente una unidad de rango por cada potencia, hasta apagarse, y los bloques de otros autovalores no cambian.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-unicidad">Teorema 6.7</a></summary><p>Como <span class="math">(B-\lambda I)^k=P^{-1}(A-\lambda I)^kP</span> si <span class="math">B=P^{-1}AP</span>, los rangos son los mismos para <span class="math">A</span> y para <span class="math">J</span>. Para <span class="math">J</span>, el rango de <span class="math">(J-\lambda I)^k</span> es la suma de los rangos por bloque. Un bloque <span class="math">J_s(\mu)</span> con <span class="math">\mu\ne\lambda</span> da <span class="math">J_s(\mu)-\lambda I</span> invertible y por tanto rango <span class="math">s</span> para todo <span class="math">k</span>. Un bloque <span class="math">J_s(\lambda)</span> da <span class="math">N_s^k</span>, que desplaza los unos <span class="math">k</span> lugares hacia arriba y tiene rango <span class="math">\max(s-k,0)</span>. En la resta <span class="math">r_{k-1}-r_k</span> los bloques de otros autovalores se cancelan y cada <span class="math">J_s(\lambda)</span> aporta <span class="math">\max(s-k+1,0)-\max(s-k,0)</span>, que es <span class="math">1</span> si <span class="math">s\ge k</span> y <span class="math">0</span> si no. Eso prueba la primera fórmula; la segunda sale de restar <span class="math">r_k-r_{k+1}</span> a <span class="math">r_{k-1}-r_k</span>. Como los rangos solo dependen de <span class="math">A</span>, cualquier forma de Jordan de <span class="math">A</span> tiene los mismos bloques. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c06-ej-rangos"><p class="enunciado-t"><b>Ejemplo 6.8</b> <span class="nombre">(los rangos de A_J)</span></p><p>Para <span class="math">\lambda=2</span>: <span class="math">r_0,\dots,r_3=4,2,1,1</span>. Bloques de tamaño <span class="math">\ge1</span>: <span class="math">4-2=2</span>; de tamaño <span class="math">\ge2</span>: <span class="math">2-1=1</span>; de tamaño <span class="math">\ge3</span>: <span class="math">1-1=0</span>. Luego hay dos bloques, uno de tamaño <span class="math">2</span> y uno de tamaño <span class="math">1</span>. Para <span class="math">\lambda=3</span>: <span class="math">r_0,r_1,r_2=4,3,3</span>: un solo bloque, de tamaño <span class="math">1</span>.</p></div><div class="prose"><p>Los números se ven mejor en un diagrama: una columna de puntos por cada bloque, tan alta como su tamaño. La fila <span class="math">k</span> tiene tantos puntos como bloques de tamaño <span class="math">\ge k</span>, es decir, <span class="math">r_{k-1}-r_k</span>. Es el <b>diagrama de puntos</b> de Jordan.</p></div><figure class="fig fig-esquema" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="El diagrama de puntos de Jordan para el autovalor dos de la matriz del curso. A la izquierda, los rangos de A menos dos I elevada a k para k igual a cero, uno, dos y tres: cuatro, dos, uno, uno. Las diferencias entre rangos consecutivos son dos, uno y cero: hay dos bloques de tamaño al menos uno, uno de tamaño al menos dos y ninguno de tamaño al menos tres. A la derecha, el diagrama: una columna de dos puntos y una columna de un punto, es decir, un bloque de tamaño dos y uno de tamaño uno.">
+<defs><marker id="m06-d4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">DE LOS RANGOS AL DIAGRAMA DE PUNTOS (λ = 2 en A_J)</text>
+<text x="120" y="62" class="t t-b t-s" text-anchor="middle">rangos</text>
+<text x="350" y="62" class="t t-b t-s" text-anchor="middle">diferencias</text>
+<rect x="40" y="84" width="160" height="40" rx="8" class="caja c-red"/>
+<text x="120" y="110" class="t t-s t-mono t-b" text-anchor="middle">rg (A − 2I)⁰ = 4</text>
+<rect x="40" y="144" width="160" height="40" rx="8" class="caja c-red"/>
+<text x="120" y="170" class="t t-s t-mono t-b" text-anchor="middle">rg (A − 2I)¹ = 2</text>
+<rect x="40" y="204" width="160" height="40" rx="8" class="caja c-red"/>
+<text x="120" y="230" class="t t-s t-mono t-b" text-anchor="middle">rg (A − 2I)² = 1</text>
+<rect x="40" y="264" width="160" height="40" rx="8" class="caja c-red"/>
+<text x="120" y="290" class="t t-s t-mono t-b" text-anchor="middle">rg (A − 2I)³ = 1</text>
+<path d="M205 142 L225 142" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="235" y="147" class="t t-s t-mono t-b" text-anchor="start">4 − 2 = 2  bloques de tamaño ≥ 1</text>
+<path d="M205 202 L225 202" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="235" y="207" class="t t-s t-mono t-b" text-anchor="start">2 − 1 = 1  bloques de tamaño ≥ 2</text>
+<path d="M205 262 L225 262" class="ln" style="stroke:var(--accent);stroke-width:1.5"/>
+<text x="235" y="267" class="t t-s t-mono t-b" text-anchor="start">1 − 1 = 0  bloques de tamaño ≥ 3</text>
+<text x="640" y="62" class="t t-b t-s" text-anchor="middle">el diagrama</text>
+<text x="548" y="306.0" class="t t-xs t-m" text-anchor="end">nivel 1</text>
+<path d="M556 302.0 L740 302.0" class="ln" style="stroke:var(--muted);stroke-width:1" stroke-dasharray="4 4"/>
+<text x="548" y="250.0" class="t t-xs t-m" text-anchor="end">nivel 2</text>
+<path d="M556 246.0 L740 246.0" class="ln" style="stroke:var(--muted);stroke-width:1" stroke-dasharray="4 4"/>
+<circle cx="600" cy="302.0" r="13" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<circle cx="600" cy="246.0" r="13" style="fill:var(--accent);stroke:var(--accent);stroke-width:1.5"/>
+<path d="M600 259.0 L600 289.0" class="ln" style="stroke:var(--accent);stroke-width:2"/>
+<text x="600" y="352" class="t t-xs t-m" text-anchor="middle">tamaño 2</text>
+<circle cx="670" cy="302.0" r="13" style="fill:var(--c-apl);stroke:var(--c-apl);stroke-width:1.5"/>
+<text x="670" y="352" class="t t-xs t-m" text-anchor="middle">tamaño 1</text>
+<text x="380" y="388" class="t t-s t-b" text-anchor="middle">Cada columna es una cadena = un bloque. La fila k tiene tantos puntos como bloques de tamaño ≥ k.</text>
+</svg></div><figcaption><b>De los rangos al diagrama.</b> Las diferencias de rangos de <span class="math">(A_J-2I)^k</span> son los puntos de cada fila.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El diagrama de Jordan: mueve los rangos de (A − λI)ᵏ y mira cómo se arman los bloques</h3></div><p class="hint">Cambia los rangos <span class="math">\operatorname{rg}(A-\lambda I)^k</span> de una pieza de tamaño <span class="math">n</span> (se corrigen solos para que sean posibles). Se dibuja el diagrama de puntos, la matriz de Jordan y la lectura: número de bloques, tamaños, y la multiplicidad geométrica.</p><style>
+[id="06-lab-1"] .ala6a-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="06-lab-1"] .ala6a-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="06-lab-1"] .ala6a-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="06-lab-1"] .ala6a-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="06-lab-1"] .ala6a-m{display:inline-grid;gap:3px 5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;max-width:100%;vertical-align:middle}
+[id="06-lab-1"] .ala6a-m span{min-width:2.1em;text-align:center;padding:3px 3px;border-radius:5px;font:600 .88rem var(--f-mono)}
+[id="06-lab-1"] .ala6a-m .ala6a-a{background:var(--accent-soft)}
+[id="06-lab-1"] .ala6a-m .ala6a-b{background:var(--good-soft)}
+[id="06-lab-1"] .ala6a-m .ala6a-x{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-1"] .ala6a-m .ala6a-z{color:var(--muted);font-weight:400}
+[id="06-lab-1"] .ala6a-m .ala6a-u{color:var(--accent)}
+[id="06-lab-1"] .ala6a-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="06-lab-1"] .ala6a-sc{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;overflow-x:auto;max-width:100%}
+[id="06-lab-1"] .readout .big{display:block}
+[id="06-lab-1"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Tamaño de la pieza (multiplicidad algebraica)
+    <select id="ala6a-n"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>7</option><option>8</option></select></label>
+  <label>Autovalor λ <input type="number" id="ala6a-l" min="-5" max="5" step="1" value="2"></label>
+</div>
+<div class="ala6a-t">Rangos rg(A − λI)ᵏ (rg₀ = tamaño de la pieza; el último siempre es 0)</div>
+<div class="ala6a-fila" id="ala6a-rs" role="group" aria-label="Rangos de las potencias de A menos lambda por la identidad"></div>
+<div class="btns" id="ala6a-bs"></div>
+<canvas id="ala6a-cv" role="img" aria-label="Diagrama de puntos de Jordan: una columna de puntos por cada bloque, tan alta como el tamaño del bloque; la fila k tiene tantos puntos como bloques de tamaño al menos k."></canvas>
+<div class="ala6a-sc"><div><div class="ala6a-t">La forma de Jordan de la pieza</div><span id="ala6a-J"></span></div></div>
+<p class="hint">Cambia los rangos con las casillas: se corrigen solos para que sean posibles (cada paso baja al menos 1 hasta llegar a 0, y las bajadas no crecen). Cada columna del diagrama es un bloque de Jordan.</p>
+<div class="readout texto" id="ala6a-out" aria-live="polite"></div></div></section>
+<section><h2>Calcular la forma de Jordan y la base que la produce</h2><div class="prose"><p>Con los rangos se tiene la forma; con las cadenas, la base. El método elige las cabezas de arriba hacia abajo.</p></div><div class="enunciado enunciado-teorema" id="c06-calculo"><p class="enunciado-t"><b>Teorema 6.9</b> <span class="nombre">(cálculo de la base de Jordan)</span></p><p>Sea <span class="math">\lambda</span> un autovalor de <span class="math">A</span> y <span class="math">N=A-\lambda I</span>, con <span class="math">K_k=\ker N^k</span> y <span class="math">e</span> el menor <span class="math">k</span> con <span class="math">K_k=K_{k+1}</span>. Se recorre <span class="math">k=e,e-1,\dots,1</span>:</p><ol class="steps"><li><span>Se toman las cadenas ya construidas de longitud mayor que <span class="math">k</span> y, de cada una, su vector que está a profundidad <span class="math">k</span> (el que <span class="math">N^k</span> anula pero <span class="math">N^{k-1}</span> no).</span></li><li><span>Se agregan vectores de <span class="math">K_k</span> hasta que, junto con <span class="math">K_{k-1}</span> y los del paso 1, generen <span class="math">K_k</span>. Cada vector agregado es la cabeza de una cadena nueva de longitud <span class="math">k</span>: <span class="math">\mathbf v,N\mathbf v,\dots,N^{k-1}\mathbf v</span>.</span></li></ol><p>Las cadenas de todos los autovalores, ordenadas de la cola a la cabeza, son las columnas de una matriz <span class="math">P</span> con <span class="math">P^{-1}AP=J</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-calculo">Teorema 6.9</a></summary><p>Cada <span class="math">\mathbf v</span> agregado en el paso <span class="math">k</span> está en <span class="math">K_k\setminus K_{k-1}</span> y fuera de lo que ya cubren las cadenas más largas, así que su cadena tiene longitud exacta <span class="math">k</span>. Sea <span class="math">S_k</span> el conjunto de vectores de profundidad <span class="math">k</span> (uno por cada cadena de longitud al menos <span class="math">k</span>). Se afirma que <span class="math">S_k</span> es independiente módulo <span class="math">K_{k-1}</span> y que, junto con <span class="math">K_{k-1}</span>, genera <span class="math">K_k</span>. Para <span class="math">k=e</span> es la elección del paso 2. Si vale para <span class="math">k+1</span>, <span class="math">N</span> lleva <span class="math">K_{k+1}</span> a <span class="math">K_k</span> y <span class="math">K_k</span> a <span class="math">K_{k-1}</span>, de modo que los vectores <span class="math">N\mathbf u</span>, con <span class="math">\mathbf u\in S_{k+1}</span>, siguen independientes módulo <span class="math">K_{k-1}</span> (una combinación de ellos en <span class="math">K_{k-1}</span> da una combinación de <span class="math">S_{k+1}</span> en <span class="math">K_k</span>, que es nula); el paso 2 completa hasta generar <span class="math">K_k</span> y conserva la independencia. Por tanto <span class="math">|S_k|=\dim K_k-\dim K_{k-1}</span>, y el número de cadenas de longitud exacta <span class="math">k</span> es <span class="math">|S_k|-|S_{k+1}|=r_{k-1}-2r_k+r_{k+1}</span>, el de <a class="ref" href="#c06-unicidad">Teorema 6.7</a>. La unión <span class="math">S_1\cup\cdots\cup S_e</span> (todos los vectores de todas las cadenas) es independiente: en una combinación nula, si <span class="math">j</span> es el mayor nivel con coeficientes no nulos, al reducir módulo <span class="math">K_{j-1}</span> queda una combinación no trivial de <span class="math">S_j</span>, imposible (esta es la idea de <a class="ref" href="05-descomposicion-prima.html#c05-cadenas-independientes">Proposición 5.15</a>, aplicada nivel por nivel). Además tiene <span class="math">\sum_k|S_k|=\dim K_e</span> vectores. Las cadenas llenan <span class="math">W=\ker N^e</span> y, por <a class="ref" href="05-descomposicion-prima.html#c05-prima">Teorema 5.3</a>, la unión sobre todos los autovalores es una base de todo el espacio. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c06-ej-calculo"><p class="enunciado-t"><b>Ejemplo 6.10</b> <span class="nombre">(una de 2×2, paso a paso)</span></p><p>Sea <span class="math">C=\begin{pmatrix}1&amp;1\\-1&amp;3\end{pmatrix}</span>: el característico es <span class="math">(\lambda-2)^2</span> y <span class="math">N=C-2I=\begin{pmatrix}-1&amp;1\\-1&amp;1\end{pmatrix}</span> tiene rango <span class="math">1</span> y <span class="math">N^2=O</span>. Un solo bloque de tamaño <span class="math">2</span>: <span class="math">J_2(2)</span>. Se elige <span class="math">\mathbf v=(1,0)\notin\ker N=\operatorname{gen}\{(1,1)\}</span>. Entonces <span class="math">N\mathbf v=(-1,-1)</span> y <span class="math">P=\begin{pmatrix}-1&amp;1\\-1&amp;0\end{pmatrix}</span> (columnas <span class="math">N\mathbf v</span> y <span class="math">\mathbf v</span>) cumple <span class="math">P^{-1}CP=\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}</span>.</p></div><div class="enunciado enunciado-ejemplo" id="c06-ej-calculo-aj"><p class="enunciado-t"><b>Ejemplo 6.11</b> <span class="nombre">(la base de A_J)</span></p><p>Con <span class="math">\lambda=2</span> y <span class="math">N=A_J-2I</span>: <span class="math">K_1=\operatorname{gen}\{\mathbf e_1,(0,1,1,0)\}</span> y <span class="math">K_2=\{x_4=0\}=\operatorname{gen}\{\mathbf e_1,\mathbf e_2,\mathbf e_3\}</span>, de dimensiones <span class="math">2</span> y <span class="math">3</span> (se estabiliza en <span class="math">e=2</span>). Para <span class="math">k=2</span> se elige <span class="math">\mathbf v=(1,1,0,0)\in K_2\setminus K_1</span>: <span class="math">N\mathbf v=\mathbf e_1</span>, cadena de longitud <span class="math">2</span>. Para <span class="math">k=1</span> falta un vector de <span class="math">K_1</span> que no esté en la recta de <span class="math">\mathbf e_1</span>: <span class="math">\mathbf z=(0,1,1,0)</span>. Para <span class="math">\lambda=3</span>, el autovector <span class="math">\mathbf w=(0,0,1,1)</span>. Las columnas <span class="math">N\mathbf v,\mathbf v,\mathbf z,\mathbf w</span> son justo <span class="math">P_J</span>. Elegir <span class="math">\mathbf v=\mathbf e_2</span> en su lugar da otra base de Jordan, con la misma <span class="math">J</span>.</p></div><figure class="fig fig-flujo" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 760 440" role="img" aria-label="El cálculo de la forma de Jordan y de su base, en cinco pasos. Uno: hallar el polinomio característico y sus raíces. Dos: para cada autovalor, calcular los rangos de A menos lambda I elevada a k hasta que se estabilicen. Tres: restar rangos consecutivos para saber cuántos bloques hay de cada tamaño. Cuatro: construir las cadenas de arriba hacia abajo, eligiendo cabezas en el núcleo que no están en el anterior. Cinco: poner las cadenas como columnas de P y comprobar que P inversa por A por P es la matriz de Jordan.">
+<defs><marker id="m06-d5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CÓMO SE CALCULA LA FORMA DE JORDAN Y SU BASE</text>
+<rect x="30" y="56" width="220" height="112" rx="10" class="caja c-red"/>
+<text x="140" y="86" class="t t-b" text-anchor="middle">1. Autovalores</text>
+<text x="140" y="114" class="t t-xs" text-anchor="middle">raíces de det(A − λI)</text>
+<text x="140" y="134" class="t t-xs t-m" text-anchor="middle">con su m_a</text>
+<rect x="280" y="56" width="220" height="112" rx="10" class="caja c-enl"/>
+<text x="390" y="86" class="t t-b" text-anchor="middle">2. Rangos</text>
+<text x="390" y="114" class="t t-xs" text-anchor="middle">rg (A − λI)ᵏ, k = 1, 2, …</text>
+<text x="390" y="134" class="t t-xs t-m" text-anchor="middle">hasta que se repitan</text>
+<rect x="530" y="56" width="220" height="112" rx="10" class="caja c-fis"/>
+<text x="640" y="86" class="t t-b" text-anchor="middle">3. Tamaños</text>
+<text x="640" y="114" class="t t-xs" text-anchor="middle">bloques de tamaño ≥ k:</text>
+<text x="640" y="134" class="t t-xs t-m" text-anchor="middle">rg(k−1) − rg(k)</text>
+<rect x="30" y="230" width="220" height="112" rx="10" class="caja c-apl"/>
+<text x="140" y="260" class="t t-b" text-anchor="middle">4. Cadenas</text>
+<text x="140" y="288" class="t t-xs" text-anchor="middle">cabezas en ker Nᵏ fuera de ker Nᵏ⁻¹</text>
+<text x="140" y="308" class="t t-xs t-m" text-anchor="middle">y de lo ya cubierto; de k mayor a menor</text>
+<rect x="280" y="230" width="220" height="112" rx="10" class="caja c-tra"/>
+<text x="390" y="260" class="t t-b" text-anchor="middle">5. P y J</text>
+<text x="390" y="288" class="t t-xs" text-anchor="middle">columnas de P: cadenas (cola → cabeza)</text>
+<text x="390" y="308" class="t t-xs t-m" text-anchor="middle">comprobar  P⁻¹AP = J</text>
+<path d="M252 112 L278 112" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d5-accent)"/>
+<path d="M502 112 L528 112" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d5-accent)"/>
+<path d="M640 170 L640 200" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d5-accent)"/>
+<path d="M640 200 L640 206 L140 206 L140 226" style="fill:none;stroke:var(--accent);stroke-width:2.2"/>
+<path d="M252 286 L278 286" class="ln" style="stroke:var(--accent);stroke-width:2.2" marker-end="url(#m06-d5-accent)"/>
+<rect x="530" y="230" width="200" height="112" rx="10" class="caja c-enl"/>
+<text x="630" y="262" class="t t-b t-s" text-anchor="middle">Con A_J, λ = 2</text>
+<text x="630" y="288" class="t t-xs t-mono" text-anchor="middle">rangos 4, 2, 1, 1</text>
+<text x="630" y="308" class="t t-xs t-mono" text-anchor="middle">bloques (2, 1)</text>
+<text x="630" y="328" class="t t-xs t-mono" text-anchor="middle">v = (1,1,0,0), (A−2I)v = e₁</text>
+<rect x="30" y="378" width="700" height="42" rx="10" class="caja c-red"/>
+<text x="380" y="404" class="t t-s t-b" text-anchor="middle">La base no es única; la matriz J, sí (salvo el orden de los bloques).</text>
+</svg></div><figcaption><b>El cálculo en cinco pasos.</b> Autovalores, rangos, tamaños, cadenas y la matriz <span class="math">P</span>.</figcaption></figure><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Jordan en tres pasos: calcula los núcleos de (A − λI)ᵏ, elige las cabezas de cadena y mira armarse la base de Jordan</h3></div><p class="hint">Elige una matriz (o escribe una con autovalores enteros) y un autovalor. El paso 1 calcula los rangos y los tamaños; el paso 2 elige las cabezas de arriba hacia abajo; el paso 3 arma <span class="math">P</span> y comprueba que <span class="math">P^{-1}AP</span> es la matriz de Jordan.</p><style>
+[id="06-lab-3"] .ala6c-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="06-lab-3"] .ala6c-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="06-lab-3"] .ala6c-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="06-lab-3"] .ala6c-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="06-lab-3"] .ala6c-m{display:inline-grid;gap:3px 5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;max-width:100%;vertical-align:middle}
+[id="06-lab-3"] .ala6c-m span{min-width:2.1em;text-align:center;padding:3px 3px;border-radius:5px;font:600 .88rem var(--f-mono)}
+[id="06-lab-3"] .ala6c-m .ala6c-a{background:var(--accent-soft)}
+[id="06-lab-3"] .ala6c-m .ala6c-b{background:var(--good-soft)}
+[id="06-lab-3"] .ala6c-m .ala6c-x{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-3"] .ala6c-m .ala6c-z{color:var(--muted);font-weight:400}
+[id="06-lab-3"] .ala6c-m .ala6c-u{color:var(--accent)}
+[id="06-lab-3"] .ala6c-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="06-lab-3"] .ala6c-sc{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;overflow-x:auto;max-width:100%}
+[id="06-lab-3"] .readout .big{display:block}
+[id="06-lab-3"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Matriz A
+    <select id="ala6c-pre">
+      <option value="aj" selected>A_J (4×4): (λ−2)³(λ−3)</option>
+      <option value="a2">A₂ (3×3)</option>
+      <option value="j3">Un bloque J₃(2) (3×3)</option>
+      <option value="dd">Dos bloques J₂(1) y J₂(3), disfrazados (4×4)</option>
+      <option value="ch">Característico (λ−1)⁴ con bloques 3 y 1 (4×4)</option>
+    </select></label>
+  <label>Tamaño <select id="ala6c-n"><option value="3">3×3</option><option value="4" selected>4×4</option></select></label>
+  <label>Autovalor λ <select id="ala6c-lam"></select></label>
+</div>
+<div class="ala6c-fila">
+  <div><div class="ala6c-t">A (puedes cambiarla)</div><div class="ala6c-ed" id="ala6c-ed" role="group" aria-label="Entradas de la matriz A"></div></div>
+  <div class="btns" id="ala6c-pasos" role="group" aria-label="Pasos"><button type="button" data-p="1" class="primary">Paso 1: los núcleos</button><button type="button" data-p="2">Paso 2: las cabezas</button><button type="button" data-p="3">Paso 3: la base y J</button></div>
+</div>
+<canvas id="ala6c-cv" role="img" aria-label="Diagrama de puntos del autovalor elegido: una columna de puntos por cada cadena, tan alta como su longitud."></canvas>
+<div class="ala6c-sc" id="ala6c-mats"></div>
+<p class="hint">Avanza por los pasos: cada uno agrega una capa. Al final, P tiene por columnas las cadenas y P⁻¹AP es la matriz de Jordan. La base de Jordan no es única: otra elección de cabezas da otra P, con la misma J.</p>
+<div class="readout texto" id="ala6c-out" aria-live="polite"></div></div></section>
+<section><h2>Potencias y exponencial de una matriz</h2><div class="prose"><p>Con <span class="math">A=PJP^{-1}</span>, las funciones de <span class="math">A</span> se reducen a las de <span class="math">J</span>, y las de <span class="math">J</span> a las de cada bloque. En un bloque, <span class="math">\lambda I</span> y <span class="math">N_k</span> conmutan, así que se puede usar el binomio.</p></div><div class="enunciado enunciado-proposicion" id="c06-exponencial"><p class="enunciado-t"><b>Proposición 6.12</b> <span class="nombre">(potencias y exponencial de un bloque)</span></p><p>Para <span class="math">J=J_k(\lambda)=\lambda I+N_k</span> y <span class="math">m\ge0</span>:</p><div class="math-display">J^m=\sum_{j=0}^{k-1}\binom mj\lambda^{m-j}N_k^{\,j},\qquad e^{tJ}=e^{\lambda t}\sum_{j=0}^{k-1}\frac{t^j}{j!}N_k^{\,j},</div><p>es decir, las entradas <span class="math">j</span> lugares a la derecha de la diagonal valen <span class="math">\binom mj\lambda^{m-j}</span> y <span class="math">e^{\lambda t}t^j/j!</span>. Para <span class="math">A=PJP^{-1}</span>: <span class="math">A^m=PJ^mP^{-1}</span> y <span class="math">e^{tA}=Pe^{tJ}P^{-1}</span>, donde <span class="math">e^{B}=\sum_{m\ge0}B^m/m!</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-exponencial">Proposición 6.12</a></summary><p>La primera fórmula es el binomio de Newton para <span class="math">\lambda I</span> y <span class="math">N_k</span>, que conmutan, con <span class="math">N_k^j=O</span> si <span class="math">j\ge k</span>. Para la exponencial: la serie <span class="math">\sum B^m/m!</span> converge para toda matriz (cada entrada de <span class="math">B^m</span> crece a lo sumo como <span class="math">\lVert B\rVert^m</span> y <span class="math">\sum\lVert B\rVert^m/m!</span> converge; el detalle es de Análisis). Si <span class="math">XY=YX</span> vale <span class="math">e^{X+Y}=e^Xe^Y</span>, porque el binomio de <span class="math">(X+Y)^m/m!</span> da exactamente el producto de las series; entonces <span class="math">e^{tJ}=e^{\lambda tI}e^{tN_k}=e^{\lambda t}\sum_{j&lt;k}t^jN_k^j/j!</span>, una suma finita. Por último, <span class="math">(PBP^{-1})^m=PB^mP^{-1}</span> para todo <span class="math">m</span>, y sumando la serie, <span class="math">e^{PBP^{-1}}=Pe^BP^{-1}</span>. Para una suma directa, tanto <span class="math">J^m</span> como <span class="math">e^{tJ}</span> se hacen bloque a bloque. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="enunciado enunciado-ejemplo" id="c06-ej-potencias"><p class="enunciado-t"><b>Ejemplo 6.13</b> <span class="nombre">(A₂ elevada a m y su exponencial)</span></p><p>Con <span class="math">A_2=J_2(2)\oplus J_1(3)</span> (ya está en forma de Jordan): <span class="math">A_2^m=\begin{pmatrix}2^m&amp;m\,2^{m-1}&amp;0\\0&amp;2^m&amp;0\\0&amp;0&amp;3^m\end{pmatrix}</span> y <span class="math">e^{tA_2}=\begin{pmatrix}e^{2t}&amp;te^{2t}&amp;0\\0&amp;e^{2t}&amp;0\\0&amp;0&amp;e^{3t}\end{pmatrix}</span>. Con <span class="math">m=10</span> el término de arriba es <span class="math">10\cdot2^9=5120</span>. La cizalla <span class="math">S_h=J_2(1)</span> da <span class="math">S_h^m=\begin{pmatrix}1&amp;m\\0&amp;1\end{pmatrix}</span>: avanza linealmente, ni crece como una exponencial ni se queda quieta.</p></div><div class="prose"><p>El término <span class="math">\binom mj\lambda^{m-j}</span> es un polinomio en <span class="math">m</span> por una potencia de <span class="math">\lambda</span>. Si <span class="math">\lvert\lambda\rvert&lt;1</span>, la potencia gana: <span class="math">m^j\lvert\lambda\rvert^{m-j}\to0</span>. Por eso la regla de «mira el autovalor de mayor valor absoluto» de <a href="https://aaramirez.github.io/mate-algebra-lineal/12-primer-vistazo-autovectores.html" target="_blank" rel="noopener">Álgebra lineal</a> sigue valiendo con bloques, con una diferencia que se ve en las gráficas.</p></div><div class="enunciado enunciado-corolario" id="c06-convergencia"><p class="enunciado-t"><b>Corolario 6.14</b> <span class="nombre">(cuándo las potencias se apagan)</span></p><p>Para <span class="math">A\in M_n(\mathbb C)</span>, <span class="math">A^m\to O</span> si y solo si todos los autovalores de <span class="math">A</span> tienen valor absoluto menor que <span class="math">1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-convergencia">Corolario 6.14</a></summary><p>Si <span class="math">A\mathbf v=\lambda\mathbf v</span> con <span class="math">\mathbf v\neq\mathbf 0</span> y <span class="math">A^m\mathbf v=\lambda^m\mathbf v\to\mathbf 0</span>, entonces <span class="math">\lvert\lambda\rvert&lt;1</span>. Recíprocamente, con <span class="math">A=PJP^{-1}</span> y <span class="math">\lvert\lambda\rvert&lt;1</span>, las entradas de <span class="math">J^m</span> son <span class="math">\binom mj\lambda^{m-j}</span>, acotadas por <span class="math">m^j\lvert\lambda\rvert^{m-j}</span>, que tiende a <span class="math">0</span> para <span class="math">j</span> fijo. Entonces <span class="math">J^m\to O</span> y <span class="math">A^m=PJ^mP^{-1}\to O</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><figure class="fig fig-comparacion" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 760 420" role="img" aria-label="Tres comportamientos de las potencias de un bloque de Jordan de tamaño dos, con la entrada de arriba a la derecha, k por lambda a la k menos uno, y la diagonal, lambda a la k, hasta k igual a veinte. Con lambda igual a cero coma ocho la entrada sube hasta un máximo y luego cae hacia cero. Con lambda igual a uno crece linealmente, y no converge. Con lambda igual a uno coma uno crece cada vez más rápido.">
+<defs><marker id="m06-d6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">POTENCIAS DE J₂(λ): LO QUE MANDA ES |λ|, PERO EL BLOQUE AGREGA UN FACTOR k</text>
+<rect x="30" y="48" width="220" height="320" rx="10" class="caja c-red"/>
+<text x="140" y="72" class="t t-b t-s" text-anchor="middle">|λ| &lt; 1,  λ = 0,8</text>
+<path d="M50 330 L230 330" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M50 330 L50 120" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M50.0 330.0 L59.0 236.8 L68.0 180.9 L77.0 151.0 L86.0 139.1 L95.0 139.1 L104.0 146.7 L113.0 158.9 L122.0 173.6 L131.0 189.2 L140.0 204.9 L149.0 219.9 L158.0 233.9 L167.0 246.7 L176.0 258.3 L185.0 268.5 L194.0 277.5 L203.0 285.4 L212.0 292.2 L221.0 298.1 L230.0 303.1" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M50.0 236.8 L59.0 255.4 L68.0 270.3 L77.0 282.3 L86.0 291.8 L95.0 299.5 L104.0 305.6 L113.0 310.5 L122.0 314.4 L131.0 317.5 L140.0 320.0 L149.0 322.0 L158.0 323.6 L167.0 324.9 L176.0 325.9 L185.0 326.7 L194.0 327.4 L203.0 327.9 L212.0 328.3 L221.0 328.7 L230.0 328.9" style="fill:none;stroke:var(--c-apl);stroke-width:2"/>
+<text x="50.0" y="344" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="140.0" y="344" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="230.0" y="344" class="t t-xs t-m" text-anchor="middle">20</text>
+<text x="140" y="358" class="t t-xs" text-anchor="middle">sube, llega a un pico y cae a 0</text>
+<rect x="270" y="48" width="220" height="320" rx="10" class="caja c-red"/>
+<text x="380" y="72" class="t t-b t-s" text-anchor="middle">|λ| = 1,  λ = 1</text>
+<path d="M290 330 L470 330" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M290 330 L290 120" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M290.0 330.0 L299.0 320.5 L308.0 310.9 L317.0 301.4 L326.0 291.8 L335.0 282.3 L344.0 272.7 L353.0 263.2 L362.0 253.6 L371.0 244.1 L380.0 234.5 L389.0 225.0 L398.0 215.5 L407.0 205.9 L416.0 196.4 L425.0 186.8 L434.0 177.3 L443.0 167.7 L452.0 158.2 L461.0 148.6 L470.0 139.1" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M290.0 320.5 L299.0 320.5 L308.0 320.5 L317.0 320.5 L326.0 320.5 L335.0 320.5 L344.0 320.5 L353.0 320.5 L362.0 320.5 L371.0 320.5 L380.0 320.5 L389.0 320.5 L398.0 320.5 L407.0 320.5 L416.0 320.5 L425.0 320.5 L434.0 320.5 L443.0 320.5 L452.0 320.5 L461.0 320.5 L470.0 320.5" style="fill:none;stroke:var(--c-apl);stroke-width:2"/>
+<text x="290.0" y="344" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="380.0" y="344" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="470.0" y="344" class="t t-xs t-m" text-anchor="middle">20</text>
+<text x="380" y="358" class="t t-xs" text-anchor="middle">crece como k: no converge</text>
+<rect x="510" y="48" width="220" height="320" rx="10" class="caja c-red"/>
+<text x="620" y="72" class="t t-b t-s" text-anchor="middle">|λ| &gt; 1,  λ = 1,1</text>
+<path d="M530 330 L710 330" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M530 330 L530 120" class="ln" style="stroke:var(--muted);stroke-width:1.2"/>
+<path d="M530.0 330.0 L539.0 328.4 L548.0 326.6 L557.0 324.3 L566.0 321.7 L575.0 318.6 L584.0 314.9 L593.0 310.6 L602.0 305.7 L611.0 299.9 L620.0 293.2 L629.0 285.5 L638.0 276.6 L647.0 266.3 L656.0 254.6 L665.0 241.1 L674.0 225.7 L683.0 208.1 L692.0 188.0 L701.0 165.1 L710.0 139.1" style="fill:none;stroke:var(--accent);stroke-width:2.4"/>
+<path d="M530.0 328.4 L539.0 328.3 L548.0 328.1 L557.0 327.9 L566.0 327.7 L575.0 327.5 L584.0 327.2 L593.0 327.0 L602.0 326.7 L611.0 326.3 L620.0 326.0 L629.0 325.5 L638.0 325.1 L647.0 324.6 L656.0 324.1 L665.0 323.5 L674.0 322.8 L683.0 322.1 L692.0 321.3 L701.0 320.5 L710.0 319.5" style="fill:none;stroke:var(--c-apl);stroke-width:2"/>
+<text x="530.0" y="344" class="t t-xs t-m" text-anchor="middle">0</text>
+<text x="620.0" y="344" class="t t-xs t-m" text-anchor="middle">10</text>
+<text x="710.0" y="344" class="t t-xs t-m" text-anchor="middle">20</text>
+<text x="620" y="358" class="t t-xs" text-anchor="middle">explota, con el factor k extra</text>
+<text x="380" y="394" class="t t-s t-b" text-anchor="middle">azul: entrada (1,2) de J₂(λ)ᵏ = k·λᵏ⁻¹.   rosa: entrada diagonal λᵏ.</text>
+</svg></div><figcaption><b>Tres regímenes.</b> La entrada de arriba de <span class="math">J_2(\lambda)^m</span> con <span class="math">\lvert\lambda\rvert&lt;1</span>, <span class="math">=1</span> y <span class="math">&gt;1</span>.</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Potencias de un bloque de Jordan: sube k y mira crecer el término polinomial junto a λᵏ</h3></div><p class="hint">Elige <span class="math">\lambda</span>, el tamaño del bloque y sube <span class="math">k</span>. La gráfica muestra las entradas de la primera fila de <span class="math">J^k</span> (con escala logarítmica opcional). La lectura da la matriz y comprueba la fórmula contra multiplicar <span class="math">J</span> por sí misma <span class="math">k</span> veces.</p><style>
+[id="06-lab-2"] .ala6b-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="06-lab-2"] .ala6b-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="06-lab-2"] .ala6b-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="06-lab-2"] .ala6b-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="06-lab-2"] .ala6b-m{display:inline-grid;gap:3px 5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;max-width:100%;vertical-align:middle}
+[id="06-lab-2"] .ala6b-m span{min-width:2.1em;text-align:center;padding:3px 3px;border-radius:5px;font:600 .88rem var(--f-mono)}
+[id="06-lab-2"] .ala6b-m .ala6b-a{background:var(--accent-soft)}
+[id="06-lab-2"] .ala6b-m .ala6b-b{background:var(--good-soft)}
+[id="06-lab-2"] .ala6b-m .ala6b-x{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-2"] .ala6b-m .ala6b-z{color:var(--muted);font-weight:400}
+[id="06-lab-2"] .ala6b-m .ala6b-u{color:var(--accent)}
+[id="06-lab-2"] .ala6b-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="06-lab-2"] .ala6b-sc{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;overflow-x:auto;max-width:100%}
+[id="06-lab-2"] .readout .big{display:block}
+[id="06-lab-2"] canvas{max-width:100%}
+</style>
+<div class="ala6b-fila">
+  <label>λ <input type="range" id="ala6b-l" min="-1.5" max="1.5" step="0.05" value="0.9"> <output id="ala6b-l-o"></output></label>
+  <label>Tamaño del bloque <select id="ala6b-s"><option>2</option><option selected>3</option><option>4</option></select></label>
+  <label>k <input type="range" id="ala6b-k" min="0" max="30" step="1" value="6"> <output id="ala6b-k-o"></output></label>
+  <label><input type="checkbox" id="ala6b-log" checked> escala logarítmica</label>
+</div>
+<canvas id="ala6b-cv" role="img" aria-label="Gráfica, contra k, del valor absoluto de las entradas de la primera fila de J elevada a k: lambda a la k, k por lambda a la k menos uno, k por k menos uno sobre dos por lambda a la k menos dos, y así. Una línea por entrada."></canvas>
+<div class="legend" id="ala6b-lg"></div>
+<div class="ala6b-sc"><div><div class="ala6b-t">Jᵏ (decimales)</div><span id="ala6b-M"></span></div></div>
+<p class="hint">La entrada que está j lugares a la derecha de la diagonal vale C(k, j)·λ^(k−j): un polinomio en k por una potencia de λ. Con |λ| &lt; 1 el polinomio sube un rato, pero la potencia de λ termina ganando.</p>
+<div class="readout texto" id="ala6b-out" aria-live="polite"></div></div><div class="prose"><p>El otro uso es resolver ecuaciones: la solución de <span class="math">\mathbf x'(t)=A\mathbf x(t)</span> con <span class="math">\mathbf x(0)=\mathbf x_0</span> es <span class="math">\mathbf x(t)=e^{tA}\mathbf x_0</span>. Cómo se llega a esa fórmula y qué hacer con ella es el tema de <a href="https://aaramirez.github.io/mate-ecuaciones-diferenciales/temario.html" target="_blank" rel="noopener">Ecuaciones diferenciales ordinarias</a>; aquí interesa cómo se ve <span class="math">e^{tJ}</span>, con el término <span class="math">t\,e^{\lambda t}</span> que retuerce las órbitas.</p></div><div class="lab" id="06-lab-4"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La exponencial de un bloque: mueve t y mira la órbita de un punto bajo e^(tJ), torcida por el término t·e^(λt)</h3></div><p class="hint">Arrastra el punto inicial, mueve <span class="math">\lambda</span> y <span class="math">t</span>. La curva azul es <span class="math">e^{tJ}\mathbf x_0</span> con <span class="math">J=J_2(\lambda)</span>, y la gris punteada, <span class="math">e^{\lambda t}\mathbf x_0</span> (sin el término de Jordan). La lectura comprueba la matriz contra la serie de potencias.</p><style>
+[id="06-lab-4"] .ala6d-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="06-lab-4"] .ala6d-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="06-lab-4"] .ala6d-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="06-lab-4"] .ala6d-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="06-lab-4"] .ala6d-m{display:inline-grid;gap:3px 5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;max-width:100%;vertical-align:middle}
+[id="06-lab-4"] .ala6d-m span{min-width:2.1em;text-align:center;padding:3px 3px;border-radius:5px;font:600 .88rem var(--f-mono)}
+[id="06-lab-4"] .ala6d-m .ala6d-a{background:var(--accent-soft)}
+[id="06-lab-4"] .ala6d-m .ala6d-b{background:var(--good-soft)}
+[id="06-lab-4"] .ala6d-m .ala6d-x{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-4"] .ala6d-m .ala6d-z{color:var(--muted);font-weight:400}
+[id="06-lab-4"] .ala6d-m .ala6d-u{color:var(--accent)}
+[id="06-lab-4"] .ala6d-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="06-lab-4"] .ala6d-sc{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;overflow-x:auto;max-width:100%}
+[id="06-lab-4"] .readout .big{display:block}
+[id="06-lab-4"] canvas{max-width:100%}
+</style>
+<div class="ala6d-fila">
+  <label>λ <input type="range" id="ala6d-l" min="-1" max="1" step="0.05" value="-0.4"> <output id="ala6d-l-o"></output></label>
+  <label>t <input type="range" id="ala6d-t" min="0" max="4" step="0.05" value="1.5"> <output id="ala6d-t-o"></output></label>
+  <label>x del punto <input type="range" id="ala6d-x" min="-3.5" max="3.5" step="0.1" value="0.5"> <output id="ala6d-x-o"></output></label>
+  <label>y del punto <input type="range" id="ala6d-y" min="-3.5" max="3.5" step="0.1" value="1.5"> <output id="ala6d-y-o"></output></label>
+</div>
+<canvas id="ala6d-cv" role="img" aria-label="Plano con el punto inicial en naranja, la órbita del punto bajo e elevado a t por el bloque de Jordan de tamaño dos en azul, la órbita sin el término de Jordan en gris punteado, y el eje de los autovectores en verde."></canvas>
+<div class="legend"><span><i style="background:var(--warm)"></i>punto inicial x₀</span><span><i style="background:var(--accent)"></i>e^(tJ) x₀, con J = J₂(λ)</span><span><i style="background:var(--muted)"></i>e^(λt) x₀ (sin el término t)</span><span><i style="background:var(--good)"></i>la recta de autovectores (el eje x)</span></div>
+<p class="hint">Arrastra el punto naranja o usa los deslizadores de x₀ e y₀. La órbita azul se tuerce respecto a la gris porque e^(tJ) = e^(λt)·(1 t ; 0 1): la fila de arriba recibe el término t·y₀.</p>
+<div class="readout texto" id="ala6d-out" aria-live="polite"></div></div><div class="ml"><b>En la práctica</b><p><b>La exponencial de matrices en simulación.</b> Las cadenas de Markov en tiempo continuo, los modelos de reacciones químicas y los circuitos lineales se describen con <span class="math">\mathbf x'=A\mathbf x</span>, y su solución usa <span class="math">e^{tA}</span>; en una cadena de Markov en tiempo continuo, la matriz de transición en el tiempo <span class="math">t</span> es <span class="math">e^{tQ}</span>, con <span class="math">Q</span> la matriz de tasas. Pero ninguna biblioteca calcula <span class="math">e^{tA}</span> con la forma de Jordan. <code>scipy.linalg.expm</code> usa aproximaciones de Padé con escalado y cuadrado (Al-Mohy y Higham, 2009): se divide <span class="math">A</span> entre una potencia de <span class="math">2</span> para que sea chica, se aproxima su exponencial con un cociente de polinomios y se eleva al cuadrado las veces necesarias. La razón es la de la práctica de abajo: la forma de Jordan es discontinua, y una perturbación de <span class="math">10^{-16}</span> por redondeo cambia el tamaño de los bloques. Jordan sirve para demostrar y entender, no para calcular.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Jordan con SymPy, y por qué no en punto flotante</h3></div><p>Vas a obtener <span class="math">P</span> y <span class="math">J</span> con <code>Matrix.jordan_form()</code> para <span class="math">A_J</span>, verificar <span class="math">A=PJP^{-1}</span>, y mirar qué le pasa a la forma de Jordan cuando una entrada cambia en <span class="math">10^{-10}</span>. Necesitas Python 3.10 o más reciente. Las prácticas del curso usan una misma carpeta, <code>algebra-lineal-avanzada</code>: si ya hiciste la práctica del capítulo 1, entra a la carpeta y activa el entorno; si no, ve al capítulo 1 y créala.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>cd $HOME\algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.venv\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>cd ~/algebra-lineal-avanzada</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source .venv/bin/activate</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Guarda este programa como <code>jordan.py</code> dentro de <code>algebra-lineal-avanzada</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">"""Forma de Jordan con SymPy, y por qué no se calcula en punto flotante.</span>
+<span class="ln"></span>
+<span class="ln">Uso: python jordan.py</span>
+<span class="ln">"""</span>
+<span class="ln">import numpy as np</span>
+<span class="ln">import sympy as sp</span>
+<span class="ln"></span>
+<span class="ln">A = sp.Matrix([[2, 1, -1, 1], [0, 2, 0, 0], [0, 0, 2, 1], [0, 0, 0, 3]])</span>
+<span class="ln">P, J = A.jordan_form()</span>
+<span class="ln">print("J =", J.tolist())</span>
+<span class="ln">print("P =", P.tolist())</span>
+<span class="ln">print("A == P J P^-1:", A == P * J * P.inv())</span>
+<span class="ln"></span>
+<span class="ln"># Rangos de (A - 2I)^k: de ahí salen los bloques</span>
+<span class="ln">I4 = sp.eye(4)</span>
+<span class="ln">print("rangos de (A-2I)^k, k = 0..3:", [((A - 2 * I4) ** k).rank() for k in range(4)])</span>
+<span class="ln"></span>
+<span class="ln">Af = np.array(A.tolist(), dtype=float)</span>
+<span class="ln"></span>
+<span class="ln"># Una perturbación de 1e-10 en una sola entrada rompe el bloque J2(2)</span>
+<span class="ln">eps = 1e-10</span>
+<span class="ln">B = Af.copy()</span>
+<span class="ln">B[1, 0] = eps</span>
+<span class="ln">print("autovalores con la entrada (2,1) = 1e-10:", np.sort(np.linalg.eigvals(B).real))</span>
+<span class="ln">print("rango de (B - 2I):", np.linalg.matrix_rank(B - 2 * np.eye(4)), "  rango de (A - 2I):", np.linalg.matrix_rank(Af - 2 * np.eye(4)))</span>
+<span class="ln"></span>
+<span class="ln"># Un bloque J4(0) y una perturbación de 1e-12 en la esquina</span>
+<span class="ln">J4 = np.diag(np.ones(3), 1)</span>
+<span class="ln">J4[3, 0] = 1e-12</span>
+<span class="ln">print("módulo de los autovalores de J4(0) con 1e-12 en la esquina:", np.round(np.abs(np.linalg.eigvals(J4)), 6))</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 30 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Córrelo:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python jordan.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 jordan.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p>En esta máquina, la salida fue (SymPy puede elegir otra base de Jordan <span class="math">P</span>, pero la <span class="math">J</span> es la misma):</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">J = [[2, 1, 0, 0], [0, 2, 0, 0], [0, 0, 2, 0], [0, 0, 0, 3]]</span>
+<span class="ln">P = [[1, 0, 0, 0], [0, 1, 1, 0], [0, 0, 1, 1], [0, 0, 0, 1]]</span>
+<span class="ln">A == P J P^-1: True</span>
+<span class="ln">rangos de (A-2I)^k, k = 0..3: [4, 2, 1, 1]</span>
+<span class="ln">autovalores con la entrada (2,1) = 1e-10: [1.99999 2.      2.00001 3.     ]</span>
+<span class="ln">rango de (B - 2I): 3   rango de (A - 2I): 2</span>
+<span class="ln">módulo de los autovalores de J4(0) con 1e-12 en la esquina: [0.001 0.001 0.001 0.001]</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p><b>Qué observar:</b> <span class="math">J=J_2(2)\oplus J_1(2)\oplus J_1(3)</span> y los rangos <span class="math">4,2,1,1</span> dan los bloques <span class="math">(2,1)</span>, como en el texto; la <span class="math">P</span> de SymPy no es la <span class="math">P_J</span> del texto, pero también es una base de Jordan. Con un cambio de <span class="math">10^{-10}</span> en una entrada, los autovalores <span class="math">2,2</span> pasan a <span class="math">1{,}99999</span> y <span class="math">2{,}00001</span> (se mueven <span class="math">10^{-5}</span>, la raíz cuadrada de la perturbación) y el rango de <span class="math">B-2I</span> sube de <span class="math">2</span> a <span class="math">3</span>: el bloque <span class="math">J_2(2)</span> se rompe. Y con <span class="math">J_4(0)</span>, una perturbación de <span class="math">10^{-12}</span> lleva los cuatro autovalores a módulo <span class="math">10^{-3}</span> (la raíz cuarta). Por eso la forma de Jordan no se calcula en punto flotante: cambia de golpe con la menor perturbación.</p></div></section>
+<section><h2>Clasificar matrices por semejanza</h2><div class="prose"><p>Dos matrices son semejantes si son la misma transformación en bases distintas (<a href="https://aaramirez.github.io/mate-algebra-lineal/11-matriz-de-una-transformacion.html" target="_blank" rel="noopener">capítulo 11 de Álgebra lineal</a>). Decidir si lo son parecía difícil; con la forma de Jordan es una comparación.</p></div><div class="enunciado enunciado-teorema" id="c06-clasificacion"><p class="enunciado-t"><b>Teorema 6.15</b> <span class="nombre">(clasificación por semejanza)</span></p><p>Dos matrices <span class="math">A,B\in M_n(\mathbb C)</span> son semejantes si y solo si tienen la misma forma de Jordan, salvo el orden de los bloques; equivalentemente, si <span class="math">\operatorname{rg}(A-\lambda I)^k=\operatorname{rg}(B-\lambda I)^k</span> para todo <span class="math">\lambda\in\mathbb C</span> y todo <span class="math">k\ge1</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-clasificacion">Teorema 6.15</a></summary><p>Si <span class="math">B=Q^{-1}AQ</span> entonces <span class="math">(B-\lambda I)^k=Q^{-1}(A-\lambda I)^kQ</span> y los rangos coinciden. Los rangos determinan los autovalores (los <span class="math">\lambda</span> con <span class="math">\operatorname{rg}(A-\lambda I)&lt;n</span>) y, por <a class="ref" href="#c06-unicidad">Teorema 6.7</a>, los tamaños de los bloques de cada uno: la misma forma de Jordan. Recíprocamente, si <span class="math">A=PJP^{-1}</span> y <span class="math">B=QJ'Q^{-1}</span> con <span class="math">J'</span> igual a <span class="math">J</span> salvo el orden de los bloques, reordenar los vectores de la base da <span class="math">J'=RJR^{-1}</span> con <span class="math">R</span> una matriz de permutación (de reordenamiento), y <span class="math">B=(QRP^{-1})A(QRP^{-1})^{-1}</span>. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="prose"><p>Tres consecuencias. Primera, cada clase tiene un representante único, la forma de Jordan, y se cuenta: con característico <span class="math">(\lambda-2)^3(\lambda-3)</span> hay tantas clases como maneras de partir <span class="math">3</span> en tamaños de bloque, <span class="math">(1,1,1)</span>, <span class="math">(2,1)</span> y <span class="math">(3)</span>, es decir, tres. Segunda, el polinomio característico y el minimal no bastan para decidir: con <span class="math">m_a=4</span>, las particiones <span class="math">(2,2)</span> y <span class="math">(2,1,1)</span> dan los dos <span class="math">(x-\lambda)^4</span> y <span class="math">(x-\lambda)^2</span>, y solo <span class="math">m_g</span> las distingue. Con <span class="math">m_a\le3</span> sí bastan.</p></div><figure class="fig fig-comparacion" id="06-diagrama-7"><div class="lienzo"><svg viewBox="0 0 760 470" role="img" aria-label="Tabla de las formas de Jordan posibles de un autovalor según su multiplicidad algebraica, de uno a cuatro. Para cada partición de tamaños de bloque se da el número de bloques, que es la multiplicidad geométrica, el tamaño del mayor, que es el exponente en el minimal, y si es diagonalizable. Solo la que tiene todos los bloques de tamaño uno es diagonalizable. Con multiplicidad cuatro, las particiones dos, dos y dos, uno, uno tienen el mismo polinomio característico y el mismo minimal, y se distinguen únicamente por el número de bloques.">
+<defs><marker id="m06-d7-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">LAS FORMAS POSIBLES SEGÚN LA MULTIPLICIDAD ALGEBRAICA m_a</text>
+<text x="70" y="56" class="t t-xs t-b t-m" text-anchor="middle">m_a</text>
+<text x="180" y="56" class="t t-xs t-b t-m" text-anchor="middle">bloques</text>
+<text x="360" y="56" class="t t-xs t-b t-m" text-anchor="middle">m_g (n.º de bloques)</text>
+<text x="520" y="56" class="t t-xs t-b t-m" text-anchor="middle">e (el mayor)</text>
+<text x="650" y="56" class="t t-xs t-b t-m" text-anchor="middle">¿diagonal?</text>
+<rect x="40" y="66" width="680" height="28" rx="6" style="fill:var(--accent-soft);stroke:none"/>
+<text x="70" y="85" class="t t-b t-mono" text-anchor="middle">1</text>
+<text x="180" y="85" class="t t-mono" text-anchor="middle">(1)</text>
+<text x="360" y="85" class="t t-mono" text-anchor="middle">1</text>
+<text x="520" y="85" class="t t-mono" text-anchor="middle">1</text>
+<text x="650" y="85" class="t t-b" text-anchor="middle">sí</text>
+<rect x="40" y="98" width="680" height="28" rx="6" style="fill:transparent;stroke:none"/>
+<text x="70" y="117" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="180" y="117" class="t t-mono" text-anchor="middle">(1, 1)</text>
+<text x="360" y="117" class="t t-mono" text-anchor="middle">2</text>
+<text x="520" y="117" class="t t-mono" text-anchor="middle">1</text>
+<text x="650" y="117" class="t t-b" text-anchor="middle">sí</text>
+<rect x="40" y="130" width="680" height="28" rx="6" style="fill:var(--accent-soft);stroke:none"/>
+<text x="70" y="149" class="t t-b t-mono" text-anchor="middle">2</text>
+<text x="180" y="149" class="t t-mono" text-anchor="middle">(2)</text>
+<text x="360" y="149" class="t t-mono" text-anchor="middle">1</text>
+<text x="520" y="149" class="t t-mono" text-anchor="middle">2</text>
+<text x="650" y="149" class="t t-m" text-anchor="middle">no</text>
+<rect x="40" y="162" width="680" height="28" rx="6" style="fill:transparent;stroke:none"/>
+<text x="70" y="181" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="180" y="181" class="t t-mono" text-anchor="middle">(1, 1, 1)</text>
+<text x="360" y="181" class="t t-mono" text-anchor="middle">3</text>
+<text x="520" y="181" class="t t-mono" text-anchor="middle">1</text>
+<text x="650" y="181" class="t t-b" text-anchor="middle">sí</text>
+<rect x="40" y="194" width="680" height="28" rx="6" style="fill:var(--accent-soft);stroke:none"/>
+<text x="70" y="213" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="180" y="213" class="t t-mono" text-anchor="middle">(2, 1)</text>
+<text x="360" y="213" class="t t-mono" text-anchor="middle">2</text>
+<text x="520" y="213" class="t t-mono" text-anchor="middle">2</text>
+<text x="650" y="213" class="t t-m" text-anchor="middle">no</text>
+<rect x="40" y="226" width="680" height="28" rx="6" style="fill:transparent;stroke:none"/>
+<text x="70" y="245" class="t t-b t-mono" text-anchor="middle">3</text>
+<text x="180" y="245" class="t t-mono" text-anchor="middle">(3)</text>
+<text x="360" y="245" class="t t-mono" text-anchor="middle">1</text>
+<text x="520" y="245" class="t t-mono" text-anchor="middle">3</text>
+<text x="650" y="245" class="t t-m" text-anchor="middle">no</text>
+<rect x="40" y="258" width="680" height="28" rx="6" style="fill:var(--accent-soft);stroke:none"/>
+<text x="70" y="277" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="180" y="277" class="t t-mono" text-anchor="middle">(1, 1, 1, 1)</text>
+<text x="360" y="277" class="t t-mono" text-anchor="middle">4</text>
+<text x="520" y="277" class="t t-mono" text-anchor="middle">1</text>
+<text x="650" y="277" class="t t-b" text-anchor="middle">sí</text>
+<rect x="40" y="290" width="680" height="28" rx="6" style="fill:var(--warm-soft);stroke:none"/>
+<text x="70" y="309" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="180" y="309" class="t t-mono" text-anchor="middle">(2, 1, 1)</text>
+<text x="360" y="309" class="t t-mono" text-anchor="middle">3</text>
+<text x="520" y="309" class="t t-mono" text-anchor="middle">2</text>
+<text x="650" y="309" class="t t-m" text-anchor="middle">no</text>
+<rect x="40" y="322" width="680" height="28" rx="6" style="fill:var(--warm-soft);stroke:none"/>
+<text x="70" y="341" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="180" y="341" class="t t-mono" text-anchor="middle">(2, 2)</text>
+<text x="360" y="341" class="t t-mono" text-anchor="middle">2</text>
+<text x="520" y="341" class="t t-mono" text-anchor="middle">2</text>
+<text x="650" y="341" class="t t-m" text-anchor="middle">no</text>
+<rect x="40" y="354" width="680" height="28" rx="6" style="fill:transparent;stroke:none"/>
+<text x="70" y="373" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="180" y="373" class="t t-mono" text-anchor="middle">(3, 1)</text>
+<text x="360" y="373" class="t t-mono" text-anchor="middle">2</text>
+<text x="520" y="373" class="t t-mono" text-anchor="middle">3</text>
+<text x="650" y="373" class="t t-m" text-anchor="middle">no</text>
+<rect x="40" y="386" width="680" height="28" rx="6" style="fill:var(--accent-soft);stroke:none"/>
+<text x="70" y="405" class="t t-b t-mono" text-anchor="middle">4</text>
+<text x="180" y="405" class="t t-mono" text-anchor="middle">(4)</text>
+<text x="360" y="405" class="t t-mono" text-anchor="middle">1</text>
+<text x="520" y="405" class="t t-mono" text-anchor="middle">4</text>
+<text x="650" y="405" class="t t-m" text-anchor="middle">no</text>
+<text x="380" y="440" class="t t-xs t-b" text-anchor="middle">Con m_a ≤ 3 el par (m_a, e) ya determina los bloques; con m_a = 4, los dos resaltados comparten e = 2 y solo m_g los distingue.</text>
+<text x="380" y="458" class="t t-xs t-m" text-anchor="middle">Por eso el polinomio característico y el minimal no bastan para decidir si dos matrices son semejantes.</text>
+</svg></div><figcaption><b>Las formas posibles.</b> Para cada multiplicidad algebraica de 1 a 4, las particiones, su <span class="math">m_g</span>, el exponente del minimal y si diagonalizan.</figcaption></figure><figure class="fig fig-comparacion" id="06-diagrama-8"><div class="lienzo"><svg viewBox="0 0 760 430" role="img" aria-label="Las tres clases de semejanza con polinomio característico lambda menos dos al cubo por lambda menos tres. La primera, diagonal, con bloques uno, uno, uno y el tres; minimal x menos dos por x menos tres. La segunda, la matriz del curso, con bloques dos y uno; minimal x menos dos al cuadrado por x menos tres. La tercera, con un bloque de tamaño tres; minimal x menos dos al cubo por x menos tres. Las tres tienen el mismo característico, pero los rangos de A menos dos I elevada a k son distintos, y por eso no son semejantes entre sí.">
+<defs><marker id="m06-d8-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">MISMO CARACTERÍSTICO, TRES CLASES DE SEMEJANZA</text>
+<rect x="15" y="50" width="230" height="330" rx="12" class="caja c-red"/>
+<rect x="67.0" y="77" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="99.0" y="103" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="131.0" y="129" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="163.0" y="155" width="30" height="24" rx="4" style="fill:var(--c-apl-s);stroke:none"/>
+<path d="M64.0 76 Q57.0 128.0 64.0 180" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M196.0 76 Q203.0 128.0 196.0 180" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="82.0" y="94.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="114.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="146.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="178.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="82.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="114.0" y="120.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="146.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="178.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="82.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="114.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="146.0" y="146.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="178.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="82.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="114.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="146.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="178.0" y="172.2" class="t t-mono t-s" text-anchor="middle">3</text>
+<text x="130" y="214" class="t t-s t-b t-mono" text-anchor="middle">bloques de 2: (1, 1, 1)</text>
+<text x="130" y="244" class="t t-s t-mono" text-anchor="middle">minimal (x − 2)(x − 3)</text>
+<text x="130" y="270" class="t t-s t-mono" text-anchor="middle">m_g(2) = 3</text>
+<text x="130" y="300" class="t t-xs t-m" text-anchor="middle">rangos de (A − 2I)ᵏ:</text>
+<text x="130" y="320" class="t t-s t-b t-mono" text-anchor="middle">4, 1, 1, 1</text>
+<rect x="265" y="50" width="230" height="330" rx="12" class="caja c-fis"/>
+<rect x="317.0" y="77" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="349.0" y="77" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="317.0" y="103" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="349.0" y="103" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="381.0" y="129" width="30" height="24" rx="4" style="fill:var(--good-soft);stroke:none"/>
+<rect x="413.0" y="155" width="30" height="24" rx="4" style="fill:var(--c-apl-s);stroke:none"/>
+<path d="M314.0 76 Q307.0 128.0 314.0 180" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M446.0 76 Q453.0 128.0 446.0 180" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="332.0" y="94.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="364.0" y="94.2" class="t t-mono t-s" text-anchor="middle">1</text>
+<text x="396.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="428.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="332.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="364.0" y="120.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="396.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="428.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="332.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="364.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="396.0" y="146.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="428.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="332.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="364.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="396.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="428.0" y="172.2" class="t t-mono t-s" text-anchor="middle">3</text>
+<text x="380" y="214" class="t t-s t-b t-mono" text-anchor="middle">bloques de 2: (2, 1)</text>
+<text x="380" y="244" class="t t-s t-mono" text-anchor="middle">minimal (x − 2)²(x − 3)</text>
+<text x="380" y="270" class="t t-s t-mono" text-anchor="middle">m_g(2) = 2</text>
+<text x="380" y="300" class="t t-xs t-m" text-anchor="middle">rangos de (A − 2I)ᵏ:</text>
+<text x="380" y="320" class="t t-s t-b t-mono" text-anchor="middle">4, 2, 1, 1</text>
+<text x="380" y="352" class="t t-xs t-b k-fis" text-anchor="middle">la A_J del curso</text>
+<rect x="515" y="50" width="230" height="330" rx="12" class="caja c-red"/>
+<rect x="567.0" y="77" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="599.0" y="77" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="631.0" y="77" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="567.0" y="103" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="599.0" y="103" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="631.0" y="103" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="567.0" y="129" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="599.0" y="129" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="631.0" y="129" width="30" height="24" rx="4" style="fill:var(--accent-soft);stroke:none"/>
+<rect x="663.0" y="155" width="30" height="24" rx="4" style="fill:var(--c-apl-s);stroke:none"/>
+<path d="M564.0 76 Q557.0 128.0 564.0 180" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<path d="M696.0 76 Q703.0 128.0 696.0 180" style="fill:none;stroke:var(--ink);stroke-width:1.6"/>
+<text x="582.0" y="94.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="614.0" y="94.2" class="t t-mono t-s" text-anchor="middle">1</text>
+<text x="646.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="678.0" y="94.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="582.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="614.0" y="120.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="646.0" y="120.2" class="t t-mono t-s" text-anchor="middle">1</text>
+<text x="678.0" y="120.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="582.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="614.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="646.0" y="146.2" class="t t-mono t-s" text-anchor="middle">2</text>
+<text x="678.0" y="146.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="582.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="614.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="646.0" y="172.2" class="t t-mono t-s" text-anchor="middle">0</text>
+<text x="678.0" y="172.2" class="t t-mono t-s" text-anchor="middle">3</text>
+<text x="630" y="214" class="t t-s t-b t-mono" text-anchor="middle">bloques de 2: (3)</text>
+<text x="630" y="244" class="t t-s t-mono" text-anchor="middle">minimal (x − 2)³(x − 3)</text>
+<text x="630" y="270" class="t t-s t-mono" text-anchor="middle">m_g(2) = 1</text>
+<text x="630" y="300" class="t t-xs t-m" text-anchor="middle">rangos de (A − 2I)ᵏ:</text>
+<text x="630" y="320" class="t t-s t-b t-mono" text-anchor="middle">4, 3, 2, 1</text>
+<text x="380" y="404" class="t t-s t-b" text-anchor="middle">Hay tres clases porque 3 se puede partir de tres maneras. Entre clases distintas, ningún P hace B = P⁻¹AP.</text>
+</svg></div><figcaption><b>Tres clases con el mismo característico.</b> <span class="math">A_J</span> es la del medio; los rangos de <span class="math">(A-2I)^k</span> las separan.</figcaption></figure><div class="prose"><p>La tercera es una sorpresa agradable: toda matriz es semejante a su transpuesta.</p></div><div class="enunciado enunciado-corolario" id="c06-transpuesta"><p class="enunciado-t"><b>Corolario 6.16</b> <span class="nombre">(A y la transpuesta)</span></p><p>Toda <span class="math">A\in M_n(\mathbb C)</span> es semejante a <span class="math">A^{\mathsf T}</span>.</p></div><details class="demostracion"><summary>Demostración · <a class="ref" href="#c06-transpuesta">Corolario 6.16</a></summary><p>Sea <span class="math">R_k</span> la matriz de <span class="math">k\times k</span> con unos en la antidiagonal (<span class="math">R_k^2=I</span>). Conjugar <span class="math">N_k</span> con <span class="math">R_k</span> invierte el orden de filas y de columnas: <span class="math">R_kN_kR_k=N_k^{\mathsf T}</span>, y así <span class="math">R_kJ_k(\lambda)R_k=J_k(\lambda)^{\mathsf T}</span>. Si <span class="math">A=PJP^{-1}</span>, entonces <span class="math">A^{\mathsf T}=P^{-\mathsf T}J^{\mathsf T}P^{\mathsf T}</span>, y <span class="math">J^{\mathsf T}</span> es semejante a <span class="math">J</span> bloque a bloque. <span class="math">\blacksquare</span></p><p class="qed" aria-hidden="true">∎</p></details><div class="lab" id="06-lab-5"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Semejantes? Propón dos matrices con el mismo polinomio característico y mira si sus formas de Jordan coinciden</h3></div><p class="hint">Elige una pareja de ejemplo o escribe dos matrices de autovalores enteros. El laboratorio compara polinomios característicos, minimales y formas de Jordan, y dice si son semejantes. El botón <span class="math">B:=A^{\mathsf T}</span> pone la transpuesta.</p><style>
+[id="06-lab-5"] .ala6e-ed{display:inline-grid;grid-template-columns:repeat(var(--nc,2),auto);gap:5px 6px;padding:5px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;align-self:center;vertical-align:middle}
+[id="06-lab-5"] .ala6e-ed input{width:3.2em;font:600 .95rem var(--f-mono);padding:4px 2px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);text-align:center}
+[id="06-lab-5"] .ala6e-fila{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin:6px 0}
+[id="06-lab-5"] .ala6e-fila b{font:700 .85rem var(--f-display);color:var(--muted)}
+[id="06-lab-5"] .ala6e-m{display:inline-grid;gap:3px 5px;padding:6px 10px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);border-radius:10px;max-width:100%;vertical-align:middle}
+[id="06-lab-5"] .ala6e-m span{min-width:2.1em;text-align:center;padding:3px 3px;border-radius:5px;font:600 .88rem var(--f-mono)}
+[id="06-lab-5"] .ala6e-m .ala6e-a{background:var(--accent-soft)}
+[id="06-lab-5"] .ala6e-m .ala6e-b{background:var(--good-soft)}
+[id="06-lab-5"] .ala6e-m .ala6e-x{background:var(--warm-soft);color:var(--warm)}
+[id="06-lab-5"] .ala6e-m .ala6e-z{color:var(--muted);font-weight:400}
+[id="06-lab-5"] .ala6e-m .ala6e-u{color:var(--accent)}
+[id="06-lab-5"] .ala6e-t{font:700 .82rem var(--f-display);color:var(--muted);margin:6px 0 3px}
+[id="06-lab-5"] .ala6e-sc{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:flex-start;overflow-x:auto;max-width:100%}
+[id="06-lab-5"] .readout .big{display:block}
+[id="06-lab-5"] canvas{max-width:100%}
+</style>
+<div class="opciones">
+  <label>Pareja de ejemplo
+    <select id="ala6e-pre">
+      <option value="uno" selected>(2, 2) frente a (2, 1, 1)</option>
+      <option value="dos">La misma matriz, dos bases</option>
+      <option value="tres">A₂ frente a D₂ (3×3)</option>
+      <option value="cuatro">Distinto característico</option>
+    </select></label>
+  <label>Tamaño <select id="ala6e-n"><option value="3">3×3</option><option value="4" selected>4×4</option></select></label>
+</div>
+<div class="ala6e-fila">
+  <div><div class="ala6e-t">A</div><div class="ala6e-ed" id="ala6e-eA" role="group" aria-label="Entradas de la matriz A"></div></div>
+  <div><div class="ala6e-t">B</div><div class="ala6e-ed" id="ala6e-eB" role="group" aria-label="Entradas de la matriz B"></div></div>
+  <div class="btns"><button type="button" id="ala6e-tr">B := Aᵀ</button></div>
+</div>
+<div class="ala6e-sc"><div><div class="ala6e-t">Forma de Jordan de A</div><span id="ala6e-JA"></span></div><div><div class="ala6e-t">Forma de Jordan de B</div><span id="ala6e-JB"></span></div></div>
+<p class="hint">Escribe dos matrices (enteros) con el mismo polinomio característico, o parte de una pareja de ejemplo. El veredicto compara los rangos de (A − λI)ᵏ, es decir, los bloques de Jordan. B := Aᵀ pone la transpuesta: ¿será semejante a A?</p>
+<div class="readout texto" id="ala6e-out" aria-live="polite"></div></div><figure class="fig fig-esquema" id="06-diagrama-9"><div class="lienzo"><svg viewBox="0 0 760 360" role="img" aria-label="Línea de tiempo de la forma de Jordan. En 1858, Arthur Cayley enuncia el teorema que lleva su nombre y el de Hamilton para matrices de tres por tres y menores. En 1870, Camille Jordan publica su Tratado de las sustituciones, donde aparece la forma canónica que lleva su nombre. En 1878, Ferdinand Frobenius da la primera demostración general del teorema de Cayley y Hamilton. En 2009, Awad Al-Mohy y Nicholas Higham publican el algoritmo de escalado y cuadrado que usa SciPy para la exponencial de matrices.">
+<defs><marker id="m06-d9-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="20" y="26" class="t t-xs t-b k-red" text-anchor="start">CUATRO FECHAS: DE CAYLEY A LA EXPONENCIAL DE MATRICES</text>
+<path d="M60 170 L710 170" class="ln" style="stroke:var(--ink);stroke-width:2.5"/>
+<circle cx="110" cy="170" r="9" style="fill:var(--card);stroke:var(--c-red);stroke-width:1.5"/>
+<path d="M110 161 L110 156" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="24" y="70" width="172" height="86" rx="10" class="caja c-red"/>
+<text x="110" y="92" class="t t-b" text-anchor="middle">1858</text>
+<text x="110" y="110" class="t t-s t-b" text-anchor="middle">Arthur Cayley</text>
+<text x="110" y="128" class="t t-xs" text-anchor="middle">enuncia Cayley–Hamilton</text>
+<text x="110" y="144" class="t t-xs t-m" text-anchor="middle">(para 3×3 y menores)</text>
+<circle cx="300" cy="170" r="9" style="fill:var(--card);stroke:var(--c-enl);stroke-width:1.5"/>
+<path d="M300 179 L300 214" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="214" y="214" width="172" height="86" rx="10" class="caja c-enl"/>
+<text x="300" y="236" class="t t-b" text-anchor="middle">1870</text>
+<text x="300" y="254" class="t t-s t-b" text-anchor="middle">Camille Jordan</text>
+<text x="300" y="272" class="t t-xs" text-anchor="middle">Traité des substitutions:</text>
+<text x="300" y="288" class="t t-xs t-m" text-anchor="middle">la forma canónica</text>
+<circle cx="490" cy="170" r="9" style="fill:var(--card);stroke:var(--c-apl);stroke-width:1.5"/>
+<path d="M490 161 L490 156" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="404" y="70" width="172" height="86" rx="10" class="caja c-apl"/>
+<text x="490" y="92" class="t t-b" text-anchor="middle">1878</text>
+<text x="490" y="110" class="t t-s t-b" text-anchor="middle">Ferdinand Frobenius</text>
+<text x="490" y="128" class="t t-xs" text-anchor="middle">primera demostración</text>
+<text x="490" y="144" class="t t-xs t-m" text-anchor="middle">general de Cayley–Hamilton</text>
+<circle cx="660" cy="170" r="9" style="fill:var(--card);stroke:var(--c-fis);stroke-width:1.5"/>
+<path d="M660 179 L660 214" class="ln" style="stroke:var(--muted);stroke-width:1.4"/>
+<rect x="574" y="214" width="172" height="86" rx="10" class="caja c-fis"/>
+<text x="660" y="236" class="t t-b" text-anchor="middle">2009</text>
+<text x="660" y="254" class="t t-s t-b" text-anchor="middle">Al-Mohy y Higham</text>
+<text x="660" y="272" class="t t-xs" text-anchor="middle">escalado y cuadrado:</text>
+<text x="660" y="288" class="t t-xs t-m" text-anchor="middle">la expm de SciPy</text>
+<text x="380" y="334" class="t t-s t-m" text-anchor="middle">El nombre de Jordan quedó en el bloque; el de Cayley y Hamilton, en el teorema del capítulo 4.</text>
+</svg></div><figcaption><b>Cuatro fechas.</b> De Cayley a la exponencial de matrices que se usa hoy.</figcaption></figure><div class="prose"><p>Sobre <span class="math">\mathbb R</span> hay una versión de la forma de Jordan que evita los complejos: un par de autovalores complejos conjugados <span class="math">a\pm bi</span> da un bloque de <span class="math">2\times2</span> real, <span class="math">\begin{pmatrix}a&amp;-b\\b&amp;a\end{pmatrix}</span>, en lugar de dos bloques complejos. Y dos matrices reales semejantes sobre <span class="math">\mathbb C</span> lo son sobre <span class="math">\mathbb R</span>, un hecho que se prueba con la forma canónica racional.</p></div></section>
+<section><h2>Ejercicios</h2><div class="ejercicio" id="c06-ejr-1"><p class="enunciado-t"><b>Ejercicio 6.1</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Escribe <span class="math">J=J_2(3)\oplus J_2(3)\oplus J_1(3)</span> y calcula los rangos de <span class="math">(J-3I)^k</span>, <span class="math">k=0,1,2</span>.</p></div><details class="pista"><summary>Pista</summary><p><span class="math">(J-3I)</span> es la suma directa de <span class="math">N_2,N_2,N_1=(0)</span>. Un <span class="math">N_2</span> tiene rango <span class="math">1</span> y <span class="math">N_2^2=O</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">J-3I</span> tiene un <span class="math">1</span> encima de la diagonal en dos bloques y nada en el otro: rango <span class="math">2</span>. <span class="math">(J-3I)^2=O</span>: rango <span class="math">0</span>. Los rangos son <span class="math">5,2,0</span>. Con la fórmula: bloques de tamaño <span class="math">\ge1</span>: <span class="math">5-2=3</span>; de tamaño <span class="math">\ge2</span>: <span class="math">2-0=2</span>: tres bloques, dos de ellos de tamaño <span class="math">2</span>.</p></details><div class="ejercicio" id="c06-ejr-2"><p class="enunciado-t"><b>Ejercicio 6.2</b> <span class="nivel" aria-label="Dificultad 1 de 3">★☆☆</span></p><p>Una matriz de <span class="math">6\times6</span> con único autovalor <span class="math">\lambda</span> cumple <span class="math">\operatorname{rg}(A-\lambda I)=3</span>, <span class="math">\operatorname{rg}(A-\lambda I)^2=1</span>, <span class="math">\operatorname{rg}(A-\lambda I)^3=0</span>. Halla su forma de Jordan, <span class="math">m_g</span> y el minimal.</p></div><details class="pista"><summary>Pista</summary><p>Usa <span class="math">r_{k-1}-r_k</span> para los bloques de tamaño <span class="math">\ge k</span>, con <span class="math">r_0=6</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Bloques de tamaño <span class="math">\ge1</span>: <span class="math">6-3=3</span>; <span class="math">\ge2</span>: <span class="math">3-1=2</span>; <span class="math">\ge3</span>: <span class="math">1-0=1</span>. Exactos: tamaño <span class="math">1</span>: <span class="math">3-2=1</span>; tamaño <span class="math">2</span>: <span class="math">2-1=1</span>; tamaño <span class="math">3</span>: <span class="math">1</span>. La forma es <span class="math">J_3(\lambda)\oplus J_2(\lambda)\oplus J_1(\lambda)</span>, <span class="math">m_g=3</span> y el minimal es <span class="math">(x-\lambda)^3</span>.</p></details><div class="ejercicio" id="c06-ejr-3"><p class="enunciado-t"><b>Ejercicio 6.3</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Halla la forma de Jordan <span class="math">J</span> y una base de Jordan <span class="math">P</span> de <span class="math">C=\begin{pmatrix}3&amp;1\\-1&amp;1\end{pmatrix}</span>.</p></div><details class="pista"><summary>Pista</summary><p>El característico es <span class="math">(\lambda-2)^2</span>. Mira el rango de <span class="math">C-2I</span> y elige una cabeza fuera del núcleo.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">C-2I=\begin{pmatrix}1&amp;1\\-1&amp;-1\end{pmatrix}</span> tiene rango <span class="math">1</span>: un solo bloque, <span class="math">J_2(2)</span>. El núcleo es <span class="math">\operatorname{gen}\{(1,-1)\}</span>; con <span class="math">\mathbf v=(1,0)</span> se tiene <span class="math">N\mathbf v=(1,-1)</span>, y <span class="math">P=\begin{pmatrix}1&amp;1\\-1&amp;0\end{pmatrix}</span> cumple <span class="math">P^{-1}CP=\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}</span>.</p></details><div class="ejercicio" id="c06-ejr-4"><p class="enunciado-t"><b>Ejercicio 6.4</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Calcula <span class="math">e^{tN}</span> para <span class="math">N=J_3(0)</span> y comprueba que <span class="math">\dfrac{d}{dt}e^{tN}=Ne^{tN}</span>. ¿Qué hace <span class="math">e^{tD}</span> sobre los polinomios si <span class="math">D</span> es la derivada?</p></div><details class="pista"><summary>Pista</summary><p><span class="math">N^3=O</span>, así que la serie tiene tres términos. Para la derivada, <span class="math">D</span> en <span class="math">\mathcal P_3</span> es una cadena <span class="math">J_4(0)</span>.</p></details><details class="solucion"><summary>Solución</summary><p><span class="math">e^{tN}=I+tN+\tfrac{t^2}2N^2=\begin{pmatrix}1&amp;t&amp;t^2/2\\0&amp;1&amp;t\\0&amp;0&amp;1\end{pmatrix}</span>. Derivando cada entrada se obtiene <span class="math">\begin{pmatrix}0&amp;1&amp;t\\0&amp;0&amp;1\\0&amp;0&amp;0\end{pmatrix}=Ne^{tN}</span>. Para la derivada, <span class="math">e^{tD}p(x)=\sum\frac{t^j}{j!}p^{(j)}(x)=p(x+t)</span> (la serie de Taylor): <span class="math">e^{tD}</span> desplaza el polinomio <span class="math">t</span> unidades.</p></details><div class="ejercicio" id="c06-ejr-5"><p class="enunciado-t"><b>Ejercicio 6.5</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Demuestra que <span class="math">A^m\to O</span> si y solo si todos los autovalores de <span class="math">A</span> tienen módulo menor que <span class="math">1</span>. Usa solo <span class="math">J^m</span>.</p></div><details class="pista"><summary>Pista</summary><p>Para <span class="math">\Rightarrow</span> basta un autovector. Para <span class="math">\Leftarrow</span>, acota <span class="math">\binom mj\le m^j</span> y recuerda que <span class="math">m^jr^m\to0</span> si <span class="math">0\le r&lt;1</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Es <a class="ref" href="#c06-convergencia">Corolario 6.14</a>. (<span class="math">\Rightarrow</span>) Si <span class="math">A\mathbf v=\lambda\mathbf v</span>, <span class="math">A^m\mathbf v=\lambda^m\mathbf v\to\mathbf 0</span> obliga a <span class="math">\lvert\lambda\rvert&lt;1</span>. (<span class="math">\Leftarrow</span>) Las entradas de <span class="math">J^m</span> son <span class="math">\binom mj\lambda^{m-j}</span> con <span class="math">j&lt;k</span>, y <span class="math">\bigl\lvert\binom mj\lambda^{m-j}\bigr\rvert\le m^j\lvert\lambda\rvert^{m-j}\to0</span> (si <span class="math">\lambda=0</span> son <span class="math">0</span> para <span class="math">m\ge k</span>). Así <span class="math">J^m\to O</span> y <span class="math">A^m=PJ^mP^{-1}\to O</span>.</p></details><div class="ejercicio" id="c06-ejr-6"><p class="enunciado-t"><b>Ejercicio 6.6</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Sean <span class="math">A=J_2(1)\oplus J_2(1)</span> y <span class="math">B=J_2(1)\oplus J_1(1)\oplus J_1(1)</span>. Comprueba que tienen el mismo característico y el mismo minimal. ¿Son semejantes?</p></div><details class="pista"><summary>Pista</summary><p>Calcula <span class="math">\operatorname{rg}(A-I)</span> y <span class="math">\operatorname{rg}(B-I)</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Los dos tienen característico <span class="math">(\lambda-1)^4</span> y minimal <span class="math">(x-1)^2</span> (el mayor bloque mide <span class="math">2</span> en ambos). Pero <span class="math">\operatorname{rg}(A-I)=2</span> y <span class="math">\operatorname{rg}(B-I)=1</span>, así que <span class="math">m_g(1)=2</span> para <span class="math">A</span> y <span class="math">3</span> para <span class="math">B</span>. Por <a class="ref" href="#c06-clasificacion">Teorema 6.15</a> no son semejantes.</p></details><div class="ejercicio" id="c06-ejr-7"><p class="enunciado-t"><b>Ejercicio 6.7</b> <span class="nivel" aria-label="Dificultad 2 de 3">★★☆</span></p><p>Demuestra que <span class="math">\begin{pmatrix}2&amp;0\\1&amp;2\end{pmatrix}</span> es semejante a <span class="math">J_2(2)</span> y da la matriz que lo muestra.</p></div><details class="pista"><summary>Pista</summary><p>Intercambia el orden de los vectores de la base canónica.</p></details><details class="solucion"><summary>Solución</summary><p>Con <span class="math">R=\begin{pmatrix}0&amp;1\\1&amp;0\end{pmatrix}=R^{-1}</span>: <span class="math">R\begin{pmatrix}2&amp;0\\1&amp;2\end{pmatrix}R=\begin{pmatrix}2&amp;1\\0&amp;2\end{pmatrix}=J_2(2)</span>. Es la base <span class="math">(\mathbf e_2,\mathbf e_1)</span>: el <span class="math">1</span> debajo se convierte en un <span class="math">1</span> encima. Es el caso <span class="math">k=2</span> de <a class="ref" href="#c06-transpuesta">Corolario 6.16</a>.</p></details><div class="ejercicio" id="c06-ejr-8"><p class="enunciado-t"><b>Ejercicio 6.8</b> <span class="nivel" aria-label="Dificultad 3 de 3">★★★</span></p><p>Sea <span class="math">A\in M_n(\mathbb C)</span> con <span class="math">(A-\lambda I)^2=O</span> y <span class="math">\operatorname{rg}(A-\lambda I)=r</span>. Halla su forma de Jordan en función de <span class="math">n</span> y <span class="math">r</span>.</p></div><details class="pista"><summary>Pista</summary><p>Los bloques miden a lo sumo <span class="math">2</span>. Usa <span class="math">r_0=n</span>, <span class="math">r_1=r</span>, <span class="math">r_2=0</span>.</p></details><details class="solucion"><summary>Solución</summary><p>Bloques de tamaño <span class="math">\ge2</span>: <span class="math">r_1-r_2=r</span>. Bloques de tamaño <span class="math">\ge1</span>: <span class="math">n-r</span>. Hay <span class="math">r</span> bloques de tamaño <span class="math">2</span> y <span class="math">(n-r)-r=n-2r</span> de tamaño <span class="math">1</span>, es decir, <span class="math">J_2(\lambda)^{\oplus r}\oplus J_1(\lambda)^{\oplus(n-2r)}</span> (con <span class="math">2r\le n</span>). Para <span class="math">n=4</span>, <span class="math">r=2</span> sale <span class="math">(2,2)</span> y para <span class="math">r=1</span> sale <span class="math">(2,1,1)</span>.</p></details></section>
+<section><h2>Con la IA</h2><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Jordan a mano, con verificación</h3></div><div class="code-copia"><pre><code>Voy a darte una matriz de $4\times4$ con autovalores enteros. Guíame sin darme la respuesta: primero hazme calcular los rangos de $(A-\lambda I)^k$, luego los tamaños de los bloques, luego las cabezas de cadena. Cuando termine, pídeme que compruebe $AP=PJ$ con SymPy, y si falla, ayúdame a encontrar en qué paso me equivoqué.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div><div class="prompt"><div class="prompt-title"><span class="tag">Prompt para la IA</span><h3>Contraejemplos de semejanza</h3></div><div class="code-copia"><pre><code>Dame tres parejas de matrices $A,B$ de $4\times4$ con el mismo polinomio característico y el mismo minimal, de modo que una pareja sea semejante y las otras dos no. No me digas cuál es cuál: pídeme que decida con los rangos de $(A-\lambda I)^k$ y después revisa mi razonamiento. Cuéntame también por qué con $3\times3$ nunca pasa que el característico y el minimal coincidan sin ser semejantes.</code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div></div></section>
+<section><h2>La idea clave</h2><div class="prose"><p>Sobre los complejos, todo operador es semejante a una matriz de bloques de Jordan, única salvo el orden.</p></div></section>
+<section><h2>Pruébate</h2><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cómo es el bloque <span class="math">J_k(\lambda)</span>?</summary><p><span class="math">k\times k</span>, con <span class="math">\lambda</span> en la diagonal, <span class="math">1</span> justo encima y <span class="math">0</span> en el resto.</p></details><details><summary>¿Qué dicen los bloques de un autovalor <span class="math">\lambda</span>?</summary><p>Su número es <span class="math">m_g(\lambda)</span>, la suma de tamaños es <span class="math">m_a(\lambda)</span> y el mayor es el exponente en el minimal.</p></details><details><summary>¿Cómo se sabe cuántos bloques de tamaño al menos <span class="math">k</span> tiene <span class="math">\lambda</span>?</summary><p><span class="math">\operatorname{rg}(A-\lambda I)^{k-1}-\operatorname{rg}(A-\lambda I)^k</span>.</p></details><details><summary>¿Cuál es la entrada <span class="math">(i,i+j)</span> de <span class="math">J_k(\lambda)^m</span>?</summary><p><span class="math">\binom mj\lambda^{m-j}</span>.</p></details><details><summary>¿Cuándo <span class="math">A^m\to O</span>?</summary><p>Cuando todos los autovalores tienen valor absoluto menor que <span class="math">1</span>.</p></details><details><summary>¿Por qué no se calcula la forma de Jordan en punto flotante?</summary><p>Porque cambia de golpe con la menor perturbación: un bloque se rompe y los autovalores se mueven con una raíz de la perturbación.</p></details><details><summary>¿Bastan el característico y el minimal para saber si dos matrices son semejantes?</summary><p>No en general (sí si <span class="math">m_a\le3</span>); hacen falta los rangos de <span class="math">(A-\lambda I)^k</span>.</p></details></div></section>
+<section><h2>Para investigar</h2><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la forma canónica racional (de Frobenius) y por qué existe aunque el polinomio característico no se factorice en <span class="math">\mathbb K</span>?<small>Pista: busca «rational canonical form Frobenius normal form».</small></li><li>¿Qué es el pseudoespectro de una matriz y por qué, para matrices muy lejos de ser normales, los autovalores dicen poco sobre el comportamiento de <span class="math">A^k</span>?<small>Pista: busca «pseudospectra Trefethen Embree».</small></li><li>¿Qué es el número de condición de una matriz diagonalizable y por qué, cerca de un bloque de Jordan, se vuelve enorme?<small>Pista: busca «eigenvector condition number defective matrix».</small></li><li>¿Qué es la forma de Schur y por qué los programas numéricos la prefieren a la de Jordan para calcular funciones de matriz?<small>Pista: busca «Schur decomposition Schur–Parlett algorithm».</small></li></ol></div></section>
+<section><h2>Para saber más</h2><div class="vids"><span>Para saber más</span><a class="vid" href="https://en.wikipedia.org/wiki/Jordan_normal_form" target="_blank" rel="noopener">Jordan normal form <small>definición, ejemplos, unicidad y un apartado histórico, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Generalized_eigenvector" target="_blank" rel="noopener">Generalized eigenvector <small>las cadenas de Jordan y la base que forman, en inglés</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Matrix_exponential" target="_blank" rel="noopener">Matrix exponential <small>propiedades y cálculo con la forma de Jordan, en inglés</small></a><a class="vid" href="https://docs.scipy.org/doc/scipy/reference/generated/scipy.linalg.expm.html" target="_blank" rel="noopener"><code>scipy.linalg.expm</code> <small>la función de SciPy, con la referencia a Al-Mohy y Higham, en inglés</small></a><a class="vid" href="https://docs.sympy.org/latest/modules/matrices/matrices.html" target="_blank" rel="noopener">Matrices en SymPy <small>documentación de <code>jordan_form</code> y de <code>nullspace</code>, en inglés</small></a><a class="vid" href="https://linear.axler.net/" target="_blank" rel="noopener">Linear Algebra Done Right, de Sheldon Axler <small>el libro de texto, de acceso abierto, con la forma de Jordan, en inglés</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve,seg}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mk=(n,m,f)=>Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>f(i,j)));
+  const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+  const ident=n=>mk(n,n,(i,j)=>i===j?fr(1):fr(0));
+  const mmul=(A,B)=>mk(A.length,B[0].length,(i,j)=>{let s=fr(0);for(let k=0;k<B.length;k++)s=s.add(A[i][k].mul(B[k][j]));return s;});
+  const madd=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].add(B[i][j]));
+  const msub=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].sub(B[i][j]));
+  const msc=(c,A)=>A.map(r=>r.map(x=>x.mul(c)));
+  const mpow=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+  const meq=(A,B)=>A.every((r,i)=>r.every((x,j)=>x.n===B[i][j].n&&x.d===B[i][j].d));
+  const mzero=A=>A.every(r=>r.every(x=>x.z()));
+  const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+  const rref=A=>{const R=A.map(r=>r.slice()),n=R.length,m=n?R[0].length:0,piv=[];let r=0;
+    for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!R[i][c].z()){p=i;break;}if(p<0)continue;
+      const t=R[r];R[r]=R[p];R[p]=t;const d=R[r][c];R[r]=R[r].map(x=>x.div(d));
+      for(let i=0;i<n;i++)if(i!==r&&!R[i][c].z()){const f=R[i][c];R[i]=R[i].map((x,j)=>x.sub(f.mul(R[r][j])));}
+      piv.push(c);r++;}
+    return {R,piv};};
+  const rank=A=>A.length?rref(A).piv.length:0;
+  const nullspace=A=>{const m=A[0].length,{R,piv}=rref(A);const L=[];for(let c=0;c<m;c++)if(!piv.includes(c))L.push(c);
+    return L.map(f=>{const v=Array.from({length:m},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+  const inv=A=>{const n=A.length;const {R,piv}=rref(mk(n,2*n,(i,j)=>j<n?A[i][j]:(j-n===i?fr(1):fr(0))));if(piv.length<n||piv[n-1]>=n)return null;return R.map(r=>r.slice(n));};
+  const col=(A,j)=>A.map(r=>r[j]);
+  const apply=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s.add(x.mul(v[k])),fr(0)));
+  const vzero=v=>v.every(x=>x.z());
+  const cols=vs=>mk(vs[0].length,vs.length,(i,j)=>vs[j][i]);
+  const charpoly=A=>{const n=A.length,c=new Array(n+1);c[n]=fr(1);let Mk=mk(n,n,()=>fr(0));
+    for(let k=1;k<=n;k++){Mk=madd(mmul(A,Mk),msc(c[n-k+1],ident(n)));const t=tr(mmul(A,Mk));c[n-k]=t.mul(fr(-1,k));}return c;};
+  const raicesEnteras=c=>{let p=c.slice();const res=[];
+    for(let r=-40;r<=40;r++){let mult=0;
+      while(p.length>1){let v=fr(0);for(let i=p.length-1;i>=0;i--)v=v.mul(fr(r)).add(p[i]);if(!v.z())break;
+        const q=new Array(p.length-1);let b=fr(0);for(let i=p.length-1;i>=1;i--){b=b.mul(fr(r)).add(p[i]);q[i-1]=b;}p=q;mult++;}
+      if(mult)res.push([r,mult]);}
+    return {res,resto:p.length-1};};
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  const facx=(l,e)=>(l===0?'λ':'(λ '+(l<0?'+ ':'− ')+Math.abs(l)+')')+sup(e);
+  const polStr=res=>res.map(([l,e])=>facx(l,e)).join('');
+  // cadenas de Jordan de N (nilpotente sobre el piso de e): devuelve lista de {len,vecs}
+  const cadenasDe=(N,n,e)=>{const Np=[ident(n)];for(let k=1;k<=e;k++)Np[k]=mmul(Np[k-1],N);
+    const K=[[]];for(let k=1;k<=e;k++)K[k]=nullspace(Np[k]);
+    const ch=[];
+    for(let k=e;k>=1;k--){const base=K[k-1].slice();ch.filter(c=>c.len>k).forEach(c=>base.push(c.vecs[c.len-k]));
+      let cur=base.length?rank(base):0;
+      for(const cand of K[k]){const t=rank(base.concat([cand]));if(t>cur){base.push(cand);cur=t;
+        const vs=[cand];for(let j=1;j<k;j++)vs.push(apply(N,vs[j-1]));ch.push({len:k,vecs:vs});}}}
+    return {ch,K};};
+  const jordanDe=A=>{const n=A.length,cp=charpoly(A),{res,resto}=raicesEnteras(cp);
+    if(resto>0)return {ok:false,res,resto,cp};
+    const piezas=res.map(([l,ma])=>{const N=msub(A,msc(fr(l),ident(n)));let Nk=ident(n);const r=[n];let e=0;
+      for(let k=1;k<=n+1;k++){Nk=mmul(Nk,N);r[k]=rank(Nk);if(r[k]===r[k-1]){e=k-1;break;}}
+      const b=[0];for(let k=1;k<=e;k++)b[k]=r[k-1]-r[k];b[e+1]=0;
+      const tam=[];for(let k=e;k>=1;k--)for(let c=0;c<b[k]-b[k+1];c++)tam.push(k);
+      const {ch,K}=cadenasDe(N,n,e);
+      return {l,ma,e,r:r.slice(0,e+2),b,tam,ch,K};});
+    const vecs=[];piezas.forEach(p=>p.ch.forEach(c=>{for(let j=c.len-1;j>=0;j--)vecs.push(c.vecs[j]);}));
+    const P=cols(vecs),Pi=inv(P);
+    return {ok:true,res,cp,piezas,P,Pi,J:Pi?mmul(Pi,mmul(A,P)):null,n};};
+  // fábrica de HTML de matrices
+  const mhtml=(cls,A,cel)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(cel&&cel(i,j,x)?' class="'+cel(i,j,x)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const vhtml=(cls,v)=>mhtml(cls,v.map(x=>[x]));
+  const vtxt=v=>'('+v.map(x=>x.s()).join(', ')+')';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const puntos=(ctx,w,h,tam,titulo)=>{
+    ctx.clearRect(0,0,w,h);
+    const cols=tam.length,filas=tam.length?Math.max.apply(null,tam):0;
+    const colores=[tok('--accent'),tok('--c-apl'),tok('--good'),tok('--warm')];
+    ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textBaseline='middle';
+    if(!cols){ctx.textAlign='center';ctx.fillText('sin bloques',w/2,h/2);return;}
+    const izq=70,cel=Math.max(14,Math.min(34,(w-izq-10)/Math.max(cols,1),(h-36)/Math.max(filas,1)));
+    const base=h-24;
+    ctx.textAlign='right';
+    for(let k=1;k<=filas;k++){const y=base-(k-0.5)*cel;ctx.fillStyle=tok('--muted');ctx.fillText('nivel '+k,izq-12,y);
+      ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(izq-6,y);ctx.lineTo(izq+cols*cel,y);ctx.stroke();}
+    tam.forEach((s,j)=>{const x=izq+(j+0.5)*cel;
+      for(let k=1;k<=s;k++){const y=base-(k-0.5)*cel;
+        if(k>1){ctx.strokeStyle=colores[j%4];ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y+cel);ctx.lineTo(x,y+cel*0.18);ctx.stroke();}
+        dot(ctx,x,y,colores[j%4],Math.min(9,cel*0.3));}
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(String(s),x,base+14);});
+    if(titulo){ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.fillText(titulo,6,10);}
+  };
+  const jordanM=bl=>{const n=bl.reduce((s,b)=>s+b[1],0);const M=mk(n,n,()=>fr(0));let o=0;bl.forEach(([l,s])=>{for(let i=0;i<s;i++){M[o+i][o+i]=fr(l);if(i<s-1)M[o+i][o+i+1]=fr(1);}o+=s;});return M;};
+
+  let n=6,r=[6,2,0,0,0,0,0,0,0];
+  const reparar=()=>{r[0]=n;for(let k=1;k<=n;k++){const lo=k>=2?Math.max(0,2*r[k-1]-r[k-2]):0,hi=r[k-1]>0?r[k-1]-1:0;r[k]=Math.max(lo,Math.min(hi,Math.round(r[k])||0));}};
+  const desdeTam=tam=>{n=tam.reduce((a,b)=>a+b,0);r=[n];for(let k=1;k<=n;k++)r[k]=Math.max(0,r[k-1]-tam.filter(s=>s>=k).length);$('#ala6a-n').value=n;};
+  const tamanos=()=>{const b=[0];for(let k=1;k<=n;k++)b[k]=r[k-1]-r[k];b[n+1]=0;const tam=[];for(let k=n;k>=1;k--)for(let c=0;c<b[k]-b[k+1];c++)tam.push(k);return {b,tam};};
+  let tamActual=[];
+  const dib=canvasWidget($('#ala6a-cv'),w=>(Math.max(2,tamActual.length?tamActual[0]:2)*34+64)/w,(ctx,w,h)=>puntos(ctx,w,h,tamActual,'cada columna = una cadena = un bloque'));
+  function crear(){const c=$('#ala6a-rs');c.innerHTML='';
+    for(let k=1;k<n;k++){const lab=document.createElement('label');lab.innerHTML='rg<sub>'+k+'</sub> ';const e=document.createElement('input');e.type='number';e.min=0;e.max=n;e.step=1;e.style.width='3.6em';e.id='ala6a-r'+k;
+      e.setAttribute('aria-label','rango de (A−λI) elevada a '+k);e.addEventListener('input',()=>{const v=parseInt(e.value,10);if(Number.isFinite(v)){r[k]=v;leer();}});lab.appendChild(e);c.appendChild(lab);}
+    const f=document.createElement('span');f.textContent='rg('+n+') = 0';f.style.color='var(--muted)';c.appendChild(f);}
+  function leer(){
+    reparar();const {b,tam}=tamanos();tamActual=tam;const l=Math.round(parseFloat($('#ala6a-l').value)||0);
+    for(let k=1;k<n;k++){const e=$('#ala6a-r'+k);if(e&&document.activeElement!==e)e.value=r[k];}
+    const M=mk(n,n,()=>fr(0));let o=0;const bi=[];tam.forEach((s,j)=>{for(let i=0;i<s;i++){M[o+i][o+i]=fr(l);if(i<s-1)M[o+i][o+i+1]=fr(1);bi[o+i]=j;}o+=s;});
+    $('#ala6a-J').innerHTML=mhtml('ala6a-m',M,(i,j,x)=>bi[i]===bi[j]?(bi[i]%2?'ala6a-b':'ala6a-a')+(j===i+1?' ala6a-u':''):'ala6a-z');
+    const L=[],e=tam[0],mg_=tam.length;
+    L.push('<span class="big">Bloques de λ = '+(l<0?'−'+(-l):l)+': tamaños '+tam.join(', ')+'  (suman '+n+').</span>');
+    L.push('<span>Rangos rg₀, rg₁, …: '+r.slice(0,n+1).filter((_,k)=>k===0||r[k-1]>0).join(', ')+'.  Bloques de tamaño ≥ k: '+Array.from({length:e},(_,k)=>'k = '+(k+1)+': rg('+k+') − rg('+(k+1)+') = '+b[k+1]).join(';  ')+'.</span>');
+    L.push('<span>Bloques de tamaño exacto k = (de tamaño ≥ k) − (de tamaño ≥ k+1): '+Array.from({length:e},(_,k)=>(k+1)+' → '+(b[k+1]-b[k+2])).join(', ')+'.</span>');
+    L.push('<span class="ok">Hay '+mg_+' bloques: m<sub>g</sub>(λ) = n − rg₁ = '+n+' − '+r[1]+' = '+mg_+'. La multiplicidad algebraica es '+n+'. El bloque mayor mide '+e+': en el minimal aparece (x − '+(l<0?'('+l+')':l)+')'+sup(e)+'.</span>');
+    L.push('<span>'+(e===1?'Todos los bloques miden 1: la pieza es diagonalizable.':'Hay bloques de tamaño mayor que 1: la pieza no es diagonalizable.')+'</span>');
+    $('#ala6a-out').innerHTML=L.join('');dib();}
+  $('#ala6a-n').addEventListener('change',ev=>{n=+ev.target.value;r=[n,Math.floor(n/2)];crear();leer();});
+  $('#ala6a-l').addEventListener('input',leer);
+  const PRE=[['diagonalizable',()=>Array(6).fill(1)],['un solo bloque',()=>[6]],['(3, 2, 1)',()=>[3,2,1]],['(2, 2, 1, 1)',()=>[2,2,1,1]],['(4, 1, 1)',()=>[4,1,1]]];
+  PRE.forEach(([t,f])=>{const bt=document.createElement('button');bt.type='button';bt.textContent=t;bt.addEventListener('click',()=>{desdeTam(f());crear();leer();});$('#ala6a-bs').appendChild(bt);});
+  crear();leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve,seg}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mk=(n,m,f)=>Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>f(i,j)));
+  const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+  const ident=n=>mk(n,n,(i,j)=>i===j?fr(1):fr(0));
+  const mmul=(A,B)=>mk(A.length,B[0].length,(i,j)=>{let s=fr(0);for(let k=0;k<B.length;k++)s=s.add(A[i][k].mul(B[k][j]));return s;});
+  const madd=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].add(B[i][j]));
+  const msub=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].sub(B[i][j]));
+  const msc=(c,A)=>A.map(r=>r.map(x=>x.mul(c)));
+  const mpow=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+  const meq=(A,B)=>A.every((r,i)=>r.every((x,j)=>x.n===B[i][j].n&&x.d===B[i][j].d));
+  const mzero=A=>A.every(r=>r.every(x=>x.z()));
+  const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+  const rref=A=>{const R=A.map(r=>r.slice()),n=R.length,m=n?R[0].length:0,piv=[];let r=0;
+    for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!R[i][c].z()){p=i;break;}if(p<0)continue;
+      const t=R[r];R[r]=R[p];R[p]=t;const d=R[r][c];R[r]=R[r].map(x=>x.div(d));
+      for(let i=0;i<n;i++)if(i!==r&&!R[i][c].z()){const f=R[i][c];R[i]=R[i].map((x,j)=>x.sub(f.mul(R[r][j])));}
+      piv.push(c);r++;}
+    return {R,piv};};
+  const rank=A=>A.length?rref(A).piv.length:0;
+  const nullspace=A=>{const m=A[0].length,{R,piv}=rref(A);const L=[];for(let c=0;c<m;c++)if(!piv.includes(c))L.push(c);
+    return L.map(f=>{const v=Array.from({length:m},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+  const inv=A=>{const n=A.length;const {R,piv}=rref(mk(n,2*n,(i,j)=>j<n?A[i][j]:(j-n===i?fr(1):fr(0))));if(piv.length<n||piv[n-1]>=n)return null;return R.map(r=>r.slice(n));};
+  const col=(A,j)=>A.map(r=>r[j]);
+  const apply=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s.add(x.mul(v[k])),fr(0)));
+  const vzero=v=>v.every(x=>x.z());
+  const cols=vs=>mk(vs[0].length,vs.length,(i,j)=>vs[j][i]);
+  const charpoly=A=>{const n=A.length,c=new Array(n+1);c[n]=fr(1);let Mk=mk(n,n,()=>fr(0));
+    for(let k=1;k<=n;k++){Mk=madd(mmul(A,Mk),msc(c[n-k+1],ident(n)));const t=tr(mmul(A,Mk));c[n-k]=t.mul(fr(-1,k));}return c;};
+  const raicesEnteras=c=>{let p=c.slice();const res=[];
+    for(let r=-40;r<=40;r++){let mult=0;
+      while(p.length>1){let v=fr(0);for(let i=p.length-1;i>=0;i--)v=v.mul(fr(r)).add(p[i]);if(!v.z())break;
+        const q=new Array(p.length-1);let b=fr(0);for(let i=p.length-1;i>=1;i--){b=b.mul(fr(r)).add(p[i]);q[i-1]=b;}p=q;mult++;}
+      if(mult)res.push([r,mult]);}
+    return {res,resto:p.length-1};};
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  const facx=(l,e)=>(l===0?'λ':'(λ '+(l<0?'+ ':'− ')+Math.abs(l)+')')+sup(e);
+  const polStr=res=>res.map(([l,e])=>facx(l,e)).join('');
+  // cadenas de Jordan de N (nilpotente sobre el piso de e): devuelve lista de {len,vecs}
+  const cadenasDe=(N,n,e)=>{const Np=[ident(n)];for(let k=1;k<=e;k++)Np[k]=mmul(Np[k-1],N);
+    const K=[[]];for(let k=1;k<=e;k++)K[k]=nullspace(Np[k]);
+    const ch=[];
+    for(let k=e;k>=1;k--){const base=K[k-1].slice();ch.filter(c=>c.len>k).forEach(c=>base.push(c.vecs[c.len-k]));
+      let cur=base.length?rank(base):0;
+      for(const cand of K[k]){const t=rank(base.concat([cand]));if(t>cur){base.push(cand);cur=t;
+        const vs=[cand];for(let j=1;j<k;j++)vs.push(apply(N,vs[j-1]));ch.push({len:k,vecs:vs});}}}
+    return {ch,K};};
+  const jordanDe=A=>{const n=A.length,cp=charpoly(A),{res,resto}=raicesEnteras(cp);
+    if(resto>0)return {ok:false,res,resto,cp};
+    const piezas=res.map(([l,ma])=>{const N=msub(A,msc(fr(l),ident(n)));let Nk=ident(n);const r=[n];let e=0;
+      for(let k=1;k<=n+1;k++){Nk=mmul(Nk,N);r[k]=rank(Nk);if(r[k]===r[k-1]){e=k-1;break;}}
+      const b=[0];for(let k=1;k<=e;k++)b[k]=r[k-1]-r[k];b[e+1]=0;
+      const tam=[];for(let k=e;k>=1;k--)for(let c=0;c<b[k]-b[k+1];c++)tam.push(k);
+      const {ch,K}=cadenasDe(N,n,e);
+      return {l,ma,e,r:r.slice(0,e+2),b,tam,ch,K};});
+    const vecs=[];piezas.forEach(p=>p.ch.forEach(c=>{for(let j=c.len-1;j>=0;j--)vecs.push(c.vecs[j]);}));
+    const P=cols(vecs),Pi=inv(P);
+    return {ok:true,res,cp,piezas,P,Pi,J:Pi?mmul(Pi,mmul(A,P)):null,n};};
+  // fábrica de HTML de matrices
+  const mhtml=(cls,A,cel)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(cel&&cel(i,j,x)?' class="'+cel(i,j,x)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const vhtml=(cls,v)=>mhtml(cls,v.map(x=>[x]));
+  const vtxt=v=>'('+v.map(x=>x.s()).join(', ')+')';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const editor=(host,n,m,vals,onch,lim)=>{host.innerHTML='';host.style.setProperty('--nc',m);const inp=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){const e=document.createElement('input');e.type='number';e.step='1';e.min=-lim;e.max=lim;e.value=vals[i][j];e.setAttribute('aria-label','entrada de la fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=Math.round(parseFloat(e.value));if(Number.isFinite(v)){vals[i][j]=Math.max(-lim,Math.min(lim,v));onch();}});host.appendChild(e);inp.push(e);}
+    return {set(v){for(let i=0;i<n;i++)for(let j=0;j<m;j++){const e=inp[i*m+j];if(document.activeElement!==e)e.value=v[i][j];}}};};
+  const puntos=(ctx,w,h,tam,titulo)=>{
+    ctx.clearRect(0,0,w,h);
+    const cols=tam.length,filas=tam.length?Math.max.apply(null,tam):0;
+    const colores=[tok('--accent'),tok('--c-apl'),tok('--good'),tok('--warm')];
+    ctx.font='12px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textBaseline='middle';
+    if(!cols){ctx.textAlign='center';ctx.fillText('sin bloques',w/2,h/2);return;}
+    const izq=70,cel=Math.max(14,Math.min(34,(w-izq-10)/Math.max(cols,1),(h-36)/Math.max(filas,1)));
+    const base=h-24;
+    ctx.textAlign='right';
+    for(let k=1;k<=filas;k++){const y=base-(k-0.5)*cel;ctx.fillStyle=tok('--muted');ctx.fillText('nivel '+k,izq-12,y);
+      ctx.strokeStyle=tok('--grid');ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(izq-6,y);ctx.lineTo(izq+cols*cel,y);ctx.stroke();}
+    tam.forEach((s,j)=>{const x=izq+(j+0.5)*cel;
+      for(let k=1;k<=s;k++){const y=base-(k-0.5)*cel;
+        if(k>1){ctx.strokeStyle=colores[j%4];ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x,y+cel);ctx.lineTo(x,y+cel*0.18);ctx.stroke();}
+        dot(ctx,x,y,colores[j%4],Math.min(9,cel*0.3));}
+      ctx.fillStyle=tok('--muted');ctx.textAlign='center';ctx.fillText(String(s),x,base+14);});
+    if(titulo){ctx.textAlign='left';ctx.fillStyle=tok('--muted');ctx.fillText(titulo,6,10);}
+  };
+  const jordanM=bl=>{const n=bl.reduce((s,b)=>s+b[1],0);const M=mk(n,n,()=>fr(0));let o=0;bl.forEach(([l,s])=>{for(let i=0;i<s;i++){M[o+i][o+i]=fr(l);if(i<s-1)M[o+i][o+i+1]=fr(1);}o+=s;});return M;};
+
+  const PRE={aj:[[2,1,-1,1],[0,2,0,0],[0,0,2,1],[0,0,0,3]],a2:[[2,1,0],[0,2,0],[0,0,3]],j3:[[2,1,0],[0,2,1],[0,0,2]],dd:null,ch:null};
+  const Q=fm([[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]]);
+  const disf=(bl)=>{const Jm=jordanM(bl);return mmul(Q,mmul(Jm,inv(Q))).map(r=>r.map(x=>x.n));};
+  PRE.dd=disf([[1,2],[3,2]]);PRE.ch=disf([[1,3],[1,1]]);
+  let n=4,Av=PRE.aj.map(r=>r.slice()),paso=1,ed=null,jd=null,li=0,tamAct=[];
+  const dib=canvasWidget($('#ala6c-cv'),w=>(Math.max(2,tamAct.length?tamAct[0]:2)*34+64)/w,(ctx,w,h)=>puntos(ctx,w,h,tamAct,'autovalor elegido'));
+  const sg=l=>l<0?'−'+(-l):String(l);
+  function leer(){
+    jd=jordanDe(fm(Av));const L=[];
+    document.querySelectorAll('#ala6c-pasos button').forEach(b=>b.classList.toggle('primary',+b.dataset.p===paso));
+    if(!jd.ok){$('#ala6c-mats').innerHTML='';$('#ala6c-lam').innerHTML='';tamAct=[];$('#ala6c-out').innerHTML='<span class="warn">El polinomio característico tiene un factor de grado '+jd.resto+' sin raíces enteras: este laboratorio trabaja con autovalores enteros.</span>';dib();return;}
+    if(!jd.Pi){$('#ala6c-out').innerHTML='<span class="warn">La base construida es singular (no debería pasar).</span>';return;}
+    const sel=$('#ala6c-lam');if(sel.options.length!==jd.piezas.length||[...sel.options].some((o,i)=>+o.value!==jd.piezas[i].l)){sel.innerHTML=jd.piezas.map(p=>'<option value="'+p.l+'">λ = '+sg(p.l)+'</option>').join('');li=Math.min(li,jd.piezas.length-1);}
+    li=Math.max(0,jd.piezas.findIndex(p=>p.l===+sel.value));if(li<0)li=0;sel.value=jd.piezas[li].l;
+    const p=jd.piezas[li];tamAct=p.tam;
+    L.push('<span class="big">Polinomio característico (salvo el signo): '+polStr(jd.res)+'. Trabajamos con λ = '+sg(p.l)+', de multiplicidad algebraica '+p.ma+'.</span>');
+    L.push('<span><b>Paso 1.</b> Rangos de (A − '+(p.l<0?'('+p.l+')':p.l)+'I)ᵏ: '+p.r.slice(0,p.e+1).map((x,k)=>'k = '+k+' → '+x).join(';  ')+'. Los núcleos tienen dimensión '+p.r.slice(0,p.e+1).map(x=>n-x).join(', ')+' y se estabilizan en '+p.ma+' = m<sub>a</sub> con k = '+p.e+'. Bloques de tamaño ≥ k: '+p.b.slice(1,p.e+1).join(', ')+'. Tamaños: '+p.tam.join(', ')+'.</span>');
+    if(paso>=2){
+      L.push('<span><b>Paso 2.</b> Cabezas de cadena, de arriba hacia abajo: '+p.ch.map(c=>'v = '+vtxt(c.vecs[0])+' (longitud '+c.len+'): '+c.vecs.map((v,j)=>(j?'N'+(j>1?sup(j):''):'v')+' = '+vtxt(v)).join(', ')).join(' ·  ')+'. Cada cabeza está en ker Nᵏ pero fuera de lo que ya cubren las cadenas más largas y de ker Nᵏ⁻¹.</span>');}
+    let mats='';
+    if(paso>=3){
+      const colCad=[];jd.piezas.forEach((q,qi)=>q.ch.forEach((c,ci)=>{for(let j=0;j<c.len;j++)colCad.push(colCad.length?0:0);}));
+      const cb=[];let id=0;jd.piezas.forEach(q=>q.ch.forEach(c=>{for(let j=0;j<c.len;j++)cb.push(id);id++;}));
+      mats='<div><div class="ala6c-t">P (columnas = cadenas, de la cola a la cabeza)</div>'+mhtml('ala6c-m',jd.P,(i,j,x)=>cb[j]%2?'ala6c-b':'ala6c-a')+'</div><div><div class="ala6c-t">J = P⁻¹AP</div>'+mhtml('ala6c-m',jd.J,(i,j,x)=>cb[i]===cb[j]?(cb[i]%2?'ala6c-b':'ala6c-a')+(j===i+1?' ala6c-u':''):'ala6c-z')+'</div>';
+      const ok=meq(mmul(fm(Av),jd.P),mmul(jd.P,jd.J));
+      L.push('<span class="ok"><b>Paso 3.</b> '+(ok?'Se comprueba A·P = P·J, es decir, P⁻¹AP = J. ':'')+'La forma de Jordan tiene '+jd.piezas.reduce((s,q)=>s+q.tam.length,0)+' bloques: '+jd.piezas.map(q=>q.tam.map(s=>'J'+['','₁','₂','₃','₄'][s]+'('+sg(q.l)+')').join(' ⊕ ')).join(' ⊕ ')+'. Los colores agrupan las columnas de cada cadena.</span>');}
+    $('#ala6c-mats').innerHTML=mats;$('#ala6c-out').innerHTML=L.join('');dib();ed&&ed.set(Av);}
+  const montar=()=>{ed=editor($('#ala6c-ed'),n,n,Av,leer,9);};
+  document.querySelectorAll('#ala6c-pasos button').forEach(b=>b.addEventListener('click',()=>{paso=+b.dataset.p;leer();}));
+  $('#ala6c-lam').addEventListener('change',leer);
+  $('#ala6c-pre').addEventListener('change',ev=>{const M=PRE[ev.target.value];n=M.length;Av=M.map(r=>r.slice());$('#ala6c-n').value=n;montar();leer();});
+  $('#ala6c-n').addEventListener('change',ev=>{const m=+ev.target.value;Av=Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>i<n&&j<n?Av[i][j]:(i===j?1:0)));n=m;montar();leer();});
+  montar();leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve,seg}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mk=(n,m,f)=>Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>f(i,j)));
+  const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+  const ident=n=>mk(n,n,(i,j)=>i===j?fr(1):fr(0));
+  const mmul=(A,B)=>mk(A.length,B[0].length,(i,j)=>{let s=fr(0);for(let k=0;k<B.length;k++)s=s.add(A[i][k].mul(B[k][j]));return s;});
+  const madd=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].add(B[i][j]));
+  const msub=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].sub(B[i][j]));
+  const msc=(c,A)=>A.map(r=>r.map(x=>x.mul(c)));
+  const mpow=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+  const meq=(A,B)=>A.every((r,i)=>r.every((x,j)=>x.n===B[i][j].n&&x.d===B[i][j].d));
+  const mzero=A=>A.every(r=>r.every(x=>x.z()));
+  const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+  const rref=A=>{const R=A.map(r=>r.slice()),n=R.length,m=n?R[0].length:0,piv=[];let r=0;
+    for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!R[i][c].z()){p=i;break;}if(p<0)continue;
+      const t=R[r];R[r]=R[p];R[p]=t;const d=R[r][c];R[r]=R[r].map(x=>x.div(d));
+      for(let i=0;i<n;i++)if(i!==r&&!R[i][c].z()){const f=R[i][c];R[i]=R[i].map((x,j)=>x.sub(f.mul(R[r][j])));}
+      piv.push(c);r++;}
+    return {R,piv};};
+  const rank=A=>A.length?rref(A).piv.length:0;
+  const nullspace=A=>{const m=A[0].length,{R,piv}=rref(A);const L=[];for(let c=0;c<m;c++)if(!piv.includes(c))L.push(c);
+    return L.map(f=>{const v=Array.from({length:m},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+  const inv=A=>{const n=A.length;const {R,piv}=rref(mk(n,2*n,(i,j)=>j<n?A[i][j]:(j-n===i?fr(1):fr(0))));if(piv.length<n||piv[n-1]>=n)return null;return R.map(r=>r.slice(n));};
+  const col=(A,j)=>A.map(r=>r[j]);
+  const apply=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s.add(x.mul(v[k])),fr(0)));
+  const vzero=v=>v.every(x=>x.z());
+  const cols=vs=>mk(vs[0].length,vs.length,(i,j)=>vs[j][i]);
+  const charpoly=A=>{const n=A.length,c=new Array(n+1);c[n]=fr(1);let Mk=mk(n,n,()=>fr(0));
+    for(let k=1;k<=n;k++){Mk=madd(mmul(A,Mk),msc(c[n-k+1],ident(n)));const t=tr(mmul(A,Mk));c[n-k]=t.mul(fr(-1,k));}return c;};
+  const raicesEnteras=c=>{let p=c.slice();const res=[];
+    for(let r=-40;r<=40;r++){let mult=0;
+      while(p.length>1){let v=fr(0);for(let i=p.length-1;i>=0;i--)v=v.mul(fr(r)).add(p[i]);if(!v.z())break;
+        const q=new Array(p.length-1);let b=fr(0);for(let i=p.length-1;i>=1;i--){b=b.mul(fr(r)).add(p[i]);q[i-1]=b;}p=q;mult++;}
+      if(mult)res.push([r,mult]);}
+    return {res,resto:p.length-1};};
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  const facx=(l,e)=>(l===0?'λ':'(λ '+(l<0?'+ ':'− ')+Math.abs(l)+')')+sup(e);
+  const polStr=res=>res.map(([l,e])=>facx(l,e)).join('');
+  // cadenas de Jordan de N (nilpotente sobre el piso de e): devuelve lista de {len,vecs}
+  const cadenasDe=(N,n,e)=>{const Np=[ident(n)];for(let k=1;k<=e;k++)Np[k]=mmul(Np[k-1],N);
+    const K=[[]];for(let k=1;k<=e;k++)K[k]=nullspace(Np[k]);
+    const ch=[];
+    for(let k=e;k>=1;k--){const base=K[k-1].slice();ch.filter(c=>c.len>k).forEach(c=>base.push(c.vecs[c.len-k]));
+      let cur=base.length?rank(base):0;
+      for(const cand of K[k]){const t=rank(base.concat([cand]));if(t>cur){base.push(cand);cur=t;
+        const vs=[cand];for(let j=1;j<k;j++)vs.push(apply(N,vs[j-1]));ch.push({len:k,vecs:vs});}}}
+    return {ch,K};};
+  const jordanDe=A=>{const n=A.length,cp=charpoly(A),{res,resto}=raicesEnteras(cp);
+    if(resto>0)return {ok:false,res,resto,cp};
+    const piezas=res.map(([l,ma])=>{const N=msub(A,msc(fr(l),ident(n)));let Nk=ident(n);const r=[n];let e=0;
+      for(let k=1;k<=n+1;k++){Nk=mmul(Nk,N);r[k]=rank(Nk);if(r[k]===r[k-1]){e=k-1;break;}}
+      const b=[0];for(let k=1;k<=e;k++)b[k]=r[k-1]-r[k];b[e+1]=0;
+      const tam=[];for(let k=e;k>=1;k--)for(let c=0;c<b[k]-b[k+1];c++)tam.push(k);
+      const {ch,K}=cadenasDe(N,n,e);
+      return {l,ma,e,r:r.slice(0,e+2),b,tam,ch,K};});
+    const vecs=[];piezas.forEach(p=>p.ch.forEach(c=>{for(let j=c.len-1;j>=0;j--)vecs.push(c.vecs[j]);}));
+    const P=cols(vecs),Pi=inv(P);
+    return {ok:true,res,cp,piezas,P,Pi,J:Pi?mmul(Pi,mmul(A,P)):null,n};};
+  // fábrica de HTML de matrices
+  const mhtml=(cls,A,cel)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(cel&&cel(i,j,x)?' class="'+cel(i,j,x)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const vhtml=(cls,v)=>mhtml(cls,v.map(x=>[x]));
+  const vtxt=v=>'('+v.map(x=>x.s()).join(', ')+')';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  const col4=['--accent','--c-apl','--good','--warm'];
+  const bin=(k,j)=>{if(j>k)return 0;let r=1;for(let i=1;i<=j;i++)r=r*(k-j+i)/i;return r;};
+  const ent=(l,k,j)=>j>k?0:bin(k,j)*Math.pow(l,k-j);
+  let l=0.9,s=3,k=6,lg=true;
+  const sup2=['','','²','³'];
+  const dib=canvasWidget($('#ala6b-cv'),w=>w<520?0.85:0.5,(ctx,w,h)=>{
+    const K=30;let lo=Infinity,hi=-Infinity;
+    for(let j=0;j<s;j++)for(let x=0;x<=K;x++){const v=Math.abs(ent(l,x,j));if(v>0){lo=Math.min(lo,Math.log10(v));hi=Math.max(hi,Math.log10(v));}}
+    if(!isFinite(hi)){hi=1;lo=-1;}
+    const y1=lg?Math.ceil(hi+0.2):Math.max(hi>=0?Math.pow(10,hi)*1.08:1,1e-9),y0=lg?Math.max(Math.floor(lo-0.2),y1-14):0;
+    const F=frame(ctx,w,h,{x0:0,x1:K,y0:y0,y1:Math.max(y1,y0+1),sx:5,etiqueta:coma});
+    const Y=v=>lg?(v>0?Math.log10(v):null):v;
+    for(let j=0;j<s;j++){const c=tok(col4[j]);ctx.strokeStyle=c;ctx.lineWidth=2.2;ctx.setLineDash([]);F.clip();ctx.beginPath();let pen=false;
+      for(let x=0;x<=K;x++){const v=Y(Math.abs(ent(l,x,j)));if(v===null){pen=false;continue;}const px=F.X(x),py=F.Y(v);pen?ctx.lineTo(px,py):ctx.moveTo(px,py);pen=true;}ctx.stroke();
+      for(let x=0;x<=K;x++){const v=Y(Math.abs(ent(l,x,j)));if(v!==null)dot(ctx,F.X(x),F.Y(v),c,x===k?6:2.2);}ctx.restore();}
+    ctx.strokeStyle=tok('--muted');ctx.setLineDash([3,4]);ctx.lineWidth=1.2;ctx.beginPath();ctx.moveTo(F.X(k),F.p.t);ctx.lineTo(F.X(k),F.p.t+F.ph);ctx.stroke();ctx.setLineDash([]);
+    ctx.font='11px '+tok('--f-mono');ctx.fillStyle=tok('--muted');ctx.textAlign='left';ctx.textBaseline='top';ctx.fillText('eje horizontal: k   ·   '+(lg?'eje vertical: log₁₀ |entrada|':'eje vertical: |entrada|'),F.p.l+4,F.p.t+2);
+  });
+  function leer(){
+    $('#ala6b-l-o').textContent=dec(l,2);$('#ala6b-k-o').textContent=k;
+    const M=mk(s,s,(i,j)=>({v:j<i?0:ent(l,k,j-i)}));
+    $('#ala6b-M').innerHTML=mhtml('ala6b-m',M.map(r=>r.map(x=>({s:()=>dec(x.v,3),z:()=>x.v===0,v:x.v}))),(i,j,x)=>x.v===0?'ala6b-z':(j===i?'ala6b-a':'ala6b-b'));
+    // comprobación contra el producto repetido
+    let P=Array.from({length:s},(_,i)=>Array.from({length:s},(_,j)=>i===j?1:0));const J=Array.from({length:s},(_,i)=>Array.from({length:s},(_,j)=>i===j?l:(j===i+1?1:0)));
+    for(let t=0;t<k;t++)P=P.map((r,i)=>r.map((_,j)=>J[0].reduce((acc,_,m)=>acc+r[m]*J[m][j],0)));
+    let dif=0;for(let i=0;i<s;i++)for(let j=0;j<s;j++)dif=Math.max(dif,Math.abs(P[i][j]-M[i][j].v)/(1+Math.abs(P[i][j])));
+    const L=[];
+    L.push('<span class="big">Primera fila de J'+(k===1?'':sup(k))+': '+Array.from({length:s},(_,j)=>dec(ent(l,k,j),3)).join(',  ')+'</span>');
+    L.push('<span>Son λᵏ, k·λ^(k−1)'+(s>2?', C(k, 2)·λ^(k−2)':'')+(s>3?', C(k, 3)·λ^(k−3)':'')+', con k = '+k+'. '+(dif<1e-9?'Coincide con multiplicar J por sí misma '+k+' veces.':'(diferencia numérica '+dif.toExponential(1)+')')+'</span>');
+    const peak=(j)=>{let b=0,bv=-1;for(let x=0;x<=30;x++){const v=Math.abs(ent(l,x,j));if(v>bv){bv=v;b=x;}}return b;};
+    if(Math.abs(l)<1&&l!==0)L.push('<span class="ok">|λ| &lt; 1: todas las entradas terminan en 0. La de la posición (1, 2) llega a su máximo en k = '+peak(1)+' y después cae, aunque tenga el factor k.</span>');
+    else if(Math.abs(l)===1)L.push('<span class="warn">|λ| = 1: la diagonal se queda en 1, pero las entradas fuera de la diagonal crecen como polinomios en k (k, k²/2, …): J'+sup(k)+' no converge ni se queda acotada.</span>');
+    else if(l===0)L.push('<span class="ok">λ = 0: el bloque es nilpotente y J'+sup(s)+' = O; con k ≥ '+s+' todo vale 0.</span>');
+    else L.push('<span class="warn">|λ| &gt; 1: todas las entradas crecen; el factor polinomial solo agrega velocidad.</span>');
+    $('#ala6b-lg').innerHTML=Array.from({length:s},(_,j)=>'<span><i style="background:var('+col4[j]+')"></i>'+(j===0?'λᵏ (la diagonal)':'entrada a '+j+' lugar'+(j>1?'es':'')+' de la diagonal')+'</span>').join('');
+    $('#ala6b-out').innerHTML=L.join('');dib();}
+  $('#ala6b-l').addEventListener('input',ev=>{l=Math.round(+ev.target.value*100)/100;leer();});
+  $('#ala6b-s').addEventListener('change',ev=>{s=+ev.target.value;leer();});
+  $('#ala6b-k').addEventListener('input',ev=>{k=+ev.target.value;leer();});
+  $('#ala6b-log').addEventListener('change',ev=>{lg=ev.target.checked;leer();});
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve,seg}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mk=(n,m,f)=>Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>f(i,j)));
+  const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+  const ident=n=>mk(n,n,(i,j)=>i===j?fr(1):fr(0));
+  const mmul=(A,B)=>mk(A.length,B[0].length,(i,j)=>{let s=fr(0);for(let k=0;k<B.length;k++)s=s.add(A[i][k].mul(B[k][j]));return s;});
+  const madd=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].add(B[i][j]));
+  const msub=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].sub(B[i][j]));
+  const msc=(c,A)=>A.map(r=>r.map(x=>x.mul(c)));
+  const mpow=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+  const meq=(A,B)=>A.every((r,i)=>r.every((x,j)=>x.n===B[i][j].n&&x.d===B[i][j].d));
+  const mzero=A=>A.every(r=>r.every(x=>x.z()));
+  const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+  const rref=A=>{const R=A.map(r=>r.slice()),n=R.length,m=n?R[0].length:0,piv=[];let r=0;
+    for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!R[i][c].z()){p=i;break;}if(p<0)continue;
+      const t=R[r];R[r]=R[p];R[p]=t;const d=R[r][c];R[r]=R[r].map(x=>x.div(d));
+      for(let i=0;i<n;i++)if(i!==r&&!R[i][c].z()){const f=R[i][c];R[i]=R[i].map((x,j)=>x.sub(f.mul(R[r][j])));}
+      piv.push(c);r++;}
+    return {R,piv};};
+  const rank=A=>A.length?rref(A).piv.length:0;
+  const nullspace=A=>{const m=A[0].length,{R,piv}=rref(A);const L=[];for(let c=0;c<m;c++)if(!piv.includes(c))L.push(c);
+    return L.map(f=>{const v=Array.from({length:m},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+  const inv=A=>{const n=A.length;const {R,piv}=rref(mk(n,2*n,(i,j)=>j<n?A[i][j]:(j-n===i?fr(1):fr(0))));if(piv.length<n||piv[n-1]>=n)return null;return R.map(r=>r.slice(n));};
+  const col=(A,j)=>A.map(r=>r[j]);
+  const apply=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s.add(x.mul(v[k])),fr(0)));
+  const vzero=v=>v.every(x=>x.z());
+  const cols=vs=>mk(vs[0].length,vs.length,(i,j)=>vs[j][i]);
+  const charpoly=A=>{const n=A.length,c=new Array(n+1);c[n]=fr(1);let Mk=mk(n,n,()=>fr(0));
+    for(let k=1;k<=n;k++){Mk=madd(mmul(A,Mk),msc(c[n-k+1],ident(n)));const t=tr(mmul(A,Mk));c[n-k]=t.mul(fr(-1,k));}return c;};
+  const raicesEnteras=c=>{let p=c.slice();const res=[];
+    for(let r=-40;r<=40;r++){let mult=0;
+      while(p.length>1){let v=fr(0);for(let i=p.length-1;i>=0;i--)v=v.mul(fr(r)).add(p[i]);if(!v.z())break;
+        const q=new Array(p.length-1);let b=fr(0);for(let i=p.length-1;i>=1;i--){b=b.mul(fr(r)).add(p[i]);q[i-1]=b;}p=q;mult++;}
+      if(mult)res.push([r,mult]);}
+    return {res,resto:p.length-1};};
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  const facx=(l,e)=>(l===0?'λ':'(λ '+(l<0?'+ ':'− ')+Math.abs(l)+')')+sup(e);
+  const polStr=res=>res.map(([l,e])=>facx(l,e)).join('');
+  // cadenas de Jordan de N (nilpotente sobre el piso de e): devuelve lista de {len,vecs}
+  const cadenasDe=(N,n,e)=>{const Np=[ident(n)];for(let k=1;k<=e;k++)Np[k]=mmul(Np[k-1],N);
+    const K=[[]];for(let k=1;k<=e;k++)K[k]=nullspace(Np[k]);
+    const ch=[];
+    for(let k=e;k>=1;k--){const base=K[k-1].slice();ch.filter(c=>c.len>k).forEach(c=>base.push(c.vecs[c.len-k]));
+      let cur=base.length?rank(base):0;
+      for(const cand of K[k]){const t=rank(base.concat([cand]));if(t>cur){base.push(cand);cur=t;
+        const vs=[cand];for(let j=1;j<k;j++)vs.push(apply(N,vs[j-1]));ch.push({len:k,vecs:vs});}}}
+    return {ch,K};};
+  const jordanDe=A=>{const n=A.length,cp=charpoly(A),{res,resto}=raicesEnteras(cp);
+    if(resto>0)return {ok:false,res,resto,cp};
+    const piezas=res.map(([l,ma])=>{const N=msub(A,msc(fr(l),ident(n)));let Nk=ident(n);const r=[n];let e=0;
+      for(let k=1;k<=n+1;k++){Nk=mmul(Nk,N);r[k]=rank(Nk);if(r[k]===r[k-1]){e=k-1;break;}}
+      const b=[0];for(let k=1;k<=e;k++)b[k]=r[k-1]-r[k];b[e+1]=0;
+      const tam=[];for(let k=e;k>=1;k--)for(let c=0;c<b[k]-b[k+1];c++)tam.push(k);
+      const {ch,K}=cadenasDe(N,n,e);
+      return {l,ma,e,r:r.slice(0,e+2),b,tam,ch,K};});
+    const vecs=[];piezas.forEach(p=>p.ch.forEach(c=>{for(let j=c.len-1;j>=0;j--)vecs.push(c.vecs[j]);}));
+    const P=cols(vecs),Pi=inv(P);
+    return {ok:true,res,cp,piezas,P,Pi,J:Pi?mmul(Pi,mmul(A,P)):null,n};};
+  // fábrica de HTML de matrices
+  const mhtml=(cls,A,cel)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(cel&&cel(i,j,x)?' class="'+cel(i,j,x)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const vhtml=(cls,v)=>mhtml(cls,v.map(x=>[x]));
+  const vtxt=v=>'('+v.map(x=>x.s()).join(', ')+')';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+
+  let l=-0.4,t=1.5,x0=0.5,y0=1.5,F=null,quien=false;
+  const ex=(l,t)=>Math.exp(l*t);
+  const pos=(tt)=>[ex(l,tt)*(x0+tt*y0),ex(l,tt)*y0];
+  const dib=canvasWidget($('#ala6d-cv'),w=>w<520?1.0:0.75,(ctx,w,h)=>{
+    F=frame(ctx,w,h,{x0:-4,x1:4,equal:true,etiqueta:coma});
+    F.clip();ctx.strokeStyle=tok('--good');ctx.lineWidth=2;ctx.setLineDash([6,5]);ctx.beginPath();ctx.moveTo(F.X(-9),F.Y(0));ctx.lineTo(F.X(9),F.Y(0));ctx.stroke();
+    ctx.strokeStyle=tok('--muted');ctx.lineWidth=1.6;ctx.setLineDash([4,4]);ctx.beginPath();for(let i=0;i<=80;i++){const tt=-2+i*0.075,e=ex(l,tt);i?ctx.lineTo(F.X(e*x0),F.Y(e*y0)):ctx.moveTo(F.X(e*x0),F.Y(e*y0));}ctx.stroke();
+    ctx.setLineDash([]);ctx.strokeStyle=rgba('--accent',0.35);ctx.lineWidth=2;ctx.beginPath();for(let i=0;i<=40;i++){const tt=-2+i*0.05,p=pos(tt);i?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1]));}ctx.stroke();
+    ctx.strokeStyle=tok('--accent');ctx.lineWidth=2.5;ctx.beginPath();const N=Math.max(2,Math.round(t/0.04));for(let i=0;i<=N;i++){const p=pos(t*i/N);i?ctx.lineTo(F.X(p[0]),F.Y(p[1])):ctx.moveTo(F.X(p[0]),F.Y(p[1]));}ctx.stroke();ctx.restore();
+    const p=pos(t),q=[ex(l,t)*x0,ex(l,t)*y0];
+    dot(ctx,F.X(q[0]),F.Y(q[1]),tok('--muted'),4.5);
+    dot(ctx,F.X(p[0]),F.Y(p[1]),tok('--accent'),6.5);
+    dot(ctx,F.X(x0),F.Y(y0),tok('--warm'),7.5);label(ctx,'x₀',F.X(x0)+10,F.Y(y0)-11,tok('--warm'));
+    label(ctx,'x(t)',F.X(p[0])+10,F.Y(p[1])-11,tok('--accent'));
+  });
+  function leer(){
+    $('#ala6d-l-o').textContent=dec(l,2);$('#ala6d-t-o').textContent=dec(t,2);$('#ala6d-x-o').textContent=dec(x0,1);$('#ala6d-y-o').textContent=dec(y0,1);
+    $('#ala6d-l').value=l;$('#ala6d-x').value=x0;$('#ala6d-y').value=y0;
+    const e=ex(l,t),p=pos(t);
+    // comprobación con la serie de potencias de tJ
+    let S=[[1,0],[0,1]],T=[[1,0],[0,1]];const B=[[l*t,t],[0,l*t]];
+    for(let m=1;m<=60;m++){T=T.map((r,i)=>r.map((_,j)=>(r[0]*B[0][j]+r[1]*B[1][j])/m));S=S.map((r,i)=>r.map((v,j)=>v+T[i][j]));}
+    const dif=Math.max(Math.abs(S[0][0]-e),Math.abs(S[0][1]-e*t),Math.abs(S[1][1]-e),Math.abs(S[1][0]));
+    const L=[];
+    L.push('<span class="big">e^(tJ) = e^(λt)·(1 t ; 0 1) = ('+dec(e,3)+'  '+dec(e*t,3)+' ; 0  '+dec(e,3)+')  para t = '+dec(t,2)+'.</span>');
+    L.push('<span>x(t) = ('+dec(p[0],3)+', '+dec(p[1],3)+'). Sin el término de Jordan sería ('+dec(e*x0,3)+', '+dec(e*y0,3)+'): la diferencia es t·e^(λt)·y₀ = '+dec(e*t*y0,3)+' en la primera coordenada. '+(dif<1e-9?'La serie Σ (tJ)ᵐ/m! con 60 términos da lo mismo.':'(diferencia con la serie '+dif.toExponential(1)+')')+'</span>');
+    if(Math.abs(y0)<1e-9)L.push('<span class="warn">Con y₀ = 0 el punto está sobre el eje de autovectores: solo se multiplica por e^(λt), sin torcerse.</span>');
+    else if(l<0){const ts=-(y0+l*x0)/(l*y0);L.push('<span class="ok">λ &lt; 0: el factor e^(λt) acaba ganándole a t y todo cae al origen, pero antes la órbita se desvía'+(ts>0?': la coordenada x cambia de sentido en t = '+dec(ts,2)+' (primero '+(y0>0?'crece':'decrece')+').':': la coordenada x se acerca a 0 sin cambiar de sentido.')+'</span>');}
+    else if(l===0)L.push('<span class="ok">λ = 0: e^(tJ) = I + tN, una cizalla que crece con t: el punto avanza en línea recta a velocidad y₀ en horizontal.</span>');
+    else L.push('<span class="warn">λ &gt; 0: la órbita se aleja del origen, cada vez más rápido y torcida hacia la dirección de los autovectores.</span>');
+    $('#ala6d-out').innerHTML=L.join('');dib();}
+  [['l',v=>{l=Math.round(v*100)/100;}],['t',v=>{t=v;}],['x',v=>{x0=Math.round(v*10)/10;}],['y',v=>{y0=Math.round(v*10)/10;}]].forEach(([id,f])=>$('#ala6d-'+id).addEventListener('input',ev=>{f(+ev.target.value);leer();}));
+  const cv=$('#ala6d-cv');cv.style.touchAction='none';
+  cv.addEventListener('pointerdown',ev=>{if(!F)return;const r=cv.getBoundingClientRect();if(Math.hypot(F.X(x0)-(ev.clientX-r.left),F.Y(y0)-(ev.clientY-r.top))<=26){quien=true;cv.setPointerCapture(ev.pointerId);}});
+  cv.addEventListener('pointermove',ev=>{if(!quien)return;const r=cv.getBoundingClientRect();x0=Math.max(-3.5,Math.min(3.5,Math.round(F.IX(ev.clientX-r.left)*10)/10));y0=Math.max(-3.5,Math.min(3.5,Math.round(F.IY(ev.clientY-r.top)*10)/10));leer();});
+  const fin=()=>{quien=false;};cv.addEventListener('pointerup',fin);cv.addEventListener('pointercancel',fin);
+  leer();
+
+})();
+</script>
+<script>
+(function(){
+  const {$,tok,canvasWidget,frame,dot,arrow,label,hexRgb,curve,seg}=window.Lab;
+  const coma=n=>Lab.short(n).replace('.',',').replace('-','−');
+  const dec=(x,d)=>{const r=Math.round(x*Math.pow(10,d))/Math.pow(10,d);return String(Object.is(r,-0)?0:r).replace('.',',').replace('-','−');};
+  const rgba=(v,a)=>{const [r,g,b]=hexRgb(tok(v));return 'rgba('+r+','+g+','+b+','+a+')';};
+  const mg=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b){const t=a%b;a=b;b=t;}return a;};
+  class Fr{constructor(n,d){if(d===undefined)d=1;if(d<0){n=-n;d=-d;}const g=mg(n,d)||1;this.n=n/g;this.d=d/g;}
+    add(o){return new Fr(this.n*o.d+o.n*this.d,this.d*o.d);}
+    sub(o){return new Fr(this.n*o.d-o.n*this.d,this.d*o.d);}
+    mul(o){return new Fr(this.n*o.n,this.d*o.d);}
+    div(o){return new Fr(this.n*o.d,this.d*o.n);}
+    z(){return this.n===0;}
+    v(){return this.n/this.d;}
+    s(){const t=this.d===1?String(Math.abs(this.n)):Math.abs(this.n)+'/'+this.d;return (this.n<0?'−':'')+t;}}
+  const fr=(n,d)=>new Fr(n,d===undefined?1:d);
+  const mk=(n,m,f)=>Array.from({length:n},(_,i)=>Array.from({length:m},(_,j)=>f(i,j)));
+  const fm=A=>A.map(r=>r.map(x=>x instanceof Fr?x:fr(x)));
+  const ident=n=>mk(n,n,(i,j)=>i===j?fr(1):fr(0));
+  const mmul=(A,B)=>mk(A.length,B[0].length,(i,j)=>{let s=fr(0);for(let k=0;k<B.length;k++)s=s.add(A[i][k].mul(B[k][j]));return s;});
+  const madd=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].add(B[i][j]));
+  const msub=(A,B)=>mk(A.length,A[0].length,(i,j)=>A[i][j].sub(B[i][j]));
+  const msc=(c,A)=>A.map(r=>r.map(x=>x.mul(c)));
+  const mpow=(A,k)=>{let R=ident(A.length);for(let i=0;i<k;i++)R=mmul(R,A);return R;};
+  const meq=(A,B)=>A.every((r,i)=>r.every((x,j)=>x.n===B[i][j].n&&x.d===B[i][j].d));
+  const mzero=A=>A.every(r=>r.every(x=>x.z()));
+  const tr=A=>A.reduce((s,r,i)=>s.add(r[i]),fr(0));
+  const rref=A=>{const R=A.map(r=>r.slice()),n=R.length,m=n?R[0].length:0,piv=[];let r=0;
+    for(let c=0;c<m&&r<n;c++){let p=-1;for(let i=r;i<n;i++)if(!R[i][c].z()){p=i;break;}if(p<0)continue;
+      const t=R[r];R[r]=R[p];R[p]=t;const d=R[r][c];R[r]=R[r].map(x=>x.div(d));
+      for(let i=0;i<n;i++)if(i!==r&&!R[i][c].z()){const f=R[i][c];R[i]=R[i].map((x,j)=>x.sub(f.mul(R[r][j])));}
+      piv.push(c);r++;}
+    return {R,piv};};
+  const rank=A=>A.length?rref(A).piv.length:0;
+  const nullspace=A=>{const m=A[0].length,{R,piv}=rref(A);const L=[];for(let c=0;c<m;c++)if(!piv.includes(c))L.push(c);
+    return L.map(f=>{const v=Array.from({length:m},()=>fr(0));v[f]=fr(1);piv.forEach((c,i)=>{v[c]=R[i][f].mul(fr(-1));});return v;});};
+  const inv=A=>{const n=A.length;const {R,piv}=rref(mk(n,2*n,(i,j)=>j<n?A[i][j]:(j-n===i?fr(1):fr(0))));if(piv.length<n||piv[n-1]>=n)return null;return R.map(r=>r.slice(n));};
+  const col=(A,j)=>A.map(r=>r[j]);
+  const apply=(A,v)=>A.map(r=>r.reduce((s,x,k)=>s.add(x.mul(v[k])),fr(0)));
+  const vzero=v=>v.every(x=>x.z());
+  const cols=vs=>mk(vs[0].length,vs.length,(i,j)=>vs[j][i]);
+  const charpoly=A=>{const n=A.length,c=new Array(n+1);c[n]=fr(1);let Mk=mk(n,n,()=>fr(0));
+    for(let k=1;k<=n;k++){Mk=madd(mmul(A,Mk),msc(c[n-k+1],ident(n)));const t=tr(mmul(A,Mk));c[n-k]=t.mul(fr(-1,k));}return c;};
+  const raicesEnteras=c=>{let p=c.slice();const res=[];
+    for(let r=-40;r<=40;r++){let mult=0;
+      while(p.length>1){let v=fr(0);for(let i=p.length-1;i>=0;i--)v=v.mul(fr(r)).add(p[i]);if(!v.z())break;
+        const q=new Array(p.length-1);let b=fr(0);for(let i=p.length-1;i>=1;i--){b=b.mul(fr(r)).add(p[i]);q[i-1]=b;}p=q;mult++;}
+      if(mult)res.push([r,mult]);}
+    return {res,resto:p.length-1};};
+  const SUP=['⁰','¹','²','³','⁴','⁵','⁶','⁷','⁸','⁹'];
+  const sup=n=>n===1?'':String(n).split('').map(c=>SUP[+c]).join('');
+  const facx=(l,e)=>(l===0?'λ':'(λ '+(l<0?'+ ':'− ')+Math.abs(l)+')')+sup(e);
+  const polStr=res=>res.map(([l,e])=>facx(l,e)).join('');
+  // cadenas de Jordan de N (nilpotente sobre el piso de e): devuelve lista de {len,vecs}
+  const cadenasDe=(N,n,e)=>{const Np=[ident(n)];for(let k=1;k<=e;k++)Np[k]=mmul(Np[k-1],N);
+    const K=[[]];for(let k=1;k<=e;k++)K[k]=nullspace(Np[k]);
+    const ch=[];
+    for(let k=e;k>=1;k--){const base=K[k-1].slice();ch.filter(c=>c.len>k).forEach(c=>base.push(c.vecs[c.len-k]));
+      let cur=base.length?rank(base):0;
+      for(const cand of K[k]){const t=rank(base.concat([cand]));if(t>cur){base.push(cand);cur=t;
+        const vs=[cand];for(let j=1;j<k;j++)vs.push(apply(N,vs[j-1]));ch.push({len:k,vecs:vs});}}}
+    return {ch,K};};
+  const jordanDe=A=>{const n=A.length,cp=charpoly(A),{res,resto}=raicesEnteras(cp);
+    if(resto>0)return {ok:false,res,resto,cp};
+    const piezas=res.map(([l,ma])=>{const N=msub(A,msc(fr(l),ident(n)));let Nk=ident(n);const r=[n];let e=0;
+      for(let k=1;k<=n+1;k++){Nk=mmul(Nk,N);r[k]=rank(Nk);if(r[k]===r[k-1]){e=k-1;break;}}
+      const b=[0];for(let k=1;k<=e;k++)b[k]=r[k-1]-r[k];b[e+1]=0;
+      const tam=[];for(let k=e;k>=1;k--)for(let c=0;c<b[k]-b[k+1];c++)tam.push(k);
+      const {ch,K}=cadenasDe(N,n,e);
+      return {l,ma,e,r:r.slice(0,e+2),b,tam,ch,K};});
+    const vecs=[];piezas.forEach(p=>p.ch.forEach(c=>{for(let j=c.len-1;j>=0;j--)vecs.push(c.vecs[j]);}));
+    const P=cols(vecs),Pi=inv(P);
+    return {ok:true,res,cp,piezas,P,Pi,J:Pi?mmul(Pi,mmul(A,P)):null,n};};
+  // fábrica de HTML de matrices
+  const mhtml=(cls,A,cel)=>'<span class="'+cls+'" style="grid-template-columns:repeat('+A[0].length+',auto)">'+A.map((r,i)=>r.map((x,j)=>'<span'+(cel&&cel(i,j,x)?' class="'+cel(i,j,x)+'"':'')+'>'+(x.s?x.s():x)+'</span>').join('')).join('')+'</span>';
+  const vhtml=(cls,v)=>mhtml(cls,v.map(x=>[x]));
+  const vtxt=v=>'('+v.map(x=>x.s()).join(', ')+')';
+  const mulberry32=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};
+  const editor=(host,n,m,vals,onch,lim)=>{host.innerHTML='';host.style.setProperty('--nc',m);const inp=[];
+    for(let i=0;i<n;i++)for(let j=0;j<m;j++){const e=document.createElement('input');e.type='number';e.step='1';e.min=-lim;e.max=lim;e.value=vals[i][j];e.setAttribute('aria-label','entrada de la fila '+(i+1)+', columna '+(j+1));
+      e.addEventListener('input',()=>{const v=Math.round(parseFloat(e.value));if(Number.isFinite(v)){vals[i][j]=Math.max(-lim,Math.min(lim,v));onch();}});host.appendChild(e);inp.push(e);}
+    return {set(v){for(let i=0;i<n;i++)for(let j=0;j<m;j++){const e=inp[i*m+j];if(document.activeElement!==e)e.value=v[i][j];}}};};
+  const jordanM=bl=>{const n=bl.reduce((s,b)=>s+b[1],0);const M=mk(n,n,()=>fr(0));let o=0;bl.forEach(([l,s])=>{for(let i=0;i<s;i++){M[o+i][o+i]=fr(l);if(i<s-1)M[o+i][o+i+1]=fr(1);}o+=s;});return M;};
+
+  const Q=fm([[1,1,0,0],[0,1,1,0],[0,0,1,1],[0,0,0,1]]),Q2=fm([[1,0,1,0],[0,1,0,1],[0,0,1,0],[0,0,0,1]]);
+  const disf=(Qm,bl)=>mmul(Qm,mmul(jordanM(bl),inv(Qm))).map(r=>r.map(x=>x.n));
+  const PRE={uno:[disf(Q,[[3,2],[3,2]]),disf(Q2,[[3,2],[3,1],[3,1]])],
+    dos:[disf(Q,[[2,2],[2,1],[3,1]]),disf(Q2,[[2,2],[2,1],[3,1]])],
+    tres:[[[2,1,0],[0,2,0],[0,0,3]],[[2,0,0],[0,2,0],[0,0,3]]],
+    cuatro:[disf(Q,[[2,2],[2,1],[3,1]]),disf(Q,[[2,2],[3,2]])]};
+  let n=4,Av=PRE.uno[0].map(r=>r.slice()),Bv=PRE.uno[1].map(r=>r.slice()),eA=null,eB=null;
+  const sg=l=>l<0?'−'+(-l):String(l);
+  const pinta=(jd)=>{const cb=[];let id=0;jd.piezas.forEach(q=>q.ch.forEach(c=>{for(let j=0;j<c.len;j++)cb.push(id);id++;}));
+    return mhtml('ala6e-m',jd.J,(i,j,x)=>cb[i]===cb[j]?(cb[i]%2?'ala6e-b':'ala6e-a')+(j===i+1?' ala6e-u':''):'ala6e-z');};
+  const resumen=jd=>jd.piezas.map(q=>'λ = '+sg(q.l)+': bloques ('+q.tam.join(', ')+')').join(';  ');
+  const igualPoly=(a,b)=>a.length===b.length&&a.every((x,i)=>x.n===b[i].n&&x.d===b[i].d);
+  function leer(){
+    const A=fm(Av),B=fm(Bv),ja=jordanDe(A),jb=jordanDe(B),L=[];
+    const cpA=charpoly(A),cpB=charpoly(B),igC=igualPoly(cpA,cpB);
+    if(ja.ok&&ja.Pi)$('#ala6e-JA').innerHTML=pinta(ja);else $('#ala6e-JA').innerHTML='<em>(autovalores no enteros)</em>';
+    if(jb.ok&&jb.Pi)$('#ala6e-JB').innerHTML=pinta(jb);else $('#ala6e-JB').innerHTML='<em>(autovalores no enteros)</em>';
+    L.push('<span class="big">Polinomio característico de A: '+(ja.ok?polStr(ja.res):'(con raíces no enteras)')+';  de B: '+(jb.ok?polStr(jb.res):'(con raíces no enteras)')+'. '+(igC?'Son iguales.':'Son distintos.')+'</span>');
+    if(!igC){L.push('<span class="warn">No son semejantes: matrices semejantes tienen el mismo polinomio característico.</span>');}
+    else if(!ja.ok||!jb.ok){L.push('<span class="warn">Mismo característico, pero con raíces no enteras: este laboratorio no compara los bloques.</span>');}
+    else{
+      L.push('<span>A → '+resumen(ja)+'.</span>');L.push('<span>B → '+resumen(jb)+'.</span>');
+      const mA=ja.piezas.map(q=>[q.l,q.e]),mB=jb.piezas.map(q=>[q.l,q.e]);
+      const igM=JSON.stringify(mA)===JSON.stringify(mB);
+      const igB=JSON.stringify(ja.piezas.map(q=>[q.l,q.tam]))===JSON.stringify(jb.piezas.map(q=>[q.l,q.tam]));
+      L.push('<span>Polinomio minimal de A: '+ja.piezas.map(q=>facx(q.l,q.e)).join('')+';  de B: '+jb.piezas.map(q=>facx(q.l,q.e)).join('')+'. '+(igM?'Iguales.':'Distintos.')+'</span>');
+      if(igB)L.push('<span class="ok">Los bloques coinciden en cada autovalor: A y B son semejantes (tienen la misma forma de Jordan, y por eso existe una P con B = P⁻¹AP).</span>');
+      else L.push('<span class="warn">No son semejantes: '+(igM?'tienen el mismo característico y hasta el mismo minimal, pero los rangos de (A − λI)ᵏ difieren y con ellos el número de bloques. El característico y el minimal no bastan.':'los bloques de Jordan son distintos.')+'</span>');}
+    $('#ala6e-out').innerHTML=L.join('');eA&&eA.set(Av);eB&&eB.set(Bv);}
+  const montar=()=>{eA=editor($('#ala6e-eA'),n,n,Av,leer,9);eB=editor($('#ala6e-eB'),n,n,Bv,leer,9);};
+  $('#ala6e-pre').addEventListener('change',ev=>{const [a,b]=PRE[ev.target.value];n=a.length;Av=a.map(r=>r.slice());Bv=b.map(r=>r.slice());$('#ala6e-n').value=n;montar();leer();});
+  $('#ala6e-n').addEventListener('change',ev=>{const m=+ev.target.value;const ad=M=>Array.from({length:m},(_,i)=>Array.from({length:m},(_,j)=>i<n&&j<n?M[i][j]:(i===j?1:0)));Av=ad(Av);Bv=ad(Bv);n=m;montar();leer();});
+  $('#ala6e-tr').addEventListener('click',()=>{Bv=Av.map((r,i)=>r.map((_,j)=>Av[j][i]));montar();leer();});
+  montar();leer();
+
+})();
+</script>
+</body>
+</html>
